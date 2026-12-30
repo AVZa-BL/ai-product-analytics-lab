@@ -1,0 +1,216 @@
+[
+ {
+  "id": "VERB2-06",
+  "area": "distinguishable wording",
+  "claim": "The D19 guards on the word 'distinguishable' were tied to the exact phrase `(not) distinguishable from sampling noise`. The same word with another ending, such as `distinguishable from zero` or `distinguishable at the 95% level`, passed on a provisional cell and against an interval that spans zero, although the design allows no 'distinguishable' wording there.",
+  "note": "The check now searches the stem `distinguish` in every sentence that cites a retention interval or cell and allows it only inside the registered phrases. It also reads negations: `n't` counts as not, and a denial must be `not distinguishable from sampling noise` alone, so `isn't`, `is hardly` and `is no longer` are refused on an excluding interval while the true negation is accepted on an interval that holds zero. Negations worded outside the closed list, and synonyms such as `excludes zero`, still pass; they are left to Q6.",
+  "tasks": [
+   "T30",
+   "T36"
+  ]
+ },
+ {
+  "id": "VERB2-07",
+  "area": "product advice",
+  "claim": "Product advice written as an ordinary sentence passed. `Daily active players fell 7.99%; revert the last app change.` was accepted in `what_moved` and in a recommendation with action `provide_data`, because revert, roll back, recommend, should and undo are in no list. The range gate, the declared-event gate, the seven conditions and the free-text notice key on the typed action, so none applied.",
+  "note": "The owner is asked whether product advice worded as an ordinary sentence (revert, roll back, recommend, should, undo, hold off) should be refused, so that every product action goes through the seven-condition gate. The plan builds the first option now, accepting it as a known pass, and recommends the second, a small closed advice list. A test found thirty-nine of sixty-six advice sentences worded as an observation passing; the limit is recorded in T29.",
+  "tasks": [
+   "T29"
+  ]
+ },
+ {
+  "id": "VERB2-08",
+  "area": "time words",
+  "claim": "The time-word rule allowed 'after', 'following', 'since', 'afterwards' and 'subsequently' whenever any ISO date stood in the sentence, even if the date did not govern the word, so `first on 2026-11-23, since fewer ads ran` passed while 'because fewer ads ran' was refused. `afterward` without the s was not listed and passed with no date at all.",
+  "note": "The rule is built as the committed contract words it (section 8.4, rule D6), so the weakness belongs to the contract, which the plan leaves as it is. The T20 limits list the passing forms, and the proposed contract wording (allow the words only directly before a held ISO date, read 'since' as a conjunction and refuse it, add `afterward`) is recorded as a deferred item for the design's owner.",
+  "tasks": [
+   "T20"
+  ]
+ },
+ {
+  "id": "VERB2-09",
+  "area": "look-alike letters",
+  "claim": "A code comment said the capitals X, J and Z needed no look-alike table because no listed word has a j, an x or a z. That was false: explain, expected, exceed and major contain them, and look-alikes for x, j, g and q were in no table, so one swapped letter, such as a Cyrillic ha in 'explain', let a listed word pass.",
+  "note": "Look-alikes for x (Cyrillic ha and Greek chi), j, g, q, r and the dotless i were added to `_LOOK_ALIKES`, the false comment was deleted, and eleven rows were added to the look-alike test. Small capitals, alphabets with no table and the lower-case letters b, f, m, n, t and z stay unread; this remainder is kept and extended in the module docstring.",
+  "tasks": [
+   "T20",
+   "T21",
+   "T30"
+  ]
+ },
+ {
+  "id": "VERB2-10",
+  "area": "retention grain words",
+  "claim": "The words that say which cohort grain, period and population a retention figure covers were not read. D2 only checks that each ISO date appears in some cited entry, so a current window given as one day, monthly against weekly cohorts, `Q4` against `Q3`, and retention of players, users or accounts all passed.",
+  "note": "The owner is asked, under the existing question on unbuilt words, whether to read the grain, period and population words. The plan builds nothing for them now, so they stay unread. The question text now carries these words, the measured passes (fourteen of nineteen and nineteen of twenty-one, and a smaller retry on the current tree that all passed) and the cheapest rule: when `retention` is written, the metric name `D<n> retention of installs` must stand verbatim.",
+  "tasks": []
+ },
+ {
+  "id": "VERB2-11",
+  "area": "false rejects",
+  "claim": "Harmless, definitional or negated uses of listed words were refused, for example `no cause is claimed`, `counted once per player per day`, `it matches the export` and `more data would help`. A first hand-picked sample of eighteen sentences was refused in full, while the plan called the false-reject rate unmeasured.",
+  "note": "No code change is made: most refusals follow the committed contract, and the cost is a repair round. The README now says the rates are unmeasured on real drafts, gives the one count so far (eighteen of eighteen hand-picked harmless sentences refused, on a biased corpus) and says the live run measures the rate.",
+  "tasks": [
+   "T37"
+  ]
+ },
+ {
+  "id": "MIN-01",
+  "area": "header values",
+  "claim": "The eleven-key header dictionary and the two optional branches (retention and players) that build the header values were written twice, token for token, in `tables.mapping_block` and `report._header_values`. The plan did not name the duplicate, and a key added to one copy could be missed in the other.",
+  "note": "One public function, `tables.header_values`, now builds the values. `mapping_block` loops over it and the JSON report calls it, and `report._header_values`, its docstring and the unused import are deleted. Changing one value in the function fails both the Markdown block test and the JSON test, and no test was removed.",
+  "tasks": [
+   "T07",
+   "T10",
+   "T11"
+  ]
+ },
+ {
+  "id": "MIN-02",
+  "area": "unread definitions",
+  "claim": "Three production names were read by nothing in src and were kept alive only by tests: `periods.weekday_counts`, `periods.earlier_windows` and `hypotheses.FIT_STATES`, a hand copy of the `FitState` literal. The contract and the design never name the first two.",
+  "note": "All three were deleted with their tests, including the matching rows of the T04 guards table. `DateRange.shifted` and the `FitState` literal stay, and a search of src showed no reader of any of the three. Unverified: that no later slice wants `weekday_counts` or `earlier_windows`.",
+  "tasks": [
+   "T04",
+   "T15"
+  ]
+ },
+ {
+  "id": "MIN-03",
+  "area": "stand-in script",
+  "claim": "T01 moves a `375`-line stand-in script, `case_numbers.py`, into the tests, lint-fixes it and keeps it unrun until T36 deletes it. The design promised to delete it once the real modules reproduce its figures, but T36 argues that the tests assert every figure instead of comparing, so the file had no use in the final tree or in between.",
+  "note": "It stays as planned: an owner decision says the script moves to the tests in step 1, is reformatted and is deleted in step 7, and design section 11 says the same. The observation that T36 argues rather than compares is true, but it is a matter for the design's owner, not a plan fix.",
+  "tasks": [
+   "T01",
+   "T36"
+  ]
+ },
+ {
+  "id": "MIN-04",
+  "area": "unread parameter",
+  "claim": "`computed_table.label_of(location, *, windows)` was not called by production code, which builds the label with a private function, and its `windows` parameter was never read. Only tests called it, to name the private function.",
+  "note": "The unread `windows` parameter was dropped from `label_of` and from its call sites in the tests and in `tests/recipes.py`. The function stays, because the recipes build the expected facts with it and a test ties it to the fact label. `recipes.apply` keeps its own now-unread `windows` argument on purpose: removing it touches sixteen call sites in eleven test files and about twenty-five quoted blocks, frozen tasks included, so it is left as a follow-up.",
+  "tasks": [
+   "T07"
+  ]
+ },
+ {
+  "id": "MIN-05",
+  "area": "shared test helpers",
+  "claim": "Three test helpers, `case`, `two_weeks` and `event_gate`, were copied verbatim between pairs of test files, about twenty-eight lines in all, instead of living in `tests/recipes.py` with the other shared builders.",
+  "note": "The three helpers moved into `tests/recipes.py` as the builders `case_computed`, `two_weeks` and `event_gate`. The four test files that used them now import them, and T36 quotes them whole. No test was removed.",
+  "tasks": [
+   "T36"
+  ]
+ },
+ {
+  "id": "MIN-06",
+  "area": "range default",
+  "claim": "When the headline had no `W1` position entry, `gates._range` returned a view with `base_window_unusual` set to false, and `report.py` wrote that whole view into `diagnosis.json`. Changing the value to true survived every test that covers the line.",
+  "note": "Left as it is: nothing reads the field on that path, so the mutant is probably equivalent and a test row would guard an output no consumer reads. It is recorded as a limit and an unverified item in T14, because the function is first built there, not in T08 as the critique placed it.",
+  "tasks": [
+   "T14"
+  ]
+ },
+ {
+  "id": "MIN-07",
+  "area": "reader cap tests",
+  "claim": "The same refusal-summary code was pasted into the change log, players and retention readers, and the breakdown reader: the cap `_MAX_PROBLEMS = 20`, the one-or-many message line and `_BAD_DATE`. Each reader also had a same-named test, `test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept`, with the same four asserts.",
+  "note": "The five twin tests (table reader, breakdown, change log, players, retention) are now one parametrized test of five rows in the new `tests/test_reader_cap.py`, quoted in T33. The readers' source is left alone, so the repeated code stays. Fifteen cap mutants (one more, one fewer, keep all, for each reader) are each refused by their own row.",
+  "tasks": [
+   "T26",
+   "T31",
+   "T33"
+  ]
+ },
+ {
+  "id": "MIN-08",
+  "area": "task index",
+  "claim": "The index of the tasks had ten columns. Layer, Risk and Tests were not read by the person applying the tasks in document order, Tests was stale, and Creates and Changes repeated each task's Files list. Only the plan lint read these columns, so the glossary rows for Risk and Layer existed only for them.",
+  "note": "The form of the index is an owner decision: it follows slice 1's plan sections, including Layer and Risk, and the plan lint checks the columns. The stale Tests column is corrected under finding `NEWC1-01`, not dropped.",
+  "tasks": []
+ },
+ {
+  "id": "MIN-09",
+  "area": "root readme",
+  "claim": "Design 12, step 8 asks only for the root README row, but the T37 patch also edits the 'Start with the lab's README' sentence and the first bullet of 'How the repository is organised', and a shell check pins all three places. On the base those two places name none of slice 1, so adding slice 2 leaves slice 1 as the odd one out.",
+  "note": "It stays as built: an owner decision binds the root README patch in three places, a table row, the 'Start with' sentence and the bullet on how the projects are organised. The shell check of T37 pins exactly those three.",
+  "tasks": [
+   "T37"
+  ]
+ },
+ {
+  "id": "MIN-10",
+  "area": "unread definitions",
+  "claim": "Several definitions had no reader in src, and some were kept alive only by tests: `hypotheses.FIT_STATES`, `verify_binding.KIND_RULES`, `verify_claims._empty` with a stale comment, `computed_table.label_of`, `figures.read_figure`, `periods.weekday_counts` and `periods.earlier_windows`.",
+  "note": "`KIND_RULES`, `FIT_STATES`, `weekday_counts` and `earlier_windows` were deleted, the unread `windows` parameter of `label_of` was dropped, and `verify_claims._empty` is cut in T36, the last task that quotes it. `figures.read_figure` stays with its tests because `figures.py` is kept as written from slice 1's plan tree. Unverified: that no later slice wants `weekday_counts` or `earlier_windows`.",
+  "tasks": [
+   "T04",
+   "T07",
+   "T15",
+   "T19",
+   "T20",
+   "T22",
+   "T36"
+  ]
+ },
+ {
+  "id": "minimalism-b/MIN-01",
+  "area": "unread function",
+  "claim": "`events.evidence_level` and its tests were dead weight. No production code called it, because `tables._evidence_level` reimplements the rule from ledger entries and is the one that prints. The four-row test, an assert in the six-events test and one mutant of the T26 mutation record guarded a function whose output nothing reads.",
+  "note": "The function, its import, the assert, the four-row test and the matching row of the T26 mutation record are deleted. The live `tables._evidence_level` still has its 'either condition' mutant caught by a pipeline test. The mutant that grants level one on the window condition alone is not caught by the whole suite; that gap was already there, because the deleted test pinned only the dead function.",
+  "tasks": [
+   "T26",
+   "T27"
+  ]
+ },
+ {
+  "id": "minimalism-b/MIN-02",
+  "area": "unread constant",
+  "claim": "`gates.CONDITION_TEXTS`, a tuple of seven strings, was read by no production code and printed nowhere, since the gate line prints the readings held by each condition. Its only reader was an assert that its length is seven, and the plan quoted it in four whole-file quotes of `gates.py`.",
+  "note": "The constant, its comment, the test import, the length assert and its re-quotes in T28, T32, T34 and T35 are removed. The seven conditions stay pinned by the test of the gate line of the open event, and a mutant that drops condition seven fails it.",
+  "tasks": [
+   "T28",
+   "T32",
+   "T34",
+   "T35"
+  ]
+ },
+ {
+  "id": "minimalism-b/MIN-03",
+  "area": "closing sections",
+  "claim": "Two closing sections copied what each task already carries. 'What each task could not check' held about three hundred items that repeat each task's own Limits list, and 'Mutation evidence' repeated the roll-ups and not-refused lists of each task's Step 5. Nothing is applied from either, and the plan is deleted after the merge.",
+  "note": "The owner is asked whether to keep both closing parts or cut them after a per-item check. The critique compared only two tasks (seven of nine items the same), so a full check does not yet exist. The plan builds the first option now, keeping both, and recommends the second, cutting after the check.",
+  "tasks": []
+ },
+ {
+  "id": "minimalism-b/MIN-04",
+  "area": "package readme",
+  "claim": "The package README carried text that only rots: 'What the tests guard' mirrored the tests directory with one entry for each test file, 'How the tests stand in for the model' was a second per-file table, 'Decisions' restated design section 2, and the printed counts of tests and rule rows were already wrong while the README said `test_completeness` pins them. The status of the live run was also stated in two places.",
+  "note": "The README no longer prints the number of tests or of rule rows, and the sentence on `test_completeness` now says it pins the number of rows and forms without printing them. The same fix cuts the mirror sections and 'Decisions', states once that the live run has not happened, and adds what is sent to the model provider.",
+  "tasks": [
+   "T37",
+   "T38"
+  ]
+ },
+ {
+  "id": "minimalism-b/MIN-05",
+  "area": "prompt tests",
+  "claim": "Two tests asserted that English sentences occur in the system prompt, five fragments in one and seven plus the `ACT_MARKERS` loop in the other. No code reads the prompt text and the verifier refuses the same errors whatever the prompt says; only the `ACT_MARKERS` loop ties the prompt to a list that code checks.",
+  "note": "The English fragments are out of both tests. The age-and-effects test, which held only sentences, is deleted, and `test_the_prompt_lists_every_marker_that_code_checks` keeps the `ACT_MARKERS` loop. Cost: with four prose sentences removed from the system prompt the whole suite still passes, so those prose mutants are refused by no test; T29 and T36 record them as uncaught, with a reason.",
+  "tasks": [
+   "T29",
+   "T36"
+  ]
+ },
+ {
+  "id": "minimalism-b/MIN-06",
+  "area": "twin gate tests",
+  "claim": "`tests/test_gate_seeds.py` (T29) and `tests/test_gate_seeds_retention.py` (T35) were one test written twice. They differed only in the docstring, the data file and fixture filter, the file set and one function name, while `order_problems`, the seeds and the body were identical.",
+  "note": "`tests/test_gate_seeds.py` is now one parametrized test of six rows, and the retention twin is deleted; T35 changes the file T29 created. The three order-rule mutants that failed before fail the same rows after. Three mutants survived both versions and are not new.",
+  "tasks": [
+   "T29",
+   "T35"
+  ]
+ }
+]

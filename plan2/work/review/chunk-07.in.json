@@ -1,0 +1,213 @@
+[
+ {
+  "id": "VER1-08",
+  "severity": "minor",
+  "lens": "loopholes-figures",
+  "area_critic": "figures.py line 182 (`a version: 0.1.0`) and the period-token scan of verify_figures",
+  "claim_critic": "A dotted chain d.m.yyyy or dd.mm.yy is skipped by the figure scan as a version number and is not a period token (those are ISO). So a date outside the window written that way is neither refused as a figure nor checked as a period: 'fell 7.99% in the week that began on 01.01.2025' passes with the window cited, as does 30.11.2026 (outside W1). ISO and slash forms of the same dates are refused.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F5: Figure scan: `down` and `up` after a figure, dotted dates, and a D2 message that names the cause",
+  "group_tasks": [
+   "T19",
+   "T20"
+  ],
+  "source": "triage, fix group F5 (Figure scan: `down` and `up` after a figure, dotted dates, and a D2 message that names the cause): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/verifier1/repro/repro_VER1_02_figure_down_after_the_figure.py, repro_VER1_07_dotted_dates.py, repro_VER1_09_false_rejects.py. Test first: rows in tests/data/rules/figures.json: 'Android is 2.08% down.', 'Android came out 2.08% down.', 'Android: 2.08% down.', 'Android, 2.08% down on the week.' refused for E83 (+2.08%) by D2 direction, as '2.08% below' and '2.08% lower' already are; the symmetric 'up' after a figure for a fall; 'fell 7.99% in the week that began on 23.11.2026', '30.11.2026' and '01.01.2025' (d.m.yyyy, valid day and month, four-digit year) refused as D2 period tokens when no cited window holds that date, while 'iOS 3.4.1' and '0.1.0' stay version numbers; a D2 message row: for a figure inside Markdown emphasis, a code span or a footnote marker the message names the markup (write the figure as plain text) and does not say 'quote it with its sign'. Code: add `down` and `up` to the after-the-figure pattern _AFTER (verify_figures.py) and stop deferring them to check 2 in verify_claims when they follow the figure; read the four-digit-year dotted chain as a date (figures.py:182); make the D2 message distinguish a sign problem from a markup problem and list the verb words D2 reads. Because figures.py is kept as written, move the changed names from the header's Kept list to Adapted here and keep the T19 tests that count kept rows in step. Accepted remainder, record it in 'What is not verified' and leave it to the live run to measure: Markdown around a figure is still refused (no stripping), D2's verb list stays narrower than D6's ('declined', 'decreased', 'a drop of 7.99%'), two-digit-year dotted dates read as versions. Re-expand every section that quotes figures.py, verify_figures.py or verify_claims.py.",
+  "fixer_notes": [
+   {
+    "group": "F5",
+    "outcome": "fixed",
+    "note": "figures.py: new `_DOTTED` (day first, four-digit year, day 1-31, month 1-12, not glued to a word, a dot or another digit) and `scan_dates` merges dotted and ISO stamps in text order; a date that does not exist (31.02.2026) is only its text. `30.11.2026` and `01.01.2025` are now refused as `D2 period token`. NOTE: the brief's example `23.11.2026` is the first day of W1's current window (E41 holds 2026-11-23), so it is a Pass row; `30.11.2026` is the Fail row."
+   }
+  ]
+ },
+ {
+  "id": "VER1-09",
+  "severity": "minor",
+  "lens": "loopholes-figures",
+  "area_critic": "verify_binding.py _names lines 266-269: D5 'text names a segment that is not the declared one'",
+  "claim_critic": "The scan is a literal, case-sensitive whole-word search of the raw text. 'android', 'ANDROID', 'ios', 'IOS', a zero-width or soft hyphen inside the name, or a look-alike letter (Greek A, Cyrillic o/і) evades it; 'the United States' is not a name for US. 'Daily active players on android fell 7.99%.' with the headline cited and segment `all` is accepted. The plan's limit about lower-case values concerns values like `free`, not this.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F4: Read every binding-side trigger on the normalised text; fold ages and segment names; refuse a negated segment and a wrong enumeration noun",
+  "group_tasks": [
+   "T22",
+   "T36"
+  ],
+  "source": "triage, fix group F4 (Read every binding-side trigger on the normalised text; fold ages and segment names; refuse a negated segment and a wrong enumeration noun): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/verifier1/repro/repro_VER1_04_reversal_form_whitespace.py, repro_VER1_04b_shifted_toward_whitespace.py, repro_VER1_05_other_ages_in_other_words.py, repro_VER1_08_segment_name_scan.py, repro_VER1_12_enumeration_noun.py, R/verifier2/repro_negated_segment.py. Test first: rows in tests/data/rules/retention_words.json (and binding.json for D5): (1) the D10 reversal form 'although the rate fell in both  platforms' and 'shifted  toward' with a double space, newline, no-break space, thin space and tab are refused exactly as the single-space forms; (2) ages 'd7', 'Wk1', 'W4', full-width 'Ｄ７', Arabic-Indic 'D٧' beside one declared D1 are refused as D19 two ages; (3) segment names 'android', 'ANDROID', 'An\\u200bdroid', 'An\\u00addroid', 'ios', 'i\\u200bOS', 'U\\u200bS' refused as D5 another segment; (4) 'Everything but iOS fell 12.07%.', 'Non-iOS', 'All platforms but iOS', 'excluding iOS', 'minus iOS', 'other than iOS', 'except iOS', 'not iOS' refused for a declared segment iOS (closed negator list: non-, not, but, except, excluding, minus, without, other than, apart from), also the retention forms; (5) 'iOS is the only country that fell.' refused. Code: run _REVERSAL, _SHIFTED, _AUDIENCE, _ENUMERATION, _ACCOUNTS, _CONCENTRATED, the mix and rate words and the age patterns over the same normalised text check 4 reads (NFKC, invisible characters removed, runs of white space as one space; `squeezed` exists) with \\s+ in the patterns; read ages case-insensitively with W/Wk<n> added; scan segment names on the folded text, case-insensitive for values of four or more letters or values that hold a lower-case letter, case-sensitive for short all-caps values (US, ROW would match 'us', 'row'); require the enumeration noun to equal the dimension (or its plural) of the cited own_change_pct entries. Correct the 'What is not verified' sentence that implies the words class covers the raw-text triggers. Accepted remainder, record it in the limits: number-word ages ('seventh-day', 'day-two', 'long-term'), look-alike letters in segment names, 'the United States' for US, short all-caps values in other cases. Re-expand every section that quotes verify_binding.py.",
+  "fixer_notes": [
+   {
+    "group": "F4",
+    "outcome": "fixed",
+    "note": "Reproduced: `android`, `ANDROID`, `An<ZWSP>droid`, `An<SHY>droid`, `ios`, `i<ZWSP>OS`, `U<ZWSP>S` evaded the D5 scan. Names are now looked for in the `_normal` text (case kept, hidden characters read as nothing or as a space): case-insensitive for a value of four letters or more or with a lower-case letter, case-sensitive for short all-caps values (`US`, `ROW`; `iOS fell 12.07% in a row.` still passes). Accepted remainder: look-alike letters in a segment name, `the United States` for US, short all-caps values in another case."
+   }
+  ]
+ },
+ {
+  "id": "VER1-10",
+  "severity": "minor",
+  "lens": "loopholes-figures",
+  "area_critic": "verify_binding.py _ENUMERATION (line 100) and _enumeration: `S is the only <noun> that fell`",
+  "claim_critic": "The noun is any run of word characters; it is never compared with the dimension of the cited split. 'iOS is the only country that fell.' (US and ROW also fell), '... only device/metric/player/region/store/cohort/day that fell' all pass.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F4: Read every binding-side trigger on the normalised text; fold ages and segment names; refuse a negated segment and a wrong enumeration noun",
+  "group_tasks": [
+   "T22",
+   "T36"
+  ],
+  "source": "triage, fix group F4 (Read every binding-side trigger on the normalised text; fold ages and segment names; refuse a negated segment and a wrong enumeration noun): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/verifier1/repro/repro_VER1_04_reversal_form_whitespace.py, repro_VER1_04b_shifted_toward_whitespace.py, repro_VER1_05_other_ages_in_other_words.py, repro_VER1_08_segment_name_scan.py, repro_VER1_12_enumeration_noun.py, R/verifier2/repro_negated_segment.py. Test first: rows in tests/data/rules/retention_words.json (and binding.json for D5): (1) the D10 reversal form 'although the rate fell in both  platforms' and 'shifted  toward' with a double space, newline, no-break space, thin space and tab are refused exactly as the single-space forms; (2) ages 'd7', 'Wk1', 'W4', full-width 'Ｄ７', Arabic-Indic 'D٧' beside one declared D1 are refused as D19 two ages; (3) segment names 'android', 'ANDROID', 'An\\u200bdroid', 'An\\u00addroid', 'ios', 'i\\u200bOS', 'U\\u200bS' refused as D5 another segment; (4) 'Everything but iOS fell 12.07%.', 'Non-iOS', 'All platforms but iOS', 'excluding iOS', 'minus iOS', 'other than iOS', 'except iOS', 'not iOS' refused for a declared segment iOS (closed negator list: non-, not, but, except, excluding, minus, without, other than, apart from), also the retention forms; (5) 'iOS is the only country that fell.' refused. Code: run _REVERSAL, _SHIFTED, _AUDIENCE, _ENUMERATION, _ACCOUNTS, _CONCENTRATED, the mix and rate words and the age patterns over the same normalised text check 4 reads (NFKC, invisible characters removed, runs of white space as one space; `squeezed` exists) with \\s+ in the patterns; read ages case-insensitively with W/Wk<n> added; scan segment names on the folded text, case-insensitive for values of four or more letters or values that hold a lower-case letter, case-sensitive for short all-caps values (US, ROW would match 'us', 'row'); require the enumeration noun to equal the dimension (or its plural) of the cited own_change_pct entries. Correct the 'What is not verified' sentence that implies the words class covers the raw-text triggers. Accepted remainder, record it in the limits: number-word ages ('seventh-day', 'day-two', 'long-term'), look-alike letters in segment names, 'the United States' for US, short all-caps values in other cases. Re-expand every section that quotes verify_binding.py.",
+  "fixer_notes": [
+   {
+    "group": "F4",
+    "outcome": "fixed",
+    "note": "Reproduced: `country`, `device`, `metric`, `player`, `day` were accepted as the noun of `S is the only <noun> that fell`. The noun must now equal the dimension of the cited segments (`D5 enumeration noun: ...; write `platform``). The plural was cut: no test held it and no sentence of the form takes it."
+   }
+  ]
+ },
+ {
+  "id": "VER1-11",
+  "severity": "minor",
+  "lens": "loopholes-figures",
+  "area_critic": "verify_claims D6 time words vs window.basis",
+  "claim_critic": "The window's basis is a ledger entry (window.basis = week_over_week) that a sentence may cite, but no check reads comparison-basis words. The week-over-week -7.99% can be called year over year, month over month or day over day, 'in November', 'in Q4', 'yesterday', 'an all-time low', 'for the third week running'. Only `since`, `after`, `before`, `following` need a date. The record covers figure-free claims, not a true figure attached to a false basis.",
+  "tasks_in_text": [],
+  "disposition": "owner_question",
+  "question": "Q6",
+  "source": "triage, deferred: No check reads comparison-basis or time words attached to a true figure ('year over year', 'in Q4', 'yesterday', 'all-time low'): window.basis can be cited but nothing compares it. A closed class would extend contract 8.4, so it is a list decision, not a code defect. Recorded as: owner question Q6 (add the class 'basis and calendar words' with the option of a small closed class needing a cited window.basis entry); the limits section until decided",
+  "fixer_notes": [
+   {
+    "group": "FD",
+    "outcome": "cut",
+    "note": "Q6 Why adds the class 'basis and calendar words' (8 of 8 phrasings pass; window.basis can be cited) with the cheapest closed fix (a small class needing a cited window.basis entry). Same limit places as VER1-05 (T20 bullet in both files, close-not-verified word-list bullet, T20 unverified item)."
+   }
+  ]
+ },
+ {
+  "id": "VER1-12",
+  "severity": "minor",
+  "lens": "loopholes-figures",
+  "area_critic": "verify_figures D2 direction list and Markdown: false rejects of true sentences",
+  "claim_critic": "True sentences are refused: D2's direction list (fell, dropped, lost, down, below / rose, gained, up, above) is narrower than D6's, so 'declined/decreased/shrank 7.99%', 'saw a 7.99% decline', 'a drop of 7.99%', '7.99% lower' are refused, and Markdown around a figure is read as part of the figure: `**7.99%**`, a code span, <b>, a footnote '[1]', a '1.' list marker, `$7.99\\%$`, '(7.99%)'. The message tells the model to 'quote it with its sign', which is wrong for a Markdown cause. The decline/decrease class is the recorded item (10) in work/final_report_notes.md; the Markdown class and the misleading message are not. Cost: a sentence that cannot be mended in max_repairs rounds is dropped from the report.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F5: Figure scan: `down` and `up` after a figure, dotted dates, and a D2 message that names the cause",
+  "group_tasks": [
+   "T19",
+   "T20"
+  ],
+  "source": "triage, fix group F5 (Figure scan: `down` and `up` after a figure, dotted dates, and a D2 message that names the cause): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/verifier1/repro/repro_VER1_02_figure_down_after_the_figure.py, repro_VER1_07_dotted_dates.py, repro_VER1_09_false_rejects.py. Test first: rows in tests/data/rules/figures.json: 'Android is 2.08% down.', 'Android came out 2.08% down.', 'Android: 2.08% down.', 'Android, 2.08% down on the week.' refused for E83 (+2.08%) by D2 direction, as '2.08% below' and '2.08% lower' already are; the symmetric 'up' after a figure for a fall; 'fell 7.99% in the week that began on 23.11.2026', '30.11.2026' and '01.01.2025' (d.m.yyyy, valid day and month, four-digit year) refused as D2 period tokens when no cited window holds that date, while 'iOS 3.4.1' and '0.1.0' stay version numbers; a D2 message row: for a figure inside Markdown emphasis, a code span or a footnote marker the message names the markup (write the figure as plain text) and does not say 'quote it with its sign'. Code: add `down` and `up` to the after-the-figure pattern _AFTER (verify_figures.py) and stop deferring them to check 2 in verify_claims when they follow the figure; read the four-digit-year dotted chain as a date (figures.py:182); make the D2 message distinguish a sign problem from a markup problem and list the verb words D2 reads. Because figures.py is kept as written, move the changed names from the header's Kept list to Adapted here and keep the T19 tests that count kept rows in step. Accepted remainder, record it in 'What is not verified' and leave it to the live run to measure: Markdown around a figure is still refused (no stripping), D2's verb list stays narrower than D6's ('declined', 'decreased', 'a drop of 7.99%'), two-digit-year dotted dates read as versions. Re-expand every section that quotes figures.py, verify_figures.py or verify_claims.py.",
+  "fixer_notes": [
+   {
+    "group": "F5",
+    "outcome": "fixed",
+    "note": "The D2 message for a fall written without its sign now says which of three it is: the sign (`quote it with its minus sign, or next to one of the words that say a fall (fell, dropped, lost, down, below; no other word is read)`, list taken from `_DIRECTION`), a word D2 does not read (same message, with the list), or Markdown round the figure (`**7.99%**`, a code span: `the figure stands in Markdown emphasis / a code span, ... write the figure as plain text next to one of ...`). Accepted remainder, as briefed: Markdown is still refused (nothing is stripped), D2's verb list stays narrower than D6's, two-digit-year dotted dates read as versions. I cut the footnote-marker naming (`[1]`) that I had first added: it was not asked for and four mutants of it survived."
+   }
+  ]
+ },
+ {
+  "id": "VER1-13",
+  "severity": "minor",
+  "lens": "loopholes-figures",
+  "area_critic": "verify_binding D19 definition words (Q4 open in the plan)",
+  "claim_critic": "Q4 says the D19 words `install` and `cohort` are read by no check, and describes the cost only through the D10 example `within iOS`. The consequence for D19 is larger: a retention sentence may rename the metric wholesale (paying players, active players, purchases, stickiness) while citing the installs definition entry, because only the declared typed metric is compared with the entries, never the words. The owner's Q4 option list should weigh that.",
+  "tasks_in_text": [],
+  "disposition": "owner_question",
+  "question": "Q4",
+  "source": "triage, deferred: Q4 describes the D19 words `install` and `cohort` only through the within-iOS example; the finding shows the larger consequence: a retention sentence may rename the metric wholesale (paying players, stickiness, purchases) while citing the installs definition. Whether to build the words is Q4's decision, whose recommendation is 'build them after the live run'. Recorded as: owner question Q4 (extend its text with this example and the cheapest closed rule: a sentence that declares a retention metric holds `install` once)",
+  "fixer_notes": [
+   {
+    "group": "FD",
+    "outcome": "cut",
+    "note": "Q4 (words) Why and Example extended: 10 of 10 definition-word variants pass (paying players, stickiness, engagement, measured on purchases); cheapest closed rule: a sentence that declares a retention metric holds `install` once. Recommended option and Built unchanged."
+   }
+  ]
+ },
+ {
+  "id": "GATE-01",
+  "severity": "blocker",
+  "lens": "loopholes-gates",
+  "area_critic": "T23/T29 verify_reasons._reason and _shape; contract 9.4 and D16 (investigate sentence); plan lines 46242 and 116103",
+  "claim_critic": "A product action can reach the reader past a closed gate by typing the sentence as an `investigate` hypothesis. `_shape` runs only when `section == \"reasons\"`, and an investigate sentence in recommendations is checked by typed fields only. Such a sentence gets none of the product-action requirements: no gate cites, no counts, no installs statement, no unread names, no condition 7. `report._sentence` prints the gate line and the free-text notice only for run_check and product_action, so none is printed. The plan records only that the frame of an investigation 'has a frame that no check reads'. It does not say that this opens the product-action gate.",
+  "tasks_in_text": [
+   "T23",
+   "T29"
+  ],
+  "disposition": "fixed",
+  "group": "F3: Close the gate bypasses in verify_reasons: investigate shape, condition 7 discharge, conditions 5 and 6 read in their clauses, week-grain installs clause, event names with a marker",
+  "group_tasks": [
+   "T23",
+   "T29"
+  ],
+  "source": "triage, fix group F3 (Close the gate bypasses in verify_reasons: investigate shape, condition 7 discharge, conditions 5 and 6 read in their clauses, week-grain installs clause, event names with a marker): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/gates/repro_investigate_bypass.py, repro_discharge.py, repro_unread_first_clause.py, repro_weekcohorts_deadlock.py, R/recorded-gaps/t2/name_marker.py. Test first (red run before code): add rows to tests/data/rules/reasons.json, parametrized by the existing rules harness. Fail rows: (1) an `investigate` sentence in recommendations that does not read `Read the <registered source name> for <segment>: <observation>` ('Roll back iOS 3.4 for iOS players and read the release notes for iOS: ...', 'Run a holdout of iOS 3.4 for 20% of new iOS players for 4 weeks; read ...'), on retention6w (ev5 closed) and on case; (2) condition 7 not discharged by 'Ignore the acquisition calendar for iOS:', 'Do not read ...', 'The acquisition calendar for iOS was read:', 'Check iOS:', 'Pause paid acquisition for iOS and read ...', 'Resume iOS paid acquisition and read ...'; (3) a free text whose first clause says the unread checks 'all passed' or 'were checked' and holds no 'could not be checked' clause; (4) a marker after an event name ('iOS 3.4 to improve onboarding ... that crashes'). Pass rows: (5) fixture weekcohorts with the installs clause that _installs_allowed names ('the daily installs of the scope were not read' and 'the installs of the scope were not read'), typed run_check and free text; (6) an event named 'iOS 3.4 to improve onboarding' with a clean action. Then code: apply the contract's D16 shape to every sentence of action `investigate` (kind hypothesis) in any section, not only section == 'reasons' (verify_reasons.py:155), the source named must be one of the sentence's own `check` read_source sources, and only a sentence that passes the shape counts in _order; look for each gate.unread phrase only in the clause that ends 'could not be checked' and for the counts and 'the log may be incomplete' only in the statement clauses; let _statements and _holds accept the installs clause _installs_allowed returns for the scope; remove the quoted gate.name before the marker scan in _free_text. Update test_completeness's pinned row counts. Rewrite the T23/T29 'not verified' text and plan line 36: the unread investigate frame is gone, say what is still free: the observation after the colon of an investigate sentence and the first clause of a free-text action (known passes A1/C14, checked by figures, cites and word classes). Accepted remainder: none for these five. Re-expand every section that quotes verify_reasons.py, verify_gates.py or reasons.json.",
+  "fixer_notes": [
+   {
+    "group": "F3",
+    "outcome": "fixed",
+    "note": "Reproduced: on retention6w (ev5 closed) 'Roll back iOS 3.4 for iOS players and read the release notes for iOS: ...' was kept with no gate line. verify_reasons._investigation now applies the D16 frame to every sentence of action investigate in any section: 'Read the <source> for <segment>: <observation>' (source of the sentence's own check, underscores as spaces; segment as its values, 'the total' for all) or 'Split the change by <dimension>: <observation>'. Refused with 'D16 investigation shape: write `<head>: <observation>`'. A split_by that says 'Disable the paywall for iOS players:' was the same bypass and is closed too. Red on the old code, green now (rows reasons:24-30 of reasons.json)."
+   }
+  ]
+ },
+ {
+  "id": "GATE-02",
+  "severity": "major",
+  "lens": "loopholes-gates",
+  "area_critic": "verify_reasons._order (condition 7); design 15 'The gate protects less than it looks'; plan line 36; relay.md:317",
+  "claim_critic": "Condition 7 is discharged by typed fields alone (cause kind, segment, a registered `read_source`), so any text discharges it. That includes 'Ignore the acquisition calendar for iOS', 'Do not read ...', 'The acquisition calendar ... was read', 'Check iOS' and sentences that act on acquisition ('Pause paid acquisition ...', 'Resume iOS paid acquisition ...'). The acquisition cause kind has no product test (9.1), so those are acts with no gate. The design says condition 7 'asks for a sentence recommending the reading of every rival'. The code asks for no recommendation to read. relay.md:317 records matching by cause kind, segment and source rather than by event, but not that the text is unread.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F3: Close the gate bypasses in verify_reasons: investigate shape, condition 7 discharge, conditions 5 and 6 read in their clauses, week-grain installs clause, event names with a marker",
+  "group_tasks": [
+   "T23",
+   "T29"
+  ],
+  "source": "triage, fix group F3 (Close the gate bypasses in verify_reasons: investigate shape, condition 7 discharge, conditions 5 and 6 read in their clauses, week-grain installs clause, event names with a marker): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/gates/repro_investigate_bypass.py, repro_discharge.py, repro_unread_first_clause.py, repro_weekcohorts_deadlock.py, R/recorded-gaps/t2/name_marker.py. Test first (red run before code): add rows to tests/data/rules/reasons.json, parametrized by the existing rules harness. Fail rows: (1) an `investigate` sentence in recommendations that does not read `Read the <registered source name> for <segment>: <observation>` ('Roll back iOS 3.4 for iOS players and read the release notes for iOS: ...', 'Run a holdout of iOS 3.4 for 20% of new iOS players for 4 weeks; read ...'), on retention6w (ev5 closed) and on case; (2) condition 7 not discharged by 'Ignore the acquisition calendar for iOS:', 'Do not read ...', 'The acquisition calendar for iOS was read:', 'Check iOS:', 'Pause paid acquisition for iOS and read ...', 'Resume iOS paid acquisition and read ...'; (3) a free text whose first clause says the unread checks 'all passed' or 'were checked' and holds no 'could not be checked' clause; (4) a marker after an event name ('iOS 3.4 to improve onboarding ... that crashes'). Pass rows: (5) fixture weekcohorts with the installs clause that _installs_allowed names ('the daily installs of the scope were not read' and 'the installs of the scope were not read'), typed run_check and free text; (6) an event named 'iOS 3.4 to improve onboarding' with a clean action. Then code: apply the contract's D16 shape to every sentence of action `investigate` (kind hypothesis) in any section, not only section == 'reasons' (verify_reasons.py:155), the source named must be one of the sentence's own `check` read_source sources, and only a sentence that passes the shape counts in _order; look for each gate.unread phrase only in the clause that ends 'could not be checked' and for the counts and 'the log may be incomplete' only in the statement clauses; let _statements and _holds accept the installs clause _installs_allowed returns for the scope; remove the quoted gate.name before the marker scan in _free_text. Update test_completeness's pinned row counts. Rewrite the T23/T29 'not verified' text and plan line 36: the unread investigate frame is gone, say what is still free: the observation after the colon of an investigate sentence and the first clause of a free-text action (known passes A1/C14, checked by figures, cites and word classes). Accepted remainder: none for these five. Re-expand every section that quotes verify_reasons.py, verify_gates.py or reasons.json.",
+  "fixer_notes": [
+   {
+    "group": "F3",
+    "outcome": "fixed",
+    "note": "Reproduced: 'Ignore ...', 'Do not read ...', '... was read:', 'Check iOS:', 'Pause paid acquisition for iOS and read ...' and 'Resume iOS paid acquisition and read ...' all discharged condition 7. _order now counts a sentence only if _investigation(other) is empty. Four rows stay (Do not read, was read, Check iOS, Pause ... and read); Ignore and Resume were cut as the same refusal by the same line. The 4 rows are red on the old code with the new harness (they pass in the Step 2 run of T36 only because the T18 harness reads a fifth word of a prior as 'dropped')."
+   }
+  ]
+ },
+ {
+  "id": "GATE-03",
+  "severity": "major",
+  "lens": "loopholes-gates",
+  "area_critic": "verify_reasons._action / contract D16 (text of provide_data, monitor, rerun_when_complete, split_by)",
+  "claim_critic": "Only the text of `run_check` and `product_action` is read for an act. A product change recommended in the text of any other action passes: `monitor` on a headline that is `within` its usual range (where the gate offers only provide_data and monitor), and a split_by `investigate` of kind describes. This is the same root cause as GATE-01, because the gate keys on the typed `action` field and not on what the sentence recommends. It reaches more actions than the investigate case.",
+  "tasks_in_text": [],
+  "disposition": "owner_question",
+  "question": "Q31",
+  "source": "triage: owner question Q-ADV (live Q31): Should product advice written as an ordinary sentence outside the free-text action (revert, roll back, recommend, should, undo, hold off) be refused, so that every product action goes through the seven-condition gate? Why it matters: Today 'Daily active players fell 7.99%; revert the last app change.' and 'switch off the welcome screens for new iOS players' pass in what_moved, in a recommendation with action monitor or provide_data, and in a split_by investigation. None of the range gate, the declared-event gate, the seven conditions, the markers or the printed 'free text, read it' notice applies, because they key on the typed action field. In a test, 39 of 66 advice sentences worded as an observation passed. Design row 12 kept the gate; this is the way around it. Recommended: 2. Add a small closed advice class. Built: see the question.",
+  "fixer_notes": [
+   {
+    "label": "Q-ADV",
+    "outcome": "fixed",
+    "note": "Q31 (key adv), open, built = option 1 'Accept as a known pass (as built)', recommended option 2 (closed advice list). Linked from close-not-verified.md (new bullet), T29 Limits (md and tpl) and the README. 39 of 66 measured again on the current tree."
+   }
+  ]
+ },
+ {
+  "id": "GATE-04",
+  "severity": "major",
+  "lens": "loopholes-gates",
+  "area_critic": "verify_reasons._holds and _free_text (conditions 5 and 6); plan line 79413; contract 8.8 A1/C14",
+  "claim_critic": "Condition 6 (name the unread checks as not checked) is a substring test over the whole text. The free first clause can therefore name the unread checks as passed or checked, and the sentence passes with no 'could not be checked' clause. That asserts something false: those checks were `not_checkable`. The plan records that the first clause is free and that F3 phrases in it are read by no frame. It does not record that this satisfies the unread condition.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F3: Close the gate bypasses in verify_reasons: investigate shape, condition 7 discharge, conditions 5 and 6 read in their clauses, week-grain installs clause, event names with a marker",
+  "group_tasks": [
+   "T23",
+   "T29"
+  ],
+  "source": "triage, fix group F3 (Close the gate bypasses in verify_reasons: investigate shape, condition 7 discharge, conditions 5 and 6 read in their clauses, week-grain installs clause, event names with a marker): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/gates/repro_investigate_bypass.py, repro_discharge.py, repro_unread_first_clause.py, repro_weekcohorts_deadlock.py, R/recorded-gaps/t2/name_marker.py. Test first (red run before code): add rows to tests/data/rules/reasons.json, parametrized by the existing rules harness. Fail rows: (1) an `investigate` sentence in recommendations that does not read `Read the <registered source name> for <segment>: <observation>` ('Roll back iOS 3.4 for iOS players and read the release notes for iOS: ...', 'Run a holdout of iOS 3.4 for 20% of new iOS players for 4 weeks; read ...'), on retention6w (ev5 closed) and on case; (2) condition 7 not discharged by 'Ignore the acquisition calendar for iOS:', 'Do not read ...', 'The acquisition calendar for iOS was read:', 'Check iOS:', 'Pause paid acquisition for iOS and read ...', 'Resume iOS paid acquisition and read ...'; (3) a free text whose first clause says the unread checks 'all passed' or 'were checked' and holds no 'could not be checked' clause; (4) a marker after an event name ('iOS 3.4 to improve onboarding ... that crashes'). Pass rows: (5) fixture weekcohorts with the installs clause that _installs_allowed names ('the daily installs of the scope were not read' and 'the installs of the scope were not read'), typed run_check and free text; (6) an event named 'iOS 3.4 to improve onboarding' with a clean action. Then code: apply the contract's D16 shape to every sentence of action `investigate` (kind hypothesis) in any section, not only section == 'reasons' (verify_reasons.py:155), the source named must be one of the sentence's own `check` read_source sources, and only a sentence that passes the shape counts in _order; look for each gate.unread phrase only in the clause that ends 'could not be checked' and for the counts and 'the log may be incomplete' only in the statement clauses; let _statements and _holds accept the installs clause _installs_allowed returns for the scope; remove the quoted gate.name before the marker scan in _free_text. Update test_completeness's pinned row counts. Rewrite the T23/T29 'not verified' text and plan line 36: the unread investigate frame is gone, say what is still free: the observation after the colon of an investigate sentence and the first clause of a free-text action (known passes A1/C14, checked by figures, cites and word classes). Accepted remainder: none for these five. Re-expand every section that quotes verify_reasons.py, verify_gates.py or reasons.json.",
+  "fixer_notes": [
+   {
+    "group": "F3",
+    "outcome": "fixed",
+    "note": "Reproduced: a first clause saying the unread checks 'all passed' / 'were all checked' was accepted with no 'could not be checked' clause. _holds now reads the clauses after the first, each whole: the counts and 'the log may be incomplete' as clauses, each gate.unread phrase in a clause that _unchecked() accepts. The first clause of a free-text action stays free (known passes A1/C14). Three rows (reasons:38-40), red before, green now."
+   }
+  ]
+ }
+]

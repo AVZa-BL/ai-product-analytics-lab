@@ -1,0 +1,206 @@
+[
+  {
+    "id": "DEF-04",
+    "area": "readme counts",
+    "claim": "The README that T37 writes stated '`4,136 tests pass`' and '`209 rows, 74 that must pass and 135 that must be refused`', while the final tree pinned `216` rows (`77` pass, `139` fail) and the front matter and final run said `4,210` tests. Later fix runs changed the numbers and nobody updated the README, so a reader checking it against `pytest` would see a mismatch.",
+    "note": "Every count that a run prints is cut from the README, and so is the sentence that the completeness test pins these counts; it now says the test pins the number of rule rows and forms without printing them. The sections 'What the tests guard' and 'Decisions' and the second table 'How the tests stand in for the model' are cut too, leaving two sentences in 'Install and run' (no test calls a model; every model answer in a test is a hand-written replay or a fake). The live run having not happened is now said in one place, so T38 Step 5 edits one place.",
+    "tasks": [
+      "T37",
+      "T38"
+    ]
+  },
+  {
+    "id": "DER-01",
+    "area": "base branch",
+    "claim": "The plan's recovery for a missing base did not work on the branch the plan is committed on: `git merge 07c17df` stops with an add/add conflict in the slice 1 design file, which the plan never mentioned, and puts slice 1's `44,551`-line plan back into the tree although main deleted it. Until the merge is done the T37 README patch does not apply.",
+    "note": "The Base paragraph now says the plan must be committed on a branch that already holds `07c17df`, and records the steps that were tried in a throwaway worktree: the merge, `git checkout --theirs` on the design file, a commit, then removing slice 1's plan file; fetching `origin/main` is named and marked not tried. It says the T37 README patch applies only after the merge (it fails before it), while the T00 CI patch applies on either base.",
+    "tasks": [
+      "T37",
+      "T00"
+    ]
+  },
+  {
+    "id": "DER-02",
+    "area": "derived tests",
+    "claim": "The derived tests came from commit `d9a6907`, but slice 1's own mutation runs had added tests after it on the branch that carries this plan, so five derived test files lacked rows (`test_figures` had `443` where slice 1 now collected `479`). A mutant that a newer slice 1 test kills, such as widening the `is_blank` range, passed the whole slice 2 suite, and the plan never said `d9a6907` was not slice 1's last state.",
+    "note": "Reproduced: widening the `is_blank` range passed the old suite and now fails the new row `next-to-U+FFA1`. All sixty-five rows that slice 1 added after `d9a6907` were read: forty-five are carried into the derived tests, with no source change, and twenty are not, mostly because they test code slice 2 does not have. The sections, counts and Limits of T18, T19, T20, T24 and T25 and the Base paragraph are brought up to date.",
+    "tasks": [
+      "T08",
+      "T18",
+      "T19",
+      "T20",
+      "T24",
+      "T25"
+    ]
+  },
+  {
+    "id": "DER-03",
+    "area": "independence guard",
+    "claim": "The independence guard was weaker than the plan's wording. It read only Python files of `src` and `tests`, `pyproject.toml`, the README and examples, with case-sensitive substrings, so dynamic imports, a lazy `import anthropic`, the lab's name in `tests/data`, `tests/replays` or other letter cases, and a tenth slice 1 name all passed, while the T00 table suggested the guard would stop a brief or table naming the lab.",
+    "note": "`tests/test_independence.py` now parses every `.py` file of `src` and `tests` and refuses any name imported from `analyst_iv` outside the nine of design section 3, with a row proving that the checker refuses a tenth. The lab-name scan is case-insensitive, accepts space, hyphen and underscore spellings, and reads every file under `tests/`. The T00 table, Limits, docstring and README state the real reach: static imports and text, not `importlib`, `__import__` or built-up names, and `import anthropic` only by the load test.",
+    "tasks": [
+      "T00",
+      "T37"
+    ]
+  },
+  {
+    "id": "DER-04",
+    "area": "import check",
+    "claim": "The design promised a script that lists every `analyst_iv` import of `src/` and `tests/` and refuses any name outside the nine. What shipped as the first check of T37 was a one-off command that read `src` only, saw only the `from analyst_iv... import` form, and was run by neither the suite nor CI, so a test file importing a tenth name passed it.",
+    "note": "The import rule is now delivered as a test, `tests/test_independence.py`, which covers `src` and `tests` and refuses a tenth name (see `DER-03`). The first check of T37 stays as the README-versus-code name comparison, and its Guards cell says it reads `src` only because that test covers both. The Missed-without-it cell, the Why paragraph, the Limits bullet and the README no longer say that nothing fails on a tenth import.",
+    "tasks": [
+      "T37",
+      "T00"
+    ]
+  },
+  {
+    "id": "DER-05",
+    "area": "origin headers",
+    "claim": "The headers of derived source files were true but incomplete, and the header check could not tell, because it checks only the lists a header names. Six headers had no 'Left out' list although many definitions of the original were gone, and dropped guards such as `ledger.MAX_FACTS` and the sentence caps of `draft.py` were named by no header, though the headers promise a reader can compare with the original by hand.",
+    "note": "Six headers (`tables.py`, `report.py`, `draft.py`, `quotes.py`, `readers/table.py`, `inputs.py`) now carry a 'Left out here' line and a 'New here' line, by name where the set is small and by count and family where it is large. The new rule also found a seventh, `ledger.py`, which is fixed too, and T02 now says seven. The header tool refuses a file that keeps under ninety percent of the original's definitions without a Left out line that accounts for the rest.",
+    "tasks": [
+      "T02",
+      "T04",
+      "T08",
+      "T09",
+      "T10",
+      "T16",
+      "T17",
+      "T24"
+    ]
+  },
+  {
+    "id": "DER-06",
+    "area": "raw answers",
+    "claim": "Slice 1 wrote a hash, not the raw model answer, into the JSON when an effect figure was withheld. Slice 2 dropped that code without a word in any header or in the plan, so `diagnosis.json` writes the answer text, the problem lines and the feedback verbatim even for withheld entries, while the Markdown prints only rule codes. The plan said the raw answer is kept on purpose, but not that a slice 1 guard was removed.",
+    "note": "The owner is asked whether `diagnosis.json` may keep the model's raw answers (attempts, problems, feedback) when entries were withheld because a check failed. The plan builds the recommended option now: keep the raw answers and say so. The T09 Limits bullet and the README Limits bullet state it, and attribute the hash to slice 1's report code.",
+    "tasks": [
+      "T09"
+    ]
+  },
+  {
+    "id": "DER-07",
+    "area": "word reader",
+    "claim": "The Word reader refused less hidden text than the plan and the contract said, and read text that they said was not read. It looked only for `w:vanish` in `document.xml`, so text hidden by a paragraph or character style was read as an ordinary fact, and text in a text box inside a paragraph was read although the plan said 'not read'.",
+    "note": "The reader now also refuses `w:specVanish` and `w:webHidden` on a run or paragraph mark, like `w:vanish`. Every statement about hidden text (README, reader docstring, T02 Limits, the amendment, contract-facing text) is narrowed to what is built: text hidden through a style, white or tiny text, and text-box text inside a paragraph may be read. Style-level refusal was not added.",
+    "tasks": [
+      "T02"
+    ]
+  },
+  {
+    "id": "DER-08",
+    "area": "test file headers",
+    "claim": "The Base paragraph said four test files were adapted from slice 1's tests, each with a header, but at least eleven further test files descend from slice 1 tests with the same test names or row ids and carry no header. The reader was told less than was true, and a slice 1 change cannot be traced to those tests.",
+    "note": "The Base paragraph now says that the files carrying a header are counted by the build, that about fifteen further test files are rewritten from slice 1's tests and carry none, and that rows kept, adapted and left out are counted only where a task says so. No per-file row counts were added for the near-identical files such as `test_ledger`, `test_fence` and `test_reader_text`, and the sentence says so.",
+    "tasks": []
+  },
+  {
+    "id": "DER-09",
+    "area": "kept comments",
+    "claim": "Text kept from slice 1 names things that slice 2 does not have: comments about a control, the readout and arms, an `image` input kind, the `read-from-image` trust value, an old list of problem codes, and the question kinds `image_only` and `inferred`. They are harmless to behaviour but teach the next reader another project's vocabulary in files whose headers say 'kept whole'.",
+    "note": "Left as it is. The comments change no behaviour, and editing them would move six definitions from 'kept as written' to 'adapted', which defeats the comparison with the original that the headers exist for.",
+    "tasks": []
+  },
+  {
+    "id": "GAPS-01",
+    "area": "distinguishable word",
+    "claim": "The plan said negations such as `isn't distinguishable` were 'not read' and 'pass by design'. They were read as the positive phrase, because the pattern matched the tail of 'isn't / never / hardly / not quite / no longer distinguishable from sampling noise' and only a leading `not` marked a denial. A false negation passed when the interval excluded zero, and a true one was refused with advice pointing the wrong way.",
+    "note": "Reproduced first: `distinguishable from zero` passed on a provisional cell and against an interval holding zero. Now a word of the stem `distinguish` stands only inside the two registered phrases in a sentence that cites a retention or contrast entry, and negations of the registered phrase are read; a stray use is refused with a message naming the phrase. The unregistered synonyms (`excludes zero`, `sampling error`, `chance`) still pass and stay with Q6.",
+    "tasks": [
+      "T30",
+      "T36"
+    ]
+  },
+  {
+    "id": "GAPS-02",
+    "area": "range phrases",
+    "claim": "No range phrase of rule D8 (`larger than all N earlier changes`, `within the range of the N earlier changes`, `cannot be judged: history too short`) could be written about a retention series. `_series` looked entries up without the age key that retention range entries carry, so every such phrase was refused although the entry was cited, and the median clause could not be written the way pp figures are written.",
+    "note": "Reproduced, then fixed: `_series` now takes the age that the sentence declares, so the range phrases pass on `retention6w`, and a wrong count of earlier changes is refused with the D8 message. The median clause is compared on the text the entry prints (`0.490%` is refused where the entry prints `0.49%`). The pp scale is untouched and stays a separate owner question.",
+    "tasks": [
+      "T30",
+      "T36"
+    ]
+  },
+  {
+    "id": "GAPS-03",
+    "area": "lifecycle words",
+    "claim": "The recorded narrow reading left the rule D19 word refusals inert in the commonest sentence type: thirteen of the fifteen contract-listed words pass in a retention-only sentence, and `churned` needs no `late_arriving_data` check there. The plan's own Q5 example was not a passing sentence (it was refused for D2 'no figure'), so the owner was shown no concrete pass.",
+    "note": "Plan text only. The premise of Q5 is corrected: its example is now `Survival at D1 fell by 2.08 pp in the current week.`, and the measured facts are added: thirteen of the fifteen contract words pass in a retention-only sentence, the two refused (`lost for good`, `gone for good`) fall to the D6 quantifier `good`, `churned` needs no `late_arriving_data` check there, and 'individual players' states something no cohort table holds.",
+    "tasks": [
+      "T35"
+    ]
+  },
+  {
+    "id": "GAPS-04",
+    "area": "p_min printing",
+    "claim": "The plan recorded a defect that does not exist: that the gate line printed `0.0312` for `p_min = 1/32`. The gate builds the value as a `Fraction` of the `range.p_min` ledger entry's own text, so it re-prints that text and cannot differ from it. Q18, an open owner question, and seven mentions in the plan rested on this false premise.",
+    "note": "Q18 is withdrawn, with its number kept so that Q19 to Q30 do not move, and every mention is removed: the T35 Limits bullet and unverified item, the 'What is not verified' bullet, the amendment `24(j)`, the owner box and the summary table. The gate line prints the entry's own text (`0.0313` for `1/32`, checked on a thirty-three-week case). No test assertion was added.",
+    "tasks": [
+      "T35"
+    ]
+  },
+  {
+    "id": "GAPS-05",
+    "area": "example count",
+    "claim": "The plan said the contract's `165th` example 'was not identified', and the second option of Q1 asked the owner to name it. Nothing was missing: the contract's `165` is arithmetic (`169` cells, `4` repeats, `1` report text, `1` hidden), while the tables hold `170` text cells, `5` textual repeats and `2` report texts, which gives `164`, and the hidden pass is already counted.",
+    "note": "Q1 is now closed with the arithmetic (contract `169 - 4 - 1 + 1 = 165`; tables `170 - 5 - 2 + 1 = 164`); the one real difference is the fifth repeat, where the first pass of D15 equals the first pass of D8. The second option is dropped, the README line and the T36 and T37 Limits and unverified items no longer say the sentence 'was not identified', and the document build raises if either sum stops giving its stated count.",
+    "tasks": [
+      "T35",
+      "T36",
+      "T37"
+    ]
+  },
+  {
+    "id": "GAPS-06",
+    "area": "kind acts",
+    "claim": "Q12 said a run accepts a `product_action` under another kind. It does not: D16 refuses it ('free-text action is kind acts') and a Fail row guards that direction. Only the opposite mismatch (kind `acts` with a plain action such as `provide_data` or `rerun_when_complete`) was accepted, with a mislabelled tag and no notice, and `KIND_RULES` was a dead constant that nothing read.",
+    "note": "The premise of Q12 is corrected: a free-text `product_action` under another kind is refused by D16, and only kind `acts` with a plain action passes. The first option now reads 'refuse the other mismatch' (one line in `verify_reasons.py`, one Fail row, one test), the table of typed fields and the `verify_binding.py` rule are gone, and `KIND_RULES` is deleted. The T28 amendment text and its question list were adjusted to match.",
+    "tasks": [
+      "T35",
+      "T28"
+    ]
+  },
+  {
+    "id": "GAPS-07",
+    "area": "ratio headline log",
+    "claim": "The plan recorded that no test refuses removal of the clause that skips non-additive headlines in `diagnose._with_log`, but gave a wrong reason (`needs about 20 weeks of a rate`) and omitted the effect. With the clause removed the whole suite still passed (`4,210` tests) and a daily ratio table with the case change log gained ten `candidates` entries, against the contract line that a ratio headline has none.",
+    "note": "Reproduced, then fixed by a test only, with no source change: one parametrized test in `tests/test_log_pipeline.py` pins that a ratio headline and a funnel headline get no `relation` or `candidates` entries (the funnel row was added because a mutant reading a funnel as additive also survived). The stated reason is replaced by the real one in T27 Step 5, Limits and the mutation record: no test joined a daily ratio series with a log. A gate-state assertion was cut on purpose, since the mutant leaves gate states unchanged.",
+    "tasks": [
+      "T27"
+    ]
+  },
+  {
+    "id": "GAPS-08",
+    "area": "premise sentence",
+    "claim": "T29's task entry named a 'premise cause_event' part of rule D8 that was not built, because nothing in contract 8.5, 8.6 and 9.4 needs it, and this was recorded only outside the plan that the owner reads. There is no wrong result: the premise sentence of the first pass of D18 is accepted at every range state, and variants that name the event outside the quote or use fit or cause words are refused.",
+    "note": "It stays unbuilt, because it changes no result. It is now recorded in the plan: a T29 Limits bullet and a T29 unverified item say that a premise sentence is not range-gated, that D8 names no premise sentence, and that the premise `cause_event` part was not built.",
+    "tasks": [
+      "T29"
+    ]
+  },
+  {
+    "id": "GAPS-09",
+    "area": "reserved column names",
+    "claim": "Q11 said a column named `(crossed)` or `(total)` 'relabels a block'. It does more, silently: a `(total)` column loses its own split block, and a `(crossed)` column has its rows merged into the crossed-cell table, losing the base, current, contribution, share, rank and residual columns. There is no error, the exit code is zero and the status is ok.",
+    "note": "The effect in Q11 is corrected and was reproduced: a column named `(total)` loses its block (a 'no segments:' line stands in its place) and a column named `(crossed)` is merged into the crossed-cell table with its own columns lost, both with status ok and `exit 0`; a value `(other)` loses a row only in a dimension of more than ten values. The word 'relabels' is gone, and the recommendation reason now says lost row, lost block or merged table.",
+    "tasks": [
+      "T35"
+    ]
+  },
+  {
+    "id": "GAPS-10",
+    "area": "dimension word",
+    "claim": "The D10 dimension had to be written exactly as the column name: `By countries,` for a column `country`, and `By device type,` or `By device,` for a column `device_type`, were refused with 'the sentence names no dimension; write device_type'. Everything else about the mix and rate rules behaves the same for another segment column.",
+    "note": "It stays as it is: one repair round recovers the sentence, and every other rule behaves the same for another column. It is recorded instead: the T36 Limits say that the dimension word is matched as the column name (case ignored, plural `s` allowed) and that the two forms are refused with the word to write, and an unverified item was appended.",
+    "tasks": [
+      "T36"
+    ]
+  },
+  {
+    "id": "GAPS-11",
+    "area": "word lists",
+    "claim": "The plan described the closed word lists' escapes as 'the same claim in other words', but several contradict a figure that the same sentence prints and cites: beside the interval `-1.54..+4.56`, `excludes zero` passes; beside `-3.92..-0.24`, `includes zero` and `is within sampling error` pass; beside a cited rate effect of `+0.91 pp`, `so nothing changed in what players do` passes; `just` beside a mix effect passes.",
+    "note": "The owner is asked whether to close these word classes. The question's text now adds the classes that contradict a printed figure and the cheapest guard: when a sentence cites the `newcombe` entries, refuse `zero`, `sampling error` and `chance` unless they stand in the registered phrase. Until the owner decides, the plan builds the current lists, so these escapes still pass.",
+    "tasks": []
+  }
+]

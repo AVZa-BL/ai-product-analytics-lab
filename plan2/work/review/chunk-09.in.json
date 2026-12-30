@@ -1,0 +1,299 @@
+[
+ {
+  "id": "VERB2-06",
+  "severity": "major",
+  "lens": "loopholes-words",
+  "area_critic": "verify_claims._DISTINGUISHABLE and _distinguishable (verify_claims.py:713-715, 1057-1075); design contract line 219 ('no \"distinguishable\" wording is allowed' with provisional cells); CONTRACT.md amendments item 22 (f)",
+  "claim_critic": "The D19 guards (provisional or not_yet_observable cell refuses it; 'distinguishable' must agree with the sign of the printed interval) are bound to the exact phrase '(not) distinguishable from sampling noise'. _distinguishable() returns [] when neither that phrase nor 'binomial noise only' is present. The design says no 'distinguishable' wording; the one word 'distinguishable' with another complement ('from zero', 'at the 95% level', 'from the base window') passes on a provisional cell and against an interval that spans zero. Item 22 (g) records synonyms ('chance', 'excludes zero', 'isn't distinguishable') as passes by design, but 'distinguishable from zero' is the same word, not a synonym.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F7: verify_claims retention words: `distinguishable` stem, its negations, range phrases on a retention series, `looks` outside the registered phrase",
+  "group_tasks": [
+   "T30",
+   "T36"
+  ],
+  "source": "triage, fix group F7 (verify_claims retention words: `distinguishable` stem, its negations, range phrases on a retention series, `looks` outside the registered phrase): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/verifier2/repro_distinguishable_word.py, R/recorded-gaps-verifier-rules/t06_isnt.py, t11_orig_raw.py, R/verifier1/repro/repro_VER1_06_looks_slots_only_in_the_registered_phrase.py, R/gates/repro_looks_all.py. Test first, rows in tests/data/rules/retention_words.json: (1) 'distinguishable from zero', 'distinguishable at the 95% level', 'distinguishable from the base window' refused on lag1 (provisional cell) and against an interval that holds 0 (-1.54 to +4.56); (2) with the excluding interval -3.92 to -0.24: 'isn't distinguishable', 'isn’t', 'is hardly', 'is not quite', 'is no longer', 'is never distinguishable from sampling noise' refused; with the interval -1.54 to +4.56 the true negation 'isn't distinguishable from sampling noise' accepted (it is refused today with advice that points the wrong way); (3) on retention6w a range sentence ('larger than all 4 earlier changes', 'within the range of the 4 earlier changes', 'cannot be judged: history too short' with the median clause) accepted, and one with a wrong N refused; (4) '7 of 7 looks excluded zero', '7 of 3 looks excluded zero', 'all 7 looks exceeded', 'all looks exceeded', '3 of 7 looks did not exceed' refused. Code: in _distinguishable search the stem 'distinguish' in every sentence that cites a retention interval or cell, allow it only inside the two registered phrases, otherwise apply the cell-state and sign rules; expand `n't` to ` not` in the normalised text and refuse a match with a negator (not, n't, never, hardly, barely, scarcely, no longer, neither, without) within three tokens unless the match itself starts with `not`; add `age` to the keys of _series when the sentence declares an age, and compare the median clause on the entry's own printed text, as the rest of the plan does (do not change the pp scale here: its fate is owner question Q-PP); refuse the word 'look'/'looks' outside the registered phrase 'K of M looks exceeded' with a message naming the phrase. Correct README/amendment 24(g)/Q6/Q2 wording: negations of the registered phrase are read, other synonyms ('excludes zero', 'sampling error', 'chance') still pass and are Q6's. Accepted remainder: those synonyms, recorded in Q6. Re-expand every section that quotes verify_claims.py and retention_words.json.",
+  "fixer_notes": [
+   {
+    "group": "F7",
+    "outcome": "fixed",
+    "note": "Reproduced before the fix: `isn't`, `isn’t`, `is hardly`, `is not quite`, `is no longer` and `is never distinguishable from sampling noise` were accepted against the interval -3.92 to -0.24 (only `barely` was refused, by D6), and the true negation `isn't distinguishable` was refused against -1.54 to +4.56 with advice that pointed the wrong way. Now `n't` (either apostrophe) is read as ` not`, a denial is `not distinguishable from sampling noise` alone, and a phrase with not, never, hardly, barely, scarcely, neither, without, cannot or no longer in the three words before it is refused with a message naming the denial that is read. The true negation is accepted on the holding interval (row 65). Remainder (Q6): a negation worded outside the closed negator list (`fails to be`, `by no means`) still passes as an affirmation."
+   }
+  ]
+ },
+ {
+  "id": "VERB2-07",
+  "severity": "major",
+  "lens": "loopholes-words",
+  "area_critic": "D16 / D8 product-action gate versus kind describes; verify_claims word classes have no advice class (contract lines 330, 463-464; notes known pass (2))",
+  "claim_critic": "Product advice written as an ordinary sentence passes. 'Daily active players fell 7.99%; revert the last app change.' / 'we recommend reverting the last app change' / 'the last app change should be rolled back' / 'hold off on the next app change' pass in what_moved and in recommendations with action provide_data. 'revert', 'roll back', 'recommend', 'should', 'undo', 'pull' are in no list, so the range gate, the declared-event gate, the seven conditions of 9.4, the ACT_MARKERS and the free-text notice of section 10 (all bound to kind acts / action product_action) do not apply, and the report prints no 'free text, read it' notice. Notes known pass (2) records figure-free plain claims ('The fall happened on mobile'), not this consequence, and the plan's 'a person reads every Recommendation' covers kind acts only.",
+  "tasks_in_text": [],
+  "disposition": "owner_question",
+  "question": "Q31",
+  "source": "triage: owner question Q-ADV (live Q31): Should product advice written as an ordinary sentence outside the free-text action (revert, roll back, recommend, should, undo, hold off) be refused, so that every product action goes through the seven-condition gate? Why it matters: Today 'Daily active players fell 7.99%; revert the last app change.' and 'switch off the welcome screens for new iOS players' pass in what_moved, in a recommendation with action monitor or provide_data, and in a split_by investigation. None of the range gate, the declared-event gate, the seven conditions, the markers or the printed 'free text, read it' notice applies, because they key on the typed action field. In a test, 39 of 66 advice sentences worded as an observation passed. Design row 12 kept the gate; this is the way around it. Recommended: 2. Add a small closed advice class. Built: see the question.",
+  "fixer_notes": [
+   {
+    "label": "Q-ADV",
+    "outcome": "fixed",
+    "note": "Q31 (key adv), open, built = option 1 'Accept as a known pass (as built)', recommended option 2 (closed advice list). Linked from close-not-verified.md (new bullet), T29 Limits (md and tpl) and the README. 39 of 66 measured again on the current tree."
+   }
+  ]
+ },
+ {
+  "id": "VERB2-08",
+  "severity": "minor",
+  "lens": "loopholes-words",
+  "area_critic": "time words (D6): verify_claims.py:389 _AFTER and the date test at about line 1300; contract line 435",
+  "claim_critic": "'after, following, since, afterwards, subsequently' are allowed in kinds other than coincides/hypothesis/acts whenever ANY ISO date is in the sentence; the date need not stand beside the word or be the one the word governs. 'since' (because) and 'following' (as a result of) carry a cause with the date as a licence: '... first on 2026-11-23, since fewer ads ran' passes while 'because fewer ads ran' is refused. Also `afterward` (no s) is not listed while `afterwards` is, so 'it began afterward' passes with no date at all. The rule matches the contract text; the weakness is the contract's.",
+  "tasks_in_text": [],
+  "disposition": "left_on_purpose",
+  "source": "triage, deferred: The time-word rule (after, following, since, afterwards, subsequently allowed whenever any ISO date is in the sentence) is built as the committed contract line 435 words it; the weakness (the date need not govern the word, 'since' as 'because' with a date as licence) and the list gap 'afterward' are the contract's, which this stage does not edit. Recorded as: deferred item for the design's owner: contract line 435 (D6 time words): allow the words only directly before a held ISO date, read 'since' as a conjunction as refused, add 'afterward'; recorded in the plan's limits section (T20/T21) with the passing forms",
+  "fixer_notes": [
+   {
+    "group": "FD",
+    "outcome": "cut",
+    "note": "Contract line 435 (section 8.4): new subsection 'Wording of the committed contract that the plan leaves as it is' in close-not-verified.md with the proposed wording and 'The plan builds the committed text'; T20 Limits (md and tpl) lists the passing forms (since as a reason, after, following, afterwards, subsequently with a date elsewhere; afterward passes with no date, afterwards refused; because refused) with the checked sentence; appended T20 unverified item. Reproduced on the current tree first."
+   }
+  ]
+ },
+ {
+  "id": "VERB2-09",
+  "severity": "minor",
+  "lens": "loopholes-words",
+  "area_critic": "_LOOK_ALIKES and _CAPITAL_LOOK_ALIKES (verify_claims.py:475-510); comment at line 499-503 / plan line 109425",
+  "claim_critic": "The comment says the capitals X, J and Z need no table because 'no listed word has a j, an x or a z'. That is false: explain/explains/explained/explaining/explained by, expected, exceed*, extrapolate, next week contain x; major, majority contain j. Look-alikes for x (Cyrillic U+0445, Greek chi), j (Cyrillic U+0458), g (U+0261), q (U+051B), dotless i, small capitals (U+1D00 block, U+029F) are in no table, so one letter hides a listed word: 'e<U+0445>plain' passes while 'U+0435xplain' (in the table) is refused. The module docstring lists 'an alphabet whose look-alike letters are in no table' as not read, but Cyrillic and Greek are in tables and the gap inside them (x, j, g, q) is justified by the wrong claim.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F6: verify_claims engine: blank pairs, the holding form's slots, the event-own-words exemption, missing look-alike letters",
+  "group_tasks": [
+   "T20",
+   "T21",
+   "T30"
+  ],
+  "source": "triage, fix group F6 (verify_claims engine: blank pairs, the holding form's slots, the event-own-words exemption, missing look-alike letters): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2: repro_blank_pair.py, repro_holding_slots.py, repro_event_text.py, repro_homoglyph.py. Test first: (1) rows in tests/data/rules/claims_a.json: 'd\\u200bue\\u200bto', 'led\\u200bto' style sentences (a blank inside a word and a blank as the gap) and a Hangul-filler gap are refused; (2) a Fail row per class with a listed word in a slot of the counterfactual form: 'Holding the marginal platform mix because of the release at its two-period average, D1 retention of installs would have risen by 0.91 pp.', factor slots with 'due to', 'is behind', 'the reason', metric slots with 'after the release' and 'when', 'will'; the registered form without such words stays a Pass; (3) a Fail row with the fixture whose event description holds 'caused', 'due to', 'boost' and 'after' (the verifier2 `evtext` recipe): 'Hold back the iOS 3.4 tutorial ..., as the update caused the iOS fall' and 'the fall is due to the update' refused; (4) one parametrized test over the _LOOK_ALIKES table: for each letter, substitute its look-alike into a listed word containing that letter and assert the sentence is refused (adds rows for x U+0445 and chi U+03C7 in 'explain' and 'expected', j U+0458 in 'major', g U+0261 in 'good', q U+051B in 'quit'). Code: refuse in check 4 any sentence holding a blank character other than U+0020, line break and tab (zero-width, format, filler, braille blank, tag characters; the report prints them as \\uXXXX anyway); in _registered remove only the counterfactual words of the form ('holding', 'would have risen|fallen|changed', 'at its two-period average') and scan the slots with every other class; apply the declared event's own words as an exemption to the closed_world class only and only for the declared event, as contract line 424 'Event nouns' says; add the missing letters to the tables and delete the false comment 'no listed word has a j, an x or a z'. Accepted remainder (already in the module docstring, keep it): small capitals and alphabets whose look-alikes are in no table. Re-expand every section that quotes verify_claims.py.",
+  "fixer_notes": [
+   {
+    "group": "F6",
+    "outcome": "fixed",
+    "note": "Reproduced (Cyrillic ha, Greek chi, je, script g, qa and a small capital L all passed). Added x (U+0445, U+03C7), j (U+0458), g (U+0261), q (U+051B), r (U+0433, found missing too) and the dotless i (U+0131) to _LOOK_ALIKES; deleted the false comment 'no listed word has a j, an x or a z'; 11 rows added to the look-alike test (the critic's 'q in quit' is a non-finding, quit is read only beside a lifecycle entry, so 'subsequently' is the q row). Accepted remainder kept and extended in the docstring: small capitals, the alphabets with no table, and now the lower-case b f m n t z (no Cyrillic or Greek letter is drawn like them) and the Greek capital zeta (hazard is the one listed word with a z, read only beside a lifecycle entry)."
+   }
+  ]
+ },
+ {
+  "id": "VERB2-10",
+  "severity": "minor",
+  "lens": "loopholes-words",
+  "area_critic": "retention sentences: cohort grain, period and population words (D19 binding, D2 period tokens); contract D19",
+  "claim_critic": "The words that say which cohorts, which period grain and which population a retention figure covers are not read. D2 checks that each ISO date appears in SOME cited entry, not that it names the window of the figure, and non-ISO period words are unchecked. 'D1 retention of installs of 2026-11-23 was 35.41% against 37.50% for installs of 2026-11-16 to 2026-11-22' (the current window as one day), 'of monthly cohorts ... against weekly cohorts', 'of November ... of October', 'of Q4 ... of Q3', 'weekly cohorts ... against daily cohorts' all pass; so do 'D1 retention of players/users/sessions/accounts/paying players/everyone fell 2.08 pp' (the metric is a retention of installs). The age rule itself is solid (0 of 73 age wordings passed).",
+  "tasks_in_text": [],
+  "disposition": "owner_question",
+  "question": "Q4",
+  "source": "triage, deferred: The words that say which cohort grain, period and population a retention figure covers (monthly cohorts, Q4, players, users) are not read, and D2 checks only that each ISO date is in some cited entry; this is the same family as Q4's unbuilt words. Recorded as: owner question Q4 (extend its text with the grain and population words, the measured passes 14 of 19 and 19 of 21, and the cheapest rule: when 'retention' is written, the metric name 'D<n> retention of installs' verbatim)",
+  "fixer_notes": [
+   {
+    "group": "FD",
+    "outcome": "cut",
+    "note": "Q4 (words) Why extended with the grain, period and population words, the critique's 14 of 19 and 19 of 21 and a re-try of a smaller sample on the current tree (all passed), and the cheapest rule: when 'retention' is written, the metric name 'D<n> retention of installs' stands verbatim."
+   }
+  ]
+ },
+ {
+  "id": "VERB2-11",
+  "severity": "nit",
+  "lens": "loopholes-words",
+  "area_critic": "false rejects of harmless, definitional or negated uses of listed words; plan README line 35 ('unmeasured')",
+  "claim_critic": "Hand-picked legitimate sentences that contain a listed word in a harmless sense are refused: 'no cause is claimed', 'the cause is not read' (D14 'cause'), 'counted once per player per day' and 'counts as active when the export has a row' (D6 once, when, refused in every kind), 'the window ... is complete' / 'stable' / 'normal' (equivalence), 'it matches the export' (fit word), 'more data would help', 'without the (total) row ...' (counterfactual), 'the update/sale/holiday is listed in the log' without citing an event (D12). Most follow the contract; the negated 'no cause is claimed' and the definitional once/when cannot be written at all. The plan discloses the rate as unmeasured; this is a first measurement on a biased corpus (18 of 18 refused), not a rate.",
+  "tasks_in_text": [],
+  "disposition": "left_on_purpose",
+  "source": "triage, deferred: Harmless or negated uses of listed words are refused ('no cause is claimed', 'counted once per player per day', 'it matches the export'); most follow the contract, the rate is unmeasured, and the 18 of 18 is a first measurement on a biased corpus. No code change is needed; the cost is a repair round. Recorded as: the limits section and the README line that says the false-reject rate is unmeasured: add the first count (18 of 18 hand-picked harmless sentences refused) and say the live run measures the rate",
+  "fixer_notes": [
+   {
+    "group": "FD",
+    "outcome": "cut",
+    "note": "Sandbox README bullet 'A person reads the model-written sections' now says the rates are unmeasured on real drafts, that the one count so far is 18 of 18 hand-picked harmless sentences refused, and that the live run measures the rate; line 157 still holds 'unmeasured on real drafts', so T38.readme-grep.txt is unchanged. T37 re-expanded (exit 0), whole suite re-run, appended T37 unverified item (first count on a biased corpus)."
+   }
+  ]
+ },
+ {
+  "id": "MIN-01",
+  "severity": "minor",
+  "lens": "minimalism-a",
+  "area_critic": "T07/T10/T11 src: tables.py mapping_block and report.py _header_values (cut-line tree: tables.py 261-282, report.py 310-330; final tree: tables.py 280-292, report.py 370-382)",
+  "claim_critic": "The 11-key header dictionary and the two optional branches (retention.*, players.*) that build the header values are written twice, token for token. report._header_values says in its own docstring that it returns 'the values that tables.mapping_block prints, as they are'. The plan names this nowhere (only a line of scratch notes does). report.py already imports from tables, so one public function in tables.py removes about 25 lines, and the case where a key is added to one copy and not the other.",
+  "tasks_in_text": [
+   "T07",
+   "T10",
+   "T11"
+  ],
+  "disposition": "fixed",
+  "group": "F13: One header-value function for the Markdown block and the JSON, and the four missing no-change rates beside the headline onset",
+  "group_tasks": [
+   "T07",
+   "T10",
+   "T24"
+  ],
+  "source": "triage, fix group F13 (One header-value function for the Markdown block and the JSON, and the four missing no-change rates beside the headline onset): Test first for the second part: in the test that pins the printed rates of tables._HEADLINE_RATE, add the clause that contract 4.3 gives and contract 10 asks the table to print: 'not located 0.00% and 0.16%, onset_days above 7 in 0.01% and 6.69%' (script R/coverage/s/onset_rates_missing.py prints False for all four figures today). Then code: extend _HEADLINE_RATE with that clause. For MIN-01: add `tables.header_values(header) -> dict[str, str | None]` (the 11-key dictionary and the retention.* and players.* branches, today written twice, token for token, in tables.mapping_block and report._header_values), have mapping_block build its values from it and report.py call it, delete report._header_values and its docstring. No test goes: the Markdown test of the mapping block and the JSON test of diagnosis.json's header both read the one function (tests/test_report.py HEADER stays as the reference value). Evidence: the suite after the merge; add a key to the function and see both outputs move. R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2 (R/minimalism/dup_header.py). Re-expand every section that quotes tables.py or report.py.",
+  "fixer_notes": [
+   {
+    "group": "F13",
+    "outcome": "fixed",
+    "note": "Reproduced: dup_header.py printed True/True (identical dictionary and branches). Now there is one public tables.header_values(header); mapping_block loops over it and report._mapping_json calls it as 'header': header_values(header); report._header_values, its docstring and the now unused HEADER_KEYS import are gone (32 lines out of report.py). Deviation from the brief: the return type is dict[str, str], not dict[str, str | None], because the function also holds the filter (keys with a value) and the order of HEADER_KEYS, so the JSON keeps leaving out empty keys and no second filter is left in report.py. No test was removed; tests/test_report.py HEADER stays as the reference value. Evidence: changing one value in header_values (time_zone + '!') fails test_tables twice (Markdown block) and test_report once (JSON); dup_header.py now stops with StopIteration since there is no second copy."
+   }
+  ]
+ },
+ {
+  "id": "MIN-02",
+  "severity": "minor",
+  "lens": "minimalism-a",
+  "area_critic": "T02 src/periods.py weekday_counts, earlier_windows; T11 src/hypotheses.py FIT_STATES; tests/test_periods.py (2 test functions, 5 cases) and the 'fit-states' row of tests/test_hypotheses.py",
+  "claim_critic": "Three production names are read by nothing in src, at the cut line and in the final tree after T37, and only a test pins them: periods.weekday_counts, periods.earlier_windows and hypotheses.FIT_STATES. The contract and design never name the first two (grep of CONTRACT.md and the design finds no 'weekday_counts' or 'earlier_windows'), and the plan's notes do not list them as recorded. FIT_STATES is a hand copy of the Literal FitState; if it changed, no product behaviour would change, so its row guards a constant nobody reads.",
+  "tasks_in_text": [
+   "T02",
+   "T11",
+   "T37"
+  ],
+  "disposition": "fixed",
+  "group": "F1: Delete the definitions and tests that nothing in src reads",
+  "group_tasks": [
+   "T04",
+   "T07",
+   "T15",
+   "T20",
+   "T22",
+   "T26",
+   "T28"
+  ],
+  "source": "triage, fix group F1 (Delete the definitions and tests that nothing in src reads): Cuts only, so no new test; the evidence for each cut is the pair 'grep shows no reader in src, only the named tests' and 'the suite passes minus the deleted rows'. Delete: periods.weekday_counts and periods.earlier_windows with test_weekday_counts_start_on_monday (3 rows) and test_earlier_windows_step_back_a_week_each_newest_first (2 rows) and their two rows of the Guards table (DateRange.shifted stays, tested through build_windows; change the sentence that says 'and earlier_windows'); hypotheses.FIT_STATES with the 'fit-states' row (the FitState Literal stays); verify_binding.KIND_RULES and its comment (Q12 option 1, if the owner ever picks it, adds it back); verify_claims._empty and its stale comment if the final tree still has no reader (check grep first); events.evidence_level, its import and assert block in test_events.py and the 4-row test, plus the matching row of the T26 mutation record (mutant 33); gates.CONDITION_TEXTS, its import, the len(...)==7 assert, and its re-quotes in T32, T34, T35. Drop the unread parameter `windows` of computed_table.label_of and its 8 keyword arguments in tests/recipes.py and tests/test_computed_table.py (label_of stays: recipes.py builds the expected facts with it and a test ties it to fact.label); the interface file CONTRACT.md line 287 is plan scaffolding, update it, the committed contract does not name label_of. Show evidence per cut: run the whole suite (the critic's cut run was 4,206 passed = 4,210 minus 4 rows), ruff clean, and for evidence_level a mutant of tables._evidence_level's rule that a pipeline test must still refuse. Accepted remainder, record it in the group's commit text: figures.read_figure (6 tests) stays because figures.py is kept as written from slice 1's plan tree; unverified: that no later slice wants periods.weekday_counts or earlier_windows. Do this group first so later groups do not re-quote dead code.",
+  "fixer_notes": [
+   {
+    "group": "F1",
+    "outcome": "cut",
+    "note": "periods.weekday_counts, periods.earlier_windows and hypotheses.FIT_STATES deleted with their tests: 3 weekday-count rows, 2 earlier-windows rows, the 'fit-states' row, and the two Guards-table rows in T04. DateRange.shifted and the FitState Literal stay. grep over src showed no reader of any of the three."
+   }
+  ]
+ },
+ {
+  "id": "MIN-03",
+  "severity": "minor",
+  "lens": "minimalism-a",
+  "area_critic": "T01 tests/case/case_numbers.py (375 lines), deleted in T36",
+  "claim_critic": "T01 moves a 375-line stand-in script into tests/case, lint-fixes it, and keeps it unrun and unpinned for 35 tasks, until T36 deletes it. The design promised it would be deleted 'once the real modules reproduce its figures', i.e. that the comparison would be made; T36 does not make it, it argues that the tests assert every figure and greps that nothing imports it. So the file has no use in the final tree and none in between, and the move, the lint fixes and the one byte-for-byte comparison (not part of the replay) buy nothing that git does not keep.",
+  "tasks_in_text": [
+   "T01",
+   "T36"
+  ],
+  "disposition": "left_on_purpose",
+  "source": "triage, rejected: Disagrees with an owner decision: decisions.txt A1 says case_numbers.py moves to tests/ in step 1, is reformatted, and is deleted in step 7; design section 11's row says the same. The critic's observation that T36 argues rather than compares is true but is for the design's owner, not a plan fix.",
+  "fixer_notes": []
+ },
+ {
+  "id": "MIN-04",
+  "severity": "nit",
+  "lens": "minimalism-a",
+  "area_critic": "T07 src/computed_table.py label_of (line 151 at the cut line, 160 final); contract section 3.5",
+  "claim_critic": "label_of(location, *, windows) is not called by production code: number_fact builds the label with the private _label. Its parameter `windows` is never read (its own docstring says 'so `windows` is not read'). Only tests call it: tests/recipes.py:282 builds the expected facts of the whole recipe-based suite with it, tests/test_computed_table.py:199 pins it with a hand-written table and :232 ties it to fact.label. The table keeps the loop closed, so nothing is missed today, but the function exists only to be the test's name for _label, with a dead parameter.",
+  "tasks_in_text": [
+   "T07"
+  ],
+  "disposition": "fixed",
+  "group": "F1: Delete the definitions and tests that nothing in src reads",
+  "group_tasks": [
+   "T04",
+   "T07",
+   "T15",
+   "T20",
+   "T22",
+   "T26",
+   "T28"
+  ],
+  "source": "triage, fix group F1 (Delete the definitions and tests that nothing in src reads): Cuts only, so no new test; the evidence for each cut is the pair 'grep shows no reader in src, only the named tests' and 'the suite passes minus the deleted rows'. Delete: periods.weekday_counts and periods.earlier_windows with test_weekday_counts_start_on_monday (3 rows) and test_earlier_windows_step_back_a_week_each_newest_first (2 rows) and their two rows of the Guards table (DateRange.shifted stays, tested through build_windows; change the sentence that says 'and earlier_windows'); hypotheses.FIT_STATES with the 'fit-states' row (the FitState Literal stays); verify_binding.KIND_RULES and its comment (Q12 option 1, if the owner ever picks it, adds it back); verify_claims._empty and its stale comment if the final tree still has no reader (check grep first); events.evidence_level, its import and assert block in test_events.py and the 4-row test, plus the matching row of the T26 mutation record (mutant 33); gates.CONDITION_TEXTS, its import, the len(...)==7 assert, and its re-quotes in T32, T34, T35. Drop the unread parameter `windows` of computed_table.label_of and its 8 keyword arguments in tests/recipes.py and tests/test_computed_table.py (label_of stays: recipes.py builds the expected facts with it and a test ties it to fact.label); the interface file CONTRACT.md line 287 is plan scaffolding, update it, the committed contract does not name label_of. Show evidence per cut: run the whole suite (the critic's cut run was 4,206 passed = 4,210 minus 4 rows), ruff clean, and for evidence_level a mutant of tables._evidence_level's rule that a pipeline test must still refuse. Accepted remainder, record it in the group's commit text: figures.read_figure (6 tests) stays because figures.py is kept as written from slice 1's plan tree; unverified: that no later slice wants periods.weekday_counts or earlier_windows. Do this group first so later groups do not re-quote dead code.",
+  "fixer_notes": [
+   {
+    "group": "F1",
+    "outcome": "fixed",
+    "note": "computed_table.label_of(location) no longer takes the unread `windows`; its 3 test call sites and tests/recipes.py are fixed; CONTRACT.md line 287 updated. recipes.apply(ledger, recipe, *, windows) keeps its own now-unread `windows` kwarg on purpose: dropping it touches 16 call sites in 11 test files and about 25 quoted blocks across T18 to T36, including frozen T27 to T29. Follow-up for the lead."
+   }
+  ]
+ },
+ {
+  "id": "MIN-05",
+  "severity": "nit",
+  "lens": "minimalism-a",
+  "area_critic": "tests: test_computed_table.py:57,574 and test_tables.py:64,107 (case, two_weeks); test_draft.py:561 and test_gate_actions.py:152 (event_gate)",
+  "claim_critic": "Three test helpers are copied verbatim between pairs of test files (about 28 lines) instead of living in tests/recipes.py, where the other shared builders are.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F2: Share duplicated test helpers, merge twin tests, cut tests that pin prose or an unguarded helper",
+  "group_tasks": [
+   "T07",
+   "T12",
+   "T16",
+   "T18",
+   "T19",
+   "T26",
+   "T29",
+   "T31",
+   "T33",
+   "T35",
+   "T36"
+  ],
+  "source": "triage, fix group F2 (Share duplicated test helpers, merge twin tests, cut tests that pin prose or an unguarded helper): Tests and test helpers only; no source file changes except the deletion of tests/schemas.py. (a) Move `case` and `two_weeks` (test_computed_table.py 57/574 and test_tables.py 64/107) and `event_gate` (test_draft.py 561 and test_gate_actions.py 152), identical by AST, into tests/recipes.py and import them; no test is removed. (b) One parametrized test over the readers replaces test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept in test_changelog, test_players, test_retention_reader, test_breakdown and test_reader_table; keep a per-reader row so each loop still stops at the cap, leave the readers' source alone (no errors.py helper). (c) One tests/test_gate_seeds.py parametrized over (set, rules file, fixture filter) x SEEDS with one order_problems; T35 changes the file T29 created, it no longer creates a twin; the T37 'What the tests guard' table is cut anyway (F19). (d) In test_the_prompt_teaches_the_age_the_definition_and_the_two_effects and test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks drop the English-sentence fragments and keep the *ACT_MARKERS loop (it ties the prompt to a list code checks), the field names and the caps. (e) In test_figures.py drop the hex row of test_a_character_reference_is_written_out_however_many_digits_it_has (it exercises html.unescape, not the slice's fallback). (f) Delete tests/schemas.py and its two calls (test_draft.py:529 draft_schema, test_premise.py:71 PREMISE_SCHEMA): ten mutants of it survive both users, it encodes provider rules that cannot be checked offline, and a rejected schema is found at the first call of T38 at no token cost; add one line to the limits: 'the provider accepts both closed schemas is checked only by the first call of T38'. (g) Delete the ledger recipe `ratio` if no rules row or test names the fixture (grep tests/data/rules for fixture \"ratio\" first); otherwise set header.headline for it so its gate states read 'closed: relations are computed for additive headlines'; record it in the T18 limits. Evidence for each cut: per-file coverage unchanged (run coverage per test function as the minimalism critic did) or the same mutants still refused; state what stays unverified. Update the rule-row counts that test_completeness pins if a rules row goes.",
+  "fixer_notes": [
+   {
+    "label": "a",
+    "outcome": "fixed",
+    "note": "case, two_weeks and event_gate now come from tests/recipes.py (builders case_computed, two_weeks, event_gate); test_computed_table, test_tables, test_draft and test_gate_actions import them and quote them whole in T36."
+   },
+   {
+    "label": "b",
+    "outcome": "fixed",
+    "note": "The five unreadable-cells tests (table reader, breakdown, change log, players, retention) are one parametrized test of 5 rows in the new tests/test_reader_cap.py (quoted in T33). Reader source untouched. Fifteen cap mutants (5 readers x one more, one fewer, keep all) are each refused by their own row. The breakdown row asserts first, last and count, not all 20 problems."
+   },
+   {
+    "label": "c",
+    "outcome": "fixed",
+    "note": "tests/test_gate_seeds.py is now one test of 6 rows and test_gate_seeds_retention.py is deleted. T35 changes the file T29 created. The three order-rule mutants that failed before fail the same rows after (6 of 6, 3 and 3). Three mutants survived both versions and are not new."
+   },
+   {
+    "label": "d",
+    "outcome": "fixed",
+    "note": "The English fragments are out of both prompt tests. test_the_prompt_lists_every_marker_that_code_checks keeps the ACT_MARKERS loop. test_the_prompt_teaches_the_age_the_definition_and_the_two_effects is deleted (it held only sentences). Cost: with four prose sentences removed from the system prompt the whole suite still passes, so those prose mutants are now refused by no test (T29 entries 57, 76, 77 and T36 entry 43, recorded as uncaught with a reason)."
+   },
+   {
+    "label": "e",
+    "outcome": "fixed",
+    "note": "The hex row is out of the charref test of test_figures.py (4 rows left). html.unescape takes a hex reference of any length, so the row never reaches the except ValueError fallback. With the fallback removed the three decimal rows fail and the hex row passes."
+   },
+   {
+    "label": "f",
+    "outcome": "fixed",
+    "note": "tests/schemas.py and its two calls (test_draft, test_premise) are deleted. The two schema tests compare the whole schema with the expected one. All 7 schema-structure mutants tried again are refused. T16 has the limit line that the provider accepts both closed schemas is checked only by the first call of T38. The close-not-verified template had a sentence about schemas.py, now reworded to the same limit."
+   },
+   {
+    "label": "g",
+    "outcome": "fixed",
+    "note": "The ratio recipe was named, so it was not deleted. It now sets header.headline to retention (and the header metric to the retention metric), so the gates read closed: relations are computed for additive headlines. LedgerRecipe.headline and a fixture() change in rules_harness.py (T36) do it. A new guard test in test_harness.py catches the three mutants that the old suite did not. Recorded in the T18 limits."
+   }
+  ],
+  "note_missing": "no note names this finding; the group's own notes are given"
+ },
+ {
+  "id": "MIN-06",
+  "severity": "nit",
+  "lens": "minimalism-a",
+  "area_critic": "T08 src/gates.py _range early return (line 494 at the cut line, 600 final); diagnosis.json 'range' block written by report.py:380 asdict(gates.range)",
+  "claim_critic": "Behaviour no test pins: when the headline has no W1 position entry, _range returns a RangeView with base_window_unusual=False, and report.py writes that whole view into diagnosis.json. Changing it to True survives every test that covers the line. Nothing reads the field on this path inside gates, so the mutant is probably equivalent for the checks, but the JSON output differs.",
+  "tasks_in_text": [
+   "T08"
+  ],
+  "disposition": "left_on_purpose",
+  "source": "triage, deferred: base_window_unusual=False on the early return of gates._range (no W1 position) survives all nine covering test files; it changes only the JSON range block on a path where nothing reads the field, so the mutant is probably equivalent and a row would guard an output no consumer reads. Recorded as: the T08 Step 5 list of changes no test refused (equivalent mutant, with the reason); limits section",
+  "fixer_notes": [
+   {
+    "group": "FD",
+    "outcome": "cut",
+    "note": "Recorded as a T14 Limits bullet (T14.md, plain Markdown, no template) and an appended unverified item in status/T14.result.json: gates._range early return, base_window_unusual=False changed to True survives the nine covering test files, probably equivalent (nothing reads the field on that path). DEVIATION from the brief's 'T08 Step 5 list': T08 builds tables.py, not gates._range (first built in T14, last quote T35), and Step 5 and mutations.json of T00-T17 must not be edited, so the Limits of T14 carry it."
+   }
+  ]
+ }
+]

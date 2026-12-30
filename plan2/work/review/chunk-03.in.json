@@ -1,0 +1,243 @@
+[
+ {
+  "id": "DEF-04",
+  "severity": "minor",
+  "lens": "defaults",
+  "area_critic": "T37 README counts versus the final tree and the front matter (plan lines 17, 21, 162, 432)",
+  "claim_critic": "Two places of the shipped plan state different counts for the same things. The README that T37 writes says '4,136 tests pass' and '209 rows, 74 that must pass and 135 that must be refused'; the final tree's tests/test_completeness.py pins 216 rows (77 pass, 139 fail) and the plan's front matter and final run say 4,210 tests. T37's Limits records that the README counts were not compared; later fix runs changed the numbers and nobody updated the README. A document that states a wrong test count and a wrong row count is a document that does not earn its place (CLAUDE.md), and a reader who checks the README against `pytest` sees a mismatch.",
+  "tasks_in_text": [
+   "T37"
+  ],
+  "disposition": "fixed",
+  "group": "F19: README: remove counts and mirrors that rot, add what is sent, correct three false statements",
+  "group_tasks": [
+   "T37",
+   "T38"
+  ],
+  "source": "triage, fix group F19 (README: remove counts and mirrors that rot, add what is sent, correct three false statements): Run after F12 and F16 (their wording lands in the README). Cut, because nothing is missed without them (design 12 step 8 lists the README's contents; evidence: 'listed not existing []' and 'existing not listed []' today, and the counts are already wrong): the numbers '4,136 tests pass' and '209 rows, 74 pass, 135 fail' (the tree has 4,210 and 216/77/139; keep no number a run prints) and the sentence 'test_completeness pins these counts' (say instead that it pins the number of rule rows and forms without printing them); the section 'What the tests guard' (one entry for each of 78 test files); the section 'Decisions' (design section 2 is in git); the second table 'How the tests stand in for the model' except two sentences (no test calls a model; tests/conftest.py guards it); say 'the live run has not happened' in one place so T38 Step 5 edits one place and its grep needs one pattern. Keep How it works, Install and run, The inputs, What the report holds, What is not verified, Limits, Imported names, Named and never computed. Add next to the paragraph on the key (specwright/README.md:63-66 is the model): what is sent (brief and header lines verbatim, change-log text verbatim, segment names and per-segment figures, file base names, the closed-set schemas, and on a repair the previous answer and the problem lines; up to 400,000 characters per draft call, about 70,000 for the case), that it goes to the Anthropic API and, with the default fallback setting, possibly to the provider's fallback model, 'do not use it on files you may not send there', and add 'the repository holds no production, customer or employer data' to the synthetic-data line; the same sentence on T38's introduction. Reword the fence sentence to 'untrusted text in message content reaches a prompt only inside a fenced block; segment and metric names also appear as enum values in the output schema, where the checks, not the fence, bind them' (fence.py's docstring is slice 1's and stays; record that as accepted). Correct the sentence 'a paraphrase that uses no listed word passes': inflected and hedged forms of listed words ('culprits', 'effects of', 'owes to', 'it was due in part to') also pass, 28 of 28 tried; whether to close them is the owner's under Q6 (add the class to Q6's text with the recommendation to write the inflections out and let the multiword causal phrases take up to two filler words). Remainder accepted: the root README row stays as built.",
+  "fixer_notes": [
+   {
+    "group": "F19",
+    "outcome": "fixed",
+    "note": "The sections 'What the tests guard', 'Decisions' and 'How the tests stand in for the model' are cut from the README. Two sentences stay in 'Install and run' (no test calls a model, tests/conftest.py guards it; every model answer in a test is a hand-written replay or a fake). The cut table was already wrong: it listed test_gate_seeds_retention (deleted by F2) and left out test_reader_cap. The T37 checks and 37 hand-made README changes behave as before."
+   }
+  ]
+ },
+ {
+  "id": "DER-01",
+  "severity": "major",
+  "lens": "derived-files",
+  "area_critic": "Environment / Base paragraph (plan line 166) and T37 README patch",
+  "claim_critic": "The plan's recovery for a missing base does not work on the branch the plan will be committed on. HEAD of main-88v6ax does not contain 07c17df; the plan's `git merge 07c17df` stops with an add/add conflict in analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md that the plan never mentions. Until the merge is done the T37 README patch does not apply. The merge also puts the 44,551-line slice 1 plan back into the tree (main deleted it in PR #120, commit 5697457), so merging the branch into main later would resurrect a plan that CLAUDE.md says to delete once merged.",
+  "tasks_in_text": [
+   "T37"
+  ],
+  "disposition": "fixed",
+  "group": "F23: Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects",
+  "group_tasks": [
+   "T00",
+   "T02",
+   "T05",
+   "T07",
+   "T09",
+   "T10",
+   "T12",
+   "T24",
+   "T25",
+   "T28",
+   "T30",
+   "T31",
+   "T36"
+  ],
+  "source": "triage, fix group F23 (Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects): Plan text only; replay recomputes the recorded outputs. (1) Make the Index 'Depends on' column and each task's own **Depends on.** line the same set (T05 adds T00; T07 adds T02; T09, T10, T12 as their prose says; T25 and the others where the index lists tasks the prose lacks; T28 add T26 (readers/changelog.py) to the section; T30 add T19 (it imports _without_quotations); T31 add T01 to the Index), and have the assembly lint compare them. (2) DER-01, Base paragraph: the plan must be committed on a branch that already contains 07c17df (branch from origin/main). The recovery 'git merge 07c17df' stops with an add/add conflict in analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md and puts the 44,551-line slice 1 plan back into the tree; give the steps that were tried (git merge 07c17df, git checkout --theirs on that file, commit, remove analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md) and say that the T37 README patch applies only after the merge. (3) 'How to review': 'about half of the quoted lines (53,993 of 108,111) are superseded whole-file re-quotes; the last block of a path is the one that counts; a task that modifies an old file says in prose what changed'. (4) Step 5 of T00 to T17: add 'tried on the earlier base; not repeated on this code' unless the Verification table says 'again on this tree' (generate it from the table). (5) T10 Why: replace 'the first command that works' by the test that runs the same command through `main`; the typed demo is T37's. (6) Glossary: 'Mapping' (the header block, the JSON key, the model stage `mapping` = slice 1's stage name for the premise step and the replay key); 'retention words' (D19/D10 words) versus the lifecycle list of T32; 'writers' (the planner agents that built a task); 'Layer' (a build batch: a task depends only on lower layers); a row 'Reference papers' with a locator for each (Bhagwan et al., NSDI 2014, Tables 2-4; Das Gupta, Census Bureau P23-186, Examples 5.1 and 2.1-2.3) and which values match a printed figure (Das Gupta outputs reproduced by recomputation in the review, Wilson and Newcombe literals checked against scipy), and qualify the front-box phrase 'held to outside figures' accordingly. (7) NEW2-04: T24 headline: '73 of 77 changes were refused by a test of this task; the 4 changes of window_before are refused by the row no_window_before_the_base that T25 adds', and name the riders (escaping of bare URLs, www., e-mails and $ math, the symlink-safe _write_part, the guard) in the Index title or Why. (8) NEW2-05, T25 Limits: '--retention and --changelog are named in two messages at this step and are not yet flags'. (9) NEWCOMER3-07: T36 Step 5 or 'For the executor': the two '$ ' commands in Step 5 are typed, they are the evidence of the deletion. (10) CIT-09: under Verification evidence: 'the build notes and the planning record are kept outside the repository and are not part of this plan; the figures taken from them cannot be re-checked from it'. (11) NEWC1-13: delete the repeated clause in T07 Limits (section references of the blockers table), the double comma in T02, and say once in 'For the executor' how quoted tracebacks are shortened. Accepted remainder: tool-generated 'changed lines +N -M' footers under re-quotes are not built.",
+  "fixer_notes": [
+   {
+    "group": "F23",
+    "outcome": "fixed",
+    "note": "Text fixed; the owner's decision on branch shape still stands. The Base paragraph says the plan must be committed on a branch that holds 07c17df and gives the steps tried, in a throwaway worktree: git merge 07c17df stops with an add/add conflict only in analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md; git checkout --theirs on that file, git add, git commit finish it; the merge brings in slice 1's plan analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md (44,551 lines), which main does not hold, so git rm and commit; then base ok prints. The T00 CI patch applies on either base; the T37 README patch fails before the merge (patch failed: README.md:11) and passes git apply --check after it. git fetch origin main is named and marked not tried."
+   }
+  ]
+ },
+ {
+  "id": "DER-02",
+  "severity": "major",
+  "lens": "derived-files",
+  "area_critic": "Derived test files and the origin commit d9a6907 (headers of tests/conftest.py, blanks.py, schemas.py, test_independence.py; T-section line 31744 '443 rows'; derived test_figures/test_verify*/test_report)",
+  "claim_critic": "The derived tests come from d9a6907, but slice 1's plan on the very branch the plan is committed on (0f35ba6) added tests after d9a6907. They came from slice 1's own mutation runs (commits e2646f1 and 3436a01: 'add the 30 tests from the mutation run', 'the test of gap #32'). Five derived test files are missing rows (test_figures 443 -> 479 collected, test_report +88 lines, test_verify +16, test_verify_evidence +12, test_verify_claims +7). The src of the 19 derived modules is identical in both commits, so figures.py is kept whole but loses the guards that slice 1 later wrote for it. A mutant that slice 1's newer test kills passes the whole slice 2 suite. The plan never says d9a6907 is not slice 1's last state; RULES.md row 2 records only 'not checked against git'.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F17: Carry slice 1's later guards into the derived test files",
+  "group_tasks": [
+   "T08",
+   "T18",
+   "T19",
+   "T20",
+   "T24",
+   "T25"
+  ],
+  "source": "triage, fix group F17 (Carry slice 1's later guards into the derived test files): Run after F5 (it also edits test_figures). Reproducer: R/derived/repro/der06_stale_test_origin.sh under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2 (widening figures.is_blank's range (0xFFA0, 0xFFA1) passes the whole slice 2 suite, 4,210 tests, and fails slice 1's 'next-to-U+FFA1' row). The derived tests come from d9a6907, but slice 1's plan on the branch that carries this plan (0f35ba6) added tests after it from its own mutation runs (commits e2646f1, 3436a01): test_figures 443 -> 479 collected, test_report +88 lines, test_verify +16, test_verify_evidence +12, test_verify_claims +7, test_counts, test_gates; the src of the 19 derived modules is identical in both commits. Test first: add the row 'next-to-U+XXXX' on is_blank to the slice 2 test_figures and watch the mutant above die. Then diff each of the five files between the two commits, carry every added or changed row whose subject is a kept or adapted definition of slice 2 (adapt names, drop experiment vocabulary), run, and count carried and not carried rows in each file's task section and in the Base paragraph (it must name the commit the tests come from and say that rows added by slice 1 after d9a6907 were reviewed and carried or listed). Update the line that says 'of the 443 rows' (plan L31744) and the T18, T19, T20, T24, T25 Limits. Do not carry rows whose subject slice 2 left out.",
+  "fixer_notes": [
+   {
+    "group": "F17",
+    "outcome": "fixed",
+    "note": "Reproduced: widening figures.is_blank's range (0xFFA0, 0xFFA0) to (0xFFA0, 0xFFA1) passed the old suite (477 passed in test_figures) and fails the new row next-to-U+FFA1. All 65 rows that slice 1's plan added after d9a6907 (commit e2646f1; 3436a01 added one assertion to test_report) were read, file by file, by comparing collected ids and bodies of the two trees: 45 are carried (35 of test_figures, 2 of test_verify_evidence, 6 of slice 1's test_verify_claims as 2 rows, 2 of slice 1's test_verify as 2 rows of test_verify_claims) and 20 are not (test_report 8 rows and 5 assertions, test_gates 2, test_counts 9: Referee verdict, counts, entry cut around a figure and image cites have no code here; test_figures 1: next-to-U+FFF9, a format character, whose range-widening mutant is equivalent and whose category rule is guarded by the row of a format character outside the ranges). The hexadecimal-reference row of 5,000 digits stays cut as T19 recorded. The sandbox gains 41 rows (35+2+2+2), tests only, no source change. Sections, counts, Limits of T18, T19, T20, T24, T25, the Step 5 paragraphs, the narrative tables, the records and the Base paragraph are brought up to date."
+   }
+  ]
+ },
+ {
+  "id": "DER-03",
+  "severity": "minor",
+  "lens": "derived-files",
+  "area_critic": "T00 tests/test_independence.py (plan lines 624-628, 716-845) and the T00 'Missed without it' column",
+  "claim_critic": "The independence guard is weaker than the plan's wording. It reads only the *.py files of src and tests, pyproject.toml, README and examples, with case-sensitive substrings and the `ast` import forms. Hidden imports (importlib, __import__, string-built names), a lazy `import anthropic` in src (anthropic is not in NOT_INSTALLED, only in the runtime load test), the lab's name in tests/data or tests/replays (23 JSON files) or in other letter cases, and a tenth slice 1 name all pass. The T00 table says a brief or a table that names the lab would otherwise reach CI, which suggests the guard catches it.",
+  "tasks_in_text": [
+   "T00"
+  ],
+  "disposition": "fixed",
+  "group": "F16: Independence guard: refuse a tenth slice 1 name in src and tests; widen the lab-name scan; say what the guard reads",
+  "group_tasks": [
+   "T00",
+   "T37"
+  ],
+  "source": "triage, fix group F16 (Independence guard: refuse a tenth slice 1 name in src and tests; widen the lab-name scan; say what the guard reads): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/coverage/repro_tenth_import.sh, R/derived/repro/der02_independence.sh, der03_check1.sh. Test first, in tests/test_independence.py: (1) one parametrized test that parses every .py file of src/ and tests/ with ast, collects every name imported from analyst_iv (from analyst_iv import X, from analyst_iv.proposers import X, import analyst_iv.x) and asserts the set lies within the nine names of design section 3; one extra row runs the same checker on a synthetic source with `from analyst_iv.ledger import Ledger` and must refuse it (this row is the one that guards the checker; without it a tenth import passes: 27 passed today); (2) the scan for the lab's name reads every text file under tests/ (data, replays) and examples, case-insensitively and with the space, hyphen and underscore variants, the needle stays spelled in two halves. Code is the test itself. Rewrite the T00 'Missed without it' column and the README sentence to the real reach: static imports and text; not dynamic imports (importlib, __import__, string-built names), and `import anthropic` is checked at run time by the load test only. T37 check 1 stays as the README-versus-code name comparison, say that it reads src only because the new test covers src and tests. The design (committed, not edited here) promises two scripts, L37 (imports) and L56/L162 (check_headers.py in the gate). The import script is delivered as this test. The origin-header script cannot be delivered: it would compare with slice 1's plan tree at d9a6907, which is not in the repository. Record this in 'Refinements of the design spec' as a place that differs (not under 'Places that no longer differ'), add one sentence to the owner box that the 19 source and 4 test headers are checked against their origin only while the plan is built, and note that the build notes' h-19 sentence about 'submodules of slice 1' is wrong (the test checked only Referee, numpy, scipy, yaml, the lab's name, assignments and proposers). Re-expand T00 and T37 sections.",
+  "fixer_notes": [
+   {
+    "group": "F16",
+    "outcome": "fixed",
+    "note": "Reproduced: the lab's name in tests/data/_hostile.json in four spellings, plus a hostile .py, gave '27 passed'. The lab scan (mentions) is now a case-insensitive pattern, analytics + [\\s_-]? + lab, written in parts, and reads every file under tests/ (data and replays too) through files_under, which leaves out __pycache__ (the compiled files hold the checkout path, which names the lab in this very checkout: without that exclusion the real row fails on any machine whose path holds the lab's name). Tests: 4-row spelling test, and a test of files_under on a small tree plus an assertion that the project row is given every file under tests/. Stated reach in T00 table, T00 Limits, the file's docstring, the README bullet and the not-verified bullet: static imports and text; not importlib, __import__ or string-built names; import anthropic in the package's own modules is refused by no scan (only the load test, for slice 1's modules, checks the SDK). anthropic was NOT added to the static scan, as the brief says to state it, not to build it. Checked before widening: every file of the project (tests/data, tests/replays, tests/case, README, pyproject) passes the wider scan."
+   }
+  ]
+ },
+ {
+  "id": "DER-04",
+  "severity": "minor",
+  "lens": "derived-files",
+  "area_critic": "T37 check 1 (plan line 114620, run record line 115030) against design section 3 and README 'Imported names'",
+  "claim_critic": "The design promises 'a script lists every analyst_iv import of src/ and tests/ and refuses any name outside these 9'. What ships is a one-off `python -I -c` that reads `src` only, sees only `from analyst_iv... import`, and is not run by the suite or CI. A test file that imports a tenth name, or a module imported with `import analyst_iv.x`, passes it. The plan records 'nothing in the suite fails if the code imports a tenth name' but not that the one-off check leaves out tests/. Nine names themselves are correct: my scratch tool (src plus tests, not shipped) found '15 imports, 0 problems' against main's slice 1, and all nine exist with the signatures that are relied on.",
+  "tasks_in_text": [
+   "T37"
+  ],
+  "disposition": "fixed",
+  "group": "F16: Independence guard: refuse a tenth slice 1 name in src and tests; widen the lab-name scan; say what the guard reads",
+  "group_tasks": [
+   "T00",
+   "T37"
+  ],
+  "source": "triage, fix group F16 (Independence guard: refuse a tenth slice 1 name in src and tests; widen the lab-name scan; say what the guard reads): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/coverage/repro_tenth_import.sh, R/derived/repro/der02_independence.sh, der03_check1.sh. Test first, in tests/test_independence.py: (1) one parametrized test that parses every .py file of src/ and tests/ with ast, collects every name imported from analyst_iv (from analyst_iv import X, from analyst_iv.proposers import X, import analyst_iv.x) and asserts the set lies within the nine names of design section 3; one extra row runs the same checker on a synthetic source with `from analyst_iv.ledger import Ledger` and must refuse it (this row is the one that guards the checker; without it a tenth import passes: 27 passed today); (2) the scan for the lab's name reads every text file under tests/ (data, replays) and examples, case-insensitively and with the space, hyphen and underscore variants, the needle stays spelled in two halves. Code is the test itself. Rewrite the T00 'Missed without it' column and the README sentence to the real reach: static imports and text; not dynamic imports (importlib, __import__, string-built names), and `import anthropic` is checked at run time by the load test only. T37 check 1 stays as the README-versus-code name comparison, say that it reads src only because the new test covers src and tests. The design (committed, not edited here) promises two scripts, L37 (imports) and L56/L162 (check_headers.py in the gate). The import script is delivered as this test. The origin-header script cannot be delivered: it would compare with slice 1's plan tree at d9a6907, which is not in the repository. Record this in 'Refinements of the design spec' as a place that differs (not under 'Places that no longer differ'), add one sentence to the owner box that the 19 source and 4 test headers are checked against their origin only while the plan is built, and note that the build notes' h-19 sentence about 'submodules of slice 1' is wrong (the test checked only Referee, numpy, scipy, yaml, the lab's name, assignments and proposers). Re-expand T00 and T37 sections.",
+  "fixer_notes": [
+   {
+    "group": "F16",
+    "outcome": "fixed",
+    "note": "T37 check 1 is unchanged (the README-versus-src name comparison, run record unchanged: 9 and 9). Its Guards cell now says it reads src only because tests/test_independence.py covers src and tests; Missed-without-it no longer claims a tenth import (the suite refuses it); the Why paragraph and the Limits bullet ('a later import of a tenth name ... no test fails') are corrected; README (quoted whole in T37) now describes the real reach of the independence tests instead of 'nothing fails if the code imports a tenth name'. T37 re-expanded from its edited template (embed exit 0)."
+   }
+  ]
+ },
+ {
+  "id": "DER-05",
+  "severity": "minor",
+  "lens": "derived-files",
+  "area_critic": "Headers of draft.py, report.py, tables.py, quotes.py, readers/table.py, inputs.py (derived files); gate check_headers.py",
+  "claim_critic": "Headers are true but incomplete, and the gate cannot tell. 19 of 19 pairs pass, yet the gate checks only the lists that a header names. Six headers have no 'Left out' list, while 12 to 60 definitions of the originals are gone and several changed ones are not declared 'Adapted'. The headers promise 'so that a reader can compare it with the original by hand' (plan line 3114). Dropped guards that no header names: ledger.MAX_FACTS cap (header says no module of slice 2 reads it, true only because the readers that applied the cap were rewritten), readers/table.py MAX_TABLE_ROWS/MAX_TABLE_COLUMNS/_check_size/number-format refusal, inputs._check_amount/_MAX_CHARACTERS/_MAX_IMAGES, draft.py MAX_SENTENCES/MAX_SENTENCE_CHARS/MAX_CITES. Most of these are covered by T02 prose and the plan's Limits (recorded), but not by the header.",
+  "tasks_in_text": [
+   "T02"
+  ],
+  "disposition": "fixed",
+  "group": "F18: Origin headers: say what is left out and what is new; say how many derived tests have no header; where the plan tree and check_headers.py are",
+  "group_tasks": [
+   "T02",
+   "T04",
+   "T08",
+   "T09",
+   "T10",
+   "T16",
+   "T17",
+   "T24"
+  ],
+  "source": "triage, fix group F18 (Origin headers: say what is left out and what is new; say how many derived tests have no header; where the plan tree and check_headers.py are): Run after the code groups, because F5 moves names between the Kept and Adapted lists. (1) Glossary row 'plan tree': the files that slice 1's plan quotes in its own blocks, at commit d9a6907 (not on main, in the history of this branch); say how to read one file (git show d9a6907:analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md and the block named in the header); name the document and block in each header. (2) For tables.py, report.py, draft.py, quotes.py, readers/table.py and inputs.py add to the header a 'Left out here:' line (a family or a count, for example 'every definition of slice 1's mapping stage') wherever the file keeps fewer than 90 percent of the original's definitions, and a line 'New here: every other definition' (as figures.py already says for the kept side); do not list 60 names. (3) Base paragraph: '19 source files and 4 test support files carry a header; about 15 further test files are rewritten from slice 1's tests and carry none; rows kept, adapted and left out are counted only where a task says so'. (4) T08 Limits, T16 and T17: check_headers.py (and the import check) are tools of the plan, not delivered with the repository, see Verification evidence; say which tool does the header check. Names a header lists are still checked by the plan's tool at build time (0 problems for 19 of 19 pairs, re-run after the edits). No new test and no new document.",
+  "fixer_notes": [
+   {
+    "group": "F18",
+    "outcome": "fixed",
+    "note": "Six headers (tables.py, report.py, draft.py, quotes.py, readers/table.py, inputs.py) got a Left out here line and a New here line. By name where the set is small (draft 12, inputs 4, readers/table 13), by count and family where it is large (tables.py 65 other definitions; report.py 53, ten of them in tables.py here; quotes.py 2 names plus 96 other definitions, the rest of slice 1's mapping stage). ledger.py was the seventh header the new rule found: 3 definitions (_LABEL_EDGE, _LABEL_CHARS, _SENTENCE_END) were left out and unnamed; added, and T02's two sentences now say seven, not four. The tool (tools/check_headers.py, before-copy in work/patches/fixd-F18/before) now refuses: a file that keeps under 90 percent of the origin's definitions and has no Left out line that accounts for the rest; an 'N other definitions' count that is not the true number; a New list 'every other definition' that holds a definition the origin has; 'New here: none' with an unnamed definition. 19 of 19 pairs of gate.sh: 0 problems (run with the same python and heavy tree as gate.sh)."
+   }
+  ]
+ },
+ {
+  "id": "DER-06",
+  "severity": "minor",
+  "lens": "derived-files",
+  "area_critic": "report.py / tables.py derived from slice 1 report.py: dropped _hidden/_prefix/_digest; diagnosis.json attempts",
+  "claim_critic": "Slice 1 wrote a hash and not the raw model answer, problem lines and feedback into the JSON when an effect number was withheld (`_hidden = _withheld(readout) and ...`). Slice 2 dropped that code without a word in any header or in the plan, and `_attempts_json` writes `a.response.text`, the problems and the feedback verbatim even though slice 2 has withheld entries. The plan does say deliberately that the raw answer is kept ('the only record of what the model said'), so the keeping may be intended. What is silent is that a slice 1 guard was removed to do it, and what the withheld entries then mean for the file. The Markdown side (tables.not_supported) keeps the guard, printing rule codes only, 'because a model wrote both'.",
+  "tasks_in_text": [],
+  "disposition": "owner_question",
+  "question": "Q39",
+  "source": "triage: owner question Q-RAW (live Q39): May diagnosis.json keep the model's raw answers (attempts, problems, feedback) when entries were withheld because a check failed? Why it matters: Slice 1 wrote a digest instead of the raw answer when a figure was withheld; slice 2 dropped that code without a word in any header and writes a.response.text, the problems and the feedback verbatim, including sentences about the withheld figures, while the Markdown prints only rule codes ('because a model wrote both'). The plan says deliberately that the raw answer is 'the only record of what the model said', but not that slice 1's guard was removed to do so. Recommended: 1. Keep the raw answers and say so. Built: see the question.",
+  "fixer_notes": [
+   {
+    "label": "Q-RAW",
+    "outcome": "fixed",
+    "note": "Q39 (raw), built = recommended (option 1). T09 Limits bullet (plain Markdown) and README Limits bullet say diagnosis.json holds the model's raw answers; slice 1's hash is attributed to slice 1's report in its plan tree (no 'digest' exists in main's analyst_iv src)."
+   }
+  ]
+ },
+ {
+  "id": "DER-07",
+  "severity": "minor",
+  "lens": "derived-files",
+  "area_critic": "readers/docx.py (written for this project) and the statements of plan lines 3114, 3870, 114903-114906, 115761 (Amendment 8), 115794",
+  "claim_critic": "The Word reader refuses less hidden text than the plan and the contract say, and reads what they say it does not read. It looks only for a `w:vanish` written in document.xml, so text hidden by a paragraph or character style (styles.xml) is read as a normal fact. Text in a text box inside a paragraph is read too, although the plan says 'not read' (the module's own docstring says 'may be read as a paragraph or not at all'). The contract (line 39) says a file with hidden text is refused because 'its text would depend on how it is viewed'. The plan's records say 'run on hand-built files only' and name `w:webHidden`, but say nothing about style-hidden text.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F12: Word reader: tab, line break, non-breaking hyphen, content controls, wider hidden-text refusal, and the seven guards of T02",
+  "group_tasks": [
+   "T02"
+  ],
+  "source": "triage, fix group F12 (Word reader: tab, line break, non-breaking hyphen, content controls, wider hidden-text refusal, and the seven guards of T02): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/recorded-gaps/t4_docx2.py, R/recorded-gaps/extra_tests/test_t02_guard.py (7 tests, pass today, kill the seven mutants), R/safety/t_docx2.py, R/derived/repro/der07_docx.sh. Test first: rows in tests/test_docx.py: w:tab reads as a space ('fell' TAB '8% week over week' must quote as 'fell 8% week over week'), w:br as a space or line break ('week.' BR 'iOS looks worst.'), w:noBreakHyphen as '-', paragraphs inside a body-level w:sdt/w:sdtContent are read, w:specVanish and w:webHidden are refused like w:vanish; plus the seven guards of test_t02_guard.py in test_docx.py and test_table.py (runs of one word joined with no space, cell paragraphs separated, cleaning is not strip(), tab and pipe delimiters as rows beside the semicolon row of the existing parametrized test, Fact frozen, a part with no body gives 'has no text'). Code: map the elements in words(); extend the hidden-text element check to w:specVanish and w:webHidden. Narrow every statement about hidden text to what is built (README, reader docstring, T02 Limits, Amendment 8, contract-facing text in the plan): 'refuses text marked hidden directly on a run or paragraph mark (w:vanish, w:specVanish, w:webHidden); text hidden through a style, white or tiny text, and text-box text inside a paragraph may be read'. Accepted remainder: the other 25 of the 31 uncaught T02 changes stay recorded as they are (base class, list vs tuple, trust order, wording of fix hints). Re-expand every section that quotes readers/docx.py or readers/table.py.",
+  "fixer_notes": [
+   {
+    "group": "F12",
+    "outcome": "fixed",
+    "note": "Same code and the same narrowing as SAFE-03: the reader refuses w:vanish, w:specVanish and w:webHidden on a run or paragraph mark; a text-box paragraph and style-hidden text are stated as read or possibly read, not as refused or not read. Style-level refusal was not added (the brief chose the narrowing)."
+   }
+  ]
+ },
+ {
+  "id": "DER-08",
+  "severity": "minor",
+  "lens": "derived-files",
+  "area_critic": "Derived test files without header (test_ledger, test_reader_text, test_fence, test_reader_table, test_inputs, test_verify_figures, test_repair, test_report, test_cli, test_draft, test_verify_evidence) and Base paragraph (line 166 '4 test files')",
+  "claim_critic": "The Base paragraph says 4 test files are adapted from slice 1's plan tree, each with a header. At least 11 further test files descend from slice 1 tests with the same test names or row ids and carry no header, and RULES.md (c) requires the task section to give 'how many rows stay, adapt and go'. The plan gives that sentence for only three (test_figures line 31744, test_verify_claims line 36138, test_verify line 50441). test_ledger.py differs from slice 1's in 1 line (the import), test_reader_text.py, test_fence.py nearly all. Rows keep experiment vocabulary (control, variant, arm, Referee statistics, treatment minus control, dashboard.png, trust read-from-image). The rows are correct, but the reader of the Base paragraph is told less than is true, and a slice 1 change cannot be traced to these tests.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F18: Origin headers: say what is left out and what is new; say how many derived tests have no header; where the plan tree and check_headers.py are",
+  "group_tasks": [
+   "T02",
+   "T04",
+   "T08",
+   "T09",
+   "T10",
+   "T16",
+   "T17",
+   "T24"
+  ],
+  "source": "triage, fix group F18 (Origin headers: say what is left out and what is new; say how many derived tests have no header; where the plan tree and check_headers.py are): Run after the code groups, because F5 moves names between the Kept and Adapted lists. (1) Glossary row 'plan tree': the files that slice 1's plan quotes in its own blocks, at commit d9a6907 (not on main, in the history of this branch); say how to read one file (git show d9a6907:analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md and the block named in the header); name the document and block in each header. (2) For tables.py, report.py, draft.py, quotes.py, readers/table.py and inputs.py add to the header a 'Left out here:' line (a family or a count, for example 'every definition of slice 1's mapping stage') wherever the file keeps fewer than 90 percent of the original's definitions, and a line 'New here: every other definition' (as figures.py already says for the kept side); do not list 60 names. (3) Base paragraph: '19 source files and 4 test support files carry a header; about 15 further test files are rewritten from slice 1's tests and carry none; rows kept, adapted and left out are counted only where a task says so'. (4) T08 Limits, T16 and T17: check_headers.py (and the import check) are tools of the plan, not delivered with the repository, see Verification evidence; say which tool does the header check. Names a header lists are still checked by the plan's tool at build time (0 problems for 19 of 19 pairs, re-run after the edits). No new test and no new document.",
+  "fixer_notes": [
+   {
+    "group": "F18",
+    "outcome": "fixed",
+    "note": "Same Base paragraph sentence as NEW2-07: header files counted by the build, the 15 or so further test files said to carry none, rows counted only where a task says so. No per-file row counts were added for the near-identical test files (test_ledger, test_fence, test_reader_text): the brief's wording leaves them as they are, and the sentence now says so."
+   }
+  ]
+ },
+ {
+  "id": "DER-09",
+  "severity": "nit",
+  "lens": "derived-files",
+  "area_critic": "ledger.py, problems.py, vocab.py, figures.py (kept text)",
+  "claim_critic": "Kept text names things that slice 2 does not have: ledger.py:34 comment 'Conversion rate (control)', ledger.py:55 'The readout's JSON is written with allow_nan=False', ledger.py:84 InputRecord.kind includes 'image' (no image reader), vocab.py Trust still has 'read-from-image', problems.py code comment lists V1..V7, MAP, SPEC, IMAGE, COUNTS (slice 2 uses D1.. and SCHEMA) and QuestionKind still has image_only and inferred, figures.py comments '(two arms and one-sided are plain prose)' and a _PARTS comment about arms. They are harmless to behaviour. They teach the next reader the wrong project's vocabulary in files whose headers say 'kept whole' or 'kept as written'.",
+  "tasks_in_text": [],
+  "disposition": "left_on_purpose",
+  "source": "triage, rejected: Comments in code kept as written (control, readout, image, arms, V1..V7) are harmless; editing them would move six definitions from 'kept as written' to 'adapted' and defeat the comparison with the original that the headers exist for, with no change in behaviour.",
+  "fixer_notes": []
+ }
+]

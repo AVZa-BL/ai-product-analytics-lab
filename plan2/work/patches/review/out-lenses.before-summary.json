@@ -1,0 +1,119 @@
+{
+  "summary": "The finished plan was read once more as a whole by agents (language models, not people) through nineteen lenses, section by section and by running its code: the case was run with the real command line, the full suite was run on a clean install, and the verifier and the tests were attacked with thousands of hand-made sentences and one-line mutations. The reference values (Das Gupta, Wilson, Newcombe, the case figures, the rank, onset and null rates) were reproduced independently, Adtributor only through the plan's own vectors, the suite passed on a clean install, and most blocker, range and word rules held under about eight thousand attack sentences. The weak points were of four kinds: a gap that let a product action, typed as an investigation, pass the gate; holes in the verifier that contradicted the plan's own statements (binding rules, word handling) and in the data checks, where a breakdown that did not reach the windows was valued with absent days as zero; classes the contract leaves open, which went to owner questions instead of silent fixes; and defects of the plan text (stale tallies, index versus depends-on, README counts, citations to the wrong section, wrong premises in some questions). The findings were made against the plan as it stood before the fix run, and the list below says for each what became of it.",
+  "lenses": [
+    {
+      "key": "coverage-design",
+      "name": "Coverage of the design",
+      "checked": "Reproduced the design's assertions on the case with the real command line (movement split, rank and onset, event gate lines, day pair, look counts), ran the full suite on a copy of the built tree, ran a clean end-to-end replay that printed every report section, and ran mutations of the gate, repair cap, other caps, exit code, lifecycle and quote rules against the tests that guard them. Also read the CI patch, origin headers, fixtures and the README's not-claimed list against the design.",
+      "not_checked": "The live manual run was not run, so nothing about live model behaviour was checked, and the full text of the owner's decisions section was not read. The tamper cut was tested by one mutation only, and the direction-word and cite rows were not mutation-tested; most exit statuses, the repair-call bound end to end, several gate-state values, and the contract's section 8 pairs and named-not-computed methods (checked against the README only) were not checked one by one."
+    },
+    {
+      "key": "coverage-contract",
+      "name": "Coverage of the contract",
+      "checked": "Parsed the contract's pass and fail items and matched them with the rule rows, compared the word lists with the form data in both directions, and checked parameters, header keys, the seven checks, sentence caps and the size limit against the code. Ran eighty-nine one-line mutations of contract values, among them the removal of each blocker's raise (eighty-eight caught, one equivalent change survived), and ran the case end to end.",
+      "not_checked": "Not mutated: premise and quote handling, the looks line, the location grammar, the interval formulas, the cause table, fit thresholds, age rules, reader errors and the replay reader. The count of example sentences stays unresolved (recorded as an owner question), word-list redundancy was tried for two forms only, the free-text purpose rule and two battery items were not re-run, real exports were not re-measured, and the whole plan text was not read."
+    },
+    {
+      "key": "minimalism-a",
+      "name": "Minimalism of tests and code, tree at the cut line",
+      "checked": "Rebuilt the tree as it stands at the cut line and reproduced its suite, measured branch coverage per test function and the arcs each test file alone covers, and ran twenty-nine line-level mutations with per-file kill sets (twenty-eight caught). Scanned for unused names and duplicate code, and re-read the entry module, case-data seed route, dependency file and CI job to confirm each guards something.",
+      "not_checked": "No full leave-one-out of every test row: mutation was a sample in ten modules, and several batches (planted ratio, tamper, verify, quotes, tables, report, command line, ratio pipeline) were stopped early, so no cut of those files is argued. Row-level analysis of the large reference tables, the later tasks, the final-tree suite, the CI job on GitHub and the plan-text edits each cut would need were not examined."
+    },
+    {
+      "key": "minimalism-b",
+      "name": "Minimalism: dead code, prompt text, README and late tasks",
+      "checked": "Scanned every definition in source and tests for dead code, applied two proposed cuts on a copy (lint clean, the whole suite passed), and ran the plan's own mutations for two tasks against every test file except their unit test files; survivors showed both unit test files are needed. Read the README, the manual live-run task, the root README patch and the CI patch; found no new flag, option, dependency or job added by the later tasks.",
+      "not_checked": "Mutation redundancy inside the kept files: only whole-file removal of two test files was tried, with only five and four of their mutants run, and several test files were not mutation tested. The README shell checks and the live run were not run, timings come from a loaded machine, the early tasks were not judged beyond dead definitions, and several proposed cuts were not applied or run as edits."
+    },
+    {
+      "key": "loopholes-figures",
+      "name": "Adversarial attack on the verifier: figures, cites and binding",
+      "checked": "Made about two thousand attack attempts on the figure, citation and binding checks, by sentences and by mutating pass rows of the rule data: direction words, signs, units, rounding, number formats (including full-width and hidden characters), period tokens, odd cite forms, typed fields against text, share, mix and rate wording, and retention age wording. The mutations changed or swapped a figure, flipped a word, dropped a cite or changed a typed field; the checks' source was read too.",
+      "not_checked": "No model was run, so how often a real draft writes a risky form is unmeasured. Every fixture holds only one age, so two-age ledgers and mixed cohort grains could not be built. Range entries of a segment and some frame slot swaps were reached only through mutations of the contract's own pass rows; the frame readers were not read line by line; escaping of links in the report, concurrency, huge inputs and the figure cap were not tried."
+    },
+    {
+      "key": "loopholes-words",
+      "name": "Adversarial attack on the verifier: word classes",
+      "checked": "Read the word-class engine in full and ran each attack sentence through the word check alone and through all six checks on several fixtures. Swept every refused form with about fifty-five mutations each (case, spacing, hidden characters, Markdown marks, entities), and tried about sixteen hundred and sixty full-pipeline sentences covering causal, hedge, certainty, negation, time, disguised recommendation and hypothesis wording. Each finding has a reproducer that shows a refused control and the passing attack.",
+      "not_checked": "Metric names or segment values that are themselves listed words (read only, no data set built); no real model call, so real pass rates are unknown. Several fixtures (day pair, week cohorts, ratio, rise, installs up, lifecycle rows) were not attacked; frame slots only lightly; look-alike letters beyond Latin, Cyrillic and Greek only at engine level; intraword Markdown marks were not followed into the rendered report; the model prompt and repair loop were not examined; two early batches were invalid and were re-run."
+    },
+    {
+      "key": "loopholes-gates",
+      "name": "Adversarial attack on the verifier: gate, actions and reasons",
+      "checked": "Made each of the seven gate conditions false in turn and in pairs, with typed and free-text actions on many data recipes; checked rival handling, check arguments, free-text figures and a non-additive headline. Ran end-to-end diagnoses over seven recipes with a replayed draft, twenty-three forms of a hypothesis presented as a finding, about a hundred and seventy retention sentences, and a search for a test behind each blocker code.",
+      "not_checked": "No live model draft: every sentence was typed by hand. Not tried: two rival events of the same cause kind with a single investigation sentence, a real ratio headline, a two-week multiplicative headline, a metric with a definition change, withheld entries other than through one failed check, each blocker from its own data recipe, mixed cohort grains in one retention table, ranking of one action above another, and the contract amendments and decisions file in detail."
+    },
+    {
+      "key": "newcomer-1",
+      "name": "A newcomer reads the front matter and the earliest tasks",
+      "checked": "Read the goal, owner box, glossary, index and review guide, then the prose of tasks T00 to T12 as an owner would. Scripted checks of the index test counts and depends-on column against each task's own text, block statistics, every internal link (all resolved), the status wording, and the mutation counts against the step 5 headings. Searched the decisions and amendments for a rule and confirmed the base commit facts in the repository.",
+      "not_checked": "Code blocks were read by header and statistics only; no task, extract script, lint or test run was executed. Later tasks, the cut-line end state and the README were not read; the long closing sections were searched for named items only; the notes files were not read whole; the cited papers were not fetched; whether the earlier-base mutation changes are still refused on the re-based code was not checked; and the root README row and shell checks were not compared with the repository READMEs."
+    },
+    {
+      "key": "newcomer-2",
+      "name": "An engineer reads the middle tasks, ready to execute them tomorrow",
+      "checked": "Read the front matter and the prose of tasks T13 to T25 in order. Scripted checks: the step 6 add lists against the file markers (exact match), index Creates and Changes columns for seven of the tasks, row and test arithmetic of the step 1 tables for six of them, an import-order scan (no task uses something a later task creates), derived-file headers against module definitions, and the count of example sentences at the cut line.",
+      "not_checked": "The code of tasks T13 to T25 was not read line by line, nothing was executed or replayed, and pass counts and mutation counts were taken from the plan text. The large test tables were checked for arithmetic only, rule rows were counted but not judged against the contract's examples, T26 to T38 were read only where they bear on the cut line, and the other lenses were not consulted."
+    },
+    {
+      "key": "newcomer-3",
+      "name": "A newcomer reads the last tasks, the closing parts and the opening box",
+      "checked": "Read the opening as a newcomer, tasks T26 to T37 at the level of why, files, test table, steps 4 to 6 and limits, the manual live-run task and README block in full, and the closing parts. Checked test counts per task and the index depends-on column by script, and also the mutation evidence table, running totals of example sentences and battery counts; confirmed with `git apply --check` that the root README patch applies; re-derived the live-run task's grep outputs.",
+      "not_checked": "Code blocks were not read line by line and nothing was replayed. The live run cannot be checked (it needs a model and a key; none was used). Parts of the contract other than contract 8.7 and 9.1, and the design, were not read, the per-task lists of what could not be checked beyond the first task were not read, most questions were read as summary rows only, and the test counts were not reproduced."
+    },
+    {
+      "key": "safety",
+      "name": "Safety and hygiene of inputs, model calls and output",
+      "checked": "Traced what reaches the model prompt and the data fence; fuzzed Markdown output with hostile values (twenty thousand random strings, no structural anomaly in one CommonMark renderer); fed hostile model answers, input files, Word briefs (entity attacks, zip bomb, hidden text) and oversized files. Checked symlink and output-file handling, command-line flags, credential handling (no key flag; source has no network code), player ids and paths in reports, dependencies and the CI patch.",
+      "not_checked": "No live model or API call, so provider behaviour is unverified; GitHub CI never ran; only one CommonMark renderer was tried; real Word files were not tried and other hidden-text forms not exhaustively. The whole-plan replay was not run and the plan itself was read at the front matter, T00, T37 and T38 only; the notes were read in part (a recorded duplicate could be missed), the need for a what-is-sent statement was searched by grep only, and terminal handling of control characters was argued from code."
+    },
+    {
+      "key": "statistics-decomposition",
+      "name": "Statistical correctness: decomposition, ranking and retention",
+      "checked": "Recomputed independently: the additive split (from the case files, with numpy only), the two-factor ratio split (proved algebraically and checked in exact fractions), the published Das Gupta examples, and the Wilson and Newcombe literals against scipy. Also checked the Bonferroni statement, retention definitions and range, simulated the rank and null rates, checked units, signs and rounding, and ran the command line offline on two file sets.",
+      "not_checked": "No model was called. Primary sources were not opened: Adtributor and Das Gupta were checked only through the plan's vectors, and the Newcombe table was matched from memory. The claim that cohorts vary about twice the binomial spread cannot be tested on the synthetic case; lifecycle flows, event relations, gate lines, the claims engine, the Word reader and the live run were out of lens; real exports with tiny bases were not tried."
+    },
+    {
+      "key": "statistics-signal",
+      "name": "Statistical correctness: signal, chance, onset and date arithmetic",
+      "checked": "Recomputed the rank, minimum rank probability, median, beyond-all test, onset rule, installs null rates, chance count and retention intervals independently, simulated the exactness and limits of the rank probability, and ran the real pipeline on the case. Also scanned seeds against the contract, read date and window arithmetic (nothing is converted between zones), the cell-state rule, the data-check states and the fit rules.",
+      "not_checked": "The whole plan was not read, only the front matter, the not-verified section, README limits and the tests that touch the lens; the suite was not rerun, the figures it asserts were recomputed. Every pipeline run used no model; some frame rates were not reproduced; seed scans were small because few processes could run at once; lifecycle, funnel, players tie-out and retention range tiles were not recomputed; primary sources were not reopened; no real data exists."
+    },
+    {
+      "key": "derived-files",
+      "name": "Derived files, the base commit and independence from slice 1",
+      "checked": "Re-ran the header checker for every derived source file (no problems), compared originals with the tree extracted from slice 1's plan, and confirmed that the nine imported names exist with the signatures used. Tried to defeat the independence test, installed from an empty directory and ran the full suite (all tests passed), and checked that the CI and README patches apply on the base commit (on the current head the CI patch applies and the README patch does not).",
+      "not_checked": "GitHub Actions was never run, behaviour when slice 1 changes was argued rather than mutated, the whole-plan replay was not run, and real Word files, macOS and other Python versions were not tried. Four test files whose originals changed later were sized by diff but not mutation-tested; whether the design names the commit of slice 1's plan on purpose, and what a fresh clone of the remote gives, were not checked."
+    },
+    {
+      "key": "citations",
+      "name": "Citations, counts and anchors in the plan text",
+      "checked": "Extracted every citation of a contract or design section and read each in context, checked that quoted passages occur verbatim, that rule ids and battery tags exist, and that word-class counts equal the committed table. Also checked the index, the mutation evidence tallies, the built-tree figures, every in-document link and the relative links, and traced prose figures to a committed file or a fenced block.",
+      "not_checked": "Whether each citation says what it is cited for was judged by reading, not proved. The count of example sentences was not recounted, per-task test counts were not recomputed, and the plan's own computed prose figures were not recomputed from the case data. Files derived from slice 1's plan were not compared with that tree, the per-question affected-task lists were not cross-checked, and the plan's commands, replay and gate were not run."
+    },
+    {
+      "key": "cross-task",
+      "name": "Consistency across tasks",
+      "checked": "Parsed the plan into its fenced blocks and compared the index with the blocks, the front-matter counts with the tree, and every pair of consecutive quotes of a re-quoted file. Checked early limits that point at later work, facts stated in two places, backticked names against the final tree, command order, a sample of thirty recorded mutations applied to a copy of the final tree (all refused by the task's own tests), and drift of recorded changes.",
+      "not_checked": "One task's mutation script was run once by the critique's first drift tool, a side effect of the critique and not a plan defect. Sampled changes were applied to the final tree, not the tree at the task; only three tasks were sampled; some lists could not be parsed; large diffs were matched by summary; README text against final code, and the questions' reasoning, were checked only in part."
+    },
+    {
+      "key": "defaults",
+      "name": "Defaults and decisions that the committed text leaves open",
+      "checked": "Read every task's limits paragraph, the decisions, refinements, not-verified section and question headings against the contract, and scanned module-level constants. Ran the offline demo and a hand-made ratio table, read the fit readers, command-line flags and exit codes, and compared reversal, onset and gate-state code and README counts with the contract and the completeness test.",
+      "not_checked": "Behaviour with a real model was read, not exercised. The whole plan was not read (front matter, limits, owner-facing sections and spot checks only); constants inside functions and the rule data were not audited one by one; hostile-sentence defaults were taken from the limits text. The wording of the fourth gate condition for an onset that is not found was not re-derived, and the zero-denominator effect on a funnel headline was reproduced for a ratio headline only."
+    },
+    {
+      "key": "known-gaps-a",
+      "name": "Recorded gaps of the verifier and the rules, re-examined",
+      "checked": "Re-ran each recorded gap: the sentence and action kinds that rule D16 does not cover, a mutation that drops the additive-only clause (full suite and a daily ratio case), premise sentences, renamed retention segment columns, looks-phrase variants, interval synonyms, mix and rate escapes, lifecycle words, retention tables at the value cap, and honest versus near-miss retention sentences (thirteen of fourteen honest ones accepted, five of twenty near-misses wrongly passed).",
+      "not_checked": "The strict reading of the looks phrase was checked on four rows only, not on the whole suite. Not run: mix and rate rules on a ratio breakdown with another or a crossed dimension, and retention tables with crossed rows at the cap; a value named other among many values was not followed into the enumeration rule; the median and `within` phrases on a retention series were seen only as lookup failures. Timings come from a shared machine, no model was run, and the Word reader and players paths were out of lens."
+    },
+    {
+      "key": "known-gaps-b",
+      "name": "Recorded gaps of the readers, data and tests, re-examined",
+      "checked": "Re-ran each recorded gap of the players reader, marker rule, schema helper tests, recorded uncaught changes and Word reader on real shapes; tried the retention reader on real-looking exports (byte-order marks, line endings, total rows, date forms, wide and percent-only files). Ran the README demo and shell checks, lint and format checks, the live-run task's pre-flight and reading script, and kill matrices for the ten largest test files.",
+      "not_checked": "The live model run was not done and no key was used. No real spreadsheet or BI export and no Word file saved by real Word were available, so which assumption fails first on a real file is a judgment. GitHub Actions was not run, the new guards ran against a few test files only, sampled mutations ran per file against its own tests, the tasks' own mutation records were read for two tasks only, and most README sections were not read."
+    }
+  ]
+}

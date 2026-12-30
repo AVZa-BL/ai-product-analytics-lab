@@ -1,0 +1,14 @@
+[w1] copy made or repaired (155 files)
+baseline: the whole suite under 'coverage run' (dynamic_context = test_function) ...
+baseline: passed under coverage in 398.4 s (4487 tests collected)
+baseline: the whole suite once more, plain, to time every test function ...
+baseline: passed plain in 195.2 s
+baseline: 728 of 728 test functions still to run alone, one fresh pytest process each, 4 at a time (this is what makes the timeouts and the estimate right; it is saved per function and made once)
+[w3] copy made or repaired (155 files)
+[w2] copy made or repaired (155 files)
+[w4] copy made or repaired (155 files)
+baseline: alone-runs 50/728 (2.6 min, about 36 min to go)
+baseline: alone-runs 100/728 (6.4 min, about 40 min to go)
+baseline: alone-runs 150/728 (8.5 min, about 33 min to go)
+baseline: alone-runs 200/728 (11.6 min, about 31 min to go)
+baseline: alone-runs 250/728 (13.4 min, about 26 min to go)

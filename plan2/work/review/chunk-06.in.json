@@ -1,0 +1,249 @@
+[
+ {
+  "id": "RG-09",
+  "severity": "minor",
+  "lens": "known-gaps-b",
+  "area_critic": "T38 manual live run: run() function and Step 4 script",
+  "claim_critic": "I ran T38's commands on the replay path of the final tree: the pre-flight (env -i, empty HOME) exits 4 with 'no credentials found' and writes nothing; run() records 'NAME exit N date' via tee and PIPESTATUS; a status-4 run writes no result folder; a reused out name gives exit 2 'already holds results; use --force' (the plan says use a new name, consistent); the Step 4 script prints status, calls, repairs, dropped-by-code and the dropped sentences on a real diagnosis.json (calls 2/repairs 0 for ok; calls 4/repairs 2/dropped 1 for trimmed; 'no diagnosis.json (read its stderr record)' for a missing run); the live-call provenance string 'Answers: from a live model call; nothing was replayed.' exists in report.py:87; figures agree (at most 6 calls per run, 5 runs, at most 30; README says the same). Gaps on a failure halfway: (1) the Step 3 table says rerun 'under a new name', but run() does not enforce it, and tee without -a overwrites NAME.stderr.txt, so a reused name destroys the record of the failed run (runs.txt keeps a second line with no stderr behind it); (2) the Step 4 script lists the five names in a fixed brace expansion, so a rerun under a new name (case-2) is never read and the original prints 'no diagnosis.json'; the plan never says to edit the list; (3) the front matter's '69,008 characters in 353 entries' is the ledger before the premise: the draft call carries 360 entries and 69,900 characters (clean-replay premise), and the six-weeks input is 417 entries and 83,945 characters (all far below the 400,000 limit; no token or cost figure exists, and the plan says so).",
+  "tasks_in_text": [
+   "T38"
+  ],
+  "disposition": "fixed",
+  "group": "F20: T38: print model text escaped, refuse a reused run name, say which runs the reading script reads, correct the ledger size",
+  "group_tasks": [
+   "T38"
+  ],
+  "source": "triage, fix group F20 (T38: print model text escaped, refuse a reused run name, say which runs the reading script reads, correct the ledger size): Reproducer: R/t38/repro_rerun.sh under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps (two status-4 runs of one name overwrite NAME.stderr.txt and leave two lines in runs.txt). The manual task has no replay, so there is no red run; check by running the commands on the replay path of the final tree, as the critic did. Step 4 script: print the sentence text with repr() (or json.dumps) so that an ESC or other control character from the model does not reach the terminal. run(): refuse a name that already has NAME.stderr.txt (test ! -e) and use tee -a, so that a rerun under a new name is the only way to rerun; Step 4: say 'add the name of every rerun to the list' (the brace list is fixed); correct '69,008 characters in 353 entries' (front matter and T38) to 'about 70,000 characters in about 360 entries (about 84,000 in 417 for the six-weeks input)', all far below the 400,000 limit. Remainder accepted: no token or cost figure exists; the cap on the echoed violation list is owner question Q-LIVEFAIL / Q10's.",
+  "fixer_notes": [
+   {
+    "group": "F20",
+    "outcome": "fixed",
+    "note": "(1) Reproduced on the final tree: two status-4 runs of one name left two lines in runs.txt and the second overwrote NAME.stderr.txt. run() now begins with test ! -e on NAME.stderr.txt and returns 2 with one line on stderr, running nothing; the prose before the function and after it says so. tee -a was NOT added on purpose: after the refusal the file never exists when tee starts, so -a changes nothing in any reachable state (CLAUDE.md: leave out what nothing needs); the refusal is what protects, and a mutant without it is caught. (2) Step 4 now says the list is the five names of Step 3 and to add the name of every rerun to it; Step 3 says the name of a rerun goes into that list. (3) Ledger size: the front matter said 69,008 characters in 353 entries (the ledger before the premise). Measured on the final tree: 353 / 69,008 before the premise, 360 / 69,900 in the draft call with the clean replay's premise; six-week input 417 / 83,945 before and 424 / 84,837 with the premise. The front matter now reads about 70,000 characters in about 360 entries, about 85,000 for the six-week input (all far below 400,000); T38 'What is sent' says about 70,000 for the case's files and about 85,000 for the six-week input. Deviation from the brief's wording: the brief says 'about 84,000 in 417' for six weeks; 417 is the count before the premise, so the draft-call figure that matches the 360 is 424 and 84,837, written as about 85,000. The numbers are marks counted by the build, not typed (see contract_changes: none; build change under files_changed). Remainder accepted as stated: no token or cost figure exists; the cap on the echoed violation list stays with the owner question."
+   }
+  ]
+ },
+ {
+  "id": "RG-10",
+  "severity": "nit",
+  "lens": "known-gaps-b",
+  "area_critic": "T00 ci.yml / ruff format",
+  "claim_critic": "Confirmed as recorded (lines 115386, 115808): the gate runs ruff check only and no format check. The tree is not format-clean: ruff format --check reports 2 files that would be reformatted (tests/test_parameters.py hunk at line 85, tests/test_reasons_step5.py hunk at line 163), 121 already formatted; ruff check passes. The CI job cannot fail on this, the repo's other projects drift more under ruff format (analyst-iv 2, referee 1, tracewright 32, analytics-lab 28, specwright 0), and the plan's T32 note 'three earlier files were unformatted' is stale (now two). A user sees nothing.",
+  "tasks_in_text": [
+   "T00",
+   "T32"
+  ],
+  "disposition": "left_on_purpose",
+  "source": "triage, deferred: The gate runs ruff check only; two files would be reformatted by ruff format (tests/test_parameters.py, tests/test_reasons_step5.py); the repository's other projects drift more and a format gate would fail four of them. No format gate is added; the plan's note 'three earlier files were unformatted' is stale. Recorded as: the limits section (T32 note): ruff format --check reports 2 files, no format gate by repository convention",
+  "fixer_notes": [
+   {
+    "group": "FD",
+    "outcome": "cut",
+    "note": "T32 Limits bullet (md and tpl by hand): ruff format --check reports two files (tests/test_parameters.py, tests/test_reasons_step5.py), no format gate by the repository's convention. The stale T32 result item ('three earlier files are unformatted') stays untouched; its CURATED rewording in parts_close.py now says 'on the finished tree ruff format --check reports two files'; the 'What the gate and the suite do not enforce' bullet of close-not-verified.md names the two files and the check command."
+   }
+  ]
+ },
+ {
+  "id": "RG-11",
+  "severity": "nit",
+  "lens": "known-gaps-b",
+  "area_critic": "Minimalism of the ten largest test files",
+  "claim_critic": "No row is shown redundant with confidence in 8 of the 10 files; the sample says more about missed mutants than about redundancy. Per file, 10-12 sampled mutants of the module under test (120 for test_figures) against that file alone: verify_figures 12/12 killed; cohorts 10/10; draft 10/10; rank 11/12; retention_pipeline 9/10; report 8/10; gate_states 7/10; verify_claims 6/12; report_sections 3/10; figures 92/120. Survivors are only 'not caught by this file', not shown missed by the suite. For every file a row can be named whose sampled kills are all shared by at least 7 other rows and which stays caught when deselected (cohorts [24h], draft [event], rank [beyond-all-below], report [naming], gate_states [html], report_sections [html], retention_pipeline [six-weeks-have-history], verify_claims [p-min-not-cited], verify_figures [a-date]) but that proves little: the mutants are dominated by shared code paths; a cut on that evidence is not justified. One cut is justified on content: tests/test_figures.py::test_a_character_reference_is_written_out_however_many_digits_it_has row `&#xfff...(5000 f);` exercises Python's html.unescape (hex is not subject to the 4,300-digit limit) and never the slice's fallback: with the fallback removed the row still passes; it is killed only by a mutant that also kills the plain-path row and four other rows. Also the four identical-body D2 tests in test_verify_figures.py and two in test_figures.py differ only in their data rows (could be one parametrized test, a code cut, not a row cut). Three boundary mutants survive test_figures (len(digits) > 7 to > 6 or > 8, digits or '0' to digits): > 8 is equivalent (html.unescape also writes U+FFFD), the other two need a 7-digit valid reference beside a 4,301-digit one.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F2: Share duplicated test helpers, merge twin tests, cut tests that pin prose or an unguarded helper",
+  "group_tasks": [
+   "T07",
+   "T12",
+   "T16",
+   "T18",
+   "T19",
+   "T26",
+   "T29",
+   "T31",
+   "T33",
+   "T35",
+   "T36"
+  ],
+  "source": "triage, fix group F2 (Share duplicated test helpers, merge twin tests, cut tests that pin prose or an unguarded helper): Tests and test helpers only; no source file changes except the deletion of tests/schemas.py. (a) Move `case` and `two_weeks` (test_computed_table.py 57/574 and test_tables.py 64/107) and `event_gate` (test_draft.py 561 and test_gate_actions.py 152), identical by AST, into tests/recipes.py and import them; no test is removed. (b) One parametrized test over the readers replaces test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept in test_changelog, test_players, test_retention_reader, test_breakdown and test_reader_table; keep a per-reader row so each loop still stops at the cap, leave the readers' source alone (no errors.py helper). (c) One tests/test_gate_seeds.py parametrized over (set, rules file, fixture filter) x SEEDS with one order_problems; T35 changes the file T29 created, it no longer creates a twin; the T37 'What the tests guard' table is cut anyway (F19). (d) In test_the_prompt_teaches_the_age_the_definition_and_the_two_effects and test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks drop the English-sentence fragments and keep the *ACT_MARKERS loop (it ties the prompt to a list code checks), the field names and the caps. (e) In test_figures.py drop the hex row of test_a_character_reference_is_written_out_however_many_digits_it_has (it exercises html.unescape, not the slice's fallback). (f) Delete tests/schemas.py and its two calls (test_draft.py:529 draft_schema, test_premise.py:71 PREMISE_SCHEMA): ten mutants of it survive both users, it encodes provider rules that cannot be checked offline, and a rejected schema is found at the first call of T38 at no token cost; add one line to the limits: 'the provider accepts both closed schemas is checked only by the first call of T38'. (g) Delete the ledger recipe `ratio` if no rules row or test names the fixture (grep tests/data/rules for fixture \"ratio\" first); otherwise set header.headline for it so its gate states read 'closed: relations are computed for additive headlines'; record it in the T18 limits. Evidence for each cut: per-file coverage unchanged (run coverage per test function as the minimalism critic did) or the same mutants still refused; state what stays unverified. Update the rule-row counts that test_completeness pins if a rules row goes.",
+  "fixer_notes": [
+   {
+    "label": "a",
+    "outcome": "fixed",
+    "note": "case, two_weeks and event_gate now come from tests/recipes.py (builders case_computed, two_weeks, event_gate); test_computed_table, test_tables, test_draft and test_gate_actions import them and quote them whole in T36."
+   },
+   {
+    "label": "b",
+    "outcome": "fixed",
+    "note": "The five unreadable-cells tests (table reader, breakdown, change log, players, retention) are one parametrized test of 5 rows in the new tests/test_reader_cap.py (quoted in T33). Reader source untouched. Fifteen cap mutants (5 readers x one more, one fewer, keep all) are each refused by their own row. The breakdown row asserts first, last and count, not all 20 problems."
+   },
+   {
+    "label": "c",
+    "outcome": "fixed",
+    "note": "tests/test_gate_seeds.py is now one test of 6 rows and test_gate_seeds_retention.py is deleted. T35 changes the file T29 created. The three order-rule mutants that failed before fail the same rows after (6 of 6, 3 and 3). Three mutants survived both versions and are not new."
+   },
+   {
+    "label": "d",
+    "outcome": "fixed",
+    "note": "The English fragments are out of both prompt tests. test_the_prompt_lists_every_marker_that_code_checks keeps the ACT_MARKERS loop. test_the_prompt_teaches_the_age_the_definition_and_the_two_effects is deleted (it held only sentences). Cost: with four prose sentences removed from the system prompt the whole suite still passes, so those prose mutants are now refused by no test (T29 entries 57, 76, 77 and T36 entry 43, recorded as uncaught with a reason)."
+   },
+   {
+    "label": "e",
+    "outcome": "fixed",
+    "note": "The hex row is out of the charref test of test_figures.py (4 rows left). html.unescape takes a hex reference of any length, so the row never reaches the except ValueError fallback. With the fallback removed the three decimal rows fail and the hex row passes."
+   },
+   {
+    "label": "f",
+    "outcome": "fixed",
+    "note": "tests/schemas.py and its two calls (test_draft, test_premise) are deleted. The two schema tests compare the whole schema with the expected one. All 7 schema-structure mutants tried again are refused. T16 has the limit line that the provider accepts both closed schemas is checked only by the first call of T38. The close-not-verified template had a sentence about schemas.py, now reworded to the same limit."
+   },
+   {
+    "label": "g",
+    "outcome": "fixed",
+    "note": "The ratio recipe was named, so it was not deleted. It now sets header.headline to retention (and the header metric to the retention metric), so the gates read closed: relations are computed for additive headlines. LedgerRecipe.headline and a fixture() change in rules_harness.py (T36) do it. A new guard test in test_harness.py catches the three mutants that the old suite did not. Recorded in the T18 limits."
+   }
+  ],
+  "note_missing": "no note names this finding; the group's own notes are given"
+ },
+ {
+  "id": "VER1-01",
+  "severity": "major",
+  "lens": "loopholes-figures",
+  "area_critic": "verify_binding.py _REVERSAL (line 128) and _SHIFTED (line 130): D10 reversal form and `shifted toward`",
+  "claim_critic": "The binding-side D10 triggers search the RAW text with one literal ASCII space. A double space, line break, no-break space, thin space or tab inside `although the rate fell in both  platforms` or `shifted  toward` skips the whole D10 reversal check (reversal entry, every rate term cited, direction word against the sign of the terms) and the `shifted toward a falling share` check, while check 4 still lets the phrase stand (it normalises the text and allows `both` there). So a FALSE sentence passes. The plan records the raw-text evasion only for `mix effect`/`mix-effect`, and says the mix-and-rate words 'read the text as a person reads it', which hides that the only code that reads the rate terms and the share direction is the raw-text one.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F4: Read every binding-side trigger on the normalised text; fold ages and segment names; refuse a negated segment and a wrong enumeration noun",
+  "group_tasks": [
+   "T22",
+   "T36"
+  ],
+  "source": "triage, fix group F4 (Read every binding-side trigger on the normalised text; fold ages and segment names; refuse a negated segment and a wrong enumeration noun): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/verifier1/repro/repro_VER1_04_reversal_form_whitespace.py, repro_VER1_04b_shifted_toward_whitespace.py, repro_VER1_05_other_ages_in_other_words.py, repro_VER1_08_segment_name_scan.py, repro_VER1_12_enumeration_noun.py, R/verifier2/repro_negated_segment.py. Test first: rows in tests/data/rules/retention_words.json (and binding.json for D5): (1) the D10 reversal form 'although the rate fell in both  platforms' and 'shifted  toward' with a double space, newline, no-break space, thin space and tab are refused exactly as the single-space forms; (2) ages 'd7', 'Wk1', 'W4', full-width 'Ｄ７', Arabic-Indic 'D٧' beside one declared D1 are refused as D19 two ages; (3) segment names 'android', 'ANDROID', 'An\\u200bdroid', 'An\\u00addroid', 'ios', 'i\\u200bOS', 'U\\u200bS' refused as D5 another segment; (4) 'Everything but iOS fell 12.07%.', 'Non-iOS', 'All platforms but iOS', 'excluding iOS', 'minus iOS', 'other than iOS', 'except iOS', 'not iOS' refused for a declared segment iOS (closed negator list: non-, not, but, except, excluding, minus, without, other than, apart from), also the retention forms; (5) 'iOS is the only country that fell.' refused. Code: run _REVERSAL, _SHIFTED, _AUDIENCE, _ENUMERATION, _ACCOUNTS, _CONCENTRATED, the mix and rate words and the age patterns over the same normalised text check 4 reads (NFKC, invisible characters removed, runs of white space as one space; `squeezed` exists) with \\s+ in the patterns; read ages case-insensitively with W/Wk<n> added; scan segment names on the folded text, case-insensitive for values of four or more letters or values that hold a lower-case letter, case-sensitive for short all-caps values (US, ROW would match 'us', 'row'); require the enumeration noun to equal the dimension (or its plural) of the cited own_change_pct entries. Correct the 'What is not verified' sentence that implies the words class covers the raw-text triggers. Accepted remainder, record it in the limits: number-word ages ('seventh-day', 'day-two', 'long-term'), look-alike letters in segment names, 'the United States' for US, short all-caps values in other cases. Re-expand every section that quotes verify_binding.py.",
+  "fixer_notes": [
+   {
+    "group": "F4",
+    "outcome": "fixed",
+    "note": "Reproduced: a tab, a line break, a no-break or thin space, a double space or a Braille blank inside the reversal form or `shifted toward` skipped D10 (5 of 5 blank kinds accepted). Every trigger of the binding check (_REVERSAL, _SHIFTED, _AUDIENCE, _ENUMERATION, _ACCOUNTS, _CONCENTRATED, the effect words, `marginal`, the dimension, N-day) is now searched in the text as check 4 reads it: `_plain`, squeezed, once per reading of a blank character, through `_found`. The patterns keep single literal spaces on purpose: the fold squeezes white space, so `\\s+` would be an equivalent change."
+   }
+  ]
+ },
+ {
+  "id": "VER1-02",
+  "severity": "major",
+  "lens": "loopholes-figures",
+  "area_critic": "verify_figures D2 / verify_claims D6 from-to order: which figure plays which role (DAU, windows, dates)",
+  "claim_critic": "D2 only asks that SOME cited entry holds each figure; D6 reads the order of `from A to B` only against the direction word. Nothing reads which entry is the base and which the current, or which dates belong to which window. So 'rose from 5,234.4 to 5,688.7', 'the base window had 5,234.4 and the current window had 5,688.7', 'fell 7.99% from 5,234.4 to 5,688.7' (self-contradicting), the two window dates or ISO weeks swapped, and Android 'fell from 1,674.7 to 1,640.6' (it rose) all pass. 31 of 43 swap attempts passed. The plan hides this: the claim is recorded only in work/final_report_notes.md line 120 item (5); the plan's reader-facing 'What is not verified' lists 'a right number on the wrong metric or segment' but not role or window, and design 15 / the plan goal say code 'guarantees the figures'. Design 8.8 does not list it either.",
+  "tasks_in_text": [],
+  "disposition": "owner_question",
+  "question": "Q32",
+  "source": "triage: owner question Q-ROLES (live Q32): Should the code read which figure plays which role (base against current, the mix effect against the rate effect, the two ends of an interval, the two windows' dates), or is that disclosed as not verified? Why it matters: D2 asks only that some cited entry holds each figure; D6 reads 'from A to B' only against the direction word. A sentence with the roles swapped therefore passes: 'rose from 5,234.4 to 5,688.7' for a fall, a mix effect of +0.91 pp and a rate effect of -2.99 pp (swapped), the change written as an end of its own interval, the two retention rates or window dates swapped. 31 of 43 swap attempts passed on additive sentences; 23 of 151 on the retention rows. The mix-versus-rate split is the product's causal claim for a ratio metric. The plan records the class only in scratch notes. Recommended: 2. Read the roles of the closed forms. Built: see the question.",
+  "fixer_notes": [
+   {
+    "label": "Q-ROLES",
+    "outcome": "fixed",
+    "note": "Q32 (roles), built option 1 'Disclose only', recommended 2. Linked from close-not-verified.md, T36 Limits (tpl then re-expanded) and the README."
+   }
+  ]
+ },
+ {
+  "id": "VER1-03",
+  "severity": "major",
+  "lens": "loopholes-figures",
+  "area_critic": "verify_binding D10/D19w and verify_figures D2 on retention sentences: mix vs rate effect, change vs interval ends, rate vs window",
+  "claim_critic": "The same any-cited-entry reading lets a retention sentence put its figures in the wrong role: the mix effect and the rate effect can be swapped (names or values), the change can be written as an end of its own interval, and the two retention rates or the two window dates can be swapped. The mix-versus-rate split is the product's causal claim for a ratio metric ('who installed' versus 'what players do'), and D10 only demands that both effects are cited and `marginal` and the dimension are written; it never reads which number follows `mix effect` or `rate effect`. In a mutation of every Pass row of retention_words.json/retention_figures.json that swapped two figures, 23 of 151 still passed (D10, D10-reversal, D19-binding, D19-lifecycle, D19w-cell, D19w-segment, D2-interval).",
+  "tasks_in_text": [],
+  "disposition": "owner_question",
+  "question": "Q32",
+  "source": "triage: owner question Q-ROLES (live Q32): Should the code read which figure plays which role (base against current, the mix effect against the rate effect, the two ends of an interval, the two windows' dates), or is that disclosed as not verified? Why it matters: D2 asks only that some cited entry holds each figure; D6 reads 'from A to B' only against the direction word. A sentence with the roles swapped therefore passes: 'rose from 5,234.4 to 5,688.7' for a fall, a mix effect of +0.91 pp and a rate effect of -2.99 pp (swapped), the change written as an end of its own interval, the two retention rates or window dates swapped. 31 of 43 swap attempts passed on additive sentences; 23 of 151 on the retention rows. The mix-versus-rate split is the product's causal claim for a ratio metric. The plan records the class only in scratch notes. Recommended: 2. Read the roles of the closed forms. Built: see the question.",
+  "fixer_notes": [
+   {
+    "label": "Q-ROLES",
+    "outcome": "fixed",
+    "note": "Q32 (roles), built option 1 'Disclose only', recommended 2. Linked from close-not-verified.md, T36 Limits (tpl then re-expanded) and the README."
+   }
+  ]
+ },
+ {
+  "id": "VER1-04",
+  "severity": "major",
+  "lens": "loopholes-figures",
+  "area_critic": "verify_figures.py _AFTER (line 150) / _word_for (214-223) against verify_claims.py _READ_BY_CHECK_2 (155, 1165): `<figure> down`",
+  "claim_critic": "`down` and `up` after a figure are read by neither check. verify_claims defers up/down/above/below to check 2 (`if word in _READ_BY_CHECK_2: return None`), and check 2 reads `down`/`up` only BEFORE a figure (only below/above are also read after it). So a rise written 'Android is 2.08% down.' passes, although `down` is in both direction lists and 'down 2.08%', '2.08% below', '2.08% lower', '2.08% fall' are all refused.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F5: Figure scan: `down` and `up` after a figure, dotted dates, and a D2 message that names the cause",
+  "group_tasks": [
+   "T19",
+   "T20"
+  ],
+  "source": "triage, fix group F5 (Figure scan: `down` and `up` after a figure, dotted dates, and a D2 message that names the cause): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/verifier1/repro/repro_VER1_02_figure_down_after_the_figure.py, repro_VER1_07_dotted_dates.py, repro_VER1_09_false_rejects.py. Test first: rows in tests/data/rules/figures.json: 'Android is 2.08% down.', 'Android came out 2.08% down.', 'Android: 2.08% down.', 'Android, 2.08% down on the week.' refused for E83 (+2.08%) by D2 direction, as '2.08% below' and '2.08% lower' already are; the symmetric 'up' after a figure for a fall; 'fell 7.99% in the week that began on 23.11.2026', '30.11.2026' and '01.01.2025' (d.m.yyyy, valid day and month, four-digit year) refused as D2 period tokens when no cited window holds that date, while 'iOS 3.4.1' and '0.1.0' stay version numbers; a D2 message row: for a figure inside Markdown emphasis, a code span or a footnote marker the message names the markup (write the figure as plain text) and does not say 'quote it with its sign'. Code: add `down` and `up` to the after-the-figure pattern _AFTER (verify_figures.py) and stop deferring them to check 2 in verify_claims when they follow the figure; read the four-digit-year dotted chain as a date (figures.py:182); make the D2 message distinguish a sign problem from a markup problem and list the verb words D2 reads. Because figures.py is kept as written, move the changed names from the header's Kept list to Adapted here and keep the T19 tests that count kept rows in step. Accepted remainder, record it in 'What is not verified' and leave it to the live run to measure: Markdown around a figure is still refused (no stripping), D2's verb list stays narrower than D6's ('declined', 'decreased', 'a drop of 7.99%'), two-digit-year dotted dates read as versions. Re-expand every section that quotes figures.py, verify_figures.py or verify_claims.py.",
+  "fixer_notes": [
+   {
+    "group": "F5",
+    "outcome": "fixed",
+    "note": "`_AFTER` in verify_figures.py now reads `up` and `down` after a figure, except a `down`/`up` that `to` or `by` follows (it belongs to the next figure). `Android is 2.08% down.` (E83 holds +2.08) is refused as `D2 direction`; `Daily active players are 7.99% down on the week.`, `fell from 5,688.7 down to 5,234.4` and `5,234.4 down by 7.99%` pass, so the false reject of an honest fall is gone. verify_claims.py is NOT changed (brief said stop deferring): its deferral to D2 now holds on both sides of the figure and a probe shows exactly one refusal line (figures:D2), none from claims, so a word is told once."
+   }
+  ]
+ },
+ {
+  "id": "VER1-05",
+  "severity": "minor",
+  "lens": "loopholes-figures",
+  "area_critic": "verify_figures D2 / verify_claims D6 word lists: one-sided exposure of a rise",
+  "claim_critic": "A rise reported as a fall passes in 57 of 69 phrasings (verbs shrank/slid/dipped/slipped/sank/contracted/shed, nouns 'saw a 2.08% decline/drop', 'The Android decline is 2.08%', adjectives 'is 2.08% worse/smaller', 'was off by 2.08%'). A fall reported as a rise is refused 33 of 33, because an unsigned positive figure cannot match a negative entry. So the hole is one-sided (a rise is exposed, a fall is not) and wider than 'verbs'. Recorded in part: work/final_report_notes.md item (6) 'Fall verbs outside the D6 list (shrank, slid, ...) pass against a rise' and the plan's not-verified bullet; neither says nouns/adjectives pass.",
+  "tasks_in_text": [],
+  "disposition": "owner_question",
+  "question": "Q6",
+  "source": "triage, deferred: A rise reported as a fall passes in 57 of 69 phrasings (verbs shrank, slid, dipped, sank, nouns 'a 2.08% decline', adjectives 'worse', 'off by'); a fall written as a rise is refused 33 of 33. The hole is one-sided and wider than the verbs recorded; closing it extends the direction lists of contract 8.4, which the each-form test copies from the committed contract, so it is the owner's list decision. Recorded as: owner question Q6 (amend its text with the one-sided finding, the 12 forms and the cheapest closed fix: refuse the DOWN_WORDS lemmas and the noun and adjective forms beside an unsigned figure cited against a positive change); the limits section until decided",
+  "fixer_notes": [
+   {
+    "group": "FD",
+    "outcome": "cut",
+    "note": "Q6 (closed_lists) Why now holds the one-sided hole (13 of 14 rise-as-fall phrasings pass on the current tree, 8 of 8 fall-as-rise refused) and the cheapest closed fix (refuse the fall lemmas and their noun and adjective forms beside an unsigned figure cited against a positive change); Option 3 and Meanwhile extended, recommended option and Built unchanged. Also in close-not-verified.md word-list bullet, T20 Limits (md and tpl) and an appended T20 unverified item."
+   }
+  ]
+ },
+ {
+  "id": "VER1-06",
+  "severity": "minor",
+  "lens": "loopholes-figures",
+  "area_critic": "verify_binding.py _retention / _AGE (line 131) / _N_DAY (132): D19 'writes the age it declares as D<n> and no other'",
+  "claim_critic": "Only ASCII `D<digits>` and `<digits>-day` are read as ages. Any other age written next to one `D1` stands: `d7`, `Wk1`, `W4`, `seventh-day`, `day-two`, `day-one`, `long-term`, `first-week`, full-width `Ｄ７`, Arabic-Indic `D٧`, Cyrillic `Д7`. The contract's 'never compares ages' and amendment 24 (a) 'writes the age it declares as D<n> and no other' therefore hold only for the ASCII spelling. The claim 'D7 retention fell more' is a claim with no ledger entry behind it.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F4: Read every binding-side trigger on the normalised text; fold ages and segment names; refuse a negated segment and a wrong enumeration noun",
+  "group_tasks": [
+   "T22",
+   "T36"
+  ],
+  "source": "triage, fix group F4 (Read every binding-side trigger on the normalised text; fold ages and segment names; refuse a negated segment and a wrong enumeration noun): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/verifier1/repro/repro_VER1_04_reversal_form_whitespace.py, repro_VER1_04b_shifted_toward_whitespace.py, repro_VER1_05_other_ages_in_other_words.py, repro_VER1_08_segment_name_scan.py, repro_VER1_12_enumeration_noun.py, R/verifier2/repro_negated_segment.py. Test first: rows in tests/data/rules/retention_words.json (and binding.json for D5): (1) the D10 reversal form 'although the rate fell in both  platforms' and 'shifted  toward' with a double space, newline, no-break space, thin space and tab are refused exactly as the single-space forms; (2) ages 'd7', 'Wk1', 'W4', full-width 'Ｄ７', Arabic-Indic 'D٧' beside one declared D1 are refused as D19 two ages; (3) segment names 'android', 'ANDROID', 'An\\u200bdroid', 'An\\u00addroid', 'ios', 'i\\u200bOS', 'U\\u200bS' refused as D5 another segment; (4) 'Everything but iOS fell 12.07%.', 'Non-iOS', 'All platforms but iOS', 'excluding iOS', 'minus iOS', 'other than iOS', 'except iOS', 'not iOS' refused for a declared segment iOS (closed negator list: non-, not, but, except, excluding, minus, without, other than, apart from), also the retention forms; (5) 'iOS is the only country that fell.' refused. Code: run _REVERSAL, _SHIFTED, _AUDIENCE, _ENUMERATION, _ACCOUNTS, _CONCENTRATED, the mix and rate words and the age patterns over the same normalised text check 4 reads (NFKC, invisible characters removed, runs of white space as one space; `squeezed` exists) with \\s+ in the patterns; read ages case-insensitively with W/Wk<n> added; scan segment names on the folded text, case-insensitive for values of four or more letters or values that hold a lower-case letter, case-sensitive for short all-caps values (US, ROW would match 'us', 'row'); require the enumeration noun to equal the dimension (or its plural) of the cited own_change_pct entries. Correct the 'What is not verified' sentence that implies the words class covers the raw-text triggers. Accepted remainder, record it in the limits: number-word ages ('seventh-day', 'day-two', 'long-term'), look-alike letters in segment names, 'the United States' for US, short all-caps values in other cases. Re-expand every section that quotes verify_binding.py.",
+  "fixer_notes": [
+   {
+    "group": "F4",
+    "outcome": "fixed",
+    "note": "Reproduced: `d7`, `Wk1`, `W4`, `w4`, `WK2`, fullwidth `D7`, Arabic-Indic `D7` and Cyrillic-look-alike forms passed beside one declared D1. Ages are now `D<n>`, `W<n>`, `Wk<n>` in any case on the folded text, with non-ASCII decimal digits mapped to 0-9; an ISO week such as `2026-W47` is not an age (`_periods`). Behaviour change: a lone `d1` for age 1 is now the age 1; a lone `W1` is refused as another age. Accepted remainder: number-word ages (`seventh-day`, `day-two`, `long-term`)."
+   }
+  ]
+ },
+ {
+  "id": "VER1-07",
+  "severity": "minor",
+  "lens": "loopholes-figures",
+  "area_critic": "verify_claims D8/D19 `K of M looks exceeded`: slots read only in the registered phrase",
+  "claim_critic": "K and M are read against looks.k (3) and looks.m (7) only inside the exact phrase `K of M looks exceeded`. The same two numbers in any other wording need only exist among the cited entries (D2): '7 of 7 looks excluded zero', '7 of 3 looks excluded zero', 'all 7 looks exceeded', '3 of 7 looks that did not exceed', '3 of 7 looks that stayed inside' all pass. Closed lists are by design, but amendment 24 (i) says 'K must equal the looks.k entry and M the looks.m entry' without saying that this holds for one phrase only.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F7: verify_claims retention words: `distinguishable` stem, its negations, range phrases on a retention series, `looks` outside the registered phrase",
+  "group_tasks": [
+   "T30",
+   "T36"
+  ],
+  "source": "triage, fix group F7 (verify_claims retention words: `distinguishable` stem, its negations, range phrases on a retention series, `looks` outside the registered phrase): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/verifier2/repro_distinguishable_word.py, R/recorded-gaps-verifier-rules/t06_isnt.py, t11_orig_raw.py, R/verifier1/repro/repro_VER1_06_looks_slots_only_in_the_registered_phrase.py, R/gates/repro_looks_all.py. Test first, rows in tests/data/rules/retention_words.json: (1) 'distinguishable from zero', 'distinguishable at the 95% level', 'distinguishable from the base window' refused on lag1 (provisional cell) and against an interval that holds 0 (-1.54 to +4.56); (2) with the excluding interval -3.92 to -0.24: 'isn't distinguishable', 'isn’t', 'is hardly', 'is not quite', 'is no longer', 'is never distinguishable from sampling noise' refused; with the interval -1.54 to +4.56 the true negation 'isn't distinguishable from sampling noise' accepted (it is refused today with advice that points the wrong way); (3) on retention6w a range sentence ('larger than all 4 earlier changes', 'within the range of the 4 earlier changes', 'cannot be judged: history too short' with the median clause) accepted, and one with a wrong N refused; (4) '7 of 7 looks excluded zero', '7 of 3 looks excluded zero', 'all 7 looks exceeded', 'all looks exceeded', '3 of 7 looks did not exceed' refused. Code: in _distinguishable search the stem 'distinguish' in every sentence that cites a retention interval or cell, allow it only inside the two registered phrases, otherwise apply the cell-state and sign rules; expand `n't` to ` not` in the normalised text and refuse a match with a negator (not, n't, never, hardly, barely, scarcely, no longer, neither, without) within three tokens unless the match itself starts with `not`; add `age` to the keys of _series when the sentence declares an age, and compare the median clause on the entry's own printed text, as the rest of the plan does (do not change the pp scale here: its fate is owner question Q-PP); refuse the word 'look'/'looks' outside the registered phrase 'K of M looks exceeded' with a message naming the phrase. Correct README/amendment 24(g)/Q6/Q2 wording: negations of the registered phrase are read, other synonyms ('excludes zero', 'sampling error', 'chance') still pass and are Q6's. Accepted remainder: those synonyms, recorded in Q6. Re-expand every section that quotes verify_claims.py and retention_words.json.",
+  "fixer_notes": [
+   {
+    "group": "F7",
+    "outcome": "fixed",
+    "note": "Reproduced: `7 of 7 looks excluded zero`, `7 of 3 looks excluded zero`, `all 7 looks exceeded`, `all looks exceeded` and `3 of 7 looks did not exceed` were accepted. Now `look`/`looks` in a sentence that cites a looks entry stands only inside `K of M looks exceeded`; any other use is refused with `D8 range phrase form ('looks')` and a message naming the phrase. The scope is deliberately narrow (sentences citing a looks entry only) so a premise or an event name with `looks` is not falsely rejected; a guard test pins that."
+   }
+  ]
+ }
+]

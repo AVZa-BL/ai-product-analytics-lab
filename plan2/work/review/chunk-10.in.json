@@ -1,0 +1,359 @@
+[
+ {
+  "id": "MIN-07",
+  "severity": "nit",
+  "lens": "minimalism-b",
+  "area_critic": "T26, T31, T33 readers/changelog.py, readers/players.py, readers/retention.py and their tests",
+  "claim_critic": "The same refusal-summary code is pasted into three readers of this part (and breakdown.py from part 1): _MAX_PROBLEMS = 20, the line 'message = first if found == 1 else f\\\"{file}: {found} cell(s) cannot be read; first: {first}\\\"' and _BAD_DATE (3 copies). Each reader has a same-named test, test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept, with the same four asserts.",
+  "tasks_in_text": [
+   "T26",
+   "T31",
+   "T33"
+  ],
+  "disposition": "fixed",
+  "group": "F2: Share duplicated test helpers, merge twin tests, cut tests that pin prose or an unguarded helper",
+  "group_tasks": [
+   "T07",
+   "T12",
+   "T16",
+   "T18",
+   "T19",
+   "T26",
+   "T29",
+   "T31",
+   "T33",
+   "T35",
+   "T36"
+  ],
+  "source": "triage, fix group F2 (Share duplicated test helpers, merge twin tests, cut tests that pin prose or an unguarded helper): Tests and test helpers only; no source file changes except the deletion of tests/schemas.py. (a) Move `case` and `two_weeks` (test_computed_table.py 57/574 and test_tables.py 64/107) and `event_gate` (test_draft.py 561 and test_gate_actions.py 152), identical by AST, into tests/recipes.py and import them; no test is removed. (b) One parametrized test over the readers replaces test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept in test_changelog, test_players, test_retention_reader, test_breakdown and test_reader_table; keep a per-reader row so each loop still stops at the cap, leave the readers' source alone (no errors.py helper). (c) One tests/test_gate_seeds.py parametrized over (set, rules file, fixture filter) x SEEDS with one order_problems; T35 changes the file T29 created, it no longer creates a twin; the T37 'What the tests guard' table is cut anyway (F19). (d) In test_the_prompt_teaches_the_age_the_definition_and_the_two_effects and test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks drop the English-sentence fragments and keep the *ACT_MARKERS loop (it ties the prompt to a list code checks), the field names and the caps. (e) In test_figures.py drop the hex row of test_a_character_reference_is_written_out_however_many_digits_it_has (it exercises html.unescape, not the slice's fallback). (f) Delete tests/schemas.py and its two calls (test_draft.py:529 draft_schema, test_premise.py:71 PREMISE_SCHEMA): ten mutants of it survive both users, it encodes provider rules that cannot be checked offline, and a rejected schema is found at the first call of T38 at no token cost; add one line to the limits: 'the provider accepts both closed schemas is checked only by the first call of T38'. (g) Delete the ledger recipe `ratio` if no rules row or test names the fixture (grep tests/data/rules for fixture \"ratio\" first); otherwise set header.headline for it so its gate states read 'closed: relations are computed for additive headlines'; record it in the T18 limits. Evidence for each cut: per-file coverage unchanged (run coverage per test function as the minimalism critic did) or the same mutants still refused; state what stays unverified. Update the rule-row counts that test_completeness pins if a rules row goes.",
+  "fixer_notes": [
+   {
+    "label": "a",
+    "outcome": "fixed",
+    "note": "case, two_weeks and event_gate now come from tests/recipes.py (builders case_computed, two_weeks, event_gate); test_computed_table, test_tables, test_draft and test_gate_actions import them and quote them whole in T36."
+   },
+   {
+    "label": "b",
+    "outcome": "fixed",
+    "note": "The five unreadable-cells tests (table reader, breakdown, change log, players, retention) are one parametrized test of 5 rows in the new tests/test_reader_cap.py (quoted in T33). Reader source untouched. Fifteen cap mutants (5 readers x one more, one fewer, keep all) are each refused by their own row. The breakdown row asserts first, last and count, not all 20 problems."
+   },
+   {
+    "label": "c",
+    "outcome": "fixed",
+    "note": "tests/test_gate_seeds.py is now one test of 6 rows and test_gate_seeds_retention.py is deleted. T35 changes the file T29 created. The three order-rule mutants that failed before fail the same rows after (6 of 6, 3 and 3). Three mutants survived both versions and are not new."
+   },
+   {
+    "label": "d",
+    "outcome": "fixed",
+    "note": "The English fragments are out of both prompt tests. test_the_prompt_lists_every_marker_that_code_checks keeps the ACT_MARKERS loop. test_the_prompt_teaches_the_age_the_definition_and_the_two_effects is deleted (it held only sentences). Cost: with four prose sentences removed from the system prompt the whole suite still passes, so those prose mutants are now refused by no test (T29 entries 57, 76, 77 and T36 entry 43, recorded as uncaught with a reason)."
+   },
+   {
+    "label": "e",
+    "outcome": "fixed",
+    "note": "The hex row is out of the charref test of test_figures.py (4 rows left). html.unescape takes a hex reference of any length, so the row never reaches the except ValueError fallback. With the fallback removed the three decimal rows fail and the hex row passes."
+   },
+   {
+    "label": "f",
+    "outcome": "fixed",
+    "note": "tests/schemas.py and its two calls (test_draft, test_premise) are deleted. The two schema tests compare the whole schema with the expected one. All 7 schema-structure mutants tried again are refused. T16 has the limit line that the provider accepts both closed schemas is checked only by the first call of T38. The close-not-verified template had a sentence about schemas.py, now reworded to the same limit."
+   },
+   {
+    "label": "g",
+    "outcome": "fixed",
+    "note": "The ratio recipe was named, so it was not deleted. It now sets header.headline to retention (and the header metric to the retention metric), so the gates read closed: relations are computed for additive headlines. LedgerRecipe.headline and a fixture() change in rules_harness.py (T36) do it. A new guard test in test_harness.py catches the three mutants that the old suite did not. Recorded in the T18 limits."
+   }
+  ],
+  "note_missing": "no note names this finding; the group's own notes are given"
+ },
+ {
+  "id": "MIN-08",
+  "severity": "nit",
+  "lens": "minimalism-b",
+  "area_critic": "Index of the tasks (plan 364-408) and Glossary (309-362)",
+  "claim_critic": "The index has ten columns. Layer, Risk and Tests are not read by the executor, who applies tasks in document order; Tests is stale by the plan's own admission; Creates and Changes repeat each task's Files list. The glossary rows 'Risk' and the Layer part of 'Task, step, layer' exist only for those columns. The only reader of these columns is the plan's lint (lint_document.py checks them against final.json), which is plan tooling and not the repository.",
+  "tasks_in_text": [],
+  "disposition": "left_on_purpose",
+  "source": "triage, rejected: The Index form is the owner's: decisions.txt B copies slice 1's plan sections, including the Index with Layer and Risk, and the plan lint checks them; the stale Tests column is corrected in group F24 (NEWC1-01), not dropped.",
+  "fixer_notes": []
+ },
+ {
+  "id": "MIN-09",
+  "severity": "nit",
+  "lens": "minimalism-b",
+  "area_critic": "T37 root README patch and shell check 3 (plan 114594, patch lines 317-327 of the T37 section)",
+  "claim_critic": "Design 12 step 8 asks for 'the root README row'. The patch makes two more edits: the 'Start with the lab's README...' sentence and the first bullet of 'How the repository is organised', and shell check 3 pins all three places. On the base the sentence and the bullet name none of slice 1 (analyst-iv/), so adding slice 2 to them makes the lists unequal and leaves slice 1 as the odd one out.",
+  "tasks_in_text": [
+   "T37"
+  ],
+  "disposition": "left_on_purpose",
+  "source": "triage, rejected: Disagrees with decisions.txt B4, which binds the root README patch in THREE places (a table row, the 'Start with' sentence, the bullet on how the projects are organised); T37's shell check 3 pins exactly those three.",
+  "fixer_notes": []
+ },
+ {
+  "id": "MIN-10",
+  "severity": "nit",
+  "lens": "minimalism-b",
+  "area_critic": "Outside my part, seen in passing: T04, T07, T15, T19, T20, T22",
+  "claim_critic": "Definitions with no reader in src, some kept alive only by tests: hypotheses.FIT_STATES (T15; its test compares it with the same literal tuple), verify_binding.KIND_RULES (T22; no test either), verify_claims._empty (T20; stale comment 'A class with no forms yet is filled where its rule is written'), computed_table.label_of (T07; 5 tests), figures.read_figure (T19; 6 tests), periods.weekday_counts and periods.earlier_windows (T04; 2 tests each). For the lead to merge with the part-1 critic.",
+  "tasks_in_text": [
+   "T04",
+   "T07",
+   "T15",
+   "T19",
+   "T20",
+   "T22"
+  ],
+  "disposition": "fixed",
+  "group": "F1: Delete the definitions and tests that nothing in src reads",
+  "group_tasks": [
+   "T04",
+   "T07",
+   "T15",
+   "T20",
+   "T22",
+   "T26",
+   "T28"
+  ],
+  "source": "triage, fix group F1 (Delete the definitions and tests that nothing in src reads): Cuts only, so no new test; the evidence for each cut is the pair 'grep shows no reader in src, only the named tests' and 'the suite passes minus the deleted rows'. Delete: periods.weekday_counts and periods.earlier_windows with test_weekday_counts_start_on_monday (3 rows) and test_earlier_windows_step_back_a_week_each_newest_first (2 rows) and their two rows of the Guards table (DateRange.shifted stays, tested through build_windows; change the sentence that says 'and earlier_windows'); hypotheses.FIT_STATES with the 'fit-states' row (the FitState Literal stays); verify_binding.KIND_RULES and its comment (Q12 option 1, if the owner ever picks it, adds it back); verify_claims._empty and its stale comment if the final tree still has no reader (check grep first); events.evidence_level, its import and assert block in test_events.py and the 4-row test, plus the matching row of the T26 mutation record (mutant 33); gates.CONDITION_TEXTS, its import, the len(...)==7 assert, and its re-quotes in T32, T34, T35. Drop the unread parameter `windows` of computed_table.label_of and its 8 keyword arguments in tests/recipes.py and tests/test_computed_table.py (label_of stays: recipes.py builds the expected facts with it and a test ties it to fact.label); the interface file CONTRACT.md line 287 is plan scaffolding, update it, the committed contract does not name label_of. Show evidence per cut: run the whole suite (the critic's cut run was 4,206 passed = 4,210 minus 4 rows), ruff clean, and for evidence_level a mutant of tables._evidence_level's rule that a pipeline test must still refuse. Accepted remainder, record it in the group's commit text: figures.read_figure (6 tests) stays because figures.py is kept as written from slice 1's plan tree; unverified: that no later slice wants periods.weekday_counts or earlier_windows. Do this group first so later groups do not re-quote dead code.",
+  "fixer_notes": [
+   {
+    "group": "F1",
+    "outcome": "fixed",
+    "note": "Done: KIND_RULES, FIT_STATES, weekday_counts, earlier_windows, the label_of parameter, and verify_claims._empty (cut only in T36, the last quote; T20, T21, T30 and T32 still call it in their eras). Accepted remainder, to go in the group's commit text: figures.read_figure (6 tests) stays because figures.py is kept as written from slice 1's plan tree. Unverified: that no later slice wants periods.weekday_counts or earlier_windows."
+   }
+  ]
+ },
+ {
+  "id": "minimalism-b/MIN-01",
+  "severity": "minor",
+  "lens": "minimalism-b",
+  "area_critic": "T26 events.py evidence_level and tests/test_events.py (plan lines 52980, 53279, 53674)",
+  "claim_critic": "events.evidence_level and the tests of it are dead weight. No production code calls it. tables._evidence_level (T27, tables.py:892) reimplements the same rule from ledger entries and is the one that prints. The 4-row parametrized test, the assert inside the six-events relations test and one of the writers' T26 mutants (#33, 'level 1 needs only one of the two') guard a function whose output nothing reads.",
+  "tasks_in_text": [
+   "T26",
+   "T27"
+  ],
+  "disposition": "fixed",
+  "group": "F1: Delete the definitions and tests that nothing in src reads",
+  "group_tasks": [
+   "T04",
+   "T07",
+   "T15",
+   "T20",
+   "T22",
+   "T26",
+   "T28"
+  ],
+  "source": "triage, fix group F1 (Delete the definitions and tests that nothing in src reads): Cuts only, so no new test; the evidence for each cut is the pair 'grep shows no reader in src, only the named tests' and 'the suite passes minus the deleted rows'. Delete: periods.weekday_counts and periods.earlier_windows with test_weekday_counts_start_on_monday (3 rows) and test_earlier_windows_step_back_a_week_each_newest_first (2 rows) and their two rows of the Guards table (DateRange.shifted stays, tested through build_windows; change the sentence that says 'and earlier_windows'); hypotheses.FIT_STATES with the 'fit-states' row (the FitState Literal stays); verify_binding.KIND_RULES and its comment (Q12 option 1, if the owner ever picks it, adds it back); verify_claims._empty and its stale comment if the final tree still has no reader (check grep first); events.evidence_level, its import and assert block in test_events.py and the 4-row test, plus the matching row of the T26 mutation record (mutant 33); gates.CONDITION_TEXTS, its import, the len(...)==7 assert, and its re-quotes in T32, T34, T35. Drop the unread parameter `windows` of computed_table.label_of and its 8 keyword arguments in tests/recipes.py and tests/test_computed_table.py (label_of stays: recipes.py builds the expected facts with it and a test ties it to fact.label); the interface file CONTRACT.md line 287 is plan scaffolding, update it, the committed contract does not name label_of. Show evidence per cut: run the whole suite (the critic's cut run was 4,206 passed = 4,210 minus 4 rows), ruff clean, and for evidence_level a mutant of tables._evidence_level's rule that a pipeline test must still refuse. Accepted remainder, record it in the group's commit text: figures.read_figure (6 tests) stays because figures.py is kept as written from slice 1's plan tree; unverified: that no later slice wants periods.weekday_counts or earlier_windows. Do this group first so later groups do not re-quote dead code.",
+  "fixer_notes": [
+   {
+    "group": "F1",
+    "outcome": "cut",
+    "note": "events.evidence_level, its import, the assert block in the six-events test, the 4-row test and the T26 mutation-record row are gone. tables._evidence_level (the live code) still has its mutant 'level 1 if either in_window or moved' caught by test_log_pipeline.py::test_the_events_table_has_a_row_for_each_event_with_its_level_and_the_chance_count. The mutant 'level 1 if in_window only' is NOT caught by the whole suite: the deleted test pinned only the dead function, so that gap was already there."
+   }
+  ]
+ },
+ {
+  "id": "minimalism-b/MIN-02",
+  "severity": "minor",
+  "lens": "minimalism-b",
+  "area_critic": "T28 gates.py CONDITION_TEXTS and tests/test_gate_states.py:604 (plan 61542, 62865; the constant is quoted again at 82937, 92647, 102337)",
+  "claim_critic": "gates.CONDITION_TEXTS (a 7-string tuple, 14 lines) is read by no production code and printed nowhere; the gate line prints gate.conditions[i].text, which holds the readings. Its only reader is 'assert len(CONDITION_TEXTS) == 7', a count of a constant nobody uses. The plan quotes it in four whole-file quotes of gates.py.",
+  "tasks_in_text": [
+   "T28"
+  ],
+  "disposition": "fixed",
+  "group": "F1: Delete the definitions and tests that nothing in src reads",
+  "group_tasks": [
+   "T04",
+   "T07",
+   "T15",
+   "T20",
+   "T22",
+   "T26",
+   "T28"
+  ],
+  "source": "triage, fix group F1 (Delete the definitions and tests that nothing in src reads): Cuts only, so no new test; the evidence for each cut is the pair 'grep shows no reader in src, only the named tests' and 'the suite passes minus the deleted rows'. Delete: periods.weekday_counts and periods.earlier_windows with test_weekday_counts_start_on_monday (3 rows) and test_earlier_windows_step_back_a_week_each_newest_first (2 rows) and their two rows of the Guards table (DateRange.shifted stays, tested through build_windows; change the sentence that says 'and earlier_windows'); hypotheses.FIT_STATES with the 'fit-states' row (the FitState Literal stays); verify_binding.KIND_RULES and its comment (Q12 option 1, if the owner ever picks it, adds it back); verify_claims._empty and its stale comment if the final tree still has no reader (check grep first); events.evidence_level, its import and assert block in test_events.py and the 4-row test, plus the matching row of the T26 mutation record (mutant 33); gates.CONDITION_TEXTS, its import, the len(...)==7 assert, and its re-quotes in T32, T34, T35. Drop the unread parameter `windows` of computed_table.label_of and its 8 keyword arguments in tests/recipes.py and tests/test_computed_table.py (label_of stays: recipes.py builds the expected facts with it and a test ties it to fact.label); the interface file CONTRACT.md line 287 is plan scaffolding, update it, the committed contract does not name label_of. Show evidence per cut: run the whole suite (the critic's cut run was 4,206 passed = 4,210 minus 4 rows), ruff clean, and for evidence_level a mutant of tables._evidence_level's rule that a pipeline test must still refuse. Accepted remainder, record it in the group's commit text: figures.read_figure (6 tests) stays because figures.py is kept as written from slice 1's plan tree; unverified: that no later slice wants periods.weekday_counts or earlier_windows. Do this group first so later groups do not re-quote dead code.",
+  "fixer_notes": [
+   {
+    "group": "F1",
+    "outcome": "cut",
+    "note": "gates.CONDITION_TEXTS, its comment, the test import, the `len(...) == 7` assert and its re-quotes in T28, T32, T34, T35 are removed. The seven conditions are still pinned by test_the_gate_line_of_the_open_event_has_seven_conditions_and_line_7_is_discharged_at_the_end (a mutant that drops condition 7 fails it)."
+   }
+  ]
+ },
+ {
+  "id": "minimalism-b/MIN-03",
+  "severity": "minor",
+  "lens": "minimalism-b",
+  "area_critic": "Closing sections: 'What each task could not check' (plan 115818-116293), 'Mutation evidence' (115422-115621), 'How to read...' paragraphs of 'How to review this plan' (451-453)",
+  "claim_critic": "Two closing sections copy what each task already carries. 'What each task could not check' is 476 lines and about 70.9K characters, 300 items, and repeats each task's own **Limits.** list (39 headings). Its own intro says the items are printed 'as the records state them', that 'yet' means 'at this step' and that counts in them are stale. 'Mutation evidence' is 200 lines (26.5K characters): a per-task roll-up of counts and the not-refused items that each task's 'Step 5, evidence (a record, not a step)' already states. Nothing is applied from either, and the plan is deleted after merge. The two 'How to read the mutation table / the list of what is not verified' paragraphs exist only to explain them.",
+  "tasks_in_text": [],
+  "disposition": "owner_question",
+  "question": "Q37",
+  "source": "triage: owner question Q-CLOSING (live Q37): Are the closing parts 'What each task could not check' and the per-task roll-up and not-refused lists of 'Mutation evidence' kept? Why it matters: 'What each task could not check' is 476 lines (about 70,900 characters, 300 items) that copy each task's own **Limits.** list (39 of them); its own intro says its counts are stale. 'Mutation evidence' repeats each task's Step 5. The plan is scaffolding that is deleted after the live run. The critic compared only T26 and T31 (7 of 9 items the same), so a full per-item check does not yet exist. Recommended: 2. Cut after the per-item check. Built: see the question.",
+  "fixer_notes": [
+   {
+    "label": "Q-CLOSING",
+    "outcome": "fixed",
+    "note": "Q37 (closing), built option 1 'Keep both', recommended 2 (cut after a per-item check); Affects is empty (no task). Linked from the intros of close-not-verified-tasks.md and close-mutation.md."
+   }
+  ]
+ },
+ {
+  "id": "minimalism-b/MIN-04",
+  "severity": "minor",
+  "lens": "minimalism-b",
+  "area_critic": "T37 package README (plan 114694-115000)",
+  "claim_critic": "The README carries text beyond design 12 step 8's list (status, limits, imported names, named-not-computed list, root README row) that something will miss only by rotting. (a) 'What the tests guard' (114837) is an exact mirror of the tests directory, one entry for each of 78 test files, and will be wrong when a file is added or renamed. (b) 'How the tests stand in for the model' (114815) is a second per-file table. (c) 'Decisions' (114981, 19 lines) restates design section 2. (d) The counts '4,136 tests pass' and '209 rows, 74 pass, 135 fail' are wrong in the finished tree (4,210; test_completeness pins 216/77/139) while the README says test_completeness 'pins these counts', and no check reads them. (e) 'The live run has not happened' is stated in the status paragraph and again in What is not verified, so T38 Step 5 needs a grep for three places to edit by hand.",
+  "tasks_in_text": [
+   "T37",
+   "T38"
+  ],
+  "disposition": "fixed",
+  "group": "F19: README: remove counts and mirrors that rot, add what is sent, correct three false statements",
+  "group_tasks": [
+   "T37",
+   "T38"
+  ],
+  "source": "triage, fix group F19 (README: remove counts and mirrors that rot, add what is sent, correct three false statements): Run after F12 and F16 (their wording lands in the README). Cut, because nothing is missed without them (design 12 step 8 lists the README's contents; evidence: 'listed not existing []' and 'existing not listed []' today, and the counts are already wrong): the numbers '4,136 tests pass' and '209 rows, 74 pass, 135 fail' (the tree has 4,210 and 216/77/139; keep no number a run prints) and the sentence 'test_completeness pins these counts' (say instead that it pins the number of rule rows and forms without printing them); the section 'What the tests guard' (one entry for each of 78 test files); the section 'Decisions' (design section 2 is in git); the second table 'How the tests stand in for the model' except two sentences (no test calls a model; tests/conftest.py guards it); say 'the live run has not happened' in one place so T38 Step 5 edits one place and its grep needs one pattern. Keep How it works, Install and run, The inputs, What the report holds, What is not verified, Limits, Imported names, Named and never computed. Add next to the paragraph on the key (specwright/README.md:63-66 is the model): what is sent (brief and header lines verbatim, change-log text verbatim, segment names and per-segment figures, file base names, the closed-set schemas, and on a repair the previous answer and the problem lines; up to 400,000 characters per draft call, about 70,000 for the case), that it goes to the Anthropic API and, with the default fallback setting, possibly to the provider's fallback model, 'do not use it on files you may not send there', and add 'the repository holds no production, customer or employer data' to the synthetic-data line; the same sentence on T38's introduction. Reword the fence sentence to 'untrusted text in message content reaches a prompt only inside a fenced block; segment and metric names also appear as enum values in the output schema, where the checks, not the fence, bind them' (fence.py's docstring is slice 1's and stays; record that as accepted). Correct the sentence 'a paraphrase that uses no listed word passes': inflected and hedged forms of listed words ('culprits', 'effects of', 'owes to', 'it was due in part to') also pass, 28 of 28 tried; whether to close them is the owner's under Q6 (add the class to Q6's text with the recommendation to write the inflections out and let the multiword causal phrases take up to two filler words). Remainder accepted: the root README row stays as built.",
+  "fixer_notes": [
+   {
+    "group": "F19",
+    "outcome": "fixed",
+    "note": "The README no longer prints the number of tests (4,136) or of rule rows (209, 74 pass, 135 fail). The sentence that test_completeness pins these counts now says it pins the number of rows and forms without printing them. The mirror was already wrong: the tree collects 4,481 tests and test_completeness pins 91 pass, 172 fail, 487 forms."
+   }
+  ]
+ },
+ {
+  "id": "minimalism-b/MIN-05",
+  "severity": "nit",
+  "lens": "minimalism-b",
+  "area_critic": "T36 test_retention_words.py:369 and T29 test_reasons_step5.py:505 (prompt-fragment tests)",
+  "claim_critic": "Two tests assert that English sentences occur in the system prompt: 5 fragments in test_the_prompt_teaches_the_age_the_definition_and_the_two_effects and 7 plus *ACT_MARKERS in test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks. No code reads the prompt text, and the checks in verify_* refuse the same errors whatever the prompt says. Only the *ACT_MARKERS loop ties the prompt to a list that code checks. The rest matches prose, which CLAUDE.md rules out, and T37 itself rejects as 'would only repeat the README'.",
+  "tasks_in_text": [
+   "T29",
+   "T36",
+   "T37"
+  ],
+  "disposition": "fixed",
+  "group": "F2: Share duplicated test helpers, merge twin tests, cut tests that pin prose or an unguarded helper",
+  "group_tasks": [
+   "T07",
+   "T12",
+   "T16",
+   "T18",
+   "T19",
+   "T26",
+   "T29",
+   "T31",
+   "T33",
+   "T35",
+   "T36"
+  ],
+  "source": "triage, fix group F2 (Share duplicated test helpers, merge twin tests, cut tests that pin prose or an unguarded helper): Tests and test helpers only; no source file changes except the deletion of tests/schemas.py. (a) Move `case` and `two_weeks` (test_computed_table.py 57/574 and test_tables.py 64/107) and `event_gate` (test_draft.py 561 and test_gate_actions.py 152), identical by AST, into tests/recipes.py and import them; no test is removed. (b) One parametrized test over the readers replaces test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept in test_changelog, test_players, test_retention_reader, test_breakdown and test_reader_table; keep a per-reader row so each loop still stops at the cap, leave the readers' source alone (no errors.py helper). (c) One tests/test_gate_seeds.py parametrized over (set, rules file, fixture filter) x SEEDS with one order_problems; T35 changes the file T29 created, it no longer creates a twin; the T37 'What the tests guard' table is cut anyway (F19). (d) In test_the_prompt_teaches_the_age_the_definition_and_the_two_effects and test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks drop the English-sentence fragments and keep the *ACT_MARKERS loop (it ties the prompt to a list code checks), the field names and the caps. (e) In test_figures.py drop the hex row of test_a_character_reference_is_written_out_however_many_digits_it_has (it exercises html.unescape, not the slice's fallback). (f) Delete tests/schemas.py and its two calls (test_draft.py:529 draft_schema, test_premise.py:71 PREMISE_SCHEMA): ten mutants of it survive both users, it encodes provider rules that cannot be checked offline, and a rejected schema is found at the first call of T38 at no token cost; add one line to the limits: 'the provider accepts both closed schemas is checked only by the first call of T38'. (g) Delete the ledger recipe `ratio` if no rules row or test names the fixture (grep tests/data/rules for fixture \"ratio\" first); otherwise set header.headline for it so its gate states read 'closed: relations are computed for additive headlines'; record it in the T18 limits. Evidence for each cut: per-file coverage unchanged (run coverage per test function as the minimalism critic did) or the same mutants still refused; state what stays unverified. Update the rule-row counts that test_completeness pins if a rules row goes.",
+  "fixer_notes": [
+   {
+    "label": "a",
+    "outcome": "fixed",
+    "note": "case, two_weeks and event_gate now come from tests/recipes.py (builders case_computed, two_weeks, event_gate); test_computed_table, test_tables, test_draft and test_gate_actions import them and quote them whole in T36."
+   },
+   {
+    "label": "b",
+    "outcome": "fixed",
+    "note": "The five unreadable-cells tests (table reader, breakdown, change log, players, retention) are one parametrized test of 5 rows in the new tests/test_reader_cap.py (quoted in T33). Reader source untouched. Fifteen cap mutants (5 readers x one more, one fewer, keep all) are each refused by their own row. The breakdown row asserts first, last and count, not all 20 problems."
+   },
+   {
+    "label": "c",
+    "outcome": "fixed",
+    "note": "tests/test_gate_seeds.py is now one test of 6 rows and test_gate_seeds_retention.py is deleted. T35 changes the file T29 created. The three order-rule mutants that failed before fail the same rows after (6 of 6, 3 and 3). Three mutants survived both versions and are not new."
+   },
+   {
+    "label": "d",
+    "outcome": "fixed",
+    "note": "The English fragments are out of both prompt tests. test_the_prompt_lists_every_marker_that_code_checks keeps the ACT_MARKERS loop. test_the_prompt_teaches_the_age_the_definition_and_the_two_effects is deleted (it held only sentences). Cost: with four prose sentences removed from the system prompt the whole suite still passes, so those prose mutants are now refused by no test (T29 entries 57, 76, 77 and T36 entry 43, recorded as uncaught with a reason)."
+   },
+   {
+    "label": "e",
+    "outcome": "fixed",
+    "note": "The hex row is out of the charref test of test_figures.py (4 rows left). html.unescape takes a hex reference of any length, so the row never reaches the except ValueError fallback. With the fallback removed the three decimal rows fail and the hex row passes."
+   },
+   {
+    "label": "f",
+    "outcome": "fixed",
+    "note": "tests/schemas.py and its two calls (test_draft, test_premise) are deleted. The two schema tests compare the whole schema with the expected one. All 7 schema-structure mutants tried again are refused. T16 has the limit line that the provider accepts both closed schemas is checked only by the first call of T38. The close-not-verified template had a sentence about schemas.py, now reworded to the same limit."
+   },
+   {
+    "label": "g",
+    "outcome": "fixed",
+    "note": "The ratio recipe was named, so it was not deleted. It now sets header.headline to retention (and the header metric to the retention metric), so the gates read closed: relations are computed for additive headlines. LedgerRecipe.headline and a fixture() change in rules_harness.py (T36) do it. A new guard test in test_harness.py catches the three mutants that the old suite did not. Recorded in the T18 limits."
+   }
+  ],
+  "note_missing": "no note names this finding; the group's own notes are given"
+ },
+ {
+  "id": "minimalism-b/MIN-06",
+  "severity": "nit",
+  "lens": "minimalism-b",
+  "area_critic": "T29 tests/test_gate_seeds.py and T35 tests/test_gate_seeds_retention.py",
+  "claim_critic": "The two files are one test written twice. They differ in the docstring, the data file and fixture filter (reasons.json vs contrast.json plus fixture == case), the file set ('A' vs 'B') and one function name; order_problems, the seeds and the body are identical. CLAUDE.md asks for one parametrized test. The three seeds and the two-week variant are design-mandated and Q19 is recorded; this is only about the copy.",
+  "tasks_in_text": [
+   "T29",
+   "T35"
+  ],
+  "disposition": "fixed",
+  "group": "F2: Share duplicated test helpers, merge twin tests, cut tests that pin prose or an unguarded helper",
+  "group_tasks": [
+   "T07",
+   "T12",
+   "T16",
+   "T18",
+   "T19",
+   "T26",
+   "T29",
+   "T31",
+   "T33",
+   "T35",
+   "T36"
+  ],
+  "source": "triage, fix group F2 (Share duplicated test helpers, merge twin tests, cut tests that pin prose or an unguarded helper): Tests and test helpers only; no source file changes except the deletion of tests/schemas.py. (a) Move `case` and `two_weeks` (test_computed_table.py 57/574 and test_tables.py 64/107) and `event_gate` (test_draft.py 561 and test_gate_actions.py 152), identical by AST, into tests/recipes.py and import them; no test is removed. (b) One parametrized test over the readers replaces test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept in test_changelog, test_players, test_retention_reader, test_breakdown and test_reader_table; keep a per-reader row so each loop still stops at the cap, leave the readers' source alone (no errors.py helper). (c) One tests/test_gate_seeds.py parametrized over (set, rules file, fixture filter) x SEEDS with one order_problems; T35 changes the file T29 created, it no longer creates a twin; the T37 'What the tests guard' table is cut anyway (F19). (d) In test_the_prompt_teaches_the_age_the_definition_and_the_two_effects and test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks drop the English-sentence fragments and keep the *ACT_MARKERS loop (it ties the prompt to a list code checks), the field names and the caps. (e) In test_figures.py drop the hex row of test_a_character_reference_is_written_out_however_many_digits_it_has (it exercises html.unescape, not the slice's fallback). (f) Delete tests/schemas.py and its two calls (test_draft.py:529 draft_schema, test_premise.py:71 PREMISE_SCHEMA): ten mutants of it survive both users, it encodes provider rules that cannot be checked offline, and a rejected schema is found at the first call of T38 at no token cost; add one line to the limits: 'the provider accepts both closed schemas is checked only by the first call of T38'. (g) Delete the ledger recipe `ratio` if no rules row or test names the fixture (grep tests/data/rules for fixture \"ratio\" first); otherwise set header.headline for it so its gate states read 'closed: relations are computed for additive headlines'; record it in the T18 limits. Evidence for each cut: per-file coverage unchanged (run coverage per test function as the minimalism critic did) or the same mutants still refused; state what stays unverified. Update the rule-row counts that test_completeness pins if a rules row goes.",
+  "fixer_notes": [
+   {
+    "label": "a",
+    "outcome": "fixed",
+    "note": "case, two_weeks and event_gate now come from tests/recipes.py (builders case_computed, two_weeks, event_gate); test_computed_table, test_tables, test_draft and test_gate_actions import them and quote them whole in T36."
+   },
+   {
+    "label": "b",
+    "outcome": "fixed",
+    "note": "The five unreadable-cells tests (table reader, breakdown, change log, players, retention) are one parametrized test of 5 rows in the new tests/test_reader_cap.py (quoted in T33). Reader source untouched. Fifteen cap mutants (5 readers x one more, one fewer, keep all) are each refused by their own row. The breakdown row asserts first, last and count, not all 20 problems."
+   },
+   {
+    "label": "c",
+    "outcome": "fixed",
+    "note": "tests/test_gate_seeds.py is now one test of 6 rows and test_gate_seeds_retention.py is deleted. T35 changes the file T29 created. The three order-rule mutants that failed before fail the same rows after (6 of 6, 3 and 3). Three mutants survived both versions and are not new."
+   },
+   {
+    "label": "d",
+    "outcome": "fixed",
+    "note": "The English fragments are out of both prompt tests. test_the_prompt_lists_every_marker_that_code_checks keeps the ACT_MARKERS loop. test_the_prompt_teaches_the_age_the_definition_and_the_two_effects is deleted (it held only sentences). Cost: with four prose sentences removed from the system prompt the whole suite still passes, so those prose mutants are now refused by no test (T29 entries 57, 76, 77 and T36 entry 43, recorded as uncaught with a reason)."
+   },
+   {
+    "label": "e",
+    "outcome": "fixed",
+    "note": "The hex row is out of the charref test of test_figures.py (4 rows left). html.unescape takes a hex reference of any length, so the row never reaches the except ValueError fallback. With the fallback removed the three decimal rows fail and the hex row passes."
+   },
+   {
+    "label": "f",
+    "outcome": "fixed",
+    "note": "tests/schemas.py and its two calls (test_draft, test_premise) are deleted. The two schema tests compare the whole schema with the expected one. All 7 schema-structure mutants tried again are refused. T16 has the limit line that the provider accepts both closed schemas is checked only by the first call of T38. The close-not-verified template had a sentence about schemas.py, now reworded to the same limit."
+   },
+   {
+    "label": "g",
+    "outcome": "fixed",
+    "note": "The ratio recipe was named, so it was not deleted. It now sets header.headline to retention (and the header metric to the retention metric), so the gates read closed: relations are computed for additive headlines. LedgerRecipe.headline and a fixture() change in rules_harness.py (T36) do it. A new guard test in test_harness.py catches the three mutants that the old suite did not. Recorded in the T18 limits."
+   }
+  ],
+  "note_missing": "no note names this finding; the group's own notes are given"
+ }
+]

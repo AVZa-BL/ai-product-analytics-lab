@@ -1,0 +1,236 @@
+[
+  {
+    "id": "CIT-01",
+    "area": "committed count",
+    "claim": "The plan quoted the committed count wrongly: its owner box said the contract's `164` example sentences where the committed contract says `165`. Q1 also said the contract and the design each get one edit to correct two statements of the count, but the committed files hold four (contract 1, design 11, design 12 step 4 and design 15).",
+    "note": "Q1's answer now reads: count `164`, and the four statements of `165` in the committed files (contract 1, design 11, design 12 and design 15) are corrected in their next revision. The list comes from a check made when the document is produced, which scans the committed contract and design for the stated count by section and fails unless the places are exactly those four. The evidence line in Verification now says the contract states `165` and Q1 says why the plan counts `164`.",
+    "tasks": []
+  },
+  {
+    "id": "CIT-02",
+    "area": "example sentence tallies",
+    "claim": "The running totals of the contract's example sentences held by the rule files did not reconcile with the plan's final figure. T30 gave `94` and `95` in the same section, T35 ended at `127` of `165`, and T36 added `32` to reach `164`, but `127` plus `32` is `159`, so the chain was five sentences short.",
+    "note": "The running tallies were deleted from Step 4 and Limits of the sections that carried them (T19, T20, T21, T27, T30, T32, T34, T35, T36), including T30's bullet that gave `95`. The total is now stated once, as `164`, in T36 Limits and in the README: all but three are rows of the data files by text and verdict, and the three are tried by tests written in code (the D10 Pass and Fail whose rows end 'at D1.' and a D13 Fail with the installs clause).",
+    "tasks": [
+      "T19",
+      "T20",
+      "T21",
+      "T27",
+      "T30",
+      "T32",
+      "T34",
+      "T35",
+      "T36"
+    ]
+  },
+  {
+    "id": "CIT-03",
+    "area": "parameters entries",
+    "claim": "The Refinements entry on the `parameters` family said the contract does not say which rows of its section 5 become entries, in which order or how many. Committed contract 5 does say it: every parameter is printed in the `parameters` entries. The plan built `20` entries and left out `retention.lag_days`, `retention.ages` and the interval levels, so a departure from the contract was written as a gap in it.",
+    "note": "The entry now quotes that sentence of contract 5 as the committed text beside contract 3.4 and no longer calls the contract silent. It says the plan prints `20` entries, that the three names are read by the header or printed by the retention entries and so are not `parameters` entries, and that the contract does not say in which order the entries stand. The code comment in `parameters.py` (T03) now says why the three are left out, and the amendment recorded for T34 points to this entry for `retention.ages`.",
+    "tasks": [
+      "T03",
+      "T34"
+    ]
+  },
+  {
+    "id": "CIT-04",
+    "area": "pause word citation",
+    "claim": "T15 said the eight pause words of a campaign are typed again in the words and order of contract 9.1, 9.2 and 8.4. The eight words stand only in contract 8.6 (the D16 campaigns row); contract 8.4 holds the instrumentation words and contracts 9.1 and 9.2 list no pause word, so a reviewer would have compared against the wrong sections.",
+    "note": "T15 now cites contract 9.1 and 9.2 (the cause table with its product tests, the predictions and the phrases that name what a fit did not read), contract 8.4 (the twelve instrumentation words) and contract 8.6 (the eight pause words). A citation check confirms that `halted` and `suspended` stand in contract 8.6 only.",
+    "tasks": [
+      "T15"
+    ]
+  },
+  {
+    "id": "CIT-05",
+    "area": "notice citation",
+    "claim": "T28 said that contract 10 speaks of a kept sentence of kind `acts`, which every recommendation is. Committed contract 10 says only 'beside each free-text `product_action` its notice'; the `acts` wording belongs to the text the task was first written from. A reader who opened contract 10 found a different emphasis, and the justification was not in the document the plan named.",
+    "note": "T28 Limits now says that contract 10 asks for the notice beside each free-text `product_action`, and that the text the task was first written from asked for it whenever a kept sentence has kind `acts`, which every recommendation has, so a run that keeps a `monitor` would otherwise stop. The amendment titled 'The notice beside a free-text action' records the choice.",
+    "tasks": [
+      "T28"
+    ]
+  },
+  {
+    "id": "CIT-06",
+    "area": "text length cap",
+    "claim": "Contract 7.1 gives the `500` character cap to a `coincides` sentence with the frame F4, the frame that lists events. A code comment in `parameters.py` and the prompt sent to the model said the cap is for a `coincides` sentence that names a lag, but the lag frames are F3 and F6. The plan applies `500` to every `coincides` sentence, so no check differed, but the model read the wrong rule.",
+    "note": "The plan's recorded default stands: `500` goes to every `coincides` sentence, as the cap test pins. Every statement now says so: the prompt sentence in `draft.py` reads `500 for a coincides sentence` (the draft test pins it and was red before the change), and the `TEXT_CHARS_F4` comment in `parameters.py` says every `coincides` sentence, whatever its frame. A new Refinements entry records the F4-only reading of contract 7.1 and how to restrict the cap.",
+    "tasks": [
+      "T03",
+      "T16",
+      "T17",
+      "T29",
+      "T36"
+    ]
+  },
+  {
+    "id": "CIT-07",
+    "area": "task dependencies",
+    "claim": "The Index gave T28 the dependencies T15, T26 and T27 and gave T30 the dependencies T19, T21, T22, T28 and T29, but the sections' own Depends on lines never named T26 (for T28) or T19 (for T30). T28's line read only 'T15, T27', though its tests import the changelog reader of T26.",
+    "note": "The Index column and each task's own Depends on line now name the same set of tasks: the index data was completed for twenty-three tasks, and the lines of T28 and T30 were edited to add T26 and T19. The document lint now compares the two sets and blocks any difference; four mutants were tried and all were refused, one of them by this comparison.",
+    "tasks": [
+      "T19",
+      "T26",
+      "T28",
+      "T30"
+    ]
+  },
+  {
+    "id": "CIT-08",
+    "area": "battery row tally",
+    "claim": "T30's closing paragraph said the rules file adds 'seven rows of the battery (T1, T3 and X1, and the rows C2, C3, C5 and C6 of the clauses of an action)'. The committed battery (contract 8.7) has nine rows and none is called C2, C3, C5 or C6; the plan elsewhere said three battery rows and four rows of the free-text action, so four of the seven were not battery rows.",
+    "note": "Left as it is under this id because it duplicates the finding on T30's 'seven rows of the battery' (`NEWCOMER3-02`), which was settled with the other tallies in the group that recomputed every total. That group's instruction for T30 Step 4 counts three battery rows (T1, T3, X1) and four rows of the clauses of an action (C2, C3, C5, C6) that are not contract rows. No separate change is made for this id.",
+    "tasks": [
+      "T30",
+      "T32",
+      "T34"
+    ]
+  },
+  {
+    "id": "CIT-09",
+    "area": "unlocated sources",
+    "claim": "The plan rested facts on two documents that the repository will not hold and did not locate: the notes of the build (the source of the review counts, of 'The notes record no later fix' and of the Source lines of What is not verified) and the planning record (the authority for 'as the planning record recommends' in six recommendations). No sentence said they are not delivered, where they are, or whether they will be.",
+    "note": "Under Verification evidence the plan now says that the build notes and the planning record are kept outside the repository and are not part of the plan, and that the figures taken from them (review counts, which tasks were tried on the earlier base, the owner's recorded answers) cannot be re-checked from it.",
+    "tasks": [
+      "T07",
+      "T08"
+    ]
+  },
+  {
+    "id": "CIT-10",
+    "area": "design citations",
+    "claim": "Three citations named a design section that does not hold what is cited. T33 and T34 gave design 11 for `37.50%` to `35.41%`, `-2.08 pp`, `[-3.92, -0.24]` and iOS installs `-49.40%`, which stand in contract 1 and 8. T23 said rule D17 is 'not read here (design 8)', yet design 8 lists D17 under `verify_gates`. T03 cited design 4, which is Inputs, for the caps.",
+    "note": "T33 and T34 now cite contract 1, 4.9 and 8.2 for those figures and design 11 only for the literals (the iOS fall is cited to contract 4.9, where the committed contract states it). T23 now says rule D17 is 'not read here (the plan moves rule D17 out of design 8's `verify_gates`, see the refinement Where rule D17 is checked)'. T03 no longer cites design 4.",
+    "tasks": [
+      "T03",
+      "T23",
+      "T33",
+      "T34"
+    ]
+  },
+  {
+    "id": "CIT-11",
+    "area": "module origin headers",
+    "claim": "The amendment on slice 2's own modules said eight modules are slice 2's own, derived from slice 1's plan tree and quoted whole with an origin header. Design 3 says seven of the eight derive from slice 1 files; `readers/docx.py` has no origin header, and the headers that exist belong to nineteen source files, among them `table.py` and `inputs.py` of T02, which are not among design 3's eight.",
+    "note": "The amendment now reads: eight modules are slice 2's own (design 3); seven of them are derived from slice 1's plan tree and quoted whole with an origin header, and `readers/docx.py` is new. The seven and the name are computed from the built tree, and the document build fails unless exactly one of the eight lacks the header; forcing the header test to true made the build fail.",
+    "tasks": [
+      "T02"
+    ]
+  },
+  {
+    "id": "coverage-contract/COV-01",
+    "area": "text length cap",
+    "claim": "Contract 7.1 gives the `500` character cap only to a `coincides` sentence with the frame F4, but the code gave it to every `coincides` sentence and its cap test pinned that, so a sentence without F4 could run to `500` characters where the contract allows `400`. A code comment said the check of `coincides` judges the frame, but no check does.",
+    "note": "The recorded default stands, so behaviour is unchanged: `500` goes to every `coincides` sentence. What was wrong, and is fixed, is every statement of it: the `_cap` docstring, the caps comment in its test, the `TEXT_CHARS_F4` comment, T03's test-table row and test name, and the T18 Limits and unverified item. A new Refinements entry records the F4-only reading and how to restrict it; the cap-test row for a `coincides` sentence fails if the cap is restricted.",
+    "tasks": [
+      "T03",
+      "T16",
+      "T17",
+      "T18"
+    ]
+  },
+  {
+    "id": "coverage-contract/COV-02",
+    "area": "no-change rates",
+    "claim": "Contract 4.3 gives four more no-change rates for the headline onset ('not located `0.00%` and `0.16%`, `onset_days` above `7` in `0.01%` and `6.69%`'), and contract 10 says the usual-range table prints the no-change rates of contract 4.3. The plan printed the pair `38.7%` and `62.1%` and the rise with earlier changes but not these four, did not mention the omission, and no test would have noticed.",
+    "note": "The test of the usual-range table now types the clause 'not located `0.00%` and `0.16%`, `onset_days` above `7` in `0.01%` and `6.69%`' inside the headline line, and it failed first for that reason; then `_HEADLINE_RATE` in `tables.py` got the clause. Mutants that drop the clause or change one figure of either pair are refused by that one test.",
+    "tasks": [
+      "T07",
+      "T10",
+      "T24"
+    ]
+  },
+  {
+    "id": "COV-01",
+    "area": "independence guard",
+    "claim": "The design promised two committed scripts: one listing every `analyst_iv` import of `src/` and `tests/` and refusing any name outside the nine, and `check_headers.py` in the gate. The plan delivered neither, so a tenth name imported from slice 1 passed the suite and nothing committed guarded independence. Refinements put the origin check under 'Places that no longer differ' and did not list the dropped scripts.",
+    "note": "`test_independence.py` now collects every name imported from `analyst_iv` by every `.py` file of `src/` and `tests/` (lazy imports count) and refuses any outside the nine; on a copy with a tenth import the new test fails. The origin-header script cannot be delivered, since it would compare with slice 1's plan tree, which is not in the repository; Refinements, the owner box and the gate text now record that as a place that differs.",
+    "tasks": [
+      "T00",
+      "T37"
+    ]
+  },
+  {
+    "id": "COV-02",
+    "area": "planted cause cases",
+    "claim": "Design 11 lists twelve planted-cause generators with their entries and gate states asserted. The plan has no set of generators and did not say it dropped them. Most cases are present, but a mix shift with no rate change and a cohort-quality drop as a case apart are not planted, and no test asserts that a retention drop offers only the hypotheses with `predicts` none and `break_location_by_age`.",
+    "note": "Left on purpose: the Das Gupta formula test would still catch a broken mix effect, so nothing breaks or is missed without a twelfth generator. The reduction from twelve generators to the cases listed is now recorded in T35 Limits and in a new Refinements entry, which also says that no test asserts what a retention drop offers beyond the rows of the cause table.",
+    "tasks": [
+      "T12",
+      "T25",
+      "T35"
+    ]
+  },
+  {
+    "id": "XT-01",
+    "area": "lifecycle words split",
+    "claim": "T32 said it makes `verify_claims` refuse the fifteen retention words and `churn` without the late-arriving-data check, but its quoted `verify_claims.py` was byte-identical to T30's. The behaviour (the `retention_lifecycle` word class, the `lifecycle` and `churn` faults, `_lifecycle`) arrived in T30 with no text and no test, so T32's index entry named a change it did not make and its red-run sentence was untrue.",
+    "note": "T30's quote no longer holds the lifecycle block: `retention_lifecycle` is empty again as in T21, and the two faults, their patterns and `_lifecycle` are gone, so the T30-to-T32 difference is exactly the lifecycle block (thirty-eight changed lines). T32's prose now says this task writes rule D19 and that the fifteen forms fail because no lifecycle entry exists yet. The T30-era suite passes with and without the code (`3729` passed).",
+    "tasks": [
+      "T30",
+      "T32"
+    ]
+  },
+  {
+    "id": "XT-02",
+    "area": "example sentence tallies",
+    "claim": "The running tally of example sentences held by the rule files did not add up. The increments the sections state give `75` at T27, `82` at T29, `93` at T30, `98` at T32, `105` at T34 and `126` at T35, while the sections say `76`, `83`, `94`, `99`, `106` and `127`; T30 gave both `94` and `95`; T36 said `132` plus `32` is `164` though T35 ends at `127`.",
+    "note": "The tallies are gone from the prose; the total `164` stands once in T36 Limits. A recount by script gave `161` at T36 plus three sentences tried in code, `164` in all. No flag was added to the rows, because rows do not map one to one to the contract's records (seven rows of `retention_figures.json` serve thirteen records and three records have no row), so a flag could not give `164`.",
+    "tasks": [
+      "T27",
+      "T29",
+      "T30",
+      "T32",
+      "T34",
+      "T35",
+      "T36"
+    ]
+  },
+  {
+    "id": "XT-03",
+    "area": "repeated clause",
+    "claim": "In the bullet 'Where the contract is silent' of T07 Limits, one clause was written twice in the same sentence: the section references that the committed table of blockers adds to a clearing input (`(4.3, 4.9)` after the input of `relations_not_computed`) are left out of the printed input, since a section number means nothing in a report. It appeared again word for word before '`label_of` takes the windows'.",
+    "note": "Left as a duplicate of `NEWC1-13`, which was settled in the group of small plan-text defects; that group's instruction is to delete the repeated clause in T07 Limits. No separate change is made under this id.",
+    "tasks": [
+      "T07"
+    ]
+  },
+  {
+    "id": "XT-04",
+    "area": "critique side effect",
+    "claim": "The critique reported a side effect of its own run. An early version of its drift tool ran T23's mutation script, which applies its changes when imported, so it wrote a partial changes file and left one change applied in a copy of `verify_gates.py`. The critic restored that file but could not tell whether the partial file existed before; no file of the plan or its tested code was touched.",
+    "note": "Not a defect of the plan or its tested code: the run touched only files kept outside the plan. The plan's evidence for T23 is its recorded changes file, unchanged since the earlier recorded run, and the quoted blocks equal the tested code. The stray partial file is read by nothing and can be deleted by the owner of the build.",
+    "tasks": [
+      "T23"
+    ]
+  },
+  {
+    "id": "DEF-01",
+    "area": "zero denominator day",
+    "claim": "A day with a zero denominator in the total series of a rate headline (a `0/0` retention install day) made the plan withhold the headline range for the whole window pair, though contract 4.1 sums numerators over denominators and would keep the day. No blocker or message was raised, status stayed ok, the usual-range table lost its headline row and the blockers that need a headline beyond all earlier changes vanished.",
+    "note": "The owner is asked whether such a day should leave the range withheld silently, keep the day as contract 4.1 reads, or withhold it with a visible message. The plan builds the first, leaving it as built and silent; the recommendation is a named blocker. The question is linked from T14 Limits, from the refinement 'A day with no denominator in a rate series' and from What is not verified.",
+    "tasks": [
+      "T14"
+    ]
+  },
+  {
+    "id": "DEF-02",
+    "area": "gate line wording",
+    "claim": "The gate line printed 'the onset is not located' both for onset `not_located` (the move began on or before the base window's first day) and for onset `none` (no day passes the rule), although the events table prints `none` and the `onset_not_located` blocker is raised only for `not_located`. T28's test pinned both cases to one text, and the merge was listed neither as a choice nor as a default.",
+    "note": "The gate now keeps the contract's text 'the onset is not located' for `not_located` only and prints 'no onset was found: the series does not move in the headline's direction on any day of the pair' for `none`; the fourth gate condition stays closed for both and the blocker stays raised for `not_located` only. The contract is silent on words for `none`, so the plan records them as a default it took (a Refinements entry), not as an owner question, and states the choice in T35 Step 3 and Limits.",
+    "tasks": [
+      "T28",
+      "T35"
+    ]
+  },
+  {
+    "id": "DEF-03",
+    "area": "reversal definition",
+    "claim": "The code set `reversal` only when at least two segments have a denominator in both windows and the overall rate moves against all of them, while contract 4.5 and the blocker row of contract 9.5 say 'every segment with a non-zero base denominator' (no minimum, base window only) and the glossary said a rate that rose in every segment and fell overall. Three statements of one rule differed; one bullet recorded it.",
+    "note": "The owner is asked whether a reversal is defined as the code builds it, as contract 4.5 words it, or as the glossary words it. The plan builds the code's reading, which is also the recommendation. The glossary row now says 'in every segment present in both windows, with at least two such segments' and links the question; the refinement 'The reversal of a ratio split' and the list of what is not verified link it too.",
+    "tasks": [
+      "T11"
+    ]
+  }
+]

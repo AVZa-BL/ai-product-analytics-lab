@@ -1,0 +1,520 @@
+[
+ {
+  "key": "coverage-design",
+  "lens": "COVERAGE OF THE DESIGN",
+  "findings_in_lens": 2,
+  "checked": [
+   "Reproduced the Assertions on the case with the real CLI (sandbox venv, copy of src): step 1 (iOS 107.5%, crossed splits -11.54% and -12.91%), step 3 (n 12, p_min 0.0769, median 0.49, onsets 2026-11-25 total, 2026-11-23 iOS), step 5 (6 events, '11 of 14 days', ev5 open at condition 7, ev1..ev4 closed, ev6 closed 'no product test'), step 6 day pair (new 601, retained 408, resurrected 4192, churned 5589; new -37.72%; quick ratio 0.86/1.00), step 7 set B (3 of 7 looks, rate 0.009053, mix -0.029900, iOS installs -49.40% from 2026-11-23, ev5 gate line identical to the contract) and set C (5 of 10 looks, contrast 0.029156, interval 0.005974 to 0.052331)",
+   "Full suite on a copy of the sandbox tree: 4210 passed in 221 s (fullsuite.log); import graph of the 8 owned modules has no cycles and layering matches design 8",
+   "Clean replay end to end: exit 0 with all report sections and the named-cause row in the Premise",
+   "Mutations in copies, each run against the guarding tests: condition 7 off (caught: test_gate_seeds[44]); discharge by an investigate without the rival's read_source / without the segment / without the cause kind (each caught by a test_rules row); DEFAULT_MAX_REPAIRS 2 to 3 (caught: test_repair); where cap 16 to 17 (caught: test_draft); EXIT_MODEL 4 to 3 (caught: test_cli); lifecycle offered on a week-over-week mean (caught: test_lifecycle); definition_or_tracking_change never failing (caught by test_log_pipeline, not by test_quality); quote_in without the word boundary before it (caught: test_quotes); window-binding check off (not caught by test_tamper alone but caught by test_verify_binding); a tenth import from slice 1 (NOT caught: 27 passed)",
+   "Mutation 'action in (investigate, split_by)' in the discharge test was an equivalent mutant (split_by is a check, not an action) and was discarded",
+   "CI patch (T00) against design 3 (job name, output, regex, placement); 23 origin headers (19 src + 4 tests) match the plan's counts; all 14 contract fixtures exist in tests/recipes.py; reference values (Das Gupta 5.1, Examples 2.1-2.3, Adtributor tables) found in tests; caps sum to 51",
+   "T37 README against design section 15 'not claimed' items (live run not done, person reads model sections, free-text action not safe, parameters unsourced, p_min not a false-alarm rate, onset a timing aid, no real data, binomial intervals only, 15 named-not-computed methods, 164 vs 165, tenth-import gap)",
+   "Searched work/final_report_notes.md and work/relay.md and the plan's 'What is not verified' and 'Decisions made while planning' before reporting; COV-01 is recorded in part (h-19, L115808, README) and is reported for the misplaced refinement entry, the missing owner question and the wrong statement about submodules; the tamper cut (3 of 6 rows) is recorded in relay L182 and T25 L52369"
+  ],
+  "not_checked": [
+   "The text of 'Decisions for the owner' (plan L116294 onward) was not read in full, so I could not confirm that it carries no question about the dropped scripts; the owner box in the front matter does not.",
+   "The T25 tamper-cut argument was tested by one mutation only (window binding off: test_tamper.py alone passes, test_verify_binding.py fails). The direction-word and cite rows were not mutation-tested.",
+   "T38 (the manual live run) is not run and not claimed; nothing about live model behaviour was checked.",
+   "Only some of the 6 gate-state 'n_in_L' and 'n_window_scope' values (exact 2 and 1) were not read from diagnosis.json.",
+   "Each of the exit statuses 2, 3, 5 and the header-gap questions was not mutated individually; one exit code (4) was.",
+   "The 'at most 6 propose() calls' bound was checked only at the unit level (test_repair, 3 calls per task); no end-to-end count of 6 was run.",
+   "Contract section-8 pairs and the 15 named-not-computed methods were not grepped one by one against tests; checked against the README only.",
+   "The plan's own coverage.md and tools/ in the scratchpad were not re-audited."
+  ]
+ },
+ {
+  "key": "coverage-contract",
+  "lens": "COVERAGE OF THE CONTRACT",
+  "findings_in_lens": 2,
+  "checked": [
+   "Contract (626 lines, rev 8) parsed by my own script (s/parse_contract.py): 183 Pass/Fail items in section 8 (81 Pass, 102 Fail). 126 start with a printed sentence, and 125 of those match a row of tests/data/rules/*.json by exact text and verdict. The miss is D10 Pass 2, which needs ' at D1.' (CONTRACT.md 24(e), known). The other 57 are 'as D5'-style references, derived variants and the D17 renderer test. The derived Pass variants (noretention, weekcohorts, rise, lean, installs_up, campaign_logged) all have rows or a grid test.",
+   "Fail problem codes: 73 distinct tails, all match a row's `why`, except `D13 installs clause` (covered by the 3x3 grid in test_retention_words.py) and `D17 line missing` (the renderer test test_the_final_text_of_the_case_holds_every_blocker_line_and_the_check_names_one_it_lacks).",
+   "Section 8.4 word lists (17 classes) compared in both directions with tests/data/forms/*.json (487 forms plus 9 marker variants) and with verify_claims.WORD_CLASSES. The tests read the lists from the data, not from the code. The only differences were my parsing artefacts.",
+   "Section 3.4 families and stats compared with ledgers built from 16 fixtures. No ledger stat lies outside the contract list. Missing from the fixture ledgers: split.numerator_effect_pp, split.denominator_effect_pp, the funnel family and event.rollout_share. Those are covered in test_decompose_ratio.py, test_draft.py, test_funnel.py and test_log_pipeline.py.",
+   "Section 5: all 20 PARAMETERS entries and their values; the 21 header keys in header.py; the 7 check names and their WITHHOLDS table against section 6; ACTIONS against 9.3; MAX_SENTENCES (5/4/4/16/6/6/4/6 = 51); the 400,000-character limit with a test at exactly 400,000 and at 400,001; the replay files (keys mapping and draft); the free-text notice text, which is identical to contract 10; the data-needs line texts.",
+   "Section 9.5: all 23 blockers traced to a raise site in gates.py and to tests. The raise of each one was removed in turn: 23 mutants, 23 killed.",
+   "Section 8.8 known passes (PT6, CN2, RG6, RG11, RG13 plus its also-forms, EQ13 plus also-forms, AB1 plus also-form): run through the rules harness with sentences I wrote from the contract. All pass, as the contract says. 21 loose range wordings of 8.4 probed (greater, bigger, further, usual range, normal and typical range, variation, band, outside/inside/within the range, largest/biggest/smallest in the history): all refused with a D8 or D6 code. 'an ordinary change among' and 'extreme among' pass, as 8.8 says for the first.",
+   "Full baseline run of the sandbox copy: 4210 passed in 262.86 s. Case run (`diagnose --no-model`, Tiny Kingdoms files): status ok. Mapping, 7 checks, 20 parameters, movement, range, onset rates, splits, retention, installs, events, gate lines 1 to 7, Not shown and Provenance are all printed as 10 says, except the finding COV-02.",
+   "Mutation runs on a private copy: 89 one-line mutants of contract values (usual range, onset, gate conditions, floors, candidate and overlap windows, evidence level, cell-state boundaries, Bonferroni, lifecycle flows, ledger limit, text and cite caps, sentence caps, change-log and funnel limits, the 7 check withholds, all 23 blocker raises, printed rates and fixed texts, one word of the causal list, one free-text marker). 88 killed by the first failing test, and 1 survived (G7, equivalent: see the table). Results are in s/results1.jsonl to s/results6.jsonl."
+  ],
+  "not_checked": [
+   "Not mutated: premise and quote handling (4.10), the looks line (4.11), the location grammar and key order (3.1), the Wilson and Newcombe formulas, CAUSE_TABLE cells (9.1, read against the contract only), the 9.2 fit thresholds, D19 age rules, D12 to D15 frames beyond the ones above, header and reader errors (exit codes), the replay reader.",
+   "The 164 versus 165 example sentences (CONTRACT.md items 9, 22(j), 23) was not resolved; the plan records it as an owner question. My count: 126 printed sentences, 57 derived or referenced items, and 216 rows in the data (77 Pass, 139 Fail), which are not one-to-one with the contract items.",
+   "Word-list removals were tried for only two forms (culprit, to win back; both killed). A redundant form such as 'because of', which 'because' also catches, would survive a removal, because the each-form test asserts a refusal and not which form refused.",
+   "FT6 (free-text purpose clause) and the battery items C14 and A1 were not re-run by me. They are rule rows run by test_rules.py, which passes in the baseline.",
+   "Null rates, k_weeks other than 3 and 4 and real exports were not re-measured (the plan records this). Contract 3.6 line 153 estimates, not limits, the ledger size by entries, and I did not check those figures.",
+   "A mutant counts as killed when the first failing test (pytest -x) fails. I did not compare what other tests would also fail, and all runs were serial under shared load.",
+   "I did not read the whole plan (117,000 lines): only its tables of tests and the named task sections for the items above."
+  ]
+ },
+ {
+  "key": "minimalism-a",
+  "lens": "MINIMALISM",
+  "findings_in_lens": 6,
+  "checked": [
+   "Rebuilt the cut-line tree (T00..T25 extracted from the plan with the plan's own extractor into a copy of base2): 3,169 passed in 87 s, equal to the plan's number at the cut line.",
+   "Branch coverage with one dynamic context per test function over the full cut-line suite (3,169 passed in 208 s under coverage): 99% total; only uncovered lines are __main__.py (run only by subprocess rows), verify_figures.py:239 and verify_gates.py:46 (recorded defensive branches) and 8 partial branches.",
+   "Unique-arc analysis per test file and per test function: test_each_form, test_fence, test_harness, test_tamper have 0 unique arcs; the next ones have 2 to 8 each (test_gate_actions 3, test_onset 2, test_planted_ratio 2, test_quotes 2, test_reader_text 3, test_decompose_ratio 4, test_funnel 5, test_hypotheses 5, test_verify 6, test_computed_table 8, test_rank 8). 306 of 439 test functions have no unique arc; used only to choose where to mutate, not as a cut rule.",
+   "Line-level mutation with per-test-file kill sets on a copy: 29 distinct mutants (31 recorded runs) over gates.py, quality.py, computed_table.py, tables.py, rank.py, inputs.py, draft.py, verify_binding.py, premise.py, hypotheses.py. 28 were killed; 9 mutants were killed by exactly one file (test_rank 3, test_gate_actions 2, test_hypotheses 2, test_computed_table 1, test_gates 1), so those five files each catch something no other file catches. The 29th survived (MIN-06).",
+   "AST and word scans of src and test helpers for unused top-level names, never-read dataclass fields, structurally duplicate functions and clone blocks of 10+ lines. Results checked against the final tree (sandbox2) by grep before being reported: days_checked, Rival.sources, Computed.relations/candidates/coverage/installs/contrasts, label are all read by later tasks, so they were not reported as dead.",
+   "Retracted candidates: __main__.py and the two `python -m` subprocess rows stay (CONTRACT.md line 46 names `python -m analyst_iv_diagnose diagnose`, line 1000 lists the module); the seed route of tests/case_data.py (case_files(seed), one test) stays: it is functools.cache'd per process and T29's test_gate_seeds uses the same seeds, so moving the T01 test saves nothing in the final suite.",
+   "Design section 11 and contract mandates compared with the tests: reference values (Das Gupta 5.1 and 2.1-2.3 in test_decompose_ratio and test_funnel, Adtributor tables in test_decompose), each-form test (411 rows in test_each_form), verifier rows, tamper, planted ratio causes, case-file md5 pins, independence scans are all present at the cut line.",
+   "Read tests/test_independence.py, test_cli.py, test_planted_ratio.py, test_hypotheses.py head, test_periods.py rows, case_data.py, cli.py, computed_table.py (Computed, label_of), gates.py (_range, RangeView), hypotheses.py constants.",
+   "Non-code items: pyproject.toml (one runtime dependency, defusedxml, imported by readers/docx.py; dev extras pytest and ruff), the CI job analyst-iv-diagnose-quality-gate, .gitignore /out/: each guards something (a Word brief cannot be read without defusedxml; the job runs ruff and pytest for the slice). README does not exist at the cut line."
+  ],
+  "not_checked": [
+   "A full leave-one-out of every test function and parametrized row (about 3,169 cases): not run. Mutation was a sample of 29 mutants in 10 modules, aimed at gates, gate actions, the diagnose pipeline, hypotheses, end to end; batches for test_planted_ratio, test_tamper, test_verify, test_quotes, test_tables, test_report, test_report_sections, test_cli, test_ratio_pipeline were stopped before finishing (CPU shared with other critics; the planted_ratio run produced no result in 12 minutes). So no cut of those files is argued, and none is claimed safe.",
+   "Row-level analysis of the large parametrized families: test_figures (471), test_each_form (411), test_table_72 (200), test_verify_figures (186), test_locations (181), test_verify_claims (176), test_claims_b (155), test_periods (93 apart from the two rows in MIN-02), test_header (91). They are reference values or grammar tables the contract names; 160 of the 411 each-form words occur in other test text and 31 in a Fail row of the rules files, but the design requires the each-form test, so no cut is proposed.",
+   "Tasks T26..T38 (after the cut line) and the final-tree suite of 4,210 tests were not examined except by grep of src for names the cut-line tree does not use.",
+   "Whether the mutation survivors the writers recorded in Step 5 (2,903 hand-made changes) match mine: their records keep only the first failing test, so 'never named' counts are unreliable and were not used.",
+   "The CI job on GitHub (never run), pyproject extras installation from scratch, ruff on the changed files after my suggested edits, and the plan text edits that each cut would need (Guards tables, test counts in the plan)."
+  ]
+ },
+ {
+  "key": "minimalism-b",
+  "lens": "MINIMALISM",
+  "findings_in_lens": 10,
+  "checked": [
+   "Baseline: sandbox suite 4,210 collected and passing (p2/base.xml); per-test-function branch coverage of the full suite (p2/cov.data, p2/uniq.json) to find files with no unique arcs.",
+   "Dead code: AST scan of every definition in src and tests (p2/astdead.py, p2/testdead.py). Result: 9 src definitions never loaded, 2 in my part (events.evidence_level, gates.CONDITION_TEXTS); test helpers of my part all referenced; only tests/case/sim.py H1 (T01) unused.",
+   "MIN-01 and MIN-02 cut on a copy: ruff clean, 251 tests in the 4 affected files pass, whole suite 4206 passed (p2/A.out).",
+   "Mutation: writers' T26 and T31 mutants (p2/m26_ev.json, m31_life.json) against all files that execute the module but not test_events.py or test_lifecycle.py. Survivors (not caught without the unit test file): lifecycle #0, #2, #4 and events #0, #2, #3 (p2/r31_life.json, r26_ev.json). Verdict: keep both files.",
+   "Prompt fragments: eight prose fragments of the prompt changed in draft.py; caught by the two prompt tests, survives the other 65 files (4,079 passed).",
+   "Seeds tests: diff of test_gate_seeds.py and test_gate_seeds_retention.py.",
+   "README (T37): section-by-section read; table of test files checked against the 78 tests in the tree; counts compared with the finished tree and with test_completeness.",
+   "T38 read in full: why, files, steps 1 to 6, limits. Nothing found to cut: it is design-mandated and manual, and its pieces (pre-flight, key, runs, reading script, README template, closing commit) are each used by a later step.",
+   "Root README patch and the three shell checks of T37, read; CI patch (T00), read: a minimal job and filter, nothing to cut.",
+   "New CLI flags, config options, dependencies and CI jobs in T26 to T38: none added (final.json source_files and modifies_existing; cli flags all used by tests).",
+   "Index, glossary, closing sections and 'How to review': sizes measured, usage by tools checked (replay_plan.py does not read layers or the index; lint_document.py does).",
+   "Direction 4: design-mandated families (planted causes incl. the retention cohort/period/maturity cases and the installs fit, lifecycle sentences, readers, replay) each have a test; found no required behaviour without one. 'Churn against fewer new players' is exercised through the new_players_move_with_movement fit tests (test_lifecycle_pipeline.py:464-495, test_gate_states_retention.py:373-381), not by a test with churn in its name.",
+   "Design-mandated and kept without findings: the seeds (44, 1, 2), the retention replay, the each-form test with its 487 forms, the case files, the independence guards; test_completeness.py is borderline but the only guard against silently dropped rule rows or forms."
+  ],
+  "not_checked": [
+   "Mutation redundancy inside the kept files. Only whole-file removal of test_lifecycle.py and test_events.py was tried, with 5 and 4 mutants each; a survivor takes 4 to 7 minutes on this loaded machine (load 6 to 9 on 4 CPUs), so the other 47 and 34 mutants were not run. Results for mutants #1 of each list ended with an unreadable summary and are not used. test_players, test_cohorts (against test_retention_pipeline), test_gate_states, test_event_frames, test_log_pipeline and test_retention_pipeline were not mutation tested, and the 3 not-caught mutants of T37's hand checks were not examined.",
+   "T37's three shell checks and the README were not run or built; T38 needs the owner's key and was not run; the live run text was read only.",
+   "The closing 'What each task could not check' was compared with in-task Limits for T26 and T31 only, not for all 300 items.",
+   "Timings come from a loaded machine and are unreliable in absolute terms (the seeds file took 24.5 s against Q19's 'about 15 seconds').",
+   "Items of part 1 (T00 to T25) beyond the dead definitions seen in passing in MIN-10; no test of part 1 was judged.",
+   "MIN-07 (shared summary helper) and the cuts of MIN-04, MIN-06, MIN-08 and MIN-09 were not applied or run as edits; the verification of MIN-01, MIN-02 and MIN-05 was done on copies of the sandbox tree, not by replaying the plan."
+  ]
+ },
+ {
+  "key": "loopholes-figures",
+  "lens": "ADVERSARIAL ATTACK ON THE VERIFIER, part 1: FIGURES, CITES AND BINDING (verify_evidence D1, verify_figures D2-D4, verify_binding D5/D9-D11/D13/D19)",
+  "findings_in_lens": 13,
+  "checked": [
+   "verify_figures D2/D4: direction words before and after a figure, sign forms, unit shifts (pp, percent, fraction, bps), rounding at the boundary, number formats (thousands separators, decimal commas, scientific notation, full-width, super/subscript, zero-width and soft hyphen, character references), numbers in words/fractions/multiples (92 forms), Markdown/HTML/LaTeX/list/table/footnote around figures (53 forms)",
+   "verify_figures period tokens: ISO dates, ISO weeks, ranges, non-ISO date forms, relative-time words, window words against the typed window (84 forms)",
+   "verify_evidence D1: odd cite id forms (21: case, leading zero, spaces, full-width, Cyrillic E, brackets, locations, duplicates, 50 and 51 cites, empty), cites of withheld and parsed entries, premise trust and quotations (27)",
+   "verify_binding D5: typed fields against text (segment, metric, window, event, age), headline cell quoted as a segment, crossed versus marginal cell, segment-name scan (literal, case, hidden characters, look-alikes), kind/section/field mismatches (36), D5 enumeration noun",
+   "verify_binding D9/D10: share words (58), mix/rate effects (38), audience/shifted toward (29), reversal form (37 incl. 8 blank kinds x direction x cites)",
+   "verify_binding D19/D19w (about 35 percent of all attempts, 717 of about 2,070): age wording (49), unit and rounding forms (52), interval and `distinguishable` wording against interval sign, level and cell state (92 incl. provisional cells on lag1), looks K/M slots (14), definition words, and a mutation run over every Pass row of retention_words, retention_figures, frames, events, binding, figures, evidence (one figure changed 112 tries, two figures swapped 231, one word flipped 44, one cite dropped 126, one typed field changed 203)",
+   "D13 frames F3/F6 slots with and without the relation cite (8), spot checks of F1 to F6 and the installs statement through the mutation run",
+   "sentence splitting (abbreviations, semicolons, bullets, line breaks), duplicates, injection text (JSON closer, headings, HTML, links, images)",
+   "Source reading: verify_binding.py (regexes, _names, _fields, _carried, _enumeration, _split_words, _mix_rate, _shares, _reversal, _retention), verify_claims.py direction logic, verify_figures.py _word_for, figures.py version exemption, draft.py parse path (no sanitising between model JSON and the checks), contract rows D2/D10/D13/D19, amendments 22 and 24, design 15, contract 8.8, work/final_report_notes.md, work/relay.md, plan 'What is not verified' and Q4",
+   "Every fixture of the harness was built (case, retention6w, lag1, weekcohorts, rise, ratio, tier and the ledger recipes); all hold only age 1"
+  ],
+  "not_checked": [
+   "No model was run: how often a real draft writes `2.08% down`, a swapped from-to pair, `d7` or a double space is unmeasured; severities assume a model that is wrong at random places, not an adversary",
+   "Only age 1 exists in every fixture, so a ledger with two ages (D1 and D7 cells, an age that the cited entry does not hold) and a table that mixes cohort grains with segment values and an absent age could not be built; D19 two-age and absent-age handling was tried through sentence text only",
+   "D11 range entries of a segment, the D13 installs statement slots and F1/F2/F4/F5 slot swaps were attacked only through mutations of the contract's own Pass rows (no hand-made slot swaps beyond F6), so a slot hole there would not have shown",
+   "The claims, gates and reasons checks (D6 quantifier lists, D8, D12 to D18) were run on every attempt, but only their effect on figures, cites and binding was read; their own word lists are the other critic's lens",
+   "verify_binding lines 800 to 1277 (the frame readers _lag, _filter, _statement, _contrast, _frame) were not read line by line; the readings above come from running sentences",
+   "The report writer's escaping of Markdown/links/images in sentence text (plan line 12057 tests) was not attacked; verification accepts a link or image beacon in text",
+   "Concurrency, huge inputs and MAX_FIGURES=50 were not tried"
+  ]
+ },
+ {
+  "key": "loopholes-words",
+  "lens": "ADVERSARIAL ATTACK ON THE VERIFIER, part 2: WORDS (verify_claims, contract 6 and 8: D6, D12, D14, word rows and classes, example sentences, battery, forms)",
+  "findings_in_lens": 11,
+  "checked": [
+   "Read verify_claims.py in full (tables _LEMMAS, WORD_CLASSES, _SEARCH, _LOOK_ALIKES, _registered, _own_text, _words, _distinguishable), figures.is_blank/readings, contract 8.1-8.8, section 7, amendments items 11, 22, 24, plan README sections (What is not verified, Limits, Q6), design sections 14-17, notes final_report_notes.md and ground/lists.md items; used them to separate recorded classes from new findings.",
+   "Built an attack harness (attack_lib.py) that runs each sentence through check 4 alone and through all six checks of the rules harness, on fixtures case, lag1 and retention6w, and a custom ledger recipe (evtext).",
+   "Engine-level sweep (engine_sweep.py): the 455 refused forms of tests/data/forms, about 55 mutations each (about 25,000 tries): case, whitespace/NBSP/tab/newline, hyphens and dashes, single zero-width/blank/soft-hyphen/Hangul-filler/braille-blank/tag characters inside a word, combining marks, Markdown marks around a word, HTML entities: 0 escapes. Escapes: homoglyphs outside the tables, suffix variants, fillers inside a phrase, intraword Markdown marks (rendered visibly escaped in the report, low impact).",
+   "Full-pipeline attempts: about 1,660 sentences (battery1.py 854, retention_battery.py 558, exp1.py 77, exp2.py 67, exp3.py 79, exp4.py 14, smoke 11); about 39% (651) are retention sentences, tables, cohorts, intervals, looks, D10 mix and rate, D19 lifecycle, contrast, premise.",
+   "Classes covered: causal verbs, synonyms, passives and nominalisations; inflections and plurals; hedges inside listed phrases; certainty words; negation and double negation; time words against dates, onset and event frames; disguised recommendations; free-text action (acts) first clause; hypothesis subjects; closed-world nouns and lemma forms; absence, equivalence, ranking words; hyphens, case, fillers, Unicode look-alikes, blank pairs, Markdown, entities; quotations in premise sentences (curly, guillemet, single, unclosed, fake, short); event-own-text exemption; the holding form; negated segment names; interval and provisional-cell wording; K of M looks phrase; age wording (74 variants, 0 passed); installs wording; D1 denominators and cohort grain; segment values.",
+   "Timing of worst-case inputs against all _SEARCH patterns, _HOLDING and _ENUMERATION: 9 strings up to 1,448 characters, at most 0.011 s.",
+   "Every finding has a script under the lens folder that prints a control (refused) and the attack (PASS) and ends with REPRODUCED; each was run in the final form."
+  ],
+  "not_checked": [
+   "Metric names or segment values that are themselves listed words (a metric 'Sales per player', a segment size=Small): verify_claims strips only the cited event's text (verify_claims.py:773-784), so the sentence would be refused for a word the data itself holds. Read only; testing needs a new data set and fixture, not built.",
+   "No real model was called: how a model words a causal or hedged sentence, and so the real pass rates of the classes above, is unknown; the counts are of my own templates, not a rate.",
+   "Fixtures daypair, weekcohorts, ratio, rise, installs_up and the lifecycle rows were not attacked; the retention attacks ran on case, lag1 and retention6w.",
+   "D13 frame slots F1-F6 and the singling-out and absence forms were exercised only lightly (contrast tails: 28 tried, 1 passed, so the frames hold; absence 10 variants); D15 hypothesis shape and the D16 conditions 1-7 belong to the rules lens.",
+   "Look-alike letters from alphabets beyond Latin, Cyrillic, Greek and the small capitals (Armenian, Cherokee, Coptic, Georgian, Lisu) were swept at engine level only, not through the pipeline.",
+   "Intraword Markdown emphasis (3600 of 3640 tries escape the engine) was not followed into the rendered report; tables.escape_prose was read, not run, and shows the marks escaped.",
+   "Contexts hit by the model prompt (the system prompt text and the repair loop's behaviour after a refusal) were not examined; each attempt is one sentence, not a repaired draft.",
+   "Batch run 1 of 'provisional cell synonyms' (52 attempts) used the cites of the wrong row, so every sentence was refused for the figure of the looks entry; it is shown in the table as invalid and was replaced by exp3.py (44 attempts). The 'plain retention sentence with causal words' class (30) used the word 'tutorial', a D12 word, so its refusals say nothing; the same wordings were run correctly in battery1.py."
+  ]
+ },
+ {
+  "key": "loopholes-gates",
+  "lens": "ADVERSARIAL ATTACK ON THE VERIFIER, part 3: GATES, ACTIONS AND REASONS",
+  "findings_in_lens": 8,
+  "checked": [
+   "Seven-condition gate, each condition false in turn and pairs (cond 2+7, 5+7, 5+6), typed run_check and free text, on case, noretention, lean, tier, lag1, partial_failed, within, short, tiny, retention6w, daypair: 28 attempts, none got through.",
+   "Rival handling on campaign_logged (rivals acquisition + campaign ev7): only an acquisition investigate, only a campaign investigate, a campaign investigate declaring ev3 (not the rival), source swaps: refused or accepted as the contract says (12 attempts).",
+   "run_check arguments: wrong segment of the sentence or of expect, wrong expect metric, relation or share, unregistered check, check none, rollback/holdout head mismatches, share 100 and weeks 14: refused (18 attempts). `pause` of a release is registered, so it is a legitimate accept.",
+   "Free-text figures (14% for 14 weeks, share equal to a count, 49.40%, 12.07%): refused by D2 (8 attempts).",
+   "Non-additive headline: retention headline run (tests.test_gate_states_retention.prepared('H')), product action refused (D8 cannot_be_judged plus D2) (6 attempts). Day pair gate state read in a01_states.",
+   "End to end `run_diagnosis` plus `render_markdown` over 7 data recipes with a replayed draft. Closed gates (partial_failed, daypair, retention6w): the parser rejects the whole draft ('none of it was used'). Open gates (noretention, tier, lag1): action kept, notice printed. campaign_logged: action trimmed by condition 7 on the second rival.",
+   "Reasons (D15): 23 forms of a hypothesis presented as a finding (is the explanation/reason/answer, accounts for, explains, caused, led to, confirmed, proven, leading, and the data support it); all refused except the second-clause form the plan already records.",
+   "Retention sentences, about 170 attempts (about 40% of all): age wording (Day-1, 1-day, one-day, D 1, d1, D01, D-1, Wk1, 'after one day', two ages), installs and cohort noun, window and figure swaps, direction words, interval wording (significant, noise, chance, statistically, reliable), the looks phrase and its quantifiers, segment values, provisional-cell guard with unicode evasions, 15 D19 lifecycle words and 40 inflections on retention and DAU sentences, hypothesis-only words.",
+   "Other seeds: file_set('B', seeds 1 to 3) baseline typed and free-text actions accepted (6 attempts); C seed 1 closes ev5 at condition 6.",
+   "Blocker codes: all 23 appear in at least one existing test (grep); blockers print; no draft text survived on the closed-gate recipes.",
+   "The plan's file blocks for verify_reasons.py and verify_gates.py match the sandbox line for line.",
+   "Recorded items searched before reporting: plan lines 46242, 116103 (investigate frame), 116398 Q4 (D10/D19 `install`/`cohort`, `behaviour`, `within S`), 87690 and T36 limits (lifecycle words read only with a lifecycle cite), 79413 (free first clause), T23 limits (second-clause form of a reason), relay.md:317 (condition 7 by cause kind), design 15."
+  ],
+  "not_checked": [
+   "A live model draft: every sentence was typed by hand.",
+   "Two rival events of the same cause kind with a single investigate sentence (relay.md:317 records matching by cause kind, not by event; no data recipe with two campaigns was built).",
+   "A real ratio headline (only the retention-headline run and the pseudo `ratio` ledger recipe), a two-week multiplicative headline, a metric with a definition change, and withheld entries other than through partial_failed.",
+   "D7 after each individual failed check (only partial_failed, and the instrumentation-only hypothesis path was not tried), and the order of the six check stages beyond what verify.verify runs.",
+   "Each of the 23 blockers triggered by its own data recipe with a check on the final text; only the existing test coverage and a 7-recipe end-to-end sweep were looked at.",
+   "Mixed cohort grains in one retention table (weekcohorts was used for the installs gap only) and a retention table with an absent age beyond the sentence-level 'writes no age' rules.",
+   "Ranking of one action above another: recommendations print in ACTIONS.index order (read in report.py), not attacked as a draft order.",
+   "The body of contract/CONTRACT.md section 14 (amendments), decisions.txt in detail, and the plan's replay of the 4,210 tests.",
+   "The 15 D19 lifecycle words and their inflections on retention sentences got through in all 43 forms tried, but the plan records that scope (lifecycle cite only), so it is not reported as a finding."
+  ]
+ },
+ {
+  "key": "newcomer-1",
+  "lens": "THE NEWCOMER, part 1 of 3 (front matter and T00 to T12)",
+  "findings_in_lens": 13,
+  "checked": [
+   "Plan lines 1-454 (Goal, For the owner, For the executor, Glossary and labels, Index, How to review). The first 5 minutes of an owner: what is built (45 source files, 15,912 lines; 78 test files, 28,643 lines; 4,210 test cases), 39 tasks, the cut line after T25, 30 owner questions and the unverified items are all in the opening box.",
+   "Task prose of T00 to T12 (lines 455-20560): Why, Files, Depends on, Step 1 tables, Step 2 failure quotes, Step 3 prose, Step 4, Step 5, Limits. Code blocks were read by header and statistics, not line by line.",
+   "Index 'Tests' column against each task's Step 4 pass counts (script): T02 and T09 wrong (NEWC1-01). T00 counts 3+9+1+13+1 = 27 agree. T07's 98 entries = 20+10+10+4+54 agree. T03's list of seven left-out places agrees.",
+   "Index 'Depends on' against each task's own 'Depends on.' paragraph (script): differences in T05, T07, T09, T10, T12 (NEWC1-02).",
+   "Block statistics over the whole plan: 255 marked blocks, 253 file, 2 patch; 150 distinct paths; 39 quoted more than once; 53,993 of 108,111 file lines are superseded quotes (NEWC1-04). Front-box counts reconcile: 45 source files with 15,912 lines; 23 data files; test files 78 with 28,643 lines once case_numbers.py (deleted later) is left out.",
+   "Internal anchors: every ](#...) link outside fences resolves to one of 375 GitHub-style heading slugs (0 unresolved).",
+   "Status wording: 'Status: draft for review' (line 3) is honest; line 38 and the Replays section say no whole replay of this text is recorded, and that the newest replay (T00-T37, 560 blocks, 253 files, 2 patches, 220 commands, 3 differences, 0 fatal, 4,210 passed) predates the text. This agrees with the task text that a replay of the earlier text exists; the wording 'replayed in parts' for a replay of T00-T37 is odd but not a false claim. The root and slice READMEs of the repository carry no 'Status:' line to compare with.",
+   "Mutation counts for T00-T12 in the Verification evidence table against Step 5 headings (57, 56, 260, 75, 193, 174, 90, 221, 89, 170, 115, 99, 95): they agree. The 'earlier base' disclosure is in the front box and the note under the table, not in Step 5 (NEWC1-05).",
+   "Repository, only to confirm: 07c17df is a commit and not an ancestor of HEAD, and has no analyst-iv-diagnose files; HEAD holds design and contract revision 7 (known, not a finding). d9a6907 is in HEAD's history. analyst-iv at 07c17df has no errors/vocab/problems/inputs/readers. Contract line 132 lists `cuts` for additive dimensions only (NEWC1-09).",
+   "Decisions made while planning and the Amendments list (lines 115622-115766), searched for `cuts`, `rows_complete` and the reversal rule: not listed (NEWC1-09). The 'Defaults taken' table does list the 23 blocker texts and the md/JSON layout.",
+   "Derived-file headers (T02, T04, T08, T09, T10): each says Origin, Kept as written, Adapted here, Left out here. That part is clear; see NEWC1-03 for locating the source."
+  ],
+  "not_checked": [
+   "Code blocks line by line. I read file blocks by header, size and statistics only; I did not compare quoted pytest output with what the code would print, and I did not run any task, the plan's extract script, ruff, or pytest (read-only, and no replay by me).",
+   "T13 to T38, the cut-line end state (T25), the README of T37, and whether the cut line has a typed demo (only T10 and T12 checked for one).",
+   "The 'What is not verified' (115766+) and 'Decisions for the owner' (116294+) sections were not read whole; I searched them only for the items above.",
+   "work/final_report_notes.md and work/relay.md were not read whole; a grep showed that re-quoting whole files is a known design choice, so NEWC1-04 reports only the size and the review cost.",
+   "The papers cited by T06 and T11 (Adtributor, Das Gupta): I did not fetch them, so I cannot say whether the quoted reference values match the printed tables.",
+   "Whether the 'earlier base' mutation changes would still be refused on the re-based code of T00-T17: not checked (needs the replay and a mutation run).",
+   "The root README row and the three shell checks of T37 against the repository's README status lines; the repository README files carry no 'Status:' line that I could compare."
+  ]
+ },
+ {
+  "key": "newcomer-2",
+  "lens": "newcomer (part 2 of 3: front matter and tasks T13 to T25, read as an engineer who must execute them tomorrow)",
+  "findings_in_lens": 10,
+  "checked": [
+   "Front matter (lines 1-454): the owner box, Base, Environment, Glossary, Index and How to review. Read for what is built, the order, the cut line, and what is not verified. The opening does let the owner see in five minutes what is built, in what order, where it may stop and what is unverified (line 33 of the front matter lists no model call, word lists never met a model, CI never run on GitHub). The status line (\"draft for review\") and the evidence wording are hedged and honest against CLAUDE.md and the README status style (\"tested offline, not run against a live model\"). One exception is the `164` versus `165` wording (NEW2-06).",
+   "Read the prose (Why, Files, Depends, Step 1 tables, Step 3 prose, Step 5, Limits) of T13 to T25, in order. Code bodies were sampled, not read in full.",
+   "Step 6 `git add` list against the file markers of every task T13 to T25 (addcheck.py): exact match, no missing and no extra paths.",
+   "Index Creates/Changes columns against the file markers for T14, T15, T17, T20, T21, T24, T25: they match.",
+   "Row and test arithmetic of the Step 1 tables for T13 (28), T14 (20 tests, 49 rows), T17 (20/66), T18 (20/59), T19 (35/657), T20 (29/433; 257 forms = 97+39+35+25+19+15+9+6+5+5+2): all consistent.",
+   "Import order by AST scan (imports.py): in every .py block of T13 to T25, each `analyst_iv_diagnose` or `tests` import refers to a module created by the same or an earlier task, and every imported name is defined in the version quoted at that point. No task uses something that a later task creates. 0 problems.",
+   "Count of the example sentences at the cut line from the plan's own JSON data blocks (rows.py): 70 rows, 64 example sentences, 1 battery row (NEW2-02).",
+   "Derived-file headers (hdr3.py) for every .py file with an `# Origin:` header as of T25: kept/adapted/left out/new names against the module's definitions (NEW2-03). Counted 19 source files and 4 test files with headers, as the Base paragraph says.",
+   "T25 contract citation against the linked rev 8 contract in base2 and the interface `CONTRACT.md` (NEW2-01).",
+   "Candidate items against `relay.md` and `final_report_notes.md`: `--changelog` dead pointer (relay 171), stage name `mapping` (relay 187, a deliberate choice recorded), `KIND_RULES` (relay 112 and 122, Q12), check_headers not delivered (h-19), 64 versus 65 (relay 158). I report only what the plan states wrongly or hides, or a new consequence.",
+   "The current checkout (`main-88v6ax`, HEAD 0f35ba63): the plan's own base check prints no `base ok`, and both design and contract say revision 7. The plan covers this case in its text (\"needs the commit that brings revision 8\"), so it is not reported."
+  ],
+  "not_checked": [
+   "The bodies of the code of T13 to T25 were not read line by line (about 30,000 lines of quoted code and data). I read prose, tables, headers and the first lines of the code, and ran scans (imports, headers, row counts).",
+   "I did not execute any plan code, did not run the red or green runs and did not replay the plan. The 4,210 tests passed, the mutation counts and the per-task \"N of N refused\" claims are taken from the plan's text and were not rerun.",
+   "The JSON rows of `figures.json`, `claims_a.json`, `claims_b.json`, `binding.json` and `gates.json` were counted but not judged against the contract's examples, so I cannot say which rows are example sentences beyond what the sections state.",
+   "The 657-row (T19) and 433-row (T20) test tables were checked only for internal arithmetic, not row by row.",
+   "The claim that the clean and blockers replays pass the six checks was not run.",
+   "T26 to T38, the later \"Decisions made while planning\", most of Refinements and the other Qs were read only where they bear on the cut line (Q1, Q12, Q17).",
+   "I did not check whether the statement about 5 of 5 figures in the live-run section (T38) is right; T38 is outside my part.",
+   "The other critics' lenses (newcomer parts 1 and 3, the later tasks) were not consulted."
+  ]
+ },
+ {
+  "key": "newcomer-3",
+  "lens": "THE NEWCOMER, part 3 of 3 (T26 to T38, the closing parts, and whether the opening lets the owner tell in five minutes what is built, in which order, where the plan may stop and what is not verified)",
+  "findings_in_lens": 8,
+  "checked": [
+   "Section map of the whole plan (grep '^## ', '^## Task T'); line anchors for T26 to T38 and the closing parts.",
+   "Front matter lines 1 to 500 read as a newcomer: Goal, For the owner, Architecture, Environment, For the executor, Glossary, Index, How to review. The box says what is built, that 12 tasks follow the cut line, that the cut line is after T25, and the biggest unverified items. The task order is only pointed at through the Index, which has very long cells.",
+   "T26 to T37 read at the Why, Files, test-table, Step 4 to 6 and Limits level; code blocks were skimmed through stubs (strip.py). T37 README block and T38 read in full.",
+   "tcount.py: the 'N tests of M rows' claims against the test-table rows for T26 to T36. All consistent.",
+   "Mutation evidence table: the 38 rows sum to 3,709 changes, 3,622 refused, 87 not, as the text says. The rows for T26 to T37 match each task's Step 5.",
+   "Running totals of example sentences ('brings the count ... to N of 165') through T27, T29, T30, T32, T34, T35, T36. Contradictions found (NEWCOMER3-01). The 165 versus 164 split is Q1 and is not reported.",
+   "Battery counts per task against contract 8.7 (the 9 tags). T30 is wrong (NEWCOMER3-02).",
+   "T37 README versus the plan's own figures: 4,136 tests and 209 rows (74 Pass, 135 Fail) against 4,210 and 216 (77, 139). The plan records this under 'What the evidence cannot show', so it is not reported as a finding.",
+   "T37 root README patch extracted and `git apply --check` run against the README of main 07c17df (a copy in rd/). It applies. The new row follows the wording style of the other status cells and says 'built and tested offline; not yet run against a live model'. Nothing claims more than has run.",
+   "T38: grep outputs and line numbers checked against the README block (Status at line 12, heading at 174, 'The live run has not happened.' at 176). `${PIPESTATUS[0]}` in the `echo | tee` of run() tried in bash. JSON keys read by the Step 4 snippet exist in `report.py`. The model name `claude-opus-5-5` equals `DEFAULT_MODEL` in the slice 1 base. The six `(9.1)` lines are exactly what a scan of the last quote of all file blocks finds, and sed removes only those.",
+   "The record template of T38 Step 5 says 'Every value below is an example'. No fabricated record. The key is never requested, typed or used.",
+   "Closing parts: Verification evidence, Decisions made while planning, Refinements, What is not verified (all subsections down to 'What each task could not check' for T00), Q1, Q23, Q25 and the summary table of the Decisions for the owner. Status wording is honest: 'No model has been called by any test or command of this plan.' and 'No replay of the whole plan is recorded.'",
+   "Depends-on columns of the Index against the **Depends on.** line of each of T26 to T37 by script (depends.py). Three mismatches (NEWCOMER3-05).",
+   "Glossary coverage of terms used in T26 to T37: 'candidate' and 'chance count' are used in the module table at line 105 and not defined in the glossary, but T26's Why explains both in plain words. The seven conditions are not listed in prose (NEWCOMER3-03).",
+   "Notes work/final_report_notes.md and work/relay.md read only at the end, to avoid reporting recorded items (README counts, 165 versus 164, 127 versus 132, the stage name `mapping`).",
+   "Derived files: the T37 README and the root README patch say what they are. No derived-file header issue found for the files of T26 to T38 (the origin headers belong to slice 1 copies in T00 to T17, outside this part)."
+  ],
+  "not_checked": [
+   "Code blocks of T26 to T37 were not read line by line. I did not execute or replay any block of the plan, so recorded outputs of T26 to T37 are not shown to come from their commands, apart from the T38 grep outputs I re-derived from the README block.",
+   "Contract sections other than 8.7 and 9.1, the design, and the sandbox were not read, except to confirm the findings above.",
+   "The T38 live run cannot be checked: it needs a model and a key. I used no key and never asked for one.",
+   "The 300 'what each task could not check' items for T01 to T38 were not read beyond T00. Only the headers of the T26 to T38 lists were looked at.",
+   "Q2 to Q22 and Q24 to Q30 were read only as summary-table rows. Their consequences for T26 to T37 were not checked line by line.",
+   "Whether the per-task test counts (for example 4,210 passed in 176.84 s) can be reproduced was not checked, because the plan was not run.",
+   "The 164 versus 165 count (Q1) and the stale README counts were not re-derived, because the plan records them."
+  ]
+ },
+ {
+  "key": "safety",
+  "lens": "SAFETY AND HYGIENE OF INPUTS, MODEL CALLS AND OUTPUT",
+  "findings_in_lens": 5,
+  "checked": [
+   "Data fence (fence.py, premise.py, draft.py): what reaches system prompt, fenced content, unfenced gate text and request.schema; hostile segment/metric/brief text via show_prompt.py and t_schema.py.",
+   "Markdown output injection: hostile segment values (pipe, link, HTML, script, heading, quotes, backticks, formula, newline, U+2028, bidi, ESC, entities, 5000 chars, table-break, $$), header metric, brief, change-log text, retention segments, file names; markdown-it (gfm-like, html on) found 0 structural anomalies (t_seg.py, t_header.py, t_cl.py, t_base.py).",
+   "escape_prose fuzz: 20,000 random hostile token strings x 3 contexts (list item, table cell, bare line): 0 anomalies (t_fuzz.py).",
+   "Hostile model answers via replay: lone surrogate, ZWSP, RLO, tag characters, U+2028, NUL, heading, link, HTML kept and escaped in Markdown, JSON-escaped in JSON; 100,000-deep nesting, 6,000-digit integer, NaN, null, empty, duplicate key, huge text/cites give exit 4 'wrong structure', never exit 3 (t_model.py, t_model2.py, t_answers.py).",
+   "Input files: BOM/CR/CRLF, NUL, UTF-16, latin-1, 131,072+ character cell, formula cells, unterminated quote, header-only, duplicate columns, >30 events, ' | ' in text, empty and binary brief: exit 2 with clear messages; no exit 3 (t_inputs.py, t_files.py).",
+   "Word briefs: XXE and billion-laughs refused (EntitiesForbidden), zip bomb refused at 20 MB, w:vanish refused, tracked changes refused, hidden-text variants (webHidden, specVanish, style vanish, white colour) read, w:sdt not read, text boxes in a body paragraph read, comments.xml not read (t_docx.py, t_docx2.py).",
+   "Size: 18.5 MB / 672k-row breakdown 47 s, 627 MB RSS, exit 0; 19.8 MB players 16 s, 380 MB; 28.6 MB refused at the door; 15 MB text brief gives status 5 in 5 s (t_big.py, gen_big.py).",
+   "File handling and output: symlinked input refused (final component), symlinked parent folder allowed; existing diagnosis.md symlink refused without --force, replaced as a link with --force with the victim untouched; planted .part symlink removed, victim untouched; dangling diagnosis.json link does not create its target; --out with .. works; --out that is a file refused; 300-character folder name accepted (t_out.py, t_flags.py).",
+   "CLI flags: hostile --current value (ESC, newline, U+2028, 5,000 digits) is escaped/one-lined in the stderr error; no key flag exists; --replay on a non-JSON file gives a clean error (t_flags.py).",
+   "Credentials: grep for ANTHROPIC|os.environ|getenv in src and tests shows only tests/conftest.py (strips ANTHROPIC_* and *_proxy, repoints HOME, blocks connect/connect_ex/sendto/getaddrinfo); src has no subprocess/socket/urllib/http/requests; no test builds a real AnthropicProposer (test_cli fakes it); the key is read only by the SDK from env or profile.",
+   "Reports and logs: player ids never reach ledger, report or JSON (grep P000 = 0); reports hold base file names only, no absolute paths; stderr lines pass through _controls(one_line()).",
+   "Dependencies: slice 2 declares only defusedxml; slice 1 declares pyyaml and defusedxml, llm extra anthropic>=1.12,<2. In the sandbox venv yaml IS installed (PyYAML 6.0.5, transitively via slice 1), contrary to the task text; the plan's own wording ('slice 1 itself installs yaml', 'no import of ... yaml') is correct, so no finding.",
+   "CI patch (T00): top-level permissions: contents: read, pull_request (not pull_request_target), no secrets, path filter ^\\(analyst-iv-diagnose\\|analyst-iv\\)/ correct, new job runs ruff and pytest only, with the conftest guard making tests offline. uv unpinned and checkout@v4 match the other jobs (not reported).",
+   "Replay file: JSON only, parsed strictly, never executed; --replay sets replay_origin 'hand-written' unconditionally (stated in the CLI comment and README).",
+   "Known and recorded items not re-reported: Q20 (--out created only after the paid calls), 400,000-paragraph text brief, guard limits (sendmsg, gethostbyname, getnameinfo, C socket class, subprocess children), replay_origin always hand-written, README counts 4,136 vs 4,210 (relay.md:596, R4 will set them).",
+   "Change-log text is 'computed' trust (so a figure inside an event description passes D2/D3 where the event is cited, unlike brief text which is quarantined by D3): this follows contract D2 event nouns; noted in the table, not reported as a defect."
+  ],
+  "not_checked": [
+   "No live model or API call: no key was available and by design none is given to a hosted agent. Provider-side behaviour (fallback model use, SDK retry defaults, what the provider logs or retains) is unverified.",
+   "Real GitHub CI never ran; the workflow patch was read, not executed.",
+   "Only one CommonMark renderer (markdown-it-py 4.4.0, html enabled) was available; GitHub's renderer and other viewers were not tried.",
+   "Word files written by real Word (only hand-built .docx files were tested); other hidden-text forms (fields, vertAlign tricks, comments, footnotes, headers) were not exhaustively tried.",
+   "The whole-plan replay (116,818 lines) was not run; only the sandbox tree was exercised. The plan itself was read at the front matter, T00, T37 and T38 only.",
+   "work/final_report_notes.md was read lines 1-70 and by grep only; work/relay.md by grep only, so a recorded duplicate could be missed.",
+   "Whether design section 12 or contract 2.1/2.2 requires a 'what is sent' statement in the README was searched by grep only (no hit); not read in full.",
+   "Terminal behaviour of control characters in the T38 Step 4 print (SAFE-05) was argued from the code, not shown on a terminal."
+  ]
+ },
+ {
+  "key": "statistics-decomposition",
+  "lens": "STATISTICAL AND SCIENTIFIC CORRECTNESS, part 1: DECOMPOSITION, RANKING AND RETENTION",
+  "findings_in_lens": 2,
+  "checked": [
+   "Additive split recomputed from my own copy of the case files with numpy only (not the sandbox functions): headline 5688.714 -> 5234.429 = -454.29 (-7.9857%, printed -7.99); iOS -488.43 (own -12.07%, contribution -8.586 pp, share 107.52%, base share 71.16%); Android +34.14 (+2.08%, share -7.52%, under the share floor so withheld); country US -283.86 (62.48% of change) and ROW -170.43 (37.52%); crossed cells iOS-US -289.0 and iOS-ROW -199.4; gross floor not triggered; residual 0. All equal the contract/case figures. Reading of `_split` against contract 4.4: floors (`net == 0` withholds; `abs(change) >= share_floor*abs(net)` keeps; whole dimension withheld under `gross_floor*gross`) match.",
+   "Ratio split: two-factor midpoint rate_effect = sum (w0+w1)/2 (r1-r0), mix_effect = sum (r0+r1)/2 (w1-w0); proved algebraically and checked with exact Fractions that they add to R1-R0 on the case (rate +0.9053 pp, mix -2.9900 pp, total -2.0846 pp) and on random tables. Entry/exit rule (the segment takes the other window's rate, rate term 0) keeps additivity.",
+   "Das Gupta Example 5.1 recomputed: crude rates 44.7268 -> 47.694, composition effect 1.2269, rate effect 1.7403, sum 2.9672, shares sum to 100: matches the printed 44.727 / 47.694 / 1.227 / 1.740. Examples 2.1-2.3 recomputed as permutation-average Shapley: 4369.913 + 1487.262 = 5857.175; 10.44 / 10.559 / -0.667 (printed -0.666, within the input rounding); 0.689 / 0.813 / 1.383 / 0.105 (printed 0.812 for the second). So the OCR'd vectors in the T11 tests are internally validated by four printed outputs. Das Gupta's 3-factor formula equals the Shapley value; `shapley` weights and the funnel's 2^(m-1) enumeration checked by reading and by sum = E1 - E0.",
+   "Wilson (6 literals) and Newcombe method 10 (4 literals) recomputed with Decimal and scipy z, Wilson ends cross-checked against scipy.stats.binomtest().proportion_ci(method='wilson'): all 10 equal the plan's literals. Case counts reproduced: total 6438/2414 vs 4411/1562 at 95% -> [-0.0392, -0.0024]; iOS 3974/1762 vs 2011/922 and Android 2464/652 vs 2400/640 at 97.5% -> [-0.0154, 0.0456] and [-0.0263, 0.0304]; 6-week contrasts ev5 +2.92 pp [0.0060, 0.0523] and ev4 -1.72 pp [-0.0423, 0.0080]. The first Newcombe literal (56/70 vs 48/80 -> 0.0524, 0.3339) matches what I recall of Newcombe 1998 Table II, method 10 (from memory, about 80% sure; not web-checked).",
+   "Bonferroni statement: segment level = 1 - 0.05/m_seg with m_seg = segments x declared ages counted structurally (cohorts._cells); case gives m_seg = 2, level 97.5%, z = inv_cdf(1 - 0.025/2). The total row is at 95% and outside the family, as the README says. Bonferroni needs no independence, so dependence between ages that share users does not break it; it limits only the independence-based alternatives. README and design 15 state the scope ('binomial noise only', 'Bonferroni covers only the intervals of retention segments').",
+   "Retention definitions read against the code and contract 4.6/4.7/4.9: cell states, last-day rule (cohort_end + age*u for calendar, + (age+1)*u for 24h, u = 1 or 7 days, last_complete_day = as_of - 1), provisional cell, installs = summed cohort sizes. On the case at as_of 2026-12-01 only D7 cohorts up to 2026-11-23 are observable, as the plan's tests say. Retention headline arithmetic: D1 37.496% -> 35.411%, -2.0846 pp (printed -2.08), reversal yes; iOS 44.34 -> 45.85 (+1.51), Android 26.46 -> 26.67 (+0.21); installs iOS -49.40%, all -31.48%, Android -2.60%.",
+   "Retention range on the 6-week file recomputed independently: weekly tiles 0.3600, 0.3704, 0.3751, 0.3693, 0.3750, 0.3541; current change -0.0208 against earlier changes in [-0.0058, +0.0105], median over all 5 changes 0.0047, `beyond_all` True with n = 4, p_min 0.2000: matches out_C/diagnosis.md and the printed sentence 'it is not a false-alarm rate'.",
+   "Rank: `rank_changes` (median over n+1 including the current change, strict `beyond_all`, p_min = 1/(n+1)) simulated with 200k-300k draws: exact 1/(n+1) for exchangeable changes (19.96 / 9.91 / 7.54 / 4.93 % at n = 4, 9, 12, 19); with i.i.d. levels (c = V0/V1 - 1) 17.5 / 9.2 / 7.2 / 4.8 %; with a random-walk level 20.0 / 10.1 / 7.7 / 5.1 %. The plan says p_min is exact only for exchangeable changes and not a false-alarm rate: it says so.",
+   "Printed null rates re-simulated with my own code: installs table (daily installs about 520, 20,000 draws): first day below exists 94.8% (printed 94), is the first day of the window 48.6% (48), all 7 days below 4.5% (4.4), 6 or more 14.3% (14), onset exists 19.2% (19). Onset rule, fall fixed in advance, 98 days of 3% noise: 20.2% (printed 20.0) independent, 23.4% (23.8) for a 1% daily walk; 60,000 series each. These agree within what my assumed process parameters allow. The 'beyond all 12 earlier changes' onset rates (38.7/62.1 ...) and the scope rates (26.3/37.7) were not re-simulated.",
+   "Units, signs, rounding: exact-fraction half-up writing via Decimal(repr(float)) is sound at these magnitudes; zero is written unsigned; own_change_pct is None on a zero base; a segment entering the current window has no own change and a rate term 0 (entry/exit rule); direction of change is current minus base throughout (rank uses V0/V1 - 1 for additive, V0 - V1 as written in the contract). Displayed difference of rounded rates (37.50 - 35.41 = 2.09 against the printed -2.08) comes from rounding the exact fraction, which is correct and is not a defect.",
+   "Ran the sandbox CLI offline (`--no-model`) on file sets B and C with the sandbox untouched, and read diagnosis.md and the ledger: tables carry 'x100 = pp' heads, the range table prints the 'not a false-alarm rate' sentence, installs and onset null rates are printed, retention intervals print as fractions with levels 95.0 and 97.5, segments-add-to-all is checked.",
+   "Figure agreement for pp entries run through figures.agrees (see STAT1-01)."
+  ],
+  "not_checked": [
+   "No model was called. How a real model writes pp figures (STAT1-01), and how often the word lists refuse a correct retention sentence, stay unmeasured (the plan says so; T38 is the owner's).",
+   "Primary sources were not opened. Adtributor (Bhagwan et al., NSDI 2014) Tables 2-4 and Das Gupta (Census P23-186) were checked only through the plan's vectors, which reproduce printed outputs for Das Gupta (four of them) and follow the formula for Adtributor, as the plan admits. Newcombe 1998 Table II is matched from memory only. I did no WebSearch.",
+   "The claim that cohorts varied about twice the binomial spread (design 15) cannot be tested on the synthetic case, whose cohorts are near-binomial. I did not recompute the 'twice' figure. So 'distinguishable from sampling noise (binomial noise only ...)' on the total row (Newcombe -3.92 to -0.24 pp) is a judgement call that the design and the owner question D8/D19 already record: doubling the half-width of the interval would span zero.",
+   "Not re-simulated: the onset null rates for 'a change beyond all 12 earlier changes' and for a change-log scope, and the Halloween/lifecycle/event relation rates. These belong to part 2 (events, gate, looks) or are copied from the contract.",
+   "Out of lens or not examined: lifecycle flows, event relations and chance counts, the gate lines, the claims engine and word lists, the Word reader, T38. The `looks` count ('5 of 10 looks exceeded') mixes series, intervals and contrasts; I checked only that its parts are well defined, not its meaning.",
+   "The reversal predicate in code uses 'both windows have a non-zero denominator' and the contract says 'non-zero base denominator' (different only for exit segments). The plan already records this as an unconfirmed default (T11 not-verified list), so I did not report it.",
+   "Real exports with zero or tiny bases were not tried: there is no tiny-base floor on own_change_pct (None only at an exact zero base); a very small base gives a huge percent that is printed as it is. The share floor and gross floor limit what is ranked, not what is printed in the own-change column."
+  ]
+ },
+ {
+  "key": "statistics-signal",
+  "lens": "STATISTICAL AND SCIENTIFIC CORRECTNESS, part 2: SIGNAL, CHANCE AND ORDER (rank and p_min, onset, chance count, frames, 24h cell-day rule, multiplicity statements, gate condition 6, rival fit rules, data-check states, time-zone, weekday and window arithmetic)",
+  "findings_in_lens": 6,
+  "checked": [
+   "Rank, p_min, median over n+1 changes, beyond_all strictness, n_min = 4, five_percent_n = 19: recomputed independently from the generated case files with the stdlib (indep.py). Total W1 -7.985736%, n 12, p_min 0.0769, median 0.49, min -1.95, max 2.36, beyond_all; W0 0.14% against 11, p_min 0.0833, within; iOS -12.065% beyond_all; Android +2.08% within. All match the plan's asserted figures. Weekly sums 36641 vs 39821 (mean 5234.4 vs 5688.7).",
+   "Exactness of p_min = 1/(n+1) under exchangeability (numpy simulation, 1,000,000 draws per n): 0.199, 0.100, 0.077, 0.050. Not a false-alarm rate: independent levels give 0.172, 0.092, 0.072, 0.048; a random-walk level about nominal. The README and report caveat is justified. Proved beyond_all implies a position outside [min, max].",
+   "Onset rule 4.3: brute-force from the contract definition (onset_indep.py): total 2026-11-25 (onset_days 5), iOS 2026-11-23 (7), Android none in both directions, US 11-23, ROW 11-25. Null rates of tables.py (_ONSET_RATES) recomputed (onset_null.py): fall fixed in advance 20.05% and 23.3% (contract 20.0, 23.8); onset date given beyond_all 38.6% and 62.4% (38.7, 62.1); not_located about 0 to 0.12%; onset_days above 7: 0.014% and 6.8% (0.01, 6.69).",
+   "Installs null (installs_null.py, 20,000 draws): first day below exists 94.6% (94), is the window's first day 47.9% (48), 7 of 7 days 4.2% (4.4), 6 or more 14.1% (14), installs onset exists 18.8% (19). All agree.",
+   "Chance count: per-day counts 1,1,1,2,2,2,2,2,2,2,3,3,3,3 on 11-16..11-29; 11 of 14 with n_in_L = 2; 7 of 14 if the pause were logged (n_in_L = 3). The real pipeline run prints '11 of 14 days had 2 or more listed events'.",
+   "Retention numbers (scipy, ci_check.py): Wilson 8/10, 81/263 (95% and 97.5%), 13/13; Newcombe method 10 for 56/70 vs 48/80 and 0/20 vs 0/10; iOS contrast on retention6w 1738/4075 = 42.65% vs 1413/3101 = 45.57%, +2.916 pp, interval 0.60 to 5.23; Android ev4 -1.72 pp [-4.23, 0.80]. All agree with the plan and the contract. Segment level 1 - 0.05/m_seg and n >= 20m - 1 for 0.05/m checked by arithmetic.",
+   "Real pipeline run on the case files with --no-model (out_B): range table, onset lines, hard-coded null-rate text, '3 of 7 looks exceeded', retention intervals (95% total, 97.5% segments), installs table (iOS -49.40%, first day below 2026-11-23, 7 of 7), events table and gate lines (ev5 open; ev2, ev3, ev6 closed at 4; ev1, ev4 closed at 3) all reproduce.",
+   "Seed scans with my own coding of rank and onset on sim.py output (scan.py), against contract 9.4: case world seeds 1 to 10 (10/10 beyond_all, onset a date 10/10, ev5 in window 10/10, ev5 lag 4 in 8 and 5 in 2; contract over 80 seeds: lag 4 in 59, 5 or 6 in 14); no-change world seeds 1 to 32 (beyond_all 1 of 32 against about 12 of 200; iOS-direction onset a date 11 of 32 against 74 of 200; conditions 2 to 4 in 0 of 32 against 6 of 200; W0 beyond_all 3 of 32, as 1/12 predicts); break x0.88 seeds 1 to 16 (beyond_all 6 of 16 against 11 of 40; onset a date 15 of 16 against 34 of 40; lag 0 in 12 of 15 against 29 of 40; W0 beyond_all 9 of 16 because the break starts on 11-19 inside the base window, which the contract's 'closed at condition 2 in 29 of 40' covers). All within binomial noise at these sample sizes; no disagreement beyond noise.",
+   "Window and date arithmetic: windows, weekday-matched baselines (_beyond_from back = (day - candidate).days // 7 + 1), ISO weeks via fromisocalendar, leap-day rejection in parse_day, year boundary; all dates are naive calendar dates, time_zone is a label, data_through is compared as an instant with (last + 1 day, 0): no DST or zone-conversion hazard exists because nothing is converted. Truncated and short histories run through the real CLI: 41, 42 and 98-day tables (41 days gives cannot_be_judged and no onset; 42 days gives 4 earlier changes, p_min 0.2, and the onset), a table ending before the current window and one starting inside the base window (SIGNAL-01), a table of only the current week (refused: 'the total of the base window is 0').",
+   "Cell states and 24h rule: cohort_end + age*u (calendar) and cohort_end + (age+1)*u (24h) in code equal the contract; the 24h rule is exact for the last member of the cohort, so 'conservative by up to a day' is loose wording but harmless. last_complete = as_of - 1.",
+   "Data-check states in quality.py (the plan has seven checks and three states; the '14' in my brief has no counterpart: it is the 14 days of the chance count): window_shape never fails, partial_window (arithmetic cannot show completeness, so not_checkable without data_through), rows_complete, parts_sum_to_total, definition_or_tracking_change, players_tie_out, late_arriving_data (always not_checkable).",
+   "Fit rules in hypotheses.py (installs sign and move_floor 10%, rate by contrast point estimate, segment 'same sign, size not read', order rule of condition 7) and the multiplicity statements (looks m and k are counts; Bonferroni only for retention segment intervals; contrast unadjusted)."
+  ],
+  "not_checked": [
+   "Whole plan (about 117,000 lines) was not read; I read the front matter, 'What is not verified', the README limits and the tests that touch my lens. The 4,210 replayed tests were not rerun; I recomputed the figures they assert instead.",
+   "The model-written sections and the live run (T38): every pipeline run used --no-model. Frames F3, F4 and the pointing label were not recomputed beyond the case (the design's 80/80, 9/40, 5/24 and 6/200 rates are not reproduced); they are listed limits.",
+   "Scans were small (10, 32 and 16 seeds, against 80, 200 and 40 in contract 9.4) because of the two-heavy-process limit; they show agreement within binomial noise, not equality of rates.",
+   "Not independently recomputed: lifecycle flows, funnel Shapley and rate-effect decomposition, players tie-out figures, the retention range tiles, the planted-case numbers of case_numbers.py beyond those above.",
+   "Size of the SIGNAL-02 bias for a real on_or_after or bracket export: it depends on return rates on days 2 to 7, which the generator does not simulate (it has D1 on-day only).",
+   "Primary sources were not reopened (Wilson 1927; Newcombe 1998, Statistics in Medicine 17:857-872; Phipson and Smyth 2010 on permutation p-values; ISO 8601 week dates). Verdicts rest on numerical checks against scipy and my own simulations, not on a fresh reading of the sources.",
+   "Real-world behaviour: no real data exists; the owner's metrics, store features, live-ops calendar, DST-sensitive exports (the plan converts nothing, so an export whose days are cut in local time and labelled UTC is outside what any code can see)."
+  ]
+ },
+ {
+  "key": "derived-files",
+  "lens": "DERIVED FILES, BASE AND INDEPENDENCE",
+  "findings_in_lens": 9,
+  "checked": [
+   "Every derived file: all 19 source header pairs re-run with P2/tools/check_headers.py (0 problems each); header text read for draft, cli, quotes, readers/table, readers/text, repair, report, tables, verify, verify_evidence, verify_figures, verify_claims, figures, ledger, problems, inputs; errors, vocab and fence confirmed identical to the originals by diff (header lines only).",
+   "Originals: HEAVY tree P2/base/analyst-iv equals the tree extracted from `git show d9a69071:analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`; compared with the tree at 0f35ba63 (src identical; 7 test files and README differ).",
+   "Nine imported names: all imports are top-level `from analyst_iv[.proposers] import`; no lazy or string-built imports; all nine exist in main's proposers.py with the signatures used (Request, Response, text_block, Proposer, ReplayProposer.from_file/propose messages that tests match, AnthropicProposer, DEFAULT_MODEL, ProposerError, __version__); scratch check_imports.py on src+tests: 15 imports, 0 problems.",
+   "Independence: test_independence.py and conftest.py read in full; attempted to defeat with importlib, __import__, string-built names, lazy anthropic, data-file text, case variants and a tenth slice 1 name (27 passed on hostile copy).",
+   "Install from an empty directory: `uv venv --python 3.12 .venv` + the plan's `uv pip install -e ../analyst-iv[llm] -e .[dev]` on a 07c17df worktree plus the plan tree: success, T00 line prints '0.1.0 0.1.0', ruff clean, console script `analyst-iv-diagnose --version` prints 0.1.0, importing cli pulls in no yaml/anthropic/referee/numpy/scipy; referee/numpy/scipy not installed; pyyaml 6.0.5 is installed through slice 1 (the plan says so at line 716).",
+   "Full suite on that clean install: 4210 passed, 0 failures (quiet log: 4210 dots, 0 F, 0 E).",
+   "Patches: CI patch (T00) and README patch (T37) `git apply --check` clean on 07c17df; on repo HEAD 0f35ba6 the CI patch applies and the README patch fails; after `git merge --no-commit 07c17df` with the one conflict taken from main both apply. Patched ci.yml parses as YAML: job analyst-iv-diagnose-quality-gate, needs changes, if changes output true, working-directory analyst-iv-diagnose, Python 3.12, uv pip install --system -e ../analyst-iv[llm] -e .[dev], ruff check, pytest; path filter `^\\(analyst-iv-diagnose\\|analyst-iv\\)/`; workflow permissions contents: read.",
+   "Executor view without the base: in nobase/repo (HEAD + plan files) the ancestor check prints nothing (exit 1), the Status check shows revision 7, T00 install fails with 'does not appear to be a Python project'; the plan's recovery merge conflicts (DER-01).",
+   "Base statement: commit 07c17df true for both patches and for the nine names; 'd9a6907 not on main' true; d9a6907 is reachable from HEAD of main-88v6ax.",
+   "Word reader behaviour probed with hand-built zips (hidden by direct vanish, by style, text box).",
+   "Test overlap of 16 slice 1 test files with the slice 2 files (function names and row ids)."
+  ],
+  "not_checked": [
+   "GitHub Actions was never run; the CI job was only parsed and its commands run by hand (uv pip install --system was not run, it would install into the machine's Python).",
+   "Behaviour when slice 1 changes was argued from the code (ImportError at collection) and not mutated; no slice 1 name was actually renamed.",
+   "The replay of the whole plan (task by task) was not run; only the final tree's suite (4,210 tests) and the sandbox equality with the plan's last file blocks.",
+   "Real Word files, macOS and other Python versions; the reader was tried only on hand-built zips.",
+   "Messages in verify_claims.py/tables.py that mention Referee or experiment vocabulary were not compared with the contract (they may be required by it).",
+   "The other four test files whose slice 1 originals changed after d9a6907 (test_report, test_verify, test_verify_evidence, test_verify_claims): the missing rows were sized by diff but not mutation-tested; only the figures.py boundary was shown to survive.",
+   "Whether the owner meant slice 2's design line 35 to name d9a6907 on purpose (RULES.md records that the commit was not checked against git).",
+   "Fresh clone of origin to see what an executor on another machine gets for `git fetch origin main` (the repo clone here had no remote ref and I used a local ref)."
+  ]
+ },
+ {
+  "key": "citations",
+  "lens": "CITATIONS",
+  "findings_in_lens": 11,
+  "checked": [
+   "All 255 'contract N.M' and 'design N' citations extracted by regex (extract.py): every cited number is a committed heading, and I read each in context. The ones that fail are in the table (CIT-04, 05, 10); the 3.5 Withholding and 3.6 Limits citations (8) all point at the right section.",
+   "31 'Committed:' quotations in Refinements (committed_quotes.py): all occur verbatim in the section they name (one differs only in bold markup).",
+   "Rule ids D1 to D19 (census with retention ages D0 to D30, U+D800 and date variables separated out), F1 to F6, battery tags T1, T3, X1, F1w, S7, O3, FT2, C14, A1 and the 8.8 tags PT6, CN2, RG6, RG11, RG13, EQ13, AB1, FT6 (tags_check.py): all exist in the committed contract with the meaning the plan gives, apart from the section errors in CIT-04.",
+   "Word-class counts quoted in T20, T21 and T30 against committed 8.4 (forms_count.py): 97 causal forms, 15 confidence, 39 quantifiers, 6 counterfactual, 25 equivalence, 19+2 noise, 9 forecast, 10 time words, 42 verdict and fit, 21 direction, 7 share, 10 agree and disagree, 37 lemmas and 95 forms of the closed world, 12 instrumentation forms: all equal the committed table. 17 classes, 9 battery rows, 18 families, 145 statistics, 8 sections with caps 5/4/4/16/6/6/4/6 (51) agree with counts_committed.py and the earlier reading.",
+   "Index (index_check.py, depends_check.py, files_check.py): 39 rows, Tests column sums to 3,949, no layer violation, layer and depends_on equal final.json for all tasks, every index Creates path has a file block and every file block is in the index row, every Changes path is created by an earlier task, 253 file blocks and 2 patches. Two section Depends-on lines differ (CIT-07).",
+   "Verification evidence (evidence_check.py, step5_check.py, requote_check.py): the mutation table sums to 3,709 / 3,622 / 87 with 19 tasks and 16 equivalent bullets, all 38 Step 5 counts equal the table, work/T*/mutations.json gives 3,709 entries and 87 uncaught, 2,245 changes in T00 to T17, review table sums 105 / 67 / 35, 104 re-quoted or deleted quotes, 39 paths quoted more than once, 11 tasks that change older test files, est. source lines 11,483 and 8,653 (final.json).",
+   "Built-tree figures (read-only count in sandbox2): 45 source files with 15,912 lines, 78 test .py files with 28,643 lines, 23 data files, 216 rule rows (13 files), 9 battery rows, 19 + 4 files with an origin header (the plan's 79 index test files less the deleted case_numbers.py and tests/__init__.py agree).",
+   "In-document anchors (anchors.py): 692 '](#slug)' links resolve against GitHub-style slugs of 375 headings; every T-id (T00 to T38) and Q-id (Q1 to Q30) mentioned exists; 346 'Step N' mentions read; Q1 to Q30 split 20 open, 6 default, 4 answered; Refinements 15 + 2 = 17 and amendments 13 + 11 = 24, with numbers matching working contract section 14.",
+   "Repository (repo_paths.py, git ls-tree): relative links to the shorter plan, the design and the contract, and ../../../analyst-iv/ resolve; the shorter plan is committed under docs/plans; the 4 case scripts are committed; slice 1's source exists on origin/main (26 files) but not slice 1's plan tree (commit d9a6907), which the plan says is not on main.",
+   "Prose figures (figtokens.py): of the decimal and percent figures written in prose, all but 15 occur in a committed file or in a fenced block of the plan; the 15 are the plan's own computed values (T07, T11, T14, T33, T35 and Q-text figures)."
+  ],
+  "not_checked": [
+   "Whether each of the 255 citations says what it is cited for was judged by reading, not proved by a script; a script can only show that the section exists and that quoted strings occur. A citation that is right in number but loose in meaning could have passed.",
+   "The count of 164 (and 165, 169, 58) example sentences was not recounted: my regex over the contract's cells could not separate a quoted sentence from a fragment (Fail cells say 'as in the Pass'), so Q1's count is neither confirmed nor refuted. Only the plan's internal consistency of the count was checked (CIT-02).",
+   "Per-task test counts of the finished tree ('more cases for 6 tasks, fewer for 8') were not recomputed: that needs pytest collection of the sandbox tree, and I kept to light processes. The index Tests column was checked only against its own sum, against the plan's quoted passed-lines (which are cumulative) and against the statement that 11 tasks change older test files.",
+   "The plan's 15 prose figures with no source in a committed file or a fenced block (for example 0.27 against 0.30, -0.015714, 98.75%) were not recomputed from the case data.",
+   "The files derived from slice 1's plan tree were not compared with slice 1's tree (commit d9a6907, not on main), so '19 source and 4 test files adapted' was checked by counting origin headers only.",
+   "Per-question 'Tasks affected' lists in Q1 to Q30 and the 'What each task could not check' items were not cross-checked one by one against the task sections.",
+   "The working contract (CONTRACT.md) is uncommitted and its numbering differs from the committed contract; I used it only to explain where wording comes from (CIT-05), not as a source of truth for any citation.",
+   "The plan's commands, replay and gate were not run: that is outside the citations lens."
+  ]
+ },
+ {
+  "key": "cross-task",
+  "lens": "CONSISTENCY ACROSS TASKS",
+  "findings_in_lens": 4,
+  "checked": [
+   "Parsed the plan into 596 fenced blocks (253 file blocks, 2 patches) with task, path and line numbers (C/blocks.pkl). Index table Creates/Changes against the actual blocks of all 39 sections: consistent (only differences are '../' naming and the deletions).",
+   "Front-matter counts against the tree: 45 source files with 15,912 lines, 78 test .py files with 28,643 lines, 23 data files, 253 file blocks, 2 patches, 39 multi-quoted paths, 104 earlier quotes (103 earlier quotes + 1 deleted-file quote): all correct. Final tree rebuilt from the last block of each path equals P/sandbox2/analyst-iv-diagnose except tests/__init__.py (empty-block artefact of my parser) and tests/case/case_numbers.py (deleted in T36, expected).",
+   "Whole-file re-quotes: unified diffs between every pair of consecutive quotes of the 39 multi-quoted paths (about 7,831 changed lines). 16 later tasks change earlier work (table below). Each re-quote is listed in that task's Files and Index 'Changes' and explained in its prose, except the T32 verify_claims.py case (XT-01). T27, T28, T29, T30, T34, T35 and T36 each explain the changed earlier tests; T34 explains the removal of the NOT_YET test of T07.",
+   "Early Limits sentences that point at later work: T05 (run_checks takes retention/changelog/players as object|None) is typed `RetentionTable | None`, `tuple[Event, ...] | None`, `Players | None` in the final quality.py; T06 (RatioRow, FunnelStep and others built by 'the task that does') is T11; T07 (`NOT_YET`, '17 blockers computed later') is emptied in T34 and the 23 codes of TABLE_NOT_SHOWN are all present; T08 (fit_line, support_line, not_supported 'which T24 writes') are written in T24; T09 (Diagnosis.closed/kept/dropped as `object`, `_default`) are typed in T24, `_default` writes Fractions only and nothing later needs more; T10 (flags: --brief/--replay/--model T25, --changelog T27, --players T32, --retention T34) matches the cli.py diffs and the final README; T10 `headline: retention` refusal asks for --retention and T34 keeps the words; T15 (Protocol `_Event`) is replaced by `Event` in T28 (no `Protocol` left); T20 (`both` of D10 registered 'by the task that writes D10') is registered in T36 (`_REVERSAL` in verify_binding.py); T22/T23 ('become rows when the entries exist', 'does not yet recompute gates from an edited ledger') are met by T27/T36 rows (D5 9, D9 3, D11 2 rows in the final rules files) and by the T36 rules_harness change. Only loose type left in the final src is `events._timing(..., installs_onset: object)`, which checks `isinstance(.., date)`; no TODO or placeholder wording in src.",
+   "Same fact in two places: 17 word classes (T38 and the dict in verify_claims: 17), 23 blocker codes (T07 and T08: 23), 32 markers, 15 retention words, 9 battery rows, 21 header keys (README), 6 cause kinds, 164/165 example sentences (see XT-02), 216 rule rows = 77 pass + 139 fail and 13 rules files (test_completeness); every other numeric fact I scanned for had one value in the plan. tests/recipes.py docstring 'sixteen variants' = 7 data + 9 ledger recipes (T36 adds `lag1` to the 15 of T18).",
+   "Names: backticked identifiers in each task's prose against the final tree. 17 not found, all explained: exception names, `ci.yml`, three tests cut by their own tasks (T22, T25 x2, with the reason given), two tests that later tasks removed or renamed (T07 `..._refused_by_name` removed and explained in T34; T18 `test_a_run_check_row_is_typed...` renamed `test_a_row_is_typed...` by T28, explained as 'the harness test uses monitor' but the rename is not stated), `sentences_holding` (named as left out of the T17 copy), `conditions_on_kept_set` (T23/T25, exists in the code as a function that tests do not import by that name), `O_NOT_FOLLOW`/`__cause__` (stdlib attributes).",
+   "Command order: replay passed T00-T37 (not rerun). T38 is manual; its commands only use flags, files and constants that exist in the final tree (`DEFAULT_MODEL = \"claude-opus-5-5\"` in base slice 1, the six ' (9.1)' lines in gates.py and two gate-state tests, `make_files.py`, `gen_retention.py`). README commands use `tests/case/make_files.py` and the flags of the final CLI. No command needs a later task's file.",
+   "Step 5 sample (item 8), 30 changes in all, applied one at a time to a copy of the final sandbox (src, tests, pyproject; venv python 3.12; pytest -q -x on the task's own test files; the whole suite as second stage for any survivor): T31 (small, players reader and lifecycle flows) 10 changes, T24 (medium, report.py and tables.py) 10 changes, T27 (large, change log in the pipeline) 10 changes. Result: 30 of 30 refused by the task's own tests at stage 1 (failure, not collection error, rc 1 each), 0 survivors. Logs: C/runA.log, C/runB.log, C/resultsA.json, C/resultsB.json.",
+   "Drift of the recorded changes against the final tree (old text must occur once): T18 65/65, T23 69/72, T24 59/63, T25 34/37, T26 52/57, T27 58/62, T28 60/66, T30 60/67, T31 52/52, T35 27/28 still apply; the others are recorded against an earlier version of the file and no longer apply as written. The plan already states that its table 'says what was tried'; not a finding."
+  ],
+  "not_checked": [
+   "Side effect of this critique: see XT-04 (T23 mutate.py was executed once by my first drift tool; mutations.partial.json written; verify_gates.py in P/work/T23/copy restored).",
+   "The sampled changes were applied to the final tree, not to the tree as it stood at the task. A change that a later task's test refuses would show as refused here even if the task's own tests did not refuse it at its commit; the sample therefore bounds what the final suite does, not what each task's step 5 claimed. I chose the task's test files from its Files and prose, not from the harness's own lists.",
+   "Only 3 of the 38 tasks were sampled, 10 changes each, chosen across the recorded list by kind; T20, T22, T29 and T32 lists could not be parsed for the drift check (different format) and T29's 59 did not match.",
+   "I read the diffs of the 16 later tasks in full only for T21, T30/T32 (verify_claims), T36 (recipes, rules_harness, draft) and the cli/gates/quality/computed_table files by headline; large hunks of T28 gates.py (322 lines), T32 diagnose.py/quality.py, T34 diagnose.py (328), T35 hypotheses.py (292) and T36 verify_binding.py (411) were matched to their prose by summary, not line by line.",
+   "I did not check that every earlier 'hand-built case becomes a row' sentence (T22, T23) was converted without leaving the hand-built case behind: the final tests/test_verify_binding.py still holds its CASES table next to the rules rows, and I did not compare the two for repeated sentences (item 5 was done by test name and by the Step 4 prose, not by comparing sentences).",
+   "README and the root README text against the final code (flags, exit codes, report description): only the parts on counts and the install and run commands were compared; the plan already records the stale counts under 'What is not verified'.",
+   "Questions and decisions lists (30 questions, 9 build a non-recommended option) were checked only for the numbers; I did not re-read the answers' reasoning against the tasks.",
+   "The slice-1 base (P/base2) was used only to read DEFAULT_MODEL; imports from slice 1 were not re-checked beyond the plan's own tool result (15 imports, 9 names)."
+  ]
+ },
+ {
+  "key": "defaults",
+  "lens": "Defaults and decisions that the committed text leaves open (lens: DEFAULTS)",
+  "findings_in_lens": 4,
+  "checked": [
+   "All 39 task Limits paragraphs (extracted to critique2/defaults/limits.txt) read in full; every sentence with 'default', 'silent', 'chosen', 'took a', 'the plan's choice' listed in the table.",
+   "Plan 'Decisions made while planning' (15 defaults, line ~115622), 'Refinements of the design spec' (17 places, 24 amendments), 'What is not verified' (line ~115766), and Q1-Q30 headings and options (line ~116294); decisions.txt; final_report_notes.md and relay.md; CONTRACT.md section 14.",
+   "Compared the plan's defaults against contract 2.1-2.2, 4.1-4.11, 5, 6, 7.1-7.4, 8.2, 8.4-8.6, 9.1-9.5, 10: caps 400/500/650, the 32 ACT_MARKERS and MIN_QUOTE_CHARS=8 match the contract; the six-decimal pp print follows the contract's own entry class.",
+   "AST scan of module-level literal constants of the 45 modules (consts.py): MIN_QUOTE_CHARS, MAX_FIGURES=50 (module docstring and the sentence refusal says 'at most 50 figures; split it'), _NEAR=40 and _LONGEST_NUMBER=80 (inline comments, slice-1 derived), MAX_PROBLEM_LINES=20, MAX_FEEDBACK_LINES=40, LEDGER_CHARACTERS=400000, reader _MAX_PROBLEMS=20, _MAX_SEGMENT_VALUES=60, MAX_PART=20,000,000, ENTRY_TEXT_CHARS=300, DEFAULT_MAX_REPAIRS=2 (design line 145 'after two repairs'). Found none that changes what the report says or the verifier accepts and is both absent from the committed text and undocumented in code; not reported.",
+   "Ran the offline demo on the generated seed-44 case (exit 0) and read diagnosis.md/json: gate lines, events table, pp columns, looks line.",
+   "Built and ran a hand-made ratio table (Day-1 retention) with a control and a variant that differ by one 0/0 day in the total (DEF-01), including the JSON gates, blockers, looks entries and 'Not shown'.",
+   "Read hypotheses.py fit readers (_read_share, _read_new_players, _read_installs, _read_contrast, _read_segment_rate, _read_rate_term, _decide) for floors and thresholds: SHARE_FLOOR, MOVE_FLOOR and the exact-count vs printed-percent split are the recorded Q7; looks counting uses exact interval values (count_looks, _excludes_zero), so the guessed 'printed figure' looks default does not exist.",
+   "Read cli.py flags, exit codes and --out checks: consistent with default 11 (flags and stderr) and Q20; no unrecorded flag default (effort and max_tokens come from slice 1's proposer: effort 'high', MAX_OUTPUT_TOKENS 32,000; the plan names 'the effort setting' in T37 but not the values, listed in the table as not told).",
+   "Checked reversal, onset and gate-state code against contract 4.3, 4.5, 9.5 (DEF-02, DEF-03).",
+   "Compared sandbox README counts with test_completeness.py and the front matter (DEF-04)."
+  ],
+  "not_checked": [
+   "Behaviour with a real model: the premise stage, the model-written sections and the live repair loop (the plan itself says T38 is run by hand by the owner), so defaults that only show up in real model answers (e.g. draft with sections missing accepted as status ok, empty `sentences` list giving exit 4 after the repairs) were read, not exercised.",
+   "The plan's full 116,818 lines were not read: I read front matter, all Limits, the owner-facing sections and spot-checked code listings; the tested sandbox tree (45 modules, 15,912 lines) was used as the reference for the final code and I did not diff it against every code block of the plan.",
+   "Every constant in every module: only module-level literal constants (AST scan) and the ones named in Limits; thresholds computed inside functions and the tables inside tests/data/rules/*.json (word lists, expectations) were not audited one by one.",
+   "Hostile-sentence behaviour of the verifier and most per-rule defaults of T18-T36 (small words allowed in event apposition, direction-word choices, binding grammar): taken from their Limits text only.",
+   "T28 condition 4 wording against contract 9.1 for the FAIL line of onset `none`: I did not re-derive from the contract whether a distinct phrase was required; the finding rests on the plan's own pairing of the gate text with the events table and the onset_not_located blocker.",
+   "Whether the zero-denominator behaviour also hides the range of a funnel headline: reproduced for a ratio headline only; the code path (series_range ValueError caught in total_ranges) is shared."
+  ]
+ },
+ {
+  "key": "known-gaps-a",
+  "lens": "THE RECORDED GAPS OF THE VERIFIER AND THE RULES, RE-EXAMINED",
+  "findings_in_lens": 12,
+  "checked": [
+   "Item 1: ran the D16-free rows with every sentence kind and acts with provide_data, rerun_when_complete, investigate (t01_acts.py); grep for KIND_RULES readers; Q12 text.",
+   "Item 2: mutant without the `kind != additive` clause, full suite (4,210 passed), daily ratio case + change log (mkrate.py, rate_run.py); retention-headline order of _with_log vs ranges.",
+   "Item 3: premise sentences (D18 P1 and five variants) at case, within, short, tiny, partial_failed (t03_premise.py); relay.md, final_report_notes.md, plan grep.",
+   "Item 4: metamorphic test renaming the retention segment column to country, device_type, region over ~20 D10/D13/D19 rows (t04_meta.py); two segment columns in one table (reader accepts); dimension-name forms (t04_dimnames.py); unbuilt words behaviour, within S, install, cohort (t04_words.py) against plan Q4.",
+   "Item 5: all K/M variants of the looks phrase (t05_looks.py); mutant with the strict D8 reading (counted=False) run on rows 25, 35, 37, 51 (mut/d8): contract D19 Pass rows are refused.",
+   "Item 6: synonyms and negations of `distinguishable` against both interval signs (t06_dist.py, t06_isnt.py); mix/rate escapes only/just/exclusively/hyphen/`nothing changed` (t06_mix.py); all 15 D19 lifecycle words in a retention-only sentence (t06_life.py, t06_life2.py).",
+   "Item 7: columns named (crossed) and (total), a value named (other) with and without more than 10 values, through the CLI --no-model and the generated diagnosis.md (t07_*.py).",
+   "Item 8: retention tables at the 60-value cap in 8 column/value splits, up to 19.5 MB, with time and peak memory; 5,000-value refusal; 900 KB and 131 KB hostile cells in 1, 20 and 40 rows (t08_*.py).",
+   "Item 9: 33-week daily table giving n=31 (p_min=1/32), gate line, range table and ledger entry compared; gates.py and verify_gates.py construction of the view.",
+   "Item 10: contract line 30, ground/reconcile.md sections 6 and 8, CONTRACT.md section 14 items 9 and 22(j), examples.check.out, repeated texts in the 216 rule rows, plan Q1 and README lines.",
+   "Item 11: 14 honest and 20 near-miss retention sentences on the case (t11_retention.py) plus honest range sentences on retention6w (t11_range.py, t11_orig_raw.py); results: honest 13 of 14 accepted (H5 refused for no `D1`, by design, and the message names the repair); near-misses 5 false accepts (N8 uncited `excludes zero`, N10 `isn't distinguishable`, N13 `Players quit sooner`, N14 `churned` with no check, N18 `nothing changed in what players do`); N3 (37.5% to 35.4%) is honest rounding, not a miss; the range class is refused outright (GAPS-02)."
+  ],
+  "not_checked": [
+   "The strict D8 reading of the looks phrase was checked on the four contract/plan rows only, not on the whole 4,210-test suite.",
+   "Mix and rate rules on a ratio (non-retention) breakdown with a non-platform dimension, and on a crossed dimension, were not run; only the retention table was varied (country, device_type, region).",
+   "A value named (other) among more than 10 values was run to see the lost row; its effect on the verifier's enumeration rule (D5 'other group') was not examined.",
+   "Timings were taken on a shared 4-CPU machine while other critics ran, with at most two heavy processes of mine at once; absolute seconds are upper bounds.",
+   "Retention tables with crossed rows (two non-all columns in one row) at the cap were not built; the reader accepted my two-column table, which holds no such rows.",
+   "The median clause and the `within` and `cannot be judged` phrases on a retention series were checked only through the lookup failure; a fixture with a retention range at position `within` or n below 4 was not built.",
+   "The draft prompt and the live model: no model was run, so the real frequency of `isn't`, `individual players` or a retention range phrase is unmeasured.",
+   "Other critics' scratch in recorded-gaps/ and verifier2/ was not used or trusted; the Word reader and the players/lifecycle paths were outside this lens."
+  ]
+ },
+ {
+  "key": "known-gaps-b",
+  "lens": "THE RECORDED GAPS OF THE READERS, DATA AND TESTS, RE-EXAMINED",
+  "findings_in_lens": 11,
+  "checked": [
+   "T31 players reader: all four refusals, the day-pair pipeline with hostile players files (empty id, second first_seen, lower-case ids, timestamp date), mutants P1-P4, and a verified empty-player_id guard with its test row",
+   "T29 marker rule: all-clause versus first-clause, event-name scan, mutants M1 (caught) and M2 (survives all 357 tests)",
+   "tests/schemas.py: 10 mutants survive, a 30-line guard kills 10 of 10",
+   "T02: the 31 recorded uncaught changes; a 7-test guard kills the 7 that matter; Word reader on real shapes (tab, br, noBreakHyphen, sdt, nested tables, split runs, NBSP)",
+   "Retention reader with real-looking exports: BOM/CRLF, Total row, US and timestamp dates, blank cohort_size, 584.0 and 5,840, tab and semicolon delimiters, percent column (4 forms), blank/All/(total) total rows, wide and percent-only files, immature cells as 0, age-0 rows, lower-case segment values, header without retention.ages; six-week table at seeds 1-8",
+   "README: offline demo as written, T37 shell checks 1-3, counts against the tree (4,210 tests, 216/77/139 rule rows), HEADER_KEYS 21, 20 MB limit, replay keys",
+   "ruff format --check and ruff check on the final tree; CI job text in the plan and the base ci.yml",
+   "T38: pre-flight (exit 4, nothing written), run() with tee/PIPESTATUS on the replay path, reuse of an out name (exit 2), Step 4 script on three kinds of folder, provenance string, figures (6 calls, 5 runs, 30), ledger sizes 353/360/417 entries",
+   "Minimalism: kill matrices for the ten largest test files (test_verify_figures, test_figures, test_report, test_retention_pipeline, test_rank, test_cohorts, test_draft, test_gate_states, test_report_sections, test_verify_claims) and the character-reference rows by ten targeted mutants",
+   "Plan locations of every record: 114881, 114936, 115069, 115384-115388, 115732, 115778, 115806-115812, 115973-116003, 116198-116206, 116446-116462, 116548-116569, final_report_notes.md:113"
+  ],
+  "not_checked": [
+   "The live model run itself (T38 needs a key and a spend limit; nothing here made a paid call and no key was used)",
+   "A real spreadsheet or BI export: none is available offline, so 'real-looking' means hand-edited versions of the case tables; which assumption fails first on a real file is my judgment (file shape: wide or percent-only columns; then extra non-segment columns; then spelling of segment values), not an observation",
+   "A Word file saved by real Word: the .docx checks used hand-built XML only",
+   "GitHub Actions: the CI job was read, not run; the ruff checks were run locally",
+   "The retention guard and the empty-player_id guard were run only against test_retention_reader.py, test_retention_words.py and test_players.py (83 and 14 tests), not against the full 4,210-test suite",
+   "Item 9 uses 10-12 sampled mutants per file (120 for test_figures) and each file against its own tests, not against the whole suite; survivors of a single file may be killed elsewhere (not examined); the sample cannot prove a row redundant",
+   "The plan's own mutation records T03-T37 (only T02 and T31 were read in detail)",
+   "README sections other than the status line, the rule counts, header keys, the limit, the replay keys and the offline demo"
+  ]
+ }
+]

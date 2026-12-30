@@ -1,0 +1,228 @@
+[
+ {
+  "id": "GAPS-01",
+  "severity": "major",
+  "lens": "known-gaps-a",
+  "area_critic": "verify_claims.py _DISTINGUISHABLE / _distinguishable (D19); plan README line 114588, amendment 24(g), Q6",
+  "claim_critic": "The plan says the negations `isn't distinguishable` and its kin are 'not read' and 'pass by design'. They ARE read, as the positive phrase, because the regex `(?:not[\\s-]+)?distinguishable from sampling noise` matches the tail of `isn't / never / hardly / not quite / no longer distinguishable ...` and only a leading literal `not` marks a denial. Result: a false negation is accepted whenever the interval excludes 0 (the sentence says the opposite of the interval it prints), and the true negation is refused whenever the interval holds 0, with advice that points the wrong way (`it needs an interval that leaves out 0`).",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F7: verify_claims retention words: `distinguishable` stem, its negations, range phrases on a retention series, `looks` outside the registered phrase",
+  "group_tasks": [
+   "T30",
+   "T36"
+  ],
+  "source": "triage, fix group F7 (verify_claims retention words: `distinguishable` stem, its negations, range phrases on a retention series, `looks` outside the registered phrase): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/verifier2/repro_distinguishable_word.py, R/recorded-gaps-verifier-rules/t06_isnt.py, t11_orig_raw.py, R/verifier1/repro/repro_VER1_06_looks_slots_only_in_the_registered_phrase.py, R/gates/repro_looks_all.py. Test first, rows in tests/data/rules/retention_words.json: (1) 'distinguishable from zero', 'distinguishable at the 95% level', 'distinguishable from the base window' refused on lag1 (provisional cell) and against an interval that holds 0 (-1.54 to +4.56); (2) with the excluding interval -3.92 to -0.24: 'isn't distinguishable', 'isn’t', 'is hardly', 'is not quite', 'is no longer', 'is never distinguishable from sampling noise' refused; with the interval -1.54 to +4.56 the true negation 'isn't distinguishable from sampling noise' accepted (it is refused today with advice that points the wrong way); (3) on retention6w a range sentence ('larger than all 4 earlier changes', 'within the range of the 4 earlier changes', 'cannot be judged: history too short' with the median clause) accepted, and one with a wrong N refused; (4) '7 of 7 looks excluded zero', '7 of 3 looks excluded zero', 'all 7 looks exceeded', 'all looks exceeded', '3 of 7 looks did not exceed' refused. Code: in _distinguishable search the stem 'distinguish' in every sentence that cites a retention interval or cell, allow it only inside the two registered phrases, otherwise apply the cell-state and sign rules; expand `n't` to ` not` in the normalised text and refuse a match with a negator (not, n't, never, hardly, barely, scarcely, no longer, neither, without) within three tokens unless the match itself starts with `not`; add `age` to the keys of _series when the sentence declares an age, and compare the median clause on the entry's own printed text, as the rest of the plan does (do not change the pp scale here: its fate is owner question Q-PP); refuse the word 'look'/'looks' outside the registered phrase 'K of M looks exceeded' with a message naming the phrase. Correct README/amendment 24(g)/Q6/Q2 wording: negations of the registered phrase are read, other synonyms ('excludes zero', 'sampling error', 'chance') still pass and are Q6's. Accepted remainder: those synonyms, recorded in Q6. Re-expand every section that quotes verify_claims.py and retention_words.json.",
+  "fixer_notes": [
+   {
+    "group": "F7",
+    "outcome": "fixed",
+    "note": "Reproduced: `distinguishable from zero`, `at the 95% level` and `from the base window` passed on lag1 (provisional cell E287) and against an interval that holds 0; `indistinguishable` and `non-distinguishable` passed too. Now a word of the stem `distinguish` stands only inside the two registered phrases in a sentence that cites a retention or contrast entry; a stray use is refused with a message naming the phrase and, when it applies, the cell need. The unregistered synonyms (`excludes zero`, `sampling error`, `chance`) still pass and are recorded as Q6's."
+   }
+  ]
+ },
+ {
+  "id": "GAPS-02",
+  "severity": "major",
+  "lens": "known-gaps-a",
+  "area_critic": "verify_claims._series (lines 828-838), D8 range phrases on a retention table; no row, test or plan record",
+  "claim_critic": "No D8 range phrase (`larger than all N earlier changes`, `within the range of the N earlier changes`, `cannot be judged: history too short`) can be written about a retention series. `_series` looks the declared series up with keys metric, win, seg only; the retention `range` entries carry `age=\"1\"`, so the lookup finds nothing and every such phrase is refused with 'needs an entry of the `range` family of the declared series cited' although that entry is cited. The repair loop cannot cure it. After adding `age` (mutant), the median clause still cannot be written the way the rest of the sentence writes pp: `0.47 pp` is refused, only the raw entry text `0.004727` passes.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F7: verify_claims retention words: `distinguishable` stem, its negations, range phrases on a retention series, `looks` outside the registered phrase",
+  "group_tasks": [
+   "T30",
+   "T36"
+  ],
+  "source": "triage, fix group F7 (verify_claims retention words: `distinguishable` stem, its negations, range phrases on a retention series, `looks` outside the registered phrase): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/verifier2/repro_distinguishable_word.py, R/recorded-gaps-verifier-rules/t06_isnt.py, t11_orig_raw.py, R/verifier1/repro/repro_VER1_06_looks_slots_only_in_the_registered_phrase.py, R/gates/repro_looks_all.py. Test first, rows in tests/data/rules/retention_words.json: (1) 'distinguishable from zero', 'distinguishable at the 95% level', 'distinguishable from the base window' refused on lag1 (provisional cell) and against an interval that holds 0 (-1.54 to +4.56); (2) with the excluding interval -3.92 to -0.24: 'isn't distinguishable', 'isn’t', 'is hardly', 'is not quite', 'is no longer', 'is never distinguishable from sampling noise' refused; with the interval -1.54 to +4.56 the true negation 'isn't distinguishable from sampling noise' accepted (it is refused today with advice that points the wrong way); (3) on retention6w a range sentence ('larger than all 4 earlier changes', 'within the range of the 4 earlier changes', 'cannot be judged: history too short' with the median clause) accepted, and one with a wrong N refused; (4) '7 of 7 looks excluded zero', '7 of 3 looks excluded zero', 'all 7 looks exceeded', 'all looks exceeded', '3 of 7 looks did not exceed' refused. Code: in _distinguishable search the stem 'distinguish' in every sentence that cites a retention interval or cell, allow it only inside the two registered phrases, otherwise apply the cell-state and sign rules; expand `n't` to ` not` in the normalised text and refuse a match with a negator (not, n't, never, hardly, barely, scarcely, no longer, neither, without) within three tokens unless the match itself starts with `not`; add `age` to the keys of _series when the sentence declares an age, and compare the median clause on the entry's own printed text, as the rest of the plan does (do not change the pp scale here: its fate is owner question Q-PP); refuse the word 'look'/'looks' outside the registered phrase 'K of M looks exceeded' with a message naming the phrase. Correct README/amendment 24(g)/Q6/Q2 wording: negations of the registered phrase are read, other synonyms ('excludes zero', 'sampling error', 'chance') still pass and are Q6's. Accepted remainder: those synonyms, recorded in Q6. Re-expand every section that quotes verify_claims.py and retention_words.json.",
+  "fixer_notes": [
+   {
+    "group": "F7",
+    "outcome": "fixed",
+    "note": "Reproduced: every range phrase on retention6w (larger than all 4 earlier changes, within the range, cannot be judged) was refused with 'needs an entry of the `range` family of the declared series', because `_series` looked entries up without the age key that retention range entries carry. `_series` now takes the age the sentence declares, and the median clause is compared on the text the entry prints (`0.490%` is refused where the entry prints `0.49%`). The pp scale is untouched (owner question Q-PP). A wrong N on retention6w is refused with the D8 message (row 70)."
+   }
+  ]
+ },
+ {
+  "id": "GAPS-03",
+  "severity": "major",
+  "lens": "known-gaps-a",
+  "area_critic": "verify_claims._lifecycle (lines 1024-1030); plan Q5, amendments 11(e)/22(h)/24(p)",
+  "claim_critic": "The recorded narrow reading leaves the D19 word refusals inert in the commonest sentence type: 13 of the 15 contract-listed words pass in a retention-only sentence, `churned` needs no late_arriving_data check there, and the plan's own Q5 example is not a passing sentence (it is refused for D2 'no figure'), so the owner is shown no concrete pass. The plan builds the option other than its own recommendation (Q5: recommended 'apply the words to every sentence that cites retention or lifecycle entries').",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F21: Correct the premises of seven owner questions",
+  "group_tasks": [
+   "T35"
+  ],
+  "source": "triage, fix group F21 (Correct the premises of seven owner questions): Run before F24 (Q1 is edited by both). Plan text only. Q1: replace its text and the README line with the arithmetic (the contract counts 169 cells - 4 repeats - 1 report text + 1 hidden = 165; the tables hold 170 text cells, 5 textual repeats of which D15 Pass 1 equals D8 Pass 1, and 2 report texts: 170 - 5 - 2 + 1 = 164), drop option 2 (there is no 165th sentence to name), close Q1 as 'count 164, correct contract line 30 and the three design statements'. Q5: its example is not a passing sentence (it is refused for D2 'no figure'); use 'Survival at D1 fell by 2.08 pp in the current week.', and add the measured fact: 13 of 15 contract words pass in a retention-only sentence, `churned` needs no late_arriving_data check there, and 'individual players' is a false statement (a cohort table holds no player identity). Q9: the time bound is the 20 MB file limit (about 22 s and 0.6 GB for 60 values and 7,900 cohort days), the '21.5 s' reason does not reproduce. Q10: an echoed cell is at most 131,072 characters, at most 21 cells (about 2.75 MB, 2.3 s); the model's own key names in the wrong-structure line are not capped (see Q-LIVEFAIL). Q11: the effect is that a column named `(total)` loses its own block and a column named `(crossed)` is merged into the crossed-cell table, not that it 'relabels'. Q12: the claim is half wrong: a `product_action` under another kind is refused by D16 and has a Fail row; only kind `acts` with a plain action (provide_data, rerun_when_complete) passes; KIND_RULES is deleted (F1). Q18: withdraw it with its mentions (T35 limits, 'What is not verified', amendment 24(j), the owner box, the summary table): the gate line prints the p_min entry's own text (Fraction of the entry, 0.0313 for 1/32, checked on a 33-week case), so the defect does not exist; keep the numbers of Q19 to Q30 unchanged (leave one row 'Q18 withdrawn') so that no anchor moves; optionally one assertion in an existing gate test that a range.p_min text 0.0313 is printed as 0.0313. Q25 and the Defaults row: '(9.1)' is the contract's section 9.1 (the cause table), not the design's; the removed text ' (9.1)' is six characters. Recompute the counts in the owner box (30 -> 29 live questions plus the new questions of this triage).",
+  "fixer_notes": [
+   {
+    "group": "F21",
+    "outcome": "fixed",
+    "note": "Q5 (lifecycle_words): example is now `Survival at D1 fell by 2.08 pp in the current week.` (the old one is refused by D2 'no figure'); added the measured facts: 13 of the 15 contract words pass in a retention-only sentence, the two refused (`lost for good`, `gone for good`) fall to the D6 quantifier `good`, `churned` needs no late_arriving_data check there, `individual players` states something no cohort table holds. Reproduced before the edit."
+   }
+  ]
+ },
+ {
+  "id": "GAPS-04",
+  "severity": "minor",
+  "lens": "known-gaps-a",
+  "area_critic": "plan Q18, amendment 24(j), T35 limits (plan lines 103927, 115815, 116258, 116321, 116629-116647)",
+  "claim_critic": "The recorded defect does not exist: the gate line does not print 0.0312 for p_min = 1/32. `gates.py` builds `view.p_min` as `Fraction(<text of the range.p_min ledger entry>)` (line 606), so `float(...):.4f` re-prints the entry's own four-decimal text and cannot differ from it; verify_gates `_shown` reads the same view. Q18 (an open owner question, recommended option 'print half up in every place') and seven plan mentions rest on a false premise, and the recommended change would alter nothing.",
+  "tasks_in_text": [
+   "T35"
+  ],
+  "disposition": "fixed",
+  "group": "F21: Correct the premises of seven owner questions",
+  "group_tasks": [
+   "T35"
+  ],
+  "source": "triage, fix group F21 (Correct the premises of seven owner questions): Run before F24 (Q1 is edited by both). Plan text only. Q1: replace its text and the README line with the arithmetic (the contract counts 169 cells - 4 repeats - 1 report text + 1 hidden = 165; the tables hold 170 text cells, 5 textual repeats of which D15 Pass 1 equals D8 Pass 1, and 2 report texts: 170 - 5 - 2 + 1 = 164), drop option 2 (there is no 165th sentence to name), close Q1 as 'count 164, correct contract line 30 and the three design statements'. Q5: its example is not a passing sentence (it is refused for D2 'no figure'); use 'Survival at D1 fell by 2.08 pp in the current week.', and add the measured fact: 13 of 15 contract words pass in a retention-only sentence, `churned` needs no late_arriving_data check there, and 'individual players' is a false statement (a cohort table holds no player identity). Q9: the time bound is the 20 MB file limit (about 22 s and 0.6 GB for 60 values and 7,900 cohort days), the '21.5 s' reason does not reproduce. Q10: an echoed cell is at most 131,072 characters, at most 21 cells (about 2.75 MB, 2.3 s); the model's own key names in the wrong-structure line are not capped (see Q-LIVEFAIL). Q11: the effect is that a column named `(total)` loses its own block and a column named `(crossed)` is merged into the crossed-cell table, not that it 'relabels'. Q12: the claim is half wrong: a `product_action` under another kind is refused by D16 and has a Fail row; only kind `acts` with a plain action (provide_data, rerun_when_complete) passes; KIND_RULES is deleted (F1). Q18: withdraw it with its mentions (T35 limits, 'What is not verified', amendment 24(j), the owner box, the summary table): the gate line prints the p_min entry's own text (Fraction of the entry, 0.0313 for 1/32, checked on a 33-week case), so the defect does not exist; keep the numbers of Q19 to Q30 unchanged (leave one row 'Q18 withdrawn') so that no anchor moves; optionally one assertion in an existing gate test that a range.p_min text 0.0313 is printed as 0.0313. Q25 and the Defaults row: '(9.1)' is the contract's section 9.1 (the cause table), not the design's; the removed text ' (9.1)' is six characters. Recompute the counts in the owner box (30 -> 29 live questions plus the new questions of this triage).",
+  "fixer_notes": [
+   {
+    "group": "F21",
+    "outcome": "fixed",
+    "note": "Q18 (pmin) withdrawn: the gate reads the range.p_min entry's own text (gates.py `Fraction(texts[(\"W1\",\"p_min\")])`), so 1/32 prints 0.0313 (checked on a 33-week case, n 31: table and gate line). Withdrawn with its number kept (Q19 to Q30 unchanged). Removed everywhere: T35 Limits bullet (md and tpl), T35.result.json unverified item, the 'What is not verified' bullet, amendment 24(j) text and its question list, the owner box and the summary table (row 'withdrawn'). No assertion was added to a test (the behaviour is right and unguarded changes cost more than they guard), so the claim is pinned only by the reproducer."
+   }
+  ]
+ },
+ {
+  "id": "GAPS-05",
+  "severity": "minor",
+  "lens": "known-gaps-a",
+  "area_critic": "plan Q1, README text (lines 115073, 116291), amendment 22(j); contract line 30",
+  "claim_critic": "The plan says the contract's 165th example 'was not identified' and that it is 'the one that its tables do not print as a cell', and Q1 option 2 asks the owner to name it. There is nothing to name: the hidden D8-on-`within` Pass is already inside the 164. The 165 is arithmetic: the contract counts 169 cells - 4 repeats - 1 report text + 1 hidden = 165, but the tables hold 170 text cells (168 sentence cells + the 2 D17 report texts), 5 textual repeats (D15 Pass 1 = D8 Pass 1, same sentence, fields and cites) and 2 report texts: 170 - 5 - 2 + 1 = 164. The reason is in the ground notes and CONTRACT.md section 14 item 9, not in the plan.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F21: Correct the premises of seven owner questions",
+  "group_tasks": [
+   "T35"
+  ],
+  "source": "triage, fix group F21 (Correct the premises of seven owner questions): Run before F24 (Q1 is edited by both). Plan text only. Q1: replace its text and the README line with the arithmetic (the contract counts 169 cells - 4 repeats - 1 report text + 1 hidden = 165; the tables hold 170 text cells, 5 textual repeats of which D15 Pass 1 equals D8 Pass 1, and 2 report texts: 170 - 5 - 2 + 1 = 164), drop option 2 (there is no 165th sentence to name), close Q1 as 'count 164, correct contract line 30 and the three design statements'. Q5: its example is not a passing sentence (it is refused for D2 'no figure'); use 'Survival at D1 fell by 2.08 pp in the current week.', and add the measured fact: 13 of 15 contract words pass in a retention-only sentence, `churned` needs no late_arriving_data check there, and 'individual players' is a false statement (a cohort table holds no player identity). Q9: the time bound is the 20 MB file limit (about 22 s and 0.6 GB for 60 values and 7,900 cohort days), the '21.5 s' reason does not reproduce. Q10: an echoed cell is at most 131,072 characters, at most 21 cells (about 2.75 MB, 2.3 s); the model's own key names in the wrong-structure line are not capped (see Q-LIVEFAIL). Q11: the effect is that a column named `(total)` loses its own block and a column named `(crossed)` is merged into the crossed-cell table, not that it 'relabels'. Q12: the claim is half wrong: a `product_action` under another kind is refused by D16 and has a Fail row; only kind `acts` with a plain action (provide_data, rerun_when_complete) passes; KIND_RULES is deleted (F1). Q18: withdraw it with its mentions (T35 limits, 'What is not verified', amendment 24(j), the owner box, the summary table): the gate line prints the p_min entry's own text (Fraction of the entry, 0.0313 for 1/32, checked on a 33-week case), so the defect does not exist; keep the numbers of Q19 to Q30 unchanged (leave one row 'Q18 withdrawn') so that no anchor moves; optionally one assertion in an existing gate test that a range.p_min text 0.0313 is printed as 0.0313. Q25 and the Defaults row: '(9.1)' is the contract's section 9.1 (the cause table), not the design's; the removed text ' (9.1)' is six characters. Recompute the counts in the owner box (30 -> 29 live questions plus the new questions of this triage).",
+  "fixer_notes": [
+   {
+    "group": "F21",
+    "outcome": "fixed",
+    "note": "Q1 (examples) is now status closed with the arithmetic (contract 169 - 4 - 1 + 1 = 165; tables 170 - 5 - 2 + 1 = 164; the one real difference is the fifth repeat, D15 Pass 1 = D8 Pass 1); option 2 dropped. Sums are marks read from the committed contract line and the counts amendment, and the build raises if either sum stops giving its stated count (two mutations of the contract line, four->five and 165->166, are both caught). README line, T36/T37 Limits bullets and T36/T37 unverified items no longer say the missing sentence 'was not identified'. Q2 and Q3 no longer say 'the count of the first question'."
+   }
+  ]
+ },
+ {
+  "id": "GAPS-06",
+  "severity": "minor",
+  "lens": "known-gaps-a",
+  "area_critic": "plan Q12 (lines ~116533-116546), verify_reasons._product (line 474), verify_binding.KIND_RULES (line 70; copies at plan lines 43914, 74796, 107712)",
+  "claim_critic": "Q12 states that a run accepts a `product_action` under another kind. It does not: D16 refuses it ('free-text action is kind acts'), and a Fail row already guards that direction. Only the opposite mismatch (kind `acts` with a plain action such as `provide_data` or `rerun_when_complete`) is accepted, with a mislabelled tag and no notice and no wider word allowance. `KIND_RULES` is a dead constant: nothing reads it.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F21: Correct the premises of seven owner questions",
+  "group_tasks": [
+   "T35"
+  ],
+  "source": "triage, fix group F21 (Correct the premises of seven owner questions): Run before F24 (Q1 is edited by both). Plan text only. Q1: replace its text and the README line with the arithmetic (the contract counts 169 cells - 4 repeats - 1 report text + 1 hidden = 165; the tables hold 170 text cells, 5 textual repeats of which D15 Pass 1 equals D8 Pass 1, and 2 report texts: 170 - 5 - 2 + 1 = 164), drop option 2 (there is no 165th sentence to name), close Q1 as 'count 164, correct contract line 30 and the three design statements'. Q5: its example is not a passing sentence (it is refused for D2 'no figure'); use 'Survival at D1 fell by 2.08 pp in the current week.', and add the measured fact: 13 of 15 contract words pass in a retention-only sentence, `churned` needs no late_arriving_data check there, and 'individual players' is a false statement (a cohort table holds no player identity). Q9: the time bound is the 20 MB file limit (about 22 s and 0.6 GB for 60 values and 7,900 cohort days), the '21.5 s' reason does not reproduce. Q10: an echoed cell is at most 131,072 characters, at most 21 cells (about 2.75 MB, 2.3 s); the model's own key names in the wrong-structure line are not capped (see Q-LIVEFAIL). Q11: the effect is that a column named `(total)` loses its own block and a column named `(crossed)` is merged into the crossed-cell table, not that it 'relabels'. Q12: the claim is half wrong: a `product_action` under another kind is refused by D16 and has a Fail row; only kind `acts` with a plain action (provide_data, rerun_when_complete) passes; KIND_RULES is deleted (F1). Q18: withdraw it with its mentions (T35 limits, 'What is not verified', amendment 24(j), the owner box, the summary table): the gate line prints the p_min entry's own text (Fraction of the entry, 0.0313 for 1/32, checked on a 33-week case), so the defect does not exist; keep the numbers of Q19 to Q30 unchanged (leave one row 'Q18 withdrawn') so that no anchor moves; optionally one assertion in an existing gate test that a range.p_min text 0.0313 is printed as 0.0313. Q25 and the Defaults row: '(9.1)' is the contract's section 9.1 (the cause table), not the design's; the removed text ' (9.1)' is six characters. Recompute the counts in the owner box (30 -> 29 live questions plus the new questions of this triage).",
+  "fixer_notes": [
+   {
+    "group": "F21",
+    "outcome": "fixed",
+    "note": "Q12 (acts): premise was half wrong and is corrected: a free-text product_action under another kind is refused by D16 (`free-text action is kind acts`, verify_reasons.py:540, Fail row in tests/data/rules/reasons.json:923); only kind acts with a plain action (provide_data, rerun_when_complete) passes. Option 1 now 'Refuse the other mismatch' (one line in verify_reasons.py, one Fail row, one test needing another way to build its case); the table of typed fields and the verify_binding.py rule are gone. The T28 amendment text and its question list were adjusted to match."
+   }
+  ]
+ },
+ {
+  "id": "GAPS-07",
+  "severity": "minor",
+  "lens": "known-gaps-a",
+  "area_critic": "diagnose._with_log line 384 (`kind != \"additive\"`); plan line 116154",
+  "claim_critic": "The plan records that no test refuses removal of the clause, which is true, but gives a wrong reason ('needs about 20 weeks of a rate') and omits the effect. A daily ratio table of the case's own 14 weeks (n=12, beyond_all) with the case change log reaches the clause. With the clause removed the whole suite still passes (4,210 tests), and the ledger gains 10 `candidates` entries on a rate headline (relations stay empty), contradicting contract line 24 (a ratio headline has no `relation` or `candidates` entry). No log-based sentence passes unchecked with the clause present (F3/F4 need relation entries that a rate headline never has; D13 asks for the relation cite only when computed, by contract).",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F15: Pin that a ratio headline gets no relation or candidates entries",
+  "group_tasks": [
+   "T27"
+  ],
+  "source": "triage, fix group F15 (Pin that a ratio headline gets no relation or candidates entries): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps-verifier-rules: mkrate.py, rate_run.py (the mutant without `kind != \"additive\"` in diagnose._with_log passes the whole suite, 4,210 tests, and adds 10 candidates entries, against contract line 24). Test first: one test in tests/test_ratio_pipeline.py (or test_log_pipeline.py): daily numerator and denominator rows for the case's 14 weeks plus the case change log; assert the ledger holds no entry of the families `relation` or `candidates` and every gate.state reads 'closed: relations are computed for additive headlines'; show that the test fails on the mutant. Replace the plan's stated reason for the gap ('needs about 20 weeks of a rate') by the real one: no test joined a daily ratio series with a log.",
+  "fixer_notes": [
+   {
+    "group": "F15",
+    "outcome": "fixed",
+    "note": "Reproduced on the current tree (critic's rate_run.py against the sandbox): the ledger of a daily ratio table with the case log has no candidates or relation entry; the mutant without `kind != \"additive\"` in diagnose._with_log adds 10 `candidates` entries, relations stay empty, gate states unchanged. Test-only fix (no src change): one parametrized test in tests/test_log_pipeline.py with two rows. The brief named the ratio only; I added a funnel row because a funnel is the other rate headline that goes through the same clause, and the mutant that reads a funnel as additive in `_with_log` survived the whole suite (4,428 tests, with the ratio row only). The class covered: a ratio or a funnel total that is beyond_all on 7-day windows, with a log, never gets a relation or candidates entry. A retention headline is not reached by this path (its ranges come after _with_log). Replaced the plan's reason ('needs about 20 weeks of a rate'; four earlier changes are enough, N_MIN is 4, and the test table is six weeks) by the real one, no test joined a daily ratio series with a log, in T27 Step 5 prose, T27 Limits, T27 mutations.json and result.json (.md and .tpl.md agree). The gate-state assertion proposed in the brief was cut on purpose: the diagnose mutant leaves gate states unchanged, and a gate that opens for a rate headline is already caught by test_gate_states (mutating gates._state, test_a_headline_with_no_relations_closes_every_event_before_any_other_rule fails)."
+   }
+  ]
+ },
+ {
+  "id": "GAPS-08",
+  "severity": "minor",
+  "lens": "known-gaps-a",
+  "area_critic": "plan T29 'What is not verified' (line ~115766 list); work/relay.md line 315",
+  "claim_critic": "The D8 'premise cause_event' part of T29's task entry was not implemented (nothing in contract 8.5/8.6/9.4 needs it), and this is recorded only in scratch notes (work/relay.md, final_report_notes.md line 155), not in the plan an executor or owner reads. No wrong result: the premise sentence of D18 Pass 1 is accepted at every range state and the variants that name the event outside the quote or use fit/cause words are refused.",
+  "tasks_in_text": [
+   "T29"
+  ],
+  "disposition": "left_on_purpose",
+  "source": "triage, deferred: The D8 'premise cause_event' part of T29's entry was not built because nothing in contract 8.5, 8.6 or 9.4 needs it; no wrong result (the premise sentence of D18 Pass 1 is accepted at every range state and the variants with the event named outside the quote or with fit and cause words are refused). It is recorded only in scratch notes. Recorded as: T29 'What is not verified' list: a premise sentence is not range-gated; D8 names no premise sentence",
+  "fixer_notes": [
+   {
+    "group": "FD",
+    "outcome": "cut",
+    "note": "T29 Limits bullet (T29.md and T29.tpl.md by hand): a premise sentence is not range-gated, D8 names no premise sentence, the premise cause_event part was not built, D18 Pass 1 accepted at every range state, variants with the event outside the quote or fit and cause words refused; appended T29 unverified item."
+   }
+  ]
+ },
+ {
+  "id": "GAPS-09",
+  "severity": "minor",
+  "lens": "known-gaps-a",
+  "area_critic": "plan Q11, amendment 24(p); tables._split_block (dim == _CROSSED), computed_table line 181, readers/breakdown.RESERVED",
+  "claim_critic": "Q11 says a column named `(crossed)` or `(total)` 'relabels a block'. It does more, silently: a column `(total)` loses its own split block altogether (a 'no segments: numerator effect (x100 = pp): n/a; denominator effect ...' line appears in its place) and a column `(crossed)` has its split rows merged into the crossed-cell table, losing the base, current, contribution, share, rank and residual columns and the residual line. No error, exit 0, status ok. (A real value `(other)` among more than 10 values loses its row, as Q11 says; with fewer values it prints correctly.)",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F21: Correct the premises of seven owner questions",
+  "group_tasks": [
+   "T35"
+  ],
+  "source": "triage, fix group F21 (Correct the premises of seven owner questions): Run before F24 (Q1 is edited by both). Plan text only. Q1: replace its text and the README line with the arithmetic (the contract counts 169 cells - 4 repeats - 1 report text + 1 hidden = 165; the tables hold 170 text cells, 5 textual repeats of which D15 Pass 1 equals D8 Pass 1, and 2 report texts: 170 - 5 - 2 + 1 = 164), drop option 2 (there is no 165th sentence to name), close Q1 as 'count 164, correct contract line 30 and the three design statements'. Q5: its example is not a passing sentence (it is refused for D2 'no figure'); use 'Survival at D1 fell by 2.08 pp in the current week.', and add the measured fact: 13 of 15 contract words pass in a retention-only sentence, `churned` needs no late_arriving_data check there, and 'individual players' is a false statement (a cohort table holds no player identity). Q9: the time bound is the 20 MB file limit (about 22 s and 0.6 GB for 60 values and 7,900 cohort days), the '21.5 s' reason does not reproduce. Q10: an echoed cell is at most 131,072 characters, at most 21 cells (about 2.75 MB, 2.3 s); the model's own key names in the wrong-structure line are not capped (see Q-LIVEFAIL). Q11: the effect is that a column named `(total)` loses its own block and a column named `(crossed)` is merged into the crossed-cell table, not that it 'relabels'. Q12: the claim is half wrong: a `product_action` under another kind is refused by D16 and has a Fail row; only kind `acts` with a plain action (provide_data, rerun_when_complete) passes; KIND_RULES is deleted (F1). Q18: withdraw it with its mentions (T35 limits, 'What is not verified', amendment 24(j), the owner box, the summary table): the gate line prints the p_min entry's own text (Fraction of the entry, 0.0313 for 1/32, checked on a 33-week case), so the defect does not exist; keep the numbers of Q19 to Q30 unchanged (leave one row 'Q18 withdrawn') so that no anchor moves; optionally one assertion in an existing gate test that a range.p_min text 0.0313 is printed as 0.0313. Q25 and the Defaults row: '(9.1)' is the contract's section 9.1 (the cause table), not the design's; the removed text ' (9.1)' is six characters. Recompute the counts in the owner box (30 -> 29 live questions plus the new questions of this triage).",
+  "fixer_notes": [
+   {
+    "group": "F21",
+    "outcome": "fixed",
+    "note": "Q11: effect corrected and reproduced: a column named `(total)` loses its own block (a 'no segments:' line stands in its place), a column named `(crossed)` has its rows merged into the crossed-cell table (its own columns are lost), both with status ok and exit 0; a value `(other)` loses a row only in a dimension of more than ten values. 'relabels' is gone; the recommendation reason says lost row, lost block or merged table."
+   }
+  ]
+ },
+ {
+  "id": "GAPS-10",
+  "severity": "nit",
+  "lens": "known-gaps-a",
+  "area_critic": "verify_binding._mix_rate dimension check (`\\b{dim}s?\\b`)",
+  "claim_critic": "The D10 dimension must be written exactly as the column name: `By countries,`, `Across countries,` and, for a column `device_type`, `By device type,` or `By device,` are refused ('the sentence names no dimension; write device_type'). Everything else about the mix and rate rules behaves the same for another segment column.",
+  "tasks_in_text": [],
+  "disposition": "left_on_purpose",
+  "source": "triage, deferred: The D10 dimension must be written as the column name ('By countries,' and 'By device type,' for device_type are refused, with a message that names the word to write); one repair round recovers it and every other rule behaves the same for another column. Recording is enough. Recorded as: T36 limits: the dimension word is matched as the column name, plural s allowed; 'By countries,' and 'By device type,' are refused with the word to write",
+  "fixer_notes": [
+   {
+    "group": "FD",
+    "outcome": "cut",
+    "note": "T36 Limits (T36.tpl.md, then re-expanded, exit 0): the D10 dimension word is matched as the column name, case ignored, plural s allowed (regex \\bdim s?\\b read in verify_binding.py); 'By countries,' for country and 'By device type,' for device_type are refused with 'the sentence names no dimension; write <dim>'. Appended T36 unverified item."
+   }
+  ]
+ },
+ {
+  "id": "GAPS-11",
+  "severity": "minor",
+  "lens": "known-gaps-a",
+  "area_critic": "plan Q6 (closed lists), README line 114588; verify_claims word classes, D10 forms",
+  "claim_critic": "Q6 describes the escapes as 'the same claim in other words'. Several contradict a figure the same sentence prints and cites: with the interval -1.54..+4.56 printed, `excludes zero`, `is different from zero`, `is beyond sampling error`, `is distinguishable from chance` pass; with -3.92..-0.24 printed, `includes zero`, `is within sampling error`, `is not different from zero` pass; beside a cited rate effect of +0.91 pp, `so nothing changed in what players do` passes; `only`, `just`, `exclusively` beside a mix effect pass. An uncited claim `a change whose interval excludes zero` on iOS (+1.51 pp, interval holds 0) is accepted.",
+  "tasks_in_text": [],
+  "disposition": "owner_question",
+  "question": "Q6",
+  "source": "triage, deferred: Q6 calls the escapes 'the same claim in other words'; several contradict a figure the sentence prints and cites ('excludes zero' beside an interval holding 0, 'includes zero' beside -3.92 to -0.24, 'so nothing changed in what players do' beside a cited rate effect, 'just a mix effect'). Whether to close them is the list decision of Q6. Recorded as: owner question Q6 (amend its text: these classes contradict a printed figure; cheapest guard: when a sentence cites the newcombe entries, refuse `zero`, `sampling error` and `chance` unless in the registered phrase)",
+  "fixer_notes": [
+   {
+    "group": "FD",
+    "outcome": "cut",
+    "note": "Q6 Why adds the classes that contradict a printed figure (excludes zero beside an interval holding 0, includes zero beside -3.92 to -0.24, 'so nothing changed in what players do', 'just a mix effect') and the cheapest guard (refuse zero, sampling error and chance when the sentence cites the newcombe entries, unless in the registered phrase); also named in the close-not-verified word-list bullet."
+   }
+  ]
+ }
+]

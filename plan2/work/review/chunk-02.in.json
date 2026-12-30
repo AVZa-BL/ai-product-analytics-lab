@@ -1,0 +1,293 @@
+[
+ {
+  "id": "CIT-11",
+  "severity": "nit",
+  "lens": "citations",
+  "area_critic": "Amendment 2 (L115754) versus design 3 and the plan's own origin headers",
+  "claim_critic": "Amendment 2 says '8 modules are slice 2's own, derived from slice 1's plan tree and quoted whole with an origin header'. Design 3 says 'Seven of the eight derive from files of slice 1's plan tree'. In the plan, `readers/docx.py` (one of design 3's eight) has no origin header, and the origin headers that exist belong to 19 source files (T02's `table.py` and `inputs.py` are among them but are not among design 3's eight). The amendment is listed as saying 'again what the design already says', but it says something different.",
+  "tasks_in_text": [
+   "T02"
+  ],
+  "disposition": "fixed",
+  "group": "F22: Citations and refinement entries that point at the wrong place",
+  "group_tasks": [
+   "T03",
+   "T07",
+   "T11",
+   "T12",
+   "T15",
+   "T23",
+   "T25",
+   "T28",
+   "T33",
+   "T34"
+  ],
+  "source": "triage, fix group F22 (Citations and refinement entries that point at the wrong place): Plan text only. CIT-03 (Refinements, 'The parameters family'): committed contract 5 says 'Every parameter is printed in the `parameters` entries'; reword: 'The plan prints 20 entries; three names of its table (retention.lag_days, retention.ages and the interval levels) are read by the header or printed by the retention entries, so they are not parameters entries', and quote the contract 5 sentence as the committed text; amend the code comment at plan L4370 and Amendment 20. CIT-04 (T15): cite 'contract 9.1 and 9.2 (states and product tests), 8.4 (the twelve instrumentation words) and 8.6 (the eight pause words)'. CIT-05 (T28 L67369): 'contract 10 asks for the notice beside each free-text `product_action`; the working contract wrote it for every sentence of kind `acts` (Amendment 14)'. CIT-10: (a) T33/T34 cite contract 1 and 8.2 for the figures 37.50%, 35.41%, -2.08 pp, [-3.92, -0.24], iOS installs -49.40%, and design 11 only for the literals; (b) T23 'not read here (the plan moves rule D17 out of design 8's verify_gates, see Refinements)'; (c) T03 drops 'design 4'. CIT-11 (Amendment 2): 'Eight modules are slice 2's own (design 3); seven of them are derived from slice 1's plan tree and quoted whole with an origin header, and readers/docx.py is new'. NEWC1-09: add Amendments or 'Defaults taken' rows, each with 'Committed / The plan / Built by', for the departures that only a Limits paragraph states: T12 `cuts` (also in Q22) and the reversal flag and blocker on the crossed cells of a ratio, T11 `rows_complete` finding two things contract 6 does not list, T11 reversal rule (see owner question Q-REV), T07 section references dropped from the printed clearing input, T14's zero-denominator withhold (see Q-ZERO). NEW2-01 (T25 Limit): drop 'as the contract's section 9.3 prescribes' (9.3 is Actions); say the plan lists D1 to D19 as verified from the first version of the report and that Q17 asks whether it should.",
+  "fixer_notes": [
+   {
+    "group": "F22",
+    "outcome": "fixed",
+    "note": "Amendment 2 (AM_PLAIN 'modules' in parts_close.py) renders: '8 modules are slice 2's own (design 3); 7 of them are derived from slice 1's plan tree and quoted whole with an origin header, and `readers/docx.py` is new.' The 7 and the name are computed from the built tree (a module file whose first line is '# Origin:'); the build raises if not exactly one of the eight lacks the header. Mutation: with the header test forced to True the build fails with exit 1 and a ValueError, restored."
+   }
+  ]
+ },
+ {
+  "id": "coverage-contract/COV-01",
+  "severity": "minor",
+  "lens": "coverage-contract",
+  "area_critic": "contract 7.1 (line 319) / verify_evidence._cap / tests/test_verify_evidence.py CAPS",
+  "claim_critic": "The contract gives the 500-character cap only to a coincides sentence with the frame F4. The sandbox gives 500 to every coincides sentence, and its cap test pins that. A coincides sentence without F4 can therefore run to 500 characters where the contract allows 400. The code comment says the frame that earns the 500 is judged by the check of coincides, but no check does that.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F14: The 500-character cap: one statement, the one the code builds",
+  "group_tasks": [
+   "T03",
+   "T16",
+   "T17"
+  ],
+  "source": "triage, fix group F14 (The 500-character cap: one statement, the one the code builds): The plan's recorded default stands (the owner's answer: the defaults stay): the 500 cap goes to every `coincides` sentence, as tests/test_verify_evidence.py CAPS and the sandbox pin it. Make every statement say so. Change the comment on parameters.TEXT_CHARS_F4 and the comment in verify_evidence._cap that says the frame is 'judged by the check of coincides' (no check does that); change the prompt sentences in draft.py (plan lines 27559 and 28198, 'a coincides sentence that names a lag', wrong: the lag frames are F3 and F6, F4 lists events) to '500 for a coincides sentence', with the draft tests and recorded outputs that pin that text; change the test-table text near plan line 3904 ('with the frame F4') to match the T-section; add one entry to 'Refinements of the design spec': contract 7.1 gives 500 to a `coincides` sentence with the frame F4 only; the plan gives it to every `coincides` sentence (default), with the way to restrict it if the owner wants the contract's reading (make _cap look for the 'is one of N listed events' clause; one non-F4 row at 400 and one F4 row at 500 in CAPS). No new test. Re-expand every section that quotes draft.py, parameters.py or verify_evidence.py.",
+  "fixer_notes": [
+   {
+    "group": "F14",
+    "outcome": "fixed",
+    "note": "Reproduced (work/fixd-F14/cap500.py on the sandbox: a coincides sentence of 476 characters with no F4 frame passes every check, 524 is refused at 500; as describes the 476 is refused at 400). The owner's default stands, so the behaviour is not changed: 500 goes to every coincides sentence, as CAPS and the sandbox pin it. What was wrong and is fixed is every statement: the verify_evidence._cap docstring (said the frame is judged by the check of coincides, no check does), the CAPS comment in tests/test_verify_evidence.py (same), the TEXT_CHARS_F4 comment, the T03 test table row and the test name (said 'in frame f4'), the T18 Limits sentence and the T18 unverified item. A 21st entry of 'Refinements of the design spec' records the contract's reading (F4 only), the plan's default, and the way to restrict it. The guess in the finding that no test fails if the 500 is restricted to F4 is wrong: the CAPS row a-coincides-sentence fails (mutation below)."
+   }
+  ]
+ },
+ {
+  "id": "coverage-contract/COV-02",
+  "severity": "minor",
+  "lens": "coverage-contract",
+  "area_critic": "contract 4.3 (line 177) and 10 (line 626) / tables._HEADLINE_RATE",
+  "claim_critic": "Contract 4.3 gives four more no-change rates for the headline onset: 'not located 0.00% and 0.16%, `onset_days` above 7 in 0.01% and 6.69%'. Contract 10 says the usual-range table prints 'the no-change rates of 4.3 ... for a change beyond all 12 earlier changes'. The sandbox prints the pair 38.7% and 62.1% and the rise with earlier changes, but not these four. The plan does not mention the omission, and no test would notice it.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F13: One header-value function for the Markdown block and the JSON, and the four missing no-change rates beside the headline onset",
+  "group_tasks": [
+   "T07",
+   "T10",
+   "T24"
+  ],
+  "source": "triage, fix group F13 (One header-value function for the Markdown block and the JSON, and the four missing no-change rates beside the headline onset): Test first for the second part: in the test that pins the printed rates of tables._HEADLINE_RATE, add the clause that contract 4.3 gives and contract 10 asks the table to print: 'not located 0.00% and 0.16%, onset_days above 7 in 0.01% and 6.69%' (script R/coverage/s/onset_rates_missing.py prints False for all four figures today). Then code: extend _HEADLINE_RATE with that clause. For MIN-01: add `tables.header_values(header) -> dict[str, str | None]` (the 11-key dictionary and the retention.* and players.* branches, today written twice, token for token, in tables.mapping_block and report._header_values), have mapping_block build its values from it and report.py call it, delete report._header_values and its docstring. No test goes: the Markdown test of the mapping block and the JSON test of diagnosis.json's header both read the one function (tests/test_report.py HEADER stays as the reference value). Evidence: the suite after the merge; add a key to the function and see both outputs move. R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2 (R/minimalism/dup_header.py). Re-expand every section that quotes tables.py or report.py.",
+  "fixer_notes": [
+   {
+    "group": "F13",
+    "outcome": "fixed",
+    "note": "Reproduced: the four figures 0.00%, 0.16%, 0.01% and 6.69% were in the contract and not in src (grep), and the test typed only the pair. Test first: ONSET_RATES in tests/test_rank.py (test_the_report_prints_the_usual_range_between_what_moved_and_where) now types 'not located 0.00% and 0.16%, onset_days above 7 in 0.01% and 6.69%' inside the headline line; it failed at index 12 of the section for that reason. Then tables._HEADLINE_RATE got the clause. The class covered is the four no-change rates that contract 4.3 gives for the headline onset and contract 10 asks the table to print. onset_days is printed as plain text as the brief words it. Mutants that drop the clause or change one figure of either pair are refused by that one test. No owner question was written (the review marked needs_owner)."
+   }
+  ]
+ },
+ {
+  "id": "COV-01",
+  "severity": "major",
+  "lens": "coverage-design",
+  "area_critic": "design 3 (L37, L56) and the testing table (L162); plan T00, T37, 'Refinements of the design spec', 'What is not verified'",
+  "claim_critic": "The design promises two committed scripts: one that lists every analyst_iv import of src/ and tests/ and refuses any name outside the nine (L37), and check_headers.py, run in the gate, which checks that each name an origin header lists as kept is a definition with the origin's text (L56, L162). The plan delivers neither. A tenth name imported from slice 1 passes the delivered suite, so the independence rule (9 names) is guarded by nothing committed. The plan states the gap in 'What the gate and the suite do not enforce' and in the T37 README, but its 'Refinements of the design spec' lists the origin check under 'Places that no longer differ' and has no entry for the dropped scripts. The owner box does not ask about it. The build notes (final_report_notes h-19) say test_independence.py guards 'submodules of slice 1', and it does not: it checks only Referee, numpy, scipy and yaml, the lab name, assignments to slice 1 and the load of proposers. An import from the slice-1 submodule analyst_iv.ledger is accepted.",
+  "tasks_in_text": [
+   "T00",
+   "T37"
+  ],
+  "disposition": "fixed",
+  "group": "F16: Independence guard: refuse a tenth slice 1 name in src and tests; widen the lab-name scan; say what the guard reads",
+  "group_tasks": [
+   "T00",
+   "T37"
+  ],
+  "source": "triage, fix group F16 (Independence guard: refuse a tenth slice 1 name in src and tests; widen the lab-name scan; say what the guard reads): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/coverage/repro_tenth_import.sh, R/derived/repro/der02_independence.sh, der03_check1.sh. Test first, in tests/test_independence.py: (1) one parametrized test that parses every .py file of src/ and tests/ with ast, collects every name imported from analyst_iv (from analyst_iv import X, from analyst_iv.proposers import X, import analyst_iv.x) and asserts the set lies within the nine names of design section 3; one extra row runs the same checker on a synthetic source with `from analyst_iv.ledger import Ledger` and must refuse it (this row is the one that guards the checker; without it a tenth import passes: 27 passed today); (2) the scan for the lab's name reads every text file under tests/ (data, replays) and examples, case-insensitively and with the space, hyphen and underscore variants, the needle stays spelled in two halves. Code is the test itself. Rewrite the T00 'Missed without it' column and the README sentence to the real reach: static imports and text; not dynamic imports (importlib, __import__, string-built names), and `import anthropic` is checked at run time by the load test only. T37 check 1 stays as the README-versus-code name comparison, say that it reads src only because the new test covers src and tests. The design (committed, not edited here) promises two scripts, L37 (imports) and L56/L162 (check_headers.py in the gate). The import script is delivered as this test. The origin-header script cannot be delivered: it would compare with slice 1's plan tree at d9a6907, which is not in the repository. Record this in 'Refinements of the design spec' as a place that differs (not under 'Places that no longer differ'), add one sentence to the owner box that the 19 source and 4 test headers are checked against their origin only while the plan is built, and note that the build notes' h-19 sentence about 'submodules of slice 1' is wrong (the test checked only Referee, numpy, scipy, yaml, the lab's name, assignments and proposers). Re-expand T00 and T37 sections.",
+  "fixer_notes": [
+   {
+    "group": "F16",
+    "outcome": "fixed",
+    "note": "Reproduced on a copy of the tree: a tenth name (from analyst_iv.ledger import Ledger) appended to src and two names imported in a test file gave '27 passed'. tests/test_independence.py now collects every name imported from analyst_iv by every .py file of src and tests (ast.walk, so a lazy import counts; from analyst_iv import x, from analyst_iv.proposers import x, import analyst_iv.x, a star) as module.name and refuses any that is not one of the nine (SLICE_1_NAMES). New row [no-tenth-name-of-slice-1] of test_the_project_keeps_inside_its_boundaries, plus a 5-row test of the checker itself (a name of another module, another name of proposers, a module imported whole, a module imported as a name, a lazy import). Red: the new test file on the hostile copy fails the row and names errors.py and test_hostile.py. Class covered: every static form of import of a slice 1 name in src and tests. Origin-header script: not deliverable (the origin tree at d9a6907 is not in the repository), so it is recorded as a place that differs (Refinements entry 22 and final.json spec_refinements 22nd), in the owner box (_base_paragraph: the source headers are checked by a tool of the plan while it is built, the test headers by no tool, none once the plan is applied), in the not-verified bullet and in the gate text. The build notes' h-19 is corrected in work/final_report_notes.md (a correction line below it). The brief said 4 test headers: the tree now has 3 (tests/schemas.py went in F2); the box prints the counts as marks."
+   }
+  ]
+ },
+ {
+  "id": "COV-02",
+  "severity": "minor",
+  "lens": "coverage-design",
+  "area_critic": "design 11, row 'Planted causes (twelve generators ...)' L158; plan T35 limits, T12, T25-T35 tests",
+  "claim_critic": "The design lists twelve planted-cause generators with their entries and gate states asserted. The plan has no set of generators and does not say it dropped them. Present: the case itself (one-segment drop, coincident release, two overlapping events), offsetting segments and an aggregation reversal (test_planted_ratio.py, test_decompose_ratio.py), the retention reversal on set B, a cohort step and a period step, a maturity artefact, a funnel, the lifecycle day pair (churn barely moves while new players fall 37.72%) and a retention headline. Not found as a planted case: a mix shift with no rate change (rate effect 0, mix effect non-zero), and a cohort-quality drop as a case apart from the step lambdas. The design's sentence 'a cohort step and a period step give the same entries and only hypotheses with predicts none and break_location_by_age' is checked in two pieces: test_a_cohort_step_and_a_period_step_leave_the_same_entries_and_the_same_fits asserts equal ledger entries and equal fit states (same_sign), and the cause table test pins predicts and break_location_by_age per kind; no test asserts that a retention drop offers only those hypotheses. The Das Gupta formula test would still catch a broken mix effect, so the cost of the gap is low.",
+  "tasks_in_text": [
+   "T12",
+   "T25",
+   "T35"
+  ],
+  "disposition": "left_on_purpose",
+  "source": "triage, deferred: Mix shift with no rate change and a cohort-quality drop as a case apart are not planted cases; the Das Gupta formula test would still catch a broken mix effect, so nothing breaks or is missed without a twelfth generator (CLAUDE.md). The design's 'twelve generators' is reduced to the cases listed. Recorded as: the plan limits section (T35 limits) and 'Refinements of the design spec': the twelve generators of design 11 are reduced to the listed cases; no test asserts that a retention drop offers only predicts none and break_location_by_age beyond the cause-table test",
+  "fixer_notes": [
+   {
+    "group": "FD",
+    "outcome": "cut",
+    "note": "Recorded in T35 Limits (T35.md and T35.tpl.md, by hand, same bullet in both) and as a new refinement of the design spec: R entry 'The twelve generators of planted causes' in assembly/parts_close.py plus entry 27 of spec_refinements in final.json (26 to 27). States that no test asserts a retention drop offers only predicts none and break_location_by_age beyond tests/test_hypotheses.py (rows of the cause table); appended unverified item in status/T35.result.json."
+   }
+  ]
+ },
+ {
+  "id": "XT-01",
+  "severity": "minor",
+  "lens": "cross-task",
+  "area_critic": "T30 and T32, src/analyst_iv_diagnose/verify_claims.py (PL 75637 and 85598)",
+  "claim_critic": "T32 says it makes verify_claims refuse the 15 retention words and `churn` without the late-arriving-data check, in a sentence that cites a lifecycle entry. Its quoted verify_claims.py (1,238 lines) is byte-identical to T30's quote. The behaviour was added by T30's quote, and T30's text never mentions it. T32's Index 'Changes' entry and Files list therefore name a change that T32 does not make. T30's quote carries about 40 lines of unexplained behaviour: the `retention_lifecycle` WordClass filled in, the `lifecycle` and `churn` faults, and `_lifecycle`. At T30 no test refuses that code. T32's Step 2 red-run text says 'no word of the list is refused yet', which is not true on the tree it ran on. Those tests fail only because no lifecycle entry exists, as the same paragraph says. T32's recorded changes (words: one form not refused, churn refused with the check cited, and others) mutate code the plan attributes to T30.",
+  "tasks_in_text": [
+   "T30",
+   "T32"
+  ],
+  "disposition": "fixed",
+  "group": "F8: Re-split T30 and T32 so the lifecycle words are introduced where they are tested",
+  "group_tasks": [
+   "T30",
+   "T32"
+  ],
+  "source": "triage, fix group F8 (Re-split T30 and T32 so the lifecycle words are introduced where they are tested): Run after F6 and F7 (they re-quote verify_claims.py). Today T32's quote of verify_claims.py is byte-identical to T30's and the 15 lifecycle words, the `lifecycle` and `churn` faults and `_lifecycle` arrive in T30 with no text and no test. Move the `retention_lifecycle` WordClass forms, the `lifecycle` and `churn` faults and `_lifecycle` out of T30's quote (T21's `_empty`-style placeholder stays until T32, or the class is registered empty) so that the T21-to-T30 diff shows no lifecycle lines and T32's quote introduces them, as the relay notes say was meant. Reword T32's red-run sentence: the 15 forms fail because no lifecycle entry exists yet and the class is introduced in this task. Keep T32's Index 'Changes' and Files entries; remove nothing else. Check by diffing the T30 and T32 quotes (the diff must be the lifecycle block, no more) and by re-running T30's and T32's tests green at their own commit. If moving breaks a T30 test, delete T32's verify_claims quote instead and say in T30's prose that the lifecycle words are registered there and tested in T32; either way T32's 'refuse the 15 retention words' sentence must name the task that writes the code.",
+  "fixer_notes": [
+   {
+    "group": "F8",
+    "outcome": "fixed",
+    "note": "Took the first fix of the brief. T30's quote of verify_claims.py no longer holds the lifecycle block: `retention_lifecycle` is `_empty(\"D19\")` again (as in T21), the faults `lifecycle` and `churn`, their two search patterns, `_lifecycle`, its call in `_lines` and the name `_lifecycle` in the 'New here' header list are gone, so the T21-to-T30 diff has no lifecycle line (grep for lifecycle, churn and D19 over that diff: no hit). T32's quote is untouched, so the T30-to-T32 diff is exactly the lifecycle block (38 changed lines: the WordClass with its 15 forms, the two fault entries, the two patterns, `_lifecycle` and its call, the header name). T32's prose now says this task writes the rule D19 (Step 3 sentence), that the 15 forms fail because no lifecycle entry exists (the harness cannot even type a form's sentence: LookupError, 0 entries at lifecycle|...) and that the class has had no forms until this task (Step 2 sentences). Index 'Changes' and Files entries kept. Evidence that nothing at T30 needed the code: the whole T30-era suite is 3729 passed with and without it, and dropping the `_lifecycle` call from the old T30 text survives that whole suite."
+   }
+  ]
+ },
+ {
+  "id": "XT-02",
+  "severity": "minor",
+  "lens": "cross-task",
+  "area_critic": "Running counts of the contract's example sentences: T27 Step 4, T30 Step 4 and Limits, T36 Step 4",
+  "claim_critic": "The running tally of example sentences held by the rule files does not add up. Adding the increments the sections state (T18 4, T19 +14, T20 +21, T21 +7, T22 +10, T23 +8, T24-T26 +0, T27 +11, T29 +7, T30 +11, T32 +5, T34 +7, T35 +21) gives 75 at T27, 82 at T29, 93 at T30, 98 at T32, 105 at T34 and 126 at T35. The sections say 76, 83 (implied), 94, 99, 106 and 127: one more at every point after T27. T30 says two things about the same count: 94 of 165 in Step 4 and 95 in its Limits ('the count of 95 ... adds this task's 11 to the count that the earlier tasks give'). T36 says '164 (the 132 of the earlier tasks and the 32 of this one)', but the earlier total stated by T35 is 127 and the sum of the stated increments is 126. 164 cannot be derived from the per-task tallies; only the final figure agrees with the contract's own repeated-sentence explanation (Q1 and T36 Limits).",
+  "tasks_in_text": [
+   "T18",
+   "T19",
+   "T20",
+   "T21",
+   "T22",
+   "T23",
+   "T24",
+   "T26",
+   "T27",
+   "T29",
+   "T30",
+   "T32",
+   "T34",
+   "T35",
+   "T36"
+  ],
+  "disposition": "fixed",
+  "group": "F24: Recompute every total and tally last",
+  "group_tasks": [
+   "T02",
+   "T09",
+   "T18",
+   "T19",
+   "T20",
+   "T21",
+   "T22",
+   "T23",
+   "T27",
+   "T29",
+   "T30",
+   "T32",
+   "T34",
+   "T35",
+   "T36",
+   "T37"
+  ],
+  "source": "triage, fix group F24 (Recompute every total and tally last): Run last: every earlier group changes row and test counts. The per-task running tallies of the contract's example sentences do not add up (increments give 75 at T27, 82 at T29, 93 at T30, 98 at T32, 105 at T34, 126 at T35; the sections say 76, 83, 94 and 95, 99, 106, 127; T36 says 132 + 32 = 164 while T35 ends at 127; the cut line says 65 and the plan's rows give 64). Drop the running tallies from Step 4 and Limits of T20 to T36 and count once: add a flag or id to the rows of tests/data/rules that come from a contract example, count them with one script, state the total once in T36 and in the README as 'the 164 example sentences that the plan finds in the contract (it states 165, see Q1)'. If tallies stay anywhere, correct T30 to 94 (and delete 'the count of 95 ... assumes T29 adds 8 rows' from 'What is not verified'), T36 to the true split, the cut line to 64 in the front matter (lines 17, 29), Verification evidence and Refinements, and make the Refinements sentence add up (66 minus the two named moves). NEWCOMER3-02: T30 Step 4: 'three rows of the battery (T1, T3, X1), which brings it to 6 of 9, and four rows of the clauses of an action (C2, C3, C5, C6, rows of frames.json that are not contract rows)'. CIT-01/NEW2-06: front matter L17 and L29 write 'the 164 example sentences that the plan finds in the contract (it states 165, Q1)'; Q1's list of edits names the four committed statements (contract 1; design 11, 12 step 4, 15). NEWC1-01: regenerate the Index 'Tests' column (and the 'more for N tasks, fewer for M' sentence and grand total) from each task's Step 1 sentence and Step 4 pass count after the last fix (today T02 says 45 against 72 collected and '71' in Step 5; T09 says 58 against 75); make T02's three numbers agree. Also recompute 4,210 tests, 216/77/139 rule rows, line counts and file counts wherever the front matter and the closing parts print them.",
+  "fixer_notes": [
+   {
+    "group": "F24",
+    "outcome": "fixed",
+    "note": "Reproduced the chain by script (work/fixd-F24/era_count.py): 4 at T18, 18, 39, 46, 56, 64 at T23 to T26, 75 at T27 and T28, 82 at T29, 93 at T30, 98 at T32, 111 at T34, 132 at T35, 161 at T36 plus the 3 code-tried ones = 164. The prose no longer carries it; T34 says 'adds 7 rows, all example sentences of the contract (a row stands for every record of the contract that prints the same sentence with the same verdict under another rule)'. The examples_passing of T18 to T37 in the records follow the chain, T36 = T37 = 164, so the build marks are consistent. No row flag was added: rows do not map 1:1 to records (7 rows of retention_figures.json serve 13 records, 3 records have no row) so a flag could not give 164."
+   }
+  ]
+ },
+ {
+  "id": "XT-03",
+  "severity": "nit",
+  "lens": "cross-task",
+  "area_critic": "T07 Limits, bullet 'Where the contract is silent' (PL 10927)",
+  "claim_critic": "One clause is written twice in the same sentence: 'the section references that the committed table of blockers adds to a clearing input (`(4.3, 4.9)` after the input of `relations_not_computed`) are left out of the printed input, since a section number means nothing in a report'. It appears once, then again right after it, word for word, before '`label_of` takes the windows'.",
+  "tasks_in_text": [
+   "T07"
+  ],
+  "disposition": "left_on_purpose",
+  "source": "triage, rejected: Duplicate of NEWC1-13 (the clause repeated in T07 Limits), settled in group F23.",
+  "fixer_notes": []
+ },
+ {
+  "id": "XT-04",
+  "severity": "minor",
+  "lens": "cross-task",
+  "area_critic": "This critique's own side effect: P/work/T23",
+  "claim_critic": "While sampling the recorded hand-made changes, an early version of my drift tool ran the harness script P/work/T23/mutate.py (a script that applies its changes when imported) instead of only reading its lists. It wrote P/work/T23/mutations.partial.json (4 entries, mtime 2026-12-29 19:32:28) and, when I stopped it, left one change applied in P/work/T23/copy/src/analyst_iv_diagnose/verify_gates.py. I restored that file by putting the old text back (old text present, the new text absent), mtime 19:33:25, but I cannot tell whether mutations.partial.json existed before. No file of P/sandbox2, P/assembly, P/base2 or the plan was touched (find -newermt 2026-12-29 19:00 lists only these two files under work/T23). The rest of the tool reads the lists with ast and never runs harness code. The mutation sample reported in this critique ran on copies under C/copyA and C/copyB only.",
+  "tasks_in_text": [
+   "T23"
+  ],
+  "disposition": "refuted",
+  "source": "triage, rejected: A side effect of a critic's own run on scratch files (P/work/T23/mutations.partial.json, a copy of verify_gates.py in P/work/T23/copy), not a defect of the plan or its tested code: the plan's evidence is work/T23/mutations.json (unchanged since 2026-12-28 04:21) and the blocks equal to sandbox2; the stray partial file can be deleted by the harness owner and is read by nothing.",
+  "fixer_notes": []
+ },
+ {
+  "id": "DEF-01",
+  "severity": "major",
+  "lens": "defaults",
+  "area_critic": "T14 (ratio and funnel ranges), Limits 'Where the contract is silent'; contract 4.1, 4.2, 9.5; computed_table.total_ranges, gates range view",
+  "claim_critic": "A day whose denominator is 0 in the TOTAL series (e.g. a 0/0 retention install day) is a plan default that departs from the literal contract 4.1 (window value = sum num / sum den, which would keep the day). The plan withholds the headline range for the whole window pair and raises nothing: no blocker, no message, no failed data check, status ok. The report's 'Outside the usual range?' loses its headline row, the looks line silently shrinks, and the blockers that depend on the headline being beyond_all (no_change_log, five_percent_unreachable) vanish with it. The T14 Limits sentence says only 'a window whose change cannot be taken has no entries and no blocker'; it is not a question to the owner (not in Q1-Q30, not among the 15 defaults, not in 'What is not verified'), and contract 9.5 has no blocker code for it (retention_no_history covers the retention range only). A reader sees status ok and a range table that quietly has one row fewer; the base-window row still prints 'within, n=5' beside a gate that reads cannot_be_judged, n=0.",
+  "tasks_in_text": [
+   "T14"
+  ],
+  "disposition": "owner_question",
+  "question": "Q35",
+  "source": "triage: owner question Q-ZERO (live Q35): When a day has a zero denominator in the total series of a rate headline (0/0), should the range be withheld silently as built, kept as contract 4.1 reads, or withheld with a visible message? Why it matters: With one 0/0 day in the case's ratio table the run exits 0, status ok, but the headline range becomes cannot_be_judged with n 0; the 'usual range' table loses its headline row, the looks line shrinks (2,1 to 1,0), and the blockers that depend on beyond_all (no_change_log, five_percent_unreachable) disappear, while the base-window row still prints 'within, n=5'. The plan's T14 Limits record the withhold ('a literal reading of the sums of contract 4.1 would keep the day') but it is in no question and in no blocker; the owner's answer 'the defaults stay' keeps it as built. Recommended: B. Withhold as built and say so. Built: see the question.",
+  "fixer_notes": [
+   {
+    "label": "Q-ZERO",
+    "outcome": "fixed",
+    "note": "Q35 (zero), built C 'Leave it as built, silent', recommended B (named blocker). Linked from T14 Limits, the refinement 'A day with no denominator in a rate series' (now ends with the question mark) and close-not-verified.md."
+   }
+  ]
+ },
+ {
+  "id": "DEF-02",
+  "severity": "minor",
+  "lens": "defaults",
+  "area_critic": "T28 gate condition 4 and gate.state text; contract 4.3, 9.1, 9.5 (onset_not_located); gates.py _onset_read / _NOT_LOCATED",
+  "claim_critic": "The gate line and gate.state print 'the onset is not located' both for onset `not_located` (contract 4.3: the move began on or before the base window's first day) and for onset `none` (no day passes the rule at all). The events table prints `none` / 'no onset date' for the same series, and the blocker onset_not_located (clearing input: move --current/--base so the base window starts before the fall) is raised only for not_located. So a series with no onset at all gets a gate line that names the not_located state, beside a table that says none, with no blocker behind it, and the clearing advice does not apply to it. The plan's T28 test pins the two cases to one expected text (ids `no-onset` and `an-onset-that-is-not-located`), the code comment says '`none` and `not_located` are no dates', and neither T28's Limits nor 'What is not verified' lists the merge as a choice; it is not in the 15 defaults or the Q-list.",
+  "tasks_in_text": [
+   "T28"
+  ],
+  "disposition": "fixed",
+  "group": "F9: Gate line for an onset that does not exist",
+  "group_tasks": [
+   "T28",
+   "T35"
+  ],
+  "source": "triage, fix group F9 (Gate line for an onset that does not exist): Test first: change the T28 test rows `no-onset` and `an-onset-that-is-not-located` so that they expect different texts, and the case-report assertions for ev1 and ev4 (Android, onset `none`); they fail today because both read 'the onset is not located'. Code (gates._onset_read and gate.state): keep the contract's text 'the onset is not located' (contract 9.4 row 4, line 555) for `not_located` only, and print a distinct phrase for `none`: 'no onset was found: the series does not move in the headline's direction on any day of the pair'. Condition 4 stays closed for both; the blocker onset_not_located stays raised for `not_located` only. Update every quoted gate line and README demo line that carries the old text (T28, T35, T37 demo). The contract is silent on the text for `none`, so record this in Refinements as a default the plan took. Re-expand every section that quotes gates.py.",
+  "fixer_notes": [
+   {
+    "group": "F9",
+    "outcome": "fixed",
+    "note": "Same defect as SIGNAL-04 (same lines, same reproducer). The critic's 'needs_owner' is answered as the brief says: the contract is silent on words for none, so the plan records the new words as a default it took, as a 19th entry of spec_refinements in final.json and a matching entry in parts_close.refinements() ('The words of condition 4 for an onset that is `none`'). It is not an owner question. T28's Limits is untouched because T28's own quote is unchanged; the choice is stated in T35's Step 3 prose, its Limits and the Refinements."
+   }
+  ]
+ },
+ {
+  "id": "DEF-03",
+  "severity": "minor",
+  "lens": "defaults",
+  "area_critic": "T11 reversal reading (decompose.py:585); contract 4.5 and 9.5 `reversal`; glossary (plan line 343); 'What is not verified' T11 (plan line ~115966)",
+  "claim_critic": "The code sets reversal = yes only when at least TWO segments have a non-zero denominator in BOTH windows and the overall rate moves against all of them. Contract 4.5 and the 9.5 blocker row say 'moves against the rate of every segment with a non-zero base denominator' (no minimum of two, base window only), and the plan's own glossary says 'a rate that rose in every segment and fell overall'. Three statements of one rule differ. The effect is on what the report says (blocker `reversal` printed, the D10 reversal form 'although the rate rose in both' accepted or refused by the verifier). The only record is one 'not confirmed with the owner' bullet under 'What is not verified'; it is not a Q (Q1-Q30), not one of the 15 defaults, and not one of the 24 contract amendments, so the owner is not asked to decide it.",
+  "tasks_in_text": [
+   "T11"
+  ],
+  "disposition": "owner_question",
+  "question": "Q36",
+  "source": "triage: owner question Q-REV (live Q36): Is a 'reversal' defined as the code builds it (at least two segments with a denominator in both windows, and the overall rate moves against all of them), as contract 4.5 words it, or as the glossary words it? Why it matters: Three statements of one rule differ: code decompose.py:585 needs two or more segments with non-zero denominators in both windows; contract 4.5 and the 9.5 blocker row say 'every segment with a non-zero base denominator' (no minimum, base window only); the plan's glossary says 'rose in every segment and fell overall'. It decides whether the blocker `reversal` is printed and whether the D10 form 'although the rate rose in both' is accepted or refused. The plan records it once, as 'not confirmed with the owner'. Recommended: 1. Keep the code's reading. Built: see the question.",
+  "fixer_notes": [
+   {
+    "label": "Q-REV",
+    "outcome": "fixed",
+    "note": "Q36 (rev), built = recommended (option 1, Built: recommended). Glossary split row now says 'in every segment present in both windows, with at least two such segments' with a Q36 link (parts_front.glossary now passes q_rev); the refinement 'The reversal of a ratio split' links it; close-not-verified.md 'Decisions' bullet."
+   }
+  ]
+ }
+]

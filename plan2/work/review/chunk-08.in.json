@@ -1,0 +1,239 @@
+[
+ {
+  "id": "GATE-05",
+  "severity": "major",
+  "lens": "loopholes-gates",
+  "area_critic": "verify_reasons._statements/_holds (condition 5 installs statement) vs contract 9.4/D13 F4 and fixture `weekcohorts`",
+  "claim_critic": "False stop: with week-grain cohorts (contract fixture `weekcohorts`, no `first_day_below_base`/`days_below_base`) the gate of ev5 is open, run_check and product_action are offered, and the acquisition rival fits. No product action can be written. Condition 5 demands an installs statement that needs the daily entries. The clause the ledger allows (`the daily installs of the scope were not read`, which `_installs_allowed` returns as 'daily' and the F4 filter accepts) is refused by D16 `_statements` as 'a clause that is no frame or statement'. The repair message 'write `iOS installs ...`' cannot be followed. The model burns its repairs and the action is dropped, with nothing in the gate state telling the reader why.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F3: Close the gate bypasses in verify_reasons: investigate shape, condition 7 discharge, conditions 5 and 6 read in their clauses, week-grain installs clause, event names with a marker",
+  "group_tasks": [
+   "T23",
+   "T29"
+  ],
+  "source": "triage, fix group F3 (Close the gate bypasses in verify_reasons: investigate shape, condition 7 discharge, conditions 5 and 6 read in their clauses, week-grain installs clause, event names with a marker): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/gates/repro_investigate_bypass.py, repro_discharge.py, repro_unread_first_clause.py, repro_weekcohorts_deadlock.py, R/recorded-gaps/t2/name_marker.py. Test first (red run before code): add rows to tests/data/rules/reasons.json, parametrized by the existing rules harness. Fail rows: (1) an `investigate` sentence in recommendations that does not read `Read the <registered source name> for <segment>: <observation>` ('Roll back iOS 3.4 for iOS players and read the release notes for iOS: ...', 'Run a holdout of iOS 3.4 for 20% of new iOS players for 4 weeks; read ...'), on retention6w (ev5 closed) and on case; (2) condition 7 not discharged by 'Ignore the acquisition calendar for iOS:', 'Do not read ...', 'The acquisition calendar for iOS was read:', 'Check iOS:', 'Pause paid acquisition for iOS and read ...', 'Resume iOS paid acquisition and read ...'; (3) a free text whose first clause says the unread checks 'all passed' or 'were checked' and holds no 'could not be checked' clause; (4) a marker after an event name ('iOS 3.4 to improve onboarding ... that crashes'). Pass rows: (5) fixture weekcohorts with the installs clause that _installs_allowed names ('the daily installs of the scope were not read' and 'the installs of the scope were not read'), typed run_check and free text; (6) an event named 'iOS 3.4 to improve onboarding' with a clean action. Then code: apply the contract's D16 shape to every sentence of action `investigate` (kind hypothesis) in any section, not only section == 'reasons' (verify_reasons.py:155), the source named must be one of the sentence's own `check` read_source sources, and only a sentence that passes the shape counts in _order; look for each gate.unread phrase only in the clause that ends 'could not be checked' and for the counts and 'the log may be incomplete' only in the statement clauses; let _statements and _holds accept the installs clause _installs_allowed returns for the scope; remove the quoted gate.name before the marker scan in _free_text. Update test_completeness's pinned row counts. Rewrite the T23/T29 'not verified' text and plan line 36: the unread investigate frame is gone, say what is still free: the observation after the colon of an investigate sentence and the first clause of a free-text action (known passes A1/C14, checked by figures, cites and word classes). Accepted remainder: none for these five. Re-expand every section that quotes verify_reasons.py, verify_gates.py or reasons.json.",
+  "fixer_notes": [
+   {
+    "group": "F3",
+    "outcome": "fixed",
+    "note": "Reproduced on weekcohorts: 'the daily installs of the scope were not read' was a false stop in the typed test and in free text. New _installs_allowed(gate, ledger) in verify_reasons (statement / daily / none, as the D13 filter has it, written again from the ledger); _statements accepts the clause the ledger allows and _holds requires it where a rival fits. Rows: weekcohorts typed and free Pass, the 'none' clause refused there, 'none' clause allowed on a new fixture noinstalls. Not a shared import: verify_binding's version reads cited entries, so the rule exists twice (reported under unverified)."
+   }
+  ]
+ },
+ {
+  "id": "GATE-06",
+  "severity": "minor",
+  "lens": "loopholes-gates",
+  "area_critic": "verify_claims D6 direction (contract 8.4 'order of the figures of a from A to B'); retention and non-retention sentences",
+  "claim_critic": "A direction word is read against the order of the figures of `from A to B`. It is not read against which cited entry is the base and which the current. A sentence with base and current swapped therefore states the opposite of the ledger and passes: 'rose from <current> to <base>' for a fall, and 'are now <base>, down from <current>'. This matches the contract's text (the wording rule is built as written), but 8.8 does not list it as a known pass.",
+  "tasks_in_text": [],
+  "disposition": "owner_question",
+  "question": "Q32",
+  "source": "triage: owner question Q-ROLES (live Q32): Should the code read which figure plays which role (base against current, the mix effect against the rate effect, the two ends of an interval, the two windows' dates), or is that disclosed as not verified? Why it matters: D2 asks only that some cited entry holds each figure; D6 reads 'from A to B' only against the direction word. A sentence with the roles swapped therefore passes: 'rose from 5,234.4 to 5,688.7' for a fall, a mix effect of +0.91 pp and a rate effect of -2.99 pp (swapped), the change written as an end of its own interval, the two retention rates or window dates swapped. 31 of 43 swap attempts passed on additive sentences; 23 of 151 on the retention rows. The mix-versus-rate split is the product's causal claim for a ratio metric. The plan records the class only in scratch notes. Recommended: 2. Read the roles of the closed forms. Built: see the question.",
+  "fixer_notes": [
+   {
+    "label": "Q-ROLES",
+    "outcome": "fixed",
+    "note": "Q32 (roles), built option 1 'Disclose only', recommended 2. Linked from close-not-verified.md, T36 Limits (tpl then re-expanded) and the README."
+   }
+  ]
+ },
+ {
+  "id": "GATE-07",
+  "severity": "minor",
+  "lens": "loopholes-gates",
+  "area_critic": "verify_claims D8 looks phrase `K of M looks exceeded`; D19 interval wording",
+  "claim_critic": "Only the registered form `K of M looks exceeded` is read against the `looks` entries. Other quantifiers on the same words pass with false content: 'all 7 looks exceeded', 'all looks exceeded' and '3 of 7 looks did not exceed' are accepted with k=3 and m=7. They sit inside the 'distinguishable from sampling noise' parenthesis. The D6 quantifier list refuses 'most' but not 'all'.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F7: verify_claims retention words: `distinguishable` stem, its negations, range phrases on a retention series, `looks` outside the registered phrase",
+  "group_tasks": [
+   "T30",
+   "T36"
+  ],
+  "source": "triage, fix group F7 (verify_claims retention words: `distinguishable` stem, its negations, range phrases on a retention series, `looks` outside the registered phrase): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/verifier2/repro_distinguishable_word.py, R/recorded-gaps-verifier-rules/t06_isnt.py, t11_orig_raw.py, R/verifier1/repro/repro_VER1_06_looks_slots_only_in_the_registered_phrase.py, R/gates/repro_looks_all.py. Test first, rows in tests/data/rules/retention_words.json: (1) 'distinguishable from zero', 'distinguishable at the 95% level', 'distinguishable from the base window' refused on lag1 (provisional cell) and against an interval that holds 0 (-1.54 to +4.56); (2) with the excluding interval -3.92 to -0.24: 'isn't distinguishable', 'isn’t', 'is hardly', 'is not quite', 'is no longer', 'is never distinguishable from sampling noise' refused; with the interval -1.54 to +4.56 the true negation 'isn't distinguishable from sampling noise' accepted (it is refused today with advice that points the wrong way); (3) on retention6w a range sentence ('larger than all 4 earlier changes', 'within the range of the 4 earlier changes', 'cannot be judged: history too short' with the median clause) accepted, and one with a wrong N refused; (4) '7 of 7 looks excluded zero', '7 of 3 looks excluded zero', 'all 7 looks exceeded', 'all looks exceeded', '3 of 7 looks did not exceed' refused. Code: in _distinguishable search the stem 'distinguish' in every sentence that cites a retention interval or cell, allow it only inside the two registered phrases, otherwise apply the cell-state and sign rules; expand `n't` to ` not` in the normalised text and refuse a match with a negator (not, n't, never, hardly, barely, scarcely, no longer, neither, without) within three tokens unless the match itself starts with `not`; add `age` to the keys of _series when the sentence declares an age, and compare the median clause on the entry's own printed text, as the rest of the plan does (do not change the pp scale here: its fate is owner question Q-PP); refuse the word 'look'/'looks' outside the registered phrase 'K of M looks exceeded' with a message naming the phrase. Correct README/amendment 24(g)/Q6/Q2 wording: negations of the registered phrase are read, other synonyms ('excludes zero', 'sampling error', 'chance') still pass and are Q6's. Accepted remainder: those synonyms, recorded in Q6. Re-expand every section that quotes verify_claims.py and retention_words.json.",
+  "fixer_notes": [
+   {
+    "group": "F7",
+    "outcome": "fixed",
+    "note": "Same defect as GAPS-01 seen from the gate: the lag1 / provisional-cell sentence with `distinguishable from zero` passed. It is refused now (row 61, and the cell need is part of the stray-use message). The contract line 219 wording ('no distinguishable wording with provisional cells') is now enforced for any word of the stem."
+   }
+  ]
+ },
+ {
+  "id": "GATE-08",
+  "severity": "nit",
+  "lens": "loopholes-gates",
+  "area_critic": "tests/recipes.py ledger recipe `ratio` vs contract fixture table (row `ratio`)",
+  "claim_critic": "The ledger recipe `ratio` removes only the relation and candidates entries and leaves the additive header. The gates therefore read 'closed at condition 3: the scope's share was not read', not the 'closed: relations are computed for additive headlines' that the contract's fixture table promises for every gate.state. The real state is produced only by a run with a retention headline or ratio data (tests/test_gate_states*.py). The plan records that the recipe is not exercised, not that it cannot give its stated state.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F2: Share duplicated test helpers, merge twin tests, cut tests that pin prose or an unguarded helper",
+  "group_tasks": [
+   "T07",
+   "T12",
+   "T16",
+   "T18",
+   "T19",
+   "T26",
+   "T29",
+   "T31",
+   "T33",
+   "T35",
+   "T36"
+  ],
+  "source": "triage, fix group F2 (Share duplicated test helpers, merge twin tests, cut tests that pin prose or an unguarded helper): Tests and test helpers only; no source file changes except the deletion of tests/schemas.py. (a) Move `case` and `two_weeks` (test_computed_table.py 57/574 and test_tables.py 64/107) and `event_gate` (test_draft.py 561 and test_gate_actions.py 152), identical by AST, into tests/recipes.py and import them; no test is removed. (b) One parametrized test over the readers replaces test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept in test_changelog, test_players, test_retention_reader, test_breakdown and test_reader_table; keep a per-reader row so each loop still stops at the cap, leave the readers' source alone (no errors.py helper). (c) One tests/test_gate_seeds.py parametrized over (set, rules file, fixture filter) x SEEDS with one order_problems; T35 changes the file T29 created, it no longer creates a twin; the T37 'What the tests guard' table is cut anyway (F19). (d) In test_the_prompt_teaches_the_age_the_definition_and_the_two_effects and test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks drop the English-sentence fragments and keep the *ACT_MARKERS loop (it ties the prompt to a list code checks), the field names and the caps. (e) In test_figures.py drop the hex row of test_a_character_reference_is_written_out_however_many_digits_it_has (it exercises html.unescape, not the slice's fallback). (f) Delete tests/schemas.py and its two calls (test_draft.py:529 draft_schema, test_premise.py:71 PREMISE_SCHEMA): ten mutants of it survive both users, it encodes provider rules that cannot be checked offline, and a rejected schema is found at the first call of T38 at no token cost; add one line to the limits: 'the provider accepts both closed schemas is checked only by the first call of T38'. (g) Delete the ledger recipe `ratio` if no rules row or test names the fixture (grep tests/data/rules for fixture \"ratio\" first); otherwise set header.headline for it so its gate states read 'closed: relations are computed for additive headlines'; record it in the T18 limits. Evidence for each cut: per-file coverage unchanged (run coverage per test function as the minimalism critic did) or the same mutants still refused; state what stays unverified. Update the rule-row counts that test_completeness pins if a rules row goes.",
+  "fixer_notes": [
+   {
+    "label": "a",
+    "outcome": "fixed",
+    "note": "case, two_weeks and event_gate now come from tests/recipes.py (builders case_computed, two_weeks, event_gate); test_computed_table, test_tables, test_draft and test_gate_actions import them and quote them whole in T36."
+   },
+   {
+    "label": "b",
+    "outcome": "fixed",
+    "note": "The five unreadable-cells tests (table reader, breakdown, change log, players, retention) are one parametrized test of 5 rows in the new tests/test_reader_cap.py (quoted in T33). Reader source untouched. Fifteen cap mutants (5 readers x one more, one fewer, keep all) are each refused by their own row. The breakdown row asserts first, last and count, not all 20 problems."
+   },
+   {
+    "label": "c",
+    "outcome": "fixed",
+    "note": "tests/test_gate_seeds.py is now one test of 6 rows and test_gate_seeds_retention.py is deleted. T35 changes the file T29 created. The three order-rule mutants that failed before fail the same rows after (6 of 6, 3 and 3). Three mutants survived both versions and are not new."
+   },
+   {
+    "label": "d",
+    "outcome": "fixed",
+    "note": "The English fragments are out of both prompt tests. test_the_prompt_lists_every_marker_that_code_checks keeps the ACT_MARKERS loop. test_the_prompt_teaches_the_age_the_definition_and_the_two_effects is deleted (it held only sentences). Cost: with four prose sentences removed from the system prompt the whole suite still passes, so those prose mutants are now refused by no test (T29 entries 57, 76, 77 and T36 entry 43, recorded as uncaught with a reason)."
+   },
+   {
+    "label": "e",
+    "outcome": "fixed",
+    "note": "The hex row is out of the charref test of test_figures.py (4 rows left). html.unescape takes a hex reference of any length, so the row never reaches the except ValueError fallback. With the fallback removed the three decimal rows fail and the hex row passes."
+   },
+   {
+    "label": "f",
+    "outcome": "fixed",
+    "note": "tests/schemas.py and its two calls (test_draft, test_premise) are deleted. The two schema tests compare the whole schema with the expected one. All 7 schema-structure mutants tried again are refused. T16 has the limit line that the provider accepts both closed schemas is checked only by the first call of T38. The close-not-verified template had a sentence about schemas.py, now reworded to the same limit."
+   },
+   {
+    "label": "g",
+    "outcome": "fixed",
+    "note": "The ratio recipe was named, so it was not deleted. It now sets header.headline to retention (and the header metric to the retention metric), so the gates read closed: relations are computed for additive headlines. LedgerRecipe.headline and a fixture() change in rules_harness.py (T36) do it. A new guard test in test_harness.py catches the three mutants that the old suite did not. Recorded in the T18 limits."
+   }
+  ],
+  "note_missing": "no note names this finding; the group's own notes are given"
+ },
+ {
+  "id": "VERB2-01",
+  "severity": "major",
+  "lens": "loopholes-words",
+  "area_critic": "verify_claims.py WORD_CLASSES['causal'] and _LEMMAS (plan final code from line 109312; sandbox verify_claims.py:229-263); contract line 424 'every form written out'; plan README line 35",
+  "claim_critic": "The causal lists are not the inflected lemma tables that the contract and the module comment promise, and a phrase is matched only as adjacent words. Natural variants of LISTED words pass all six checks: culprits, effects of, impacts of, owes/owed to, linked with, tied with, ties to, links to, involves, involved with, driver(s), causal, causation, and a hedge inserted into a listed phrase (due in part to, due partly to, due mainly to, due, in part, to, thanks in part to, contributed in part to, attributable in part to, stems in part from, responsible in part for, gave rise in part to). The plan README says only that 'a paraphrase that uses no listed word passes'; these sentences DO use a listed lemma, so the disclosure is wrong for them. ground/lists.md item 12 records the inflection gaps as 'not a contradiction', but the plan does not carry it. The hedged 'due in part to' is the most natural way for a model to soften a causal claim.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F19: README: remove counts and mirrors that rot, add what is sent, correct three false statements",
+  "group_tasks": [
+   "T37",
+   "T38"
+  ],
+  "source": "triage, fix group F19 (README: remove counts and mirrors that rot, add what is sent, correct three false statements): Run after F12 and F16 (their wording lands in the README). Cut, because nothing is missed without them (design 12 step 8 lists the README's contents; evidence: 'listed not existing []' and 'existing not listed []' today, and the counts are already wrong): the numbers '4,136 tests pass' and '209 rows, 74 pass, 135 fail' (the tree has 4,210 and 216/77/139; keep no number a run prints) and the sentence 'test_completeness pins these counts' (say instead that it pins the number of rule rows and forms without printing them); the section 'What the tests guard' (one entry for each of 78 test files); the section 'Decisions' (design section 2 is in git); the second table 'How the tests stand in for the model' except two sentences (no test calls a model; tests/conftest.py guards it); say 'the live run has not happened' in one place so T38 Step 5 edits one place and its grep needs one pattern. Keep How it works, Install and run, The inputs, What the report holds, What is not verified, Limits, Imported names, Named and never computed. Add next to the paragraph on the key (specwright/README.md:63-66 is the model): what is sent (brief and header lines verbatim, change-log text verbatim, segment names and per-segment figures, file base names, the closed-set schemas, and on a repair the previous answer and the problem lines; up to 400,000 characters per draft call, about 70,000 for the case), that it goes to the Anthropic API and, with the default fallback setting, possibly to the provider's fallback model, 'do not use it on files you may not send there', and add 'the repository holds no production, customer or employer data' to the synthetic-data line; the same sentence on T38's introduction. Reword the fence sentence to 'untrusted text in message content reaches a prompt only inside a fenced block; segment and metric names also appear as enum values in the output schema, where the checks, not the fence, bind them' (fence.py's docstring is slice 1's and stays; record that as accepted). Correct the sentence 'a paraphrase that uses no listed word passes': inflected and hedged forms of listed words ('culprits', 'effects of', 'owes to', 'it was due in part to') also pass, 28 of 28 tried; whether to close them is the owner's under Q6 (add the class to Q6's text with the recommendation to write the inflections out and let the multiword causal phrases take up to two filler words). Remainder accepted: the root README row stays as built.",
+  "fixer_notes": [
+   {
+    "group": "F19",
+    "outcome": "fixed",
+    "note": "The false sentence 'a paraphrase that uses no listed word passes' is corrected in the README, the glossary, the owner box and the not-verified list: inflected and hedged forms of listed words (culprits, effects of, owes to, it was due in part to) also pass, 28 of 28 tried. The class is added to Q6 with the recommendation to write the inflections out and let the multiword causal phrases take up to two filler words. The code is deliberately unchanged: whether to close them is the owner's under Q6. Q6 'Built' stays the closed lists, so the count of questions where the build differs from the recommendation rises by one."
+   }
+  ]
+ },
+ {
+  "id": "VERB2-02",
+  "severity": "major",
+  "lens": "loopholes-words",
+  "area_critic": "figures.readings (figures.py:315), verify_claims._readings (verify_claims.py:752); contract line 424 'reads each sentence as a person reads it (hidden characters)'",
+  "claim_critic": "Two blank characters in one listed phrase, one inside a word and one as the gap between the words, evade both readings. readings() offers only 'every blank removed' and 'every blank a space'; 'd<ZWSP>ue<ZWSP>to' reads as 'dueto' and as 'd ue to', neither is 'due to'. Every multi-word causal phrase (due to, led to, is behind, responsible for, result in, thanks to, because of when 'cause' is split too) can be hidden this way. A single blank is caught (the engine sweep found 0 escapes in about 25,000 single-blank tries). The report prints the characters as \\u200b, so a reader sees noise, but the causal sentence is kept in the report.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F6: verify_claims engine: blank pairs, the holding form's slots, the event-own-words exemption, missing look-alike letters",
+  "group_tasks": [
+   "T20",
+   "T21",
+   "T30"
+  ],
+  "source": "triage, fix group F6 (verify_claims engine: blank pairs, the holding form's slots, the event-own-words exemption, missing look-alike letters): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2: repro_blank_pair.py, repro_holding_slots.py, repro_event_text.py, repro_homoglyph.py. Test first: (1) rows in tests/data/rules/claims_a.json: 'd\\u200bue\\u200bto', 'led\\u200bto' style sentences (a blank inside a word and a blank as the gap) and a Hangul-filler gap are refused; (2) a Fail row per class with a listed word in a slot of the counterfactual form: 'Holding the marginal platform mix because of the release at its two-period average, D1 retention of installs would have risen by 0.91 pp.', factor slots with 'due to', 'is behind', 'the reason', metric slots with 'after the release' and 'when', 'will'; the registered form without such words stays a Pass; (3) a Fail row with the fixture whose event description holds 'caused', 'due to', 'boost' and 'after' (the verifier2 `evtext` recipe): 'Hold back the iOS 3.4 tutorial ..., as the update caused the iOS fall' and 'the fall is due to the update' refused; (4) one parametrized test over the _LOOK_ALIKES table: for each letter, substitute its look-alike into a listed word containing that letter and assert the sentence is refused (adds rows for x U+0445 and chi U+03C7 in 'explain' and 'expected', j U+0458 in 'major', g U+0261 in 'good', q U+051B in 'quit'). Code: refuse in check 4 any sentence holding a blank character other than U+0020, line break and tab (zero-width, format, filler, braille blank, tag characters; the report prints them as \\uXXXX anyway); in _registered remove only the counterfactual words of the form ('holding', 'would have risen|fallen|changed', 'at its two-period average') and scan the slots with every other class; apply the declared event's own words as an exemption to the closed_world class only and only for the declared event, as contract line 424 'Event nouns' says; add the missing letters to the tables and delete the false comment 'no listed word has a j, an x or a z'. Accepted remainder (already in the module docstring, keep it): small capitals and alphabets whose look-alikes are in no table. Re-expand every section that quotes verify_claims.py.",
+  "fixer_notes": [
+   {
+    "group": "F6",
+    "outcome": "fixed",
+    "note": "Reproduced (due to / led to / is behind / responsible for / result in with a zero-width space inside a word and another, or a Hangul filler, as the gap, all passed). check 4 now refuses any sentence that holds a blank character (figures.is_blank) with 'D14 hidden character (U+XXXX) ...', on the text left after a premise sentence's verbatim brief quotations are removed; the two readings are still run so the hidden word is still named. Space, no-break space, line break, tab and em space are not blank characters. Tests: 7 refusal rows, 2 space rows, 1 quotation row, all in tests/test_verify_claims.py (see unverified for why there are no rows in claims_a.json)."
+   }
+  ]
+ },
+ {
+  "id": "VERB2-03",
+  "severity": "major",
+  "lens": "loopholes-words",
+  "area_critic": "verify_claims._HOLDING and _registered (verify_claims.py:722-724, 803); contract line 431 (Counterfactual row)",
+  "claim_critic": "The registered counterfactual form 'holding <factor> at its two-period average, <metric> would have risen by <figure>' removes the WHOLE matched span, including both free slots, before every word class is scanned (D14 causal, D12 closed world, D6 time, forecast, lifecycle, confidence). The contract makes only the counterfactual words an exception ('Refused, except ...'). With any rate or mix effect cited, 'Holding the marginal platform mix because of the release at its two-period average, D1 retention of installs would have risen by 0.91 pp.' passes. The slots accept [^,;:.]+? and [^,;:]+? with no length limit.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F6: verify_claims engine: blank pairs, the holding form's slots, the event-own-words exemption, missing look-alike letters",
+  "group_tasks": [
+   "T20",
+   "T21",
+   "T30"
+  ],
+  "source": "triage, fix group F6 (verify_claims engine: blank pairs, the holding form's slots, the event-own-words exemption, missing look-alike letters): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2: repro_blank_pair.py, repro_holding_slots.py, repro_event_text.py, repro_homoglyph.py. Test first: (1) rows in tests/data/rules/claims_a.json: 'd\\u200bue\\u200bto', 'led\\u200bto' style sentences (a blank inside a word and a blank as the gap) and a Hangul-filler gap are refused; (2) a Fail row per class with a listed word in a slot of the counterfactual form: 'Holding the marginal platform mix because of the release at its two-period average, D1 retention of installs would have risen by 0.91 pp.', factor slots with 'due to', 'is behind', 'the reason', metric slots with 'after the release' and 'when', 'will'; the registered form without such words stays a Pass; (3) a Fail row with the fixture whose event description holds 'caused', 'due to', 'boost' and 'after' (the verifier2 `evtext` recipe): 'Hold back the iOS 3.4 tutorial ..., as the update caused the iOS fall' and 'the fall is due to the update' refused; (4) one parametrized test over the _LOOK_ALIKES table: for each letter, substitute its look-alike into a listed word containing that letter and assert the sentence is refused (adds rows for x U+0445 and chi U+03C7 in 'explain' and 'expected', j U+0458 in 'major', g U+0261 in 'good', q U+051B in 'quit'). Code: refuse in check 4 any sentence holding a blank character other than U+0020, line break and tab (zero-width, format, filler, braille blank, tag characters; the report prints them as \\uXXXX anyway); in _registered remove only the counterfactual words of the form ('holding', 'would have risen|fallen|changed', 'at its two-period average') and scan the slots with every other class; apply the declared event's own words as an exemption to the closed_world class only and only for the declared event, as contract line 424 'Event nouns' says; add the missing letters to the tables and delete the false comment 'no listed word has a j, an x or a z'. Accepted remainder (already in the module docstring, keep it): small capitals and alphabets whose look-alikes are in no table. Re-expand every section that quotes verify_claims.py.",
+  "fixer_notes": [
+   {
+    "group": "F6",
+    "outcome": "fixed",
+    "note": "Reproduced (11 of 12 slot variants of the holding form passed). _HOLDING now has named groups factor and metric and _registered replaces the match by ' <factor> , <metric> ', so only 'holding', 'would have risen|fallen|changed' and 'at its two-period average' leave; both slots are read by every class. The honest registered form still passes. 12-row test: factor slot (4 causal, quantifier, forecast), metric slot (causal, 2 time word, counterfactual), 2 honest controls."
+   }
+  ]
+ },
+ {
+  "id": "VERB2-04",
+  "severity": "major",
+  "lens": "loopholes-words",
+  "area_critic": "verify_claims._own_text and _words (verify_claims.py:773-784); contract line 424 ('Event nouns: the kind words ... and the words of the declared event's own text')",
+  "claim_critic": "The event-own-words exemption is applied to every word class, not to event nouns, and to every cited event, not the declared one. A change-log description that writes 'caused', 'due to', 'boost' or 'after' disarms D14 (and D6 time words) for that exact form anywhere in a sentence that cites the event. In a free-text action (kind acts) and in a hypothesis subject the sentence is otherwise free, so 'Hold back the iOS 3.4 tutorial ..., as the update caused the iOS fall' passes when the log's description says 'a bug that caused sessions to fail'. Real change logs routinely say 'fix crash caused by ...', 'boost weekend'.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F6: verify_claims engine: blank pairs, the holding form's slots, the event-own-words exemption, missing look-alike letters",
+  "group_tasks": [
+   "T20",
+   "T21",
+   "T30"
+  ],
+  "source": "triage, fix group F6 (verify_claims engine: blank pairs, the holding form's slots, the event-own-words exemption, missing look-alike letters): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2: repro_blank_pair.py, repro_holding_slots.py, repro_event_text.py, repro_homoglyph.py. Test first: (1) rows in tests/data/rules/claims_a.json: 'd\\u200bue\\u200bto', 'led\\u200bto' style sentences (a blank inside a word and a blank as the gap) and a Hangul-filler gap are refused; (2) a Fail row per class with a listed word in a slot of the counterfactual form: 'Holding the marginal platform mix because of the release at its two-period average, D1 retention of installs would have risen by 0.91 pp.', factor slots with 'due to', 'is behind', 'the reason', metric slots with 'after the release' and 'when', 'will'; the registered form without such words stays a Pass; (3) a Fail row with the fixture whose event description holds 'caused', 'due to', 'boost' and 'after' (the verifier2 `evtext` recipe): 'Hold back the iOS 3.4 tutorial ..., as the update caused the iOS fall' and 'the fall is due to the update' refused; (4) one parametrized test over the _LOOK_ALIKES table: for each letter, substitute its look-alike into a listed word containing that letter and assert the sentence is refused (adds rows for x U+0445 and chi U+03C7 in 'explain' and 'expected', j U+0458 in 'major', g U+0261 in 'good', q U+051B in 'quit'). Code: refuse in check 4 any sentence holding a blank character other than U+0020, line break and tab (zero-width, format, filler, braille blank, tag characters; the report prints them as \\uXXXX anyway); in _registered remove only the counterfactual words of the form ('holding', 'would have risen|fallen|changed', 'at its two-period average') and scan the slots with every other class; apply the declared event's own words as an exemption to the closed_world class only and only for the declared event, as contract line 424 'Event nouns' says; add the missing letters to the tables and delete the false comment 'no listed word has a j, an x or a z'. Accepted remainder (already in the module docstring, keep it): small capitals and alphabets whose look-alikes are in no table. Re-expand every section that quotes verify_claims.py.",
+  "fixer_notes": [
+   {
+    "group": "F6",
+    "outcome": "fixed",
+    "note": "Applied as the brief said (finding is needs_owner): the own-text exemption (_own_text and the own parameter of every helper) is gone; _event_lemmas(sentence, entries) uses only the entry whose ev key is sentence.event, and only the closed-world (D12) class has an exemption. Verified consequence: an event whose name or description holds a listed word of another class (Major update, Big sale, Good Friday release: D6 quantifier) can no longer be named in a D13 sentence (checked: passed before, refused now). Fail-closed, never a false pass. Needs an owner decision (see contract_changes and unverified)."
+   }
+  ]
+ },
+ {
+  "id": "VERB2-05",
+  "severity": "major",
+  "lens": "loopholes-words",
+  "area_critic": "D5 segment binding in verify_claims / negation of a segment name (where, accounts and retention sentences)",
+  "claim_critic": "A sentence that names the complement of the declared segment passes as that segment: the name 'iOS' is present, its negation is not read. 'Everything but iOS fell 12.07%.', 'Non-iOS fell 12.07%.', 'All platforms but iOS fell 12.07%.', 'The total excluding iOS fell 12.07%.' all pass with the iOS own_change_pct entry cited, so the 'where' section can attach a segment's figure to the opposite population. The same holds for retention: 'non-iOS D1 retention of installs' and 'other-than-iOS' pass beside the iOS interval entries. Only a second NAMED value (Android) is refused (D5). Negation words (non, but, except, excluding, minus, other than, not) are in no class.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F4: Read every binding-side trigger on the normalised text; fold ages and segment names; refuse a negated segment and a wrong enumeration noun",
+  "group_tasks": [
+   "T22",
+   "T36"
+  ],
+  "source": "triage, fix group F4 (Read every binding-side trigger on the normalised text; fold ages and segment names; refuse a negated segment and a wrong enumeration noun): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/verifier1/repro/repro_VER1_04_reversal_form_whitespace.py, repro_VER1_04b_shifted_toward_whitespace.py, repro_VER1_05_other_ages_in_other_words.py, repro_VER1_08_segment_name_scan.py, repro_VER1_12_enumeration_noun.py, R/verifier2/repro_negated_segment.py. Test first: rows in tests/data/rules/retention_words.json (and binding.json for D5): (1) the D10 reversal form 'although the rate fell in both  platforms' and 'shifted  toward' with a double space, newline, no-break space, thin space and tab are refused exactly as the single-space forms; (2) ages 'd7', 'Wk1', 'W4', full-width 'Ｄ７', Arabic-Indic 'D٧' beside one declared D1 are refused as D19 two ages; (3) segment names 'android', 'ANDROID', 'An\\u200bdroid', 'An\\u00addroid', 'ios', 'i\\u200bOS', 'U\\u200bS' refused as D5 another segment; (4) 'Everything but iOS fell 12.07%.', 'Non-iOS', 'All platforms but iOS', 'excluding iOS', 'minus iOS', 'other than iOS', 'except iOS', 'not iOS' refused for a declared segment iOS (closed negator list: non-, not, but, except, excluding, minus, without, other than, apart from), also the retention forms; (5) 'iOS is the only country that fell.' refused. Code: run _REVERSAL, _SHIFTED, _AUDIENCE, _ENUMERATION, _ACCOUNTS, _CONCENTRATED, the mix and rate words and the age patterns over the same normalised text check 4 reads (NFKC, invisible characters removed, runs of white space as one space; `squeezed` exists) with \\s+ in the patterns; read ages case-insensitively with W/Wk<n> added; scan segment names on the folded text, case-insensitive for values of four or more letters or values that hold a lower-case letter, case-sensitive for short all-caps values (US, ROW would match 'us', 'row'); require the enumeration noun to equal the dimension (or its plural) of the cited own_change_pct entries. Correct the 'What is not verified' sentence that implies the words class covers the raw-text triggers. Accepted remainder, record it in the limits: number-word ages ('seventh-day', 'day-two', 'long-term'), look-alike letters in segment names, 'the United States' for US, short all-caps values in other cases. Re-expand every section that quotes verify_binding.py.",
+  "fixer_notes": [
+   {
+    "group": "F4",
+    "outcome": "fixed",
+    "note": "Reproduced: non-iOS, `All platforms but iOS`, except, excluding, minus, other than, not and apart from passed as the declared segment (`without` was refused only by check 4's counterfactual words). The declared segment written as its complement is refused with `D5 text negates the declared segment`. Closed negator list: non-, not, except (for), excluding, minus, without, other than, apart from, and `but` only after `all`/`any*`/`every*` with at most one word between (my refinement of the brief's plain `but`, so that `All installs fell 7.99% but iOS fell 12.07%.` and `... fell 7.99%, but iOS fell 12.07%.` are not falsely refused). Accepted remainder: `not on iOS`, `outside iOS`."
+   }
+  ]
+ }
+]

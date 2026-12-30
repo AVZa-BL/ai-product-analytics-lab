@@ -1,0 +1,324 @@
+[
+ {
+  "id": "CIT-01",
+  "severity": "minor",
+  "lens": "citations",
+  "area_critic": "For the owner box (L29) and Q1 (L116339, L116343) versus committed contract 1 and design 11, 12, 15",
+  "claim_critic": "The plan quotes the committed count wrongly and gives Q1 an incomplete edit list. L29 says 'the contract's 164 example sentences', but the committed contract says 165 (contract 1) and the design says 165 in three places. Only Amendment 9 and Q1 disclose the difference. Q1 says 'the contract's two statements of the count are corrected' and 'the contract and the design each get one edit', but the committed files hold four statements: contract 1 once, design 11 (verifier rows), design 12 step 4 ('66 of the 165 sentences') and design 15 ('every example (165)').",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F24: Recompute every total and tally last",
+  "group_tasks": [
+   "T02",
+   "T09",
+   "T18",
+   "T19",
+   "T20",
+   "T21",
+   "T22",
+   "T23",
+   "T27",
+   "T29",
+   "T30",
+   "T32",
+   "T34",
+   "T35",
+   "T36",
+   "T37"
+  ],
+  "source": "triage, fix group F24 (Recompute every total and tally last): Run last: every earlier group changes row and test counts. The per-task running tallies of the contract's example sentences do not add up (increments give 75 at T27, 82 at T29, 93 at T30, 98 at T32, 105 at T34, 126 at T35; the sections say 76, 83, 94 and 95, 99, 106, 127; T36 says 132 + 32 = 164 while T35 ends at 127; the cut line says 65 and the plan's rows give 64). Drop the running tallies from Step 4 and Limits of T20 to T36 and count once: add a flag or id to the rows of tests/data/rules that come from a contract example, count them with one script, state the total once in T36 and in the README as 'the 164 example sentences that the plan finds in the contract (it states 165, see Q1)'. If tallies stay anywhere, correct T30 to 94 (and delete 'the count of 95 ... assumes T29 adds 8 rows' from 'What is not verified'), T36 to the true split, the cut line to 64 in the front matter (lines 17, 29), Verification evidence and Refinements, and make the Refinements sentence add up (66 minus the two named moves). NEWCOMER3-02: T30 Step 4: 'three rows of the battery (T1, T3, X1), which brings it to 6 of 9, and four rows of the clauses of an action (C2, C3, C5, C6, rows of frames.json that are not contract rows)'. CIT-01/NEW2-06: front matter L17 and L29 write 'the 164 example sentences that the plan finds in the contract (it states 165, Q1)'; Q1's list of edits names the four committed statements (contract 1; design 11, 12 step 4, 15). NEWC1-01: regenerate the Index 'Tests' column (and the 'more for N tasks, fewer for M' sentence and grand total) from each task's Step 1 sentence and Step 4 pass count after the last fix (today T02 says 45 against 72 collected and '71' in Step 5; T09 says 58 against 75); make T02's three numbers agree. Also recompute 4,210 tests, 216/77/139 rule rows, line counts and file counts wherever the front matter and the closing parts print them.",
+  "fixer_notes": [
+   {
+    "group": "F24",
+    "outcome": "fixed",
+    "note": "Q1 answer now reads 'Count 164. The four statements of 165 in the committed files (contract 1, design 11, design 12 and design 15) are corrected in their next revision.' The list is built by a new _count_statements in parts_close.py that scans the committed contract and design for the stated count by section and raises if the places are not exactly those four, so the answer cannot go out of step. The evidence line in Verification now says 'The contract states 165; Q1 says why the plan counts 164' (it asked the owner which count is right, stale since Q1 closed)."
+   }
+  ]
+ },
+ {
+  "id": "CIT-02",
+  "severity": "minor",
+  "lens": "citations",
+  "area_critic": "Running counts of example sentences in T30 (L79384, L79412), T35 (L103897) and T36 (L114537)",
+  "claim_critic": "The running totals of 'the contract's example sentences that the rule files hold' do not reconcile with the plan's own final figure. T30 gives 94 (L79384) and 95 (L79412) in the same section. T35 ends at 127 of 165, T36 adds 32, and T36 and the Verification evidence state 164, written as 132 of the earlier tasks plus 32. 127 + 32 = 159, so 5 sentences are missing from the chain. The only note (L79412) says the T30 figure 'was not recounted'. The later totals 99, 106 and 127 inherit the same sum.",
+  "tasks_in_text": [
+   "T30",
+   "T35",
+   "T36"
+  ],
+  "disposition": "fixed",
+  "group": "F24: Recompute every total and tally last",
+  "group_tasks": [
+   "T02",
+   "T09",
+   "T18",
+   "T19",
+   "T20",
+   "T21",
+   "T22",
+   "T23",
+   "T27",
+   "T29",
+   "T30",
+   "T32",
+   "T34",
+   "T35",
+   "T36",
+   "T37"
+  ],
+  "source": "triage, fix group F24 (Recompute every total and tally last): Run last: every earlier group changes row and test counts. The per-task running tallies of the contract's example sentences do not add up (increments give 75 at T27, 82 at T29, 93 at T30, 98 at T32, 105 at T34, 126 at T35; the sections say 76, 83, 94 and 95, 99, 106, 127; T36 says 132 + 32 = 164 while T35 ends at 127; the cut line says 65 and the plan's rows give 64). Drop the running tallies from Step 4 and Limits of T20 to T36 and count once: add a flag or id to the rows of tests/data/rules that come from a contract example, count them with one script, state the total once in T36 and in the README as 'the 164 example sentences that the plan finds in the contract (it states 165, see Q1)'. If tallies stay anywhere, correct T30 to 94 (and delete 'the count of 95 ... assumes T29 adds 8 rows' from 'What is not verified'), T36 to the true split, the cut line to 64 in the front matter (lines 17, 29), Verification evidence and Refinements, and make the Refinements sentence add up (66 minus the two named moves). NEWCOMER3-02: T30 Step 4: 'three rows of the battery (T1, T3, X1), which brings it to 6 of 9, and four rows of the clauses of an action (C2, C3, C5, C6, rows of frames.json that are not contract rows)'. CIT-01/NEW2-06: front matter L17 and L29 write 'the 164 example sentences that the plan finds in the contract (it states 165, Q1)'; Q1's list of edits names the four committed statements (contract 1; design 11, 12 step 4, 15). NEWC1-01: regenerate the Index 'Tests' column (and the 'more for N tasks, fewer for M' sentence and grand total) from each task's Step 1 sentence and Step 4 pass count after the last fix (today T02 says 45 against 72 collected and '71' in Step 5; T09 says 58 against 75); make T02's three numbers agree. Also recompute 4,210 tests, 216/77/139 rule rows, line counts and file counts wherever the front matter and the closing parts print them.",
+  "fixer_notes": [
+   {
+    "group": "F24",
+    "outcome": "fixed",
+    "note": "Running tallies are gone from Step 4 and Limits of T20 to T36 (T19, T20, T21, T27, T30, T32, T34, T35, T36 hand-edited in .md and .tpl.md, identical sentence for sentence; T30's Limits bullet 'The count of 95 of the contract's 165 ...' deleted). The total is stated once in T36 Limits (164, all but three are rows of the data files by text and verdict; the three are the D10 Pass and Fail whose rows end 'at D1.' and a D13 Fail with the installs clause, which tests written in code try) and in the README, which already said 164 with the contract's 165."
+   }
+  ]
+ },
+ {
+  "id": "CIT-03",
+  "severity": "minor",
+  "lens": "citations",
+  "area_critic": "Refinements 'The parameters family' (L115706) versus committed contract 5 and 3.4",
+  "claim_critic": "The entry says 'The contract does not say which rows of section 5 become entries, in which order, or how many'. Committed contract 5 does say it: 'Every parameter is printed in the `parameters` entries', and its table has 16 rows, including `retention.lag_days`, `retention.ages` and the interval levels. The plan builds 20 entries (14 single-value rows plus 6 lists) and leaves out those three names. The deviation is recorded, but it is stated as a gap in the contract when it contradicts a sentence of contract 5. Amendment 20 and the code comment at L4370 repeat the exclusion with no pointer to that sentence.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F22: Citations and refinement entries that point at the wrong place",
+  "group_tasks": [
+   "T03",
+   "T07",
+   "T11",
+   "T12",
+   "T15",
+   "T23",
+   "T25",
+   "T28",
+   "T33",
+   "T34"
+  ],
+  "source": "triage, fix group F22 (Citations and refinement entries that point at the wrong place): Plan text only. CIT-03 (Refinements, 'The parameters family'): committed contract 5 says 'Every parameter is printed in the `parameters` entries'; reword: 'The plan prints 20 entries; three names of its table (retention.lag_days, retention.ages and the interval levels) are read by the header or printed by the retention entries, so they are not parameters entries', and quote the contract 5 sentence as the committed text; amend the code comment at plan L4370 and Amendment 20. CIT-04 (T15): cite 'contract 9.1 and 9.2 (states and product tests), 8.4 (the twelve instrumentation words) and 8.6 (the eight pause words)'. CIT-05 (T28 L67369): 'contract 10 asks for the notice beside each free-text `product_action`; the working contract wrote it for every sentence of kind `acts` (Amendment 14)'. CIT-10: (a) T33/T34 cite contract 1 and 8.2 for the figures 37.50%, 35.41%, -2.08 pp, [-3.92, -0.24], iOS installs -49.40%, and design 11 only for the literals; (b) T23 'not read here (the plan moves rule D17 out of design 8's verify_gates, see Refinements)'; (c) T03 drops 'design 4'. CIT-11 (Amendment 2): 'Eight modules are slice 2's own (design 3); seven of them are derived from slice 1's plan tree and quoted whole with an origin header, and readers/docx.py is new'. NEWC1-09: add Amendments or 'Defaults taken' rows, each with 'Committed / The plan / Built by', for the departures that only a Limits paragraph states: T12 `cuts` (also in Q22) and the reversal flag and blocker on the crossed cells of a ratio, T11 `rows_complete` finding two things contract 6 does not list, T11 reversal rule (see owner question Q-REV), T07 section references dropped from the printed clearing input, T14's zero-denominator withhold (see Q-ZERO). NEW2-01 (T25 Limit): drop 'as the contract's section 9.3 prescribes' (9.3 is Actions); say the plan lists D1 to D19 as verified from the first version of the report and that Q17 asks whether it should.",
+  "fixer_notes": [
+   {
+    "group": "F22",
+    "outcome": "fixed",
+    "note": "Reproduced with where_is.py (contract 5 holds 'Every parameter is printed in the `parameters` entries'). The Refinements entry 'The `parameters` family' (assembly/parts_close.py) now quotes that sentence as committed text beside contract 3.4, no longer says the contract is silent on which rows become entries, and says: the plan prints 20 entries (the number is counted from the built parameters.py with ast, not typed); three names of its table (retention.lag_days, retention.ages, the interval levels) are read by the header or printed by the retention entries, so they are not entries; the contract does not say in which order the entries stand. The code comment in parameters.py (plan L4370, T03's quote) says why the three are not entries, without a section number (src may not cite one). The T03 block was replaced from the sandbox file (T03 is the only quote of parameters.py). Amendment 20 (the T34 amendment) got one pointer sentence: retention.ages is read by the header and is not a parameters entry (see the refinement). Note: the rendered Amendment 20 did not itself repeat the exclusion; the words '(3.x parameters, `retention.ages`)' stand in item 20(a) of the scratch contract (the lead's file), see contract_changes."
+   }
+  ]
+ },
+ {
+  "id": "CIT-04",
+  "severity": "minor",
+  "lens": "citations",
+  "area_critic": "T15 (L25074, L25089) citing contract 9.1, 9.2 and 8.4 for the pause words",
+  "claim_critic": "The text says the eight pause words of a campaign are 'typed again in the words and the order of contract 9.1, 9.2 and 8.4'. The eight words (pause, paused, stop, stopped, halt, halted, suspend, suspended) stand only in committed contract 8.6, in the D16 'campaigns' row. 8.4 holds the instrumentation words but no pause word, and 9.1 and 9.2 list none. The section and order a reader or reviewer should compare against are not the ones cited.",
+  "tasks_in_text": [
+   "T15"
+  ],
+  "disposition": "fixed",
+  "group": "F22: Citations and refinement entries that point at the wrong place",
+  "group_tasks": [
+   "T03",
+   "T07",
+   "T11",
+   "T12",
+   "T15",
+   "T23",
+   "T25",
+   "T28",
+   "T33",
+   "T34"
+  ],
+  "source": "triage, fix group F22 (Citations and refinement entries that point at the wrong place): Plan text only. CIT-03 (Refinements, 'The parameters family'): committed contract 5 says 'Every parameter is printed in the `parameters` entries'; reword: 'The plan prints 20 entries; three names of its table (retention.lag_days, retention.ages and the interval levels) are read by the header or printed by the retention entries, so they are not parameters entries', and quote the contract 5 sentence as the committed text; amend the code comment at plan L4370 and Amendment 20. CIT-04 (T15): cite 'contract 9.1 and 9.2 (states and product tests), 8.4 (the twelve instrumentation words) and 8.6 (the eight pause words)'. CIT-05 (T28 L67369): 'contract 10 asks for the notice beside each free-text `product_action`; the working contract wrote it for every sentence of kind `acts` (Amendment 14)'. CIT-10: (a) T33/T34 cite contract 1 and 8.2 for the figures 37.50%, 35.41%, -2.08 pp, [-3.92, -0.24], iOS installs -49.40%, and design 11 only for the literals; (b) T23 'not read here (the plan moves rule D17 out of design 8's verify_gates, see Refinements)'; (c) T03 drops 'design 4'. CIT-11 (Amendment 2): 'Eight modules are slice 2's own (design 3); seven of them are derived from slice 1's plan tree and quoted whole with an origin header, and readers/docx.py is new'. NEWC1-09: add Amendments or 'Defaults taken' rows, each with 'Committed / The plan / Built by', for the departures that only a Limits paragraph states: T12 `cuts` (also in Q22) and the reversal flag and blocker on the crossed cells of a ratio, T11 `rows_complete` finding two things contract 6 does not list, T11 reversal rule (see owner question Q-REV), T07 section references dropped from the printed clearing input, T14's zero-denominator withhold (see Q-ZERO). NEW2-01 (T25 Limit): drop 'as the contract's section 9.3 prescribes' (9.3 is Actions); say the plan lists D1 to D19 as verified from the first version of the report and that Q17 asks whether it should.",
+  "fixer_notes": [
+   {
+    "group": "F22",
+    "outcome": "fixed",
+    "note": "T15 (plain Markdown, the narrative row of test_the_closed_lists_hold_their_words_in_their_order) now cites contract 9.1 and 9.2 (the cause table with its product tests, the predictions and the phrases that name what a fit did not read), 8.4 (the twelve instrumentation words) and 8.6 (the eight pause words). The brief's parenthetical '(states and product tests)' was replaced by a more exact one after reading 9.1 and 9.2: the product tests are the last column of the 9.1 table; the 'not read' phrases and fit states are 9.2. verify_citations.py confirms halted and suspended stand in 8.6 only."
+   }
+  ]
+ },
+ {
+  "id": "CIT-05",
+  "severity": "minor",
+  "lens": "citations",
+  "area_critic": "T28 (L67369) attributing wording to committed contract 10",
+  "claim_critic": "The plan says 'contract 10 says a kept sentence of kind `acts`, which every recommendation is'. Committed contract 10 says only 'beside each free-text `product_action` its notice'. The 'kind acts' wording is the uncommitted working contract's (CONTRACT.md, the text before amendment 14). Amendment 14 cites contract 8.5 for the same point. So a reader who opens contract 10 finds the opposite emphasis, and the justification given for the plan's choice is not in the document it names.",
+  "tasks_in_text": [
+   "T28"
+  ],
+  "disposition": "fixed",
+  "group": "F22: Citations and refinement entries that point at the wrong place",
+  "group_tasks": [
+   "T03",
+   "T07",
+   "T11",
+   "T12",
+   "T15",
+   "T23",
+   "T25",
+   "T28",
+   "T33",
+   "T34"
+  ],
+  "source": "triage, fix group F22 (Citations and refinement entries that point at the wrong place): Plan text only. CIT-03 (Refinements, 'The parameters family'): committed contract 5 says 'Every parameter is printed in the `parameters` entries'; reword: 'The plan prints 20 entries; three names of its table (retention.lag_days, retention.ages and the interval levels) are read by the header or printed by the retention entries, so they are not parameters entries', and quote the contract 5 sentence as the committed text; amend the code comment at plan L4370 and Amendment 20. CIT-04 (T15): cite 'contract 9.1 and 9.2 (states and product tests), 8.4 (the twelve instrumentation words) and 8.6 (the eight pause words)'. CIT-05 (T28 L67369): 'contract 10 asks for the notice beside each free-text `product_action`; the working contract wrote it for every sentence of kind `acts` (Amendment 14)'. CIT-10: (a) T33/T34 cite contract 1 and 8.2 for the figures 37.50%, 35.41%, -2.08 pp, [-3.92, -0.24], iOS installs -49.40%, and design 11 only for the literals; (b) T23 'not read here (the plan moves rule D17 out of design 8's verify_gates, see Refinements)'; (c) T03 drops 'design 4'. CIT-11 (Amendment 2): 'Eight modules are slice 2's own (design 3); seven of them are derived from slice 1's plan tree and quoted whole with an origin header, and readers/docx.py is new'. NEWC1-09: add Amendments or 'Defaults taken' rows, each with 'Committed / The plan / Built by', for the departures that only a Limits paragraph states: T12 `cuts` (also in Q22) and the reversal flag and blocker on the crossed cells of a ratio, T11 `rows_complete` finding two things contract 6 does not list, T11 reversal rule (see owner question Q-REV), T07 section references dropped from the printed clearing input, T14's zero-denominator withhold (see Q-ZERO). NEW2-01 (T25 Limit): drop 'as the contract's section 9.3 prescribes' (9.3 is Actions); say the plan lists D1 to D19 as verified from the first version of the report and that Q17 asks whether it should.",
+  "fixer_notes": [
+   {
+    "group": "F22",
+    "outcome": "fixed",
+    "note": "T28 Limits (section and template, edited alike by hand, T28 stays frozen): 'Contract 10 asks for the notice beside each free-text `product_action`; the text of the contract that this task was first written from asked for it whenever a kept sentence has kind `acts`, which every recommendation has, so a run that keeps a `monitor` would otherwise stop (the amendment *The notice beside a free-text action* records the choice).' The plan has no term 'working contract' and sections hold no typed amendment numbers, so the sentence says it in plain words and names the amendment by its title."
+   }
+  ]
+ },
+ {
+  "id": "CIT-06",
+  "severity": "minor",
+  "lens": "citations",
+  "area_critic": "Code comment (L4583) and model-facing prompt text (L27559, L28198) against committed contract 7.1",
+  "claim_critic": "Contract 7.1 gives the 500-character cap to 'a `coincides` sentence with the frame F4', the frame that lists events ('is one of N listed events'). The plan's `parameters.py` comment says 'in the frame that names a lag', and the prompt sent to the model says '500 for a coincides sentence that names a lag'. F3 and F6 are the lag frames (F3 'precedes the onset ... by N days'), not F4. The plan applies 500 to every coincides sentence and records that at L116048, so no check differs, but the wording the model reads is wrong about which sentence earns the longer cap.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F14: The 500-character cap: one statement, the one the code builds",
+  "group_tasks": [
+   "T03",
+   "T16",
+   "T17"
+  ],
+  "source": "triage, fix group F14 (The 500-character cap: one statement, the one the code builds): The plan's recorded default stands (the owner's answer: the defaults stay): the 500 cap goes to every `coincides` sentence, as tests/test_verify_evidence.py CAPS and the sandbox pin it. Make every statement say so. Change the comment on parameters.TEXT_CHARS_F4 and the comment in verify_evidence._cap that says the frame is 'judged by the check of coincides' (no check does that); change the prompt sentences in draft.py (plan lines 27559 and 28198, 'a coincides sentence that names a lag', wrong: the lag frames are F3 and F6, F4 lists events) to '500 for a coincides sentence', with the draft tests and recorded outputs that pin that text; change the test-table text near plan line 3904 ('with the frame F4') to match the T-section; add one entry to 'Refinements of the design spec': contract 7.1 gives 500 to a `coincides` sentence with the frame F4 only; the plan gives it to every `coincides` sentence (default), with the way to restrict it if the owner wants the contract's reading (make _cap look for the 'is one of N listed events' clause; one non-F4 row at 400 and one F4 row at 500 in CAPS). No new test. Re-expand every section that quotes draft.py, parameters.py or verify_evidence.py.",
+  "fixer_notes": [
+   {
+    "group": "F14",
+    "outcome": "fixed",
+    "note": "Reproduced (where_is.py: contract 7.1 holds 'with the frame F4', F3 is the lag frame of 8.3). The prompt sentence in draft.py now reads '500 for a coincides sentence' (T36 re-expanded; the T16 and T29 earlier quotes carry the same one-line change because the brief names the T16 lines). tests/test_draft.py pins the new text (red before the fix: the prompt fragment was not in the system prompt), and the TEXT_CHARS_F4 comment in parameters.py (T03) now says 'every coincides sentence, whatever its frame'. 'names a lag' occurs 0 times in the installed document."
+   }
+  ]
+ },
+ {
+  "id": "CIT-07",
+  "severity": "minor",
+  "lens": "citations",
+  "area_critic": "Index 'Depends on' and final.json versus the 'Depends on' lines of T28 (L60897) and T30 (L73141)",
+  "claim_critic": "The index and final.json give T28 the dependencies T15, T26, T27 and T30 the dependencies T19, T21, T22, T28, T29. The sections' own lines never name T26 (T28) or T19 (T30). T28's line is just 'T15, T27', and the section's tests import `analyst_iv_diagnose.readers.changelog` (T26). final_report_notes.md says 'T26 added to T28's depends_on', so the section line is stale. Layers are consistent (no layer violation) and every other task's line matches its index row.",
+  "tasks_in_text": [
+   "T15",
+   "T19",
+   "T21",
+   "T22",
+   "T26",
+   "T27",
+   "T28",
+   "T29",
+   "T30"
+  ],
+  "disposition": "fixed",
+  "group": "F23: Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects",
+  "group_tasks": [
+   "T00",
+   "T02",
+   "T05",
+   "T07",
+   "T09",
+   "T10",
+   "T12",
+   "T24",
+   "T25",
+   "T28",
+   "T30",
+   "T31",
+   "T36"
+  ],
+  "source": "triage, fix group F23 (Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects): Plan text only; replay recomputes the recorded outputs. (1) Make the Index 'Depends on' column and each task's own **Depends on.** line the same set (T05 adds T00; T07 adds T02; T09, T10, T12 as their prose says; T25 and the others where the index lists tasks the prose lacks; T28 add T26 (readers/changelog.py) to the section; T30 add T19 (it imports _without_quotations); T31 add T01 to the Index), and have the assembly lint compare them. (2) DER-01, Base paragraph: the plan must be committed on a branch that already contains 07c17df (branch from origin/main). The recovery 'git merge 07c17df' stops with an add/add conflict in analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md and puts the 44,551-line slice 1 plan back into the tree; give the steps that were tried (git merge 07c17df, git checkout --theirs on that file, commit, remove analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md) and say that the T37 README patch applies only after the merge. (3) 'How to review': 'about half of the quoted lines (53,993 of 108,111) are superseded whole-file re-quotes; the last block of a path is the one that counts; a task that modifies an old file says in prose what changed'. (4) Step 5 of T00 to T17: add 'tried on the earlier base; not repeated on this code' unless the Verification table says 'again on this tree' (generate it from the table). (5) T10 Why: replace 'the first command that works' by the test that runs the same command through `main`; the typed demo is T37's. (6) Glossary: 'Mapping' (the header block, the JSON key, the model stage `mapping` = slice 1's stage name for the premise step and the replay key); 'retention words' (D19/D10 words) versus the lifecycle list of T32; 'writers' (the planner agents that built a task); 'Layer' (a build batch: a task depends only on lower layers); a row 'Reference papers' with a locator for each (Bhagwan et al., NSDI 2014, Tables 2-4; Das Gupta, Census Bureau P23-186, Examples 5.1 and 2.1-2.3) and which values match a printed figure (Das Gupta outputs reproduced by recomputation in the review, Wilson and Newcombe literals checked against scipy), and qualify the front-box phrase 'held to outside figures' accordingly. (7) NEW2-04: T24 headline: '73 of 77 changes were refused by a test of this task; the 4 changes of window_before are refused by the row no_window_before_the_base that T25 adds', and name the riders (escaping of bare URLs, www., e-mails and $ math, the symlink-safe _write_part, the guard) in the Index title or Why. (8) NEW2-05, T25 Limits: '--retention and --changelog are named in two messages at this step and are not yet flags'. (9) NEWCOMER3-07: T36 Step 5 or 'For the executor': the two '$ ' commands in Step 5 are typed, they are the evidence of the deletion. (10) CIT-09: under Verification evidence: 'the build notes and the planning record are kept outside the repository and are not part of this plan; the figures taken from them cannot be re-checked from it'. (11) NEWC1-13: delete the repeated clause in T07 Limits (section references of the blockers table), the double comma in T02, and say once in 'For the executor' how quoted tracebacks are shortened. Accepted remainder: tool-generated 'changed lines +N -M' footers under re-quotes are not built.",
+  "fixer_notes": [
+   {
+    "group": "F23",
+    "outcome": "fixed",
+    "note": "The Index Depends-on column and each task's own **Depends on.** line now name the same set of tasks. final.json depends_on was completed for 23 tasks (T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T31, T36; before-copy in work/patches/fixd-F23/final.json.before). T28 and T30 already had T26 and T19 in final.json, so their prose Depends lines were edited instead, by hand in both .md and .tpl.md. assembly/lint_document.py check_row now compares the set of T-ids in the section's Depends line (ranges Tnn to Tmm expanded, self removed) with the index row and blocks on a difference (kind rows). Four mutants were all refused, one by this check. front-index.md says the two lists are equal and that the assembly checks it."
+   }
+  ]
+ },
+ {
+  "id": "CIT-08",
+  "severity": "minor",
+  "lens": "citations",
+  "area_critic": "T30 closing paragraph (L79384) against contract 8.7 and the plan's own L73135, L73166, L87662",
+  "claim_critic": "L79384 says the rules file adds 'seven rows of the battery (T1, T3 and X1, and the rows C2, C3, C5 and C6 of the clauses of an action)'. The committed battery (8.7) has 9 rows, T1, T3, X1, F1w, S7, O3, FT2, C14 and A1, and none is called C2, C3, C5 or C6. The plan's own L73135 and L73166 say 'three rows of the battery and four rows of the free-text action', and T32 and T34 then say the battery stands at '6 of the 9'. Four of the seven are not battery rows.",
+  "tasks_in_text": [
+   "T30",
+   "T32",
+   "T34"
+  ],
+  "disposition": "left_on_purpose",
+  "source": "triage, rejected: Duplicate of NEWCOMER3-02 (T30's 'seven rows of the battery'), settled in group F24 with the other tallies.",
+  "fixer_notes": []
+ },
+ {
+  "id": "CIT-09",
+  "severity": "minor",
+  "lens": "citations",
+  "area_critic": "Sources cited but not in the repository: 'the notes of the build' (7 places) and 'the planning record' (6 places)",
+  "claim_critic": "The plan rests facts on two documents that the repository will not contain and does not locate: 'the notes of the build' and 'the planning record'. The notes are the source of the review counts (105 findings, 67 confirmed, T07 and T08 'earlier review'), of 'The notes record no later fix', and of the 'Source:' lines of What is not verified. The planning record is the authority for 'as the planning record recommends' in 6 recommendations. The plan says plainly that the replay, import and header tools are not delivered (L435, L115386, L115808), but no sentence says that the notes or the record are not delivered, where they are, or whether they will be. A reader cannot check any claim that carries them.",
+  "tasks_in_text": [
+   "T07",
+   "T08"
+  ],
+  "disposition": "fixed",
+  "group": "F23: Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects",
+  "group_tasks": [
+   "T00",
+   "T02",
+   "T05",
+   "T07",
+   "T09",
+   "T10",
+   "T12",
+   "T24",
+   "T25",
+   "T28",
+   "T30",
+   "T31",
+   "T36"
+  ],
+  "source": "triage, fix group F23 (Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects): Plan text only; replay recomputes the recorded outputs. (1) Make the Index 'Depends on' column and each task's own **Depends on.** line the same set (T05 adds T00; T07 adds T02; T09, T10, T12 as their prose says; T25 and the others where the index lists tasks the prose lacks; T28 add T26 (readers/changelog.py) to the section; T30 add T19 (it imports _without_quotations); T31 add T01 to the Index), and have the assembly lint compare them. (2) DER-01, Base paragraph: the plan must be committed on a branch that already contains 07c17df (branch from origin/main). The recovery 'git merge 07c17df' stops with an add/add conflict in analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md and puts the 44,551-line slice 1 plan back into the tree; give the steps that were tried (git merge 07c17df, git checkout --theirs on that file, commit, remove analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md) and say that the T37 README patch applies only after the merge. (3) 'How to review': 'about half of the quoted lines (53,993 of 108,111) are superseded whole-file re-quotes; the last block of a path is the one that counts; a task that modifies an old file says in prose what changed'. (4) Step 5 of T00 to T17: add 'tried on the earlier base; not repeated on this code' unless the Verification table says 'again on this tree' (generate it from the table). (5) T10 Why: replace 'the first command that works' by the test that runs the same command through `main`; the typed demo is T37's. (6) Glossary: 'Mapping' (the header block, the JSON key, the model stage `mapping` = slice 1's stage name for the premise step and the replay key); 'retention words' (D19/D10 words) versus the lifecycle list of T32; 'writers' (the planner agents that built a task); 'Layer' (a build batch: a task depends only on lower layers); a row 'Reference papers' with a locator for each (Bhagwan et al., NSDI 2014, Tables 2-4; Das Gupta, Census Bureau P23-186, Examples 5.1 and 2.1-2.3) and which values match a printed figure (Das Gupta outputs reproduced by recomputation in the review, Wilson and Newcombe literals checked against scipy), and qualify the front-box phrase 'held to outside figures' accordingly. (7) NEW2-04: T24 headline: '73 of 77 changes were refused by a test of this task; the 4 changes of window_before are refused by the row no_window_before_the_base that T25 adds', and name the riders (escaping of bare URLs, www., e-mails and $ math, the symlink-safe _write_part, the guard) in the Index title or Why. (8) NEW2-05, T25 Limits: '--retention and --changelog are named in two messages at this step and are not yet flags'. (9) NEWCOMER3-07: T36 Step 5 or 'For the executor': the two '$ ' commands in Step 5 are typed, they are the evidence of the deletion. (10) CIT-09: under Verification evidence: 'the build notes and the planning record are kept outside the repository and are not part of this plan; the figures taken from them cannot be re-checked from it'. (11) NEWC1-13: delete the repeated clause in T07 Limits (section references of the blockers table), the double comma in T02, and say once in 'For the executor' how quoted tracebacks are shortened. Accepted remainder: tool-generated 'changed lines +N -M' footers under re-quotes are not built.",
+  "fixer_notes": [
+   {
+    "group": "F23",
+    "outcome": "fixed",
+    "note": "close-evidence.md, under Verification evidence: the build notes and the planning record are kept outside the repository and are not part of this plan, and the figures taken from them (review counts, which tasks were tried on the earlier base, the owner's recorded answers) cannot be re-checked from it."
+   }
+  ]
+ },
+ {
+  "id": "CIT-10",
+  "severity": "nit",
+  "lens": "citations",
+  "area_critic": "Citations of committed design sections that do not hold what is cited: T33 (L87695), T34 (L89598, L89613), T23 (L44452), T03 (L3879)",
+  "claim_critic": "Three citations name a design section that does not hold the cited content. (a) T33 and T34 give 'design 11:' before the figures D1 retention 37.50% to 35.41%, -2.08 pp, interval [-3.92, -0.24] and iOS installs -49.40%. Design 11 states none of them; 37.50 and 3.92 occur nowhere in the design, and -49.40% stands in design 8 and 12 step 7. They stand in contract 1 and 8. (b) T23 says rule D17 is 'not read here (design 8)', but design 8's table lists D17 under verify_gates ('D7, D8, D17, D18'). The deviation is recorded in Refinements ('Where rule D17 is checked'), but the in-task citation supports the opposite. (c) T03 cites 'design 4' for the registered lists and the caps; design 4 is Inputs and says nothing on caps or parameters (they are contract 5, 7.2, 7.4).",
+  "tasks_in_text": [
+   "T03",
+   "T23",
+   "T33",
+   "T34"
+  ],
+  "disposition": "fixed",
+  "group": "F22: Citations and refinement entries that point at the wrong place",
+  "group_tasks": [
+   "T03",
+   "T07",
+   "T11",
+   "T12",
+   "T15",
+   "T23",
+   "T25",
+   "T28",
+   "T33",
+   "T34"
+  ],
+  "source": "triage, fix group F22 (Citations and refinement entries that point at the wrong place): Plan text only. CIT-03 (Refinements, 'The parameters family'): committed contract 5 says 'Every parameter is printed in the `parameters` entries'; reword: 'The plan prints 20 entries; three names of its table (retention.lag_days, retention.ages and the interval levels) are read by the header or printed by the retention entries, so they are not parameters entries', and quote the contract 5 sentence as the committed text; amend the code comment at plan L4370 and Amendment 20. CIT-04 (T15): cite 'contract 9.1 and 9.2 (states and product tests), 8.4 (the twelve instrumentation words) and 8.6 (the eight pause words)'. CIT-05 (T28 L67369): 'contract 10 asks for the notice beside each free-text `product_action`; the working contract wrote it for every sentence of kind `acts` (Amendment 14)'. CIT-10: (a) T33/T34 cite contract 1 and 8.2 for the figures 37.50%, 35.41%, -2.08 pp, [-3.92, -0.24], iOS installs -49.40%, and design 11 only for the literals; (b) T23 'not read here (the plan moves rule D17 out of design 8's verify_gates, see Refinements)'; (c) T03 drops 'design 4'. CIT-11 (Amendment 2): 'Eight modules are slice 2's own (design 3); seven of them are derived from slice 1's plan tree and quoted whole with an origin header, and readers/docx.py is new'. NEWC1-09: add Amendments or 'Defaults taken' rows, each with 'Committed / The plan / Built by', for the departures that only a Limits paragraph states: T12 `cuts` (also in Q22) and the reversal flag and blocker on the crossed cells of a ratio, T11 `rows_complete` finding two things contract 6 does not list, T11 reversal rule (see owner question Q-REV), T07 section references dropped from the printed clearing input, T14's zero-denominator withhold (see Q-ZERO). NEW2-01 (T25 Limit): drop 'as the contract's section 9.3 prescribes' (9.3 is Actions); say the plan lists D1 to D19 as verified from the first version of the report and that Q17 asks whether it should.",
+  "fixer_notes": [
+   {
+    "group": "F22",
+    "outcome": "fixed",
+    "note": "(a) T33 and T34 (section and template by hand; T33 not re-expanded so that no RUN marker is re-recorded): the figures 37.50%, 35.41%, -2.08 pp, [-3.92, -0.24] and iOS installs -49.40% are now cited to 'contract 1, 4.9 and 8.2', and design 11 only for the literals. The brief said 'contract 1 and 8.2' for all of them; contract 1 holds the fall to 35.41% but its only 49.40 is the +49.40% of the `rise` fixture, so the iOS fall (and the 7 of 7 days) is cited to 4.9, where the committed contract states it. T34's 'Missed without it' cell said 'The figures of design 11' for the installs rows and now says contract 4.9 (it holds -31.48, -49.40, -2.60). (b) T23 now says 'not read here (the plan moves rule D17 out of design 8's `verify_gates`, see the refinement *Where rule D17 is checked*)'. (c) T03 drops 'design 4'; final.json T03 contract_refs still lists 'design 4' (rendered nowhere), see final_json_notes."
+   }
+  ]
+ }
+]

@@ -1,0 +1,207 @@
+[
+  {
+    "id": "NEWC1-01",
+    "area": "index test counts",
+    "claim": "The Tests column of the index was wrong for two tasks (T02 and T09), and T02 carried three different test counts in the plan. The grand total and the 'more for some tasks, fewer for others' sentence rested on those figures.",
+    "note": "The T02 record was corrected from `45` to `96` and the T09 record from `58` to `75`, so the index cells now equal the Step 1 sentences. The total and the 'more for eight, fewer for nine' sentence are recomputed at assembly and were also recounted by hand on the finished plan; the total still equals the sum of the records. T02 Step 5 now says that `71` counts the tests that refuse at least one change (`68` of them the only test that refuses one), not the five files; no lint was added.",
+    "tasks": [
+      "T02",
+      "T09"
+    ]
+  },
+  {
+    "id": "NEWC1-02",
+    "area": "index dependencies",
+    "claim": "The index said it lists what each task needs, but several rows were shorter than, or differed from, the task's own Depends on paragraph. A reader of the index could build in an order the task's prose forbids, because the two lists were not generated from each other.",
+    "note": "The index column and each task's own Depends on line now name the same set of tasks. The missing entries were added to the plan data for twenty-three tasks; for T28 and T30, which already had T26 and T19 there, the task prose was edited instead. The assembly lint now compares the two sets for every task and blocks on a difference; four deliberate breakages were tried and all were refused, one of them by this check.",
+    "tasks": [
+      "T05",
+      "T07",
+      "T09",
+      "T10",
+      "T12",
+      "T25",
+      "T28",
+      "T30",
+      "T31"
+    ]
+  },
+  {
+    "id": "NEWC1-03",
+    "area": "plan tree",
+    "claim": "'Plan tree' was never defined, although it was used about one hundred times, and the plan never said where a reader finds the text that a derived file is 'kept as written' from. A reviewer could not check 'kept' without rebuilding the source.",
+    "note": "A glossary row 'Plan tree' was added: the files that slice 1's plan quotes in its own blocks at commit `d9a6907`, not on main but in the history of this branch, with the `git show` command that prints that plan and how a header names its block. Each of the twenty-two derived files now names the document and the block in its Origin sentence. The T04 Files line no longer gives a path on main that does not exist.",
+    "tasks": [
+      "T02",
+      "T04",
+      "T08",
+      "T09",
+      "T10"
+    ]
+  },
+  {
+    "id": "NEWC1-04",
+    "area": "whole-file re-quotes",
+    "claim": "About half of all quoted code was superseded whole-file re-quotes, and the plan gave no marker of what a modifying task changed. A reviewer of T12 got five files of about two thousand lines with the changed lines described only in prose.",
+    "note": "A new paragraph 'Quoted twice' in the how-to-review part gives three generated figures: `51` percent, or `59,824` of `116,480` quoted lines on this tree, are superseded re-quotes. It says the last block of a path is the one that counts and that a task that modifies an old file says in prose what changed. Tool-made 'changed lines' footers under re-quotes stay unbuilt, an accepted remainder.",
+    "tasks": [
+      "T06",
+      "T12"
+    ]
+  },
+  {
+    "id": "NEWC1-05",
+    "area": "mutation evidence",
+    "claim": "Step 5 of each early task gave its count of hand-made changes as made to 'the code of this task' without a qualifier. The verification table shows they were tried on an earlier, larger base and only some again on this tree, so a reader of T12 met an unqualified claim about code that is not the code quoted.",
+    "note": "Step 5 of T00 to T17 now ends its first line with 'They were tried on the earlier base and were not repeated on this code' (T01 to T08 and T11 to T15) or '..., and only some of them were repeated on this code' (T00, T09, T10, T16, T17), taken from the Tried on column of the mutation table. The document lint checks that every Step 5 agrees with that column; three deliberate breakages were refused.",
+    "tasks": [
+      "T00",
+      "T12",
+      "T17"
+    ]
+  },
+  {
+    "id": "NEWC1-06",
+    "area": "milestone command",
+    "claim": "T10 called its end state 'the first command that works' for the `diagnose --no-model` command with a header and a breakdown, but no step of T10 or T12 types that command. Step 4 runs only pytest and ruff, so a newcomer could not see or try the milestone before T37.",
+    "note": "T10 Why no longer says 'the first command that works'. It now says that no step of the task types the command, that `test_the_case_through_the_command` runs the same command through `main` on the files of the case, and that the typed demo is the README's, written in T37.",
+    "tasks": [
+      "T10",
+      "T12",
+      "T37"
+    ]
+  },
+  {
+    "id": "NEWC1-07",
+    "area": "term mapping",
+    "claim": "'Mapping' named three different things and was missing from the glossary's list of words with two meanings. The word was used before it was explained.",
+    "note": "A glossary row 'Mapping' was added: the header block of `diagnosis.md`, the JSON key, and the model stage named `mapping` in the attempts log and as the replay key, which is slice 1's name; the Premise row points to it. Retention words (D10, D19) and the lifecycle words of T32 got a row of their own, and 'Layer' now reads 'a build batch'. The file name `retention_words.json` was not changed.",
+    "tasks": [
+      "T04",
+      "T08",
+      "T09",
+      "T32"
+    ]
+  },
+  {
+    "id": "NEWC1-08",
+    "area": "reference values",
+    "claim": "The opening said reference values were 'held to outside figures', but the task text supports this unevenly and the outside sources could not be found from the plan. 'Adtributor' and 'Das Gupta' were used before they were cited.",
+    "note": "A glossary row 'Reference papers' now gives a locator for each source (Adtributor, NSDI, `Tables 2 to 4` and `Equation 4`; Das Gupta, Census Bureau `P23-186`, `Example 5.1` and `Examples 2.1 to 2.3`) and says which values match a printed figure. T11 Why now says values are held to a published figure where the plan has one. T06 had claimed a comparison with the paper's printed tables that its own record denies; it now says the vectors were typed from planning notes and checked against the formula only.",
+    "tasks": [
+      "T03",
+      "T06",
+      "T07",
+      "T11"
+    ]
+  },
+  {
+    "id": "NEWC1-09",
+    "area": "amendments list",
+    "claim": "Departures from the committed contract that were stated only in a task's Limits did not appear in the amendments list, where the plan says differences between plan and contract go. An owner who reads only the Amendments would miss them.",
+    "note": "They are recorded as Refinements entries, each with Committed, The plan and Built by, not as new Amendments or Defaults rows, because those are generated from numbered contract items and their count checks would fail. Four entries are new (T12 `cuts` and the crossed cells of a ratio; T11 `rows_complete`; the T11 reversal of a ratio split, stated as the plan's own reading and not confirmed with the owner; T14 a day with no denominator), and the T07 entry now says the section references are left out of the printed input.",
+    "tasks": [
+      "T07",
+      "T11",
+      "T12",
+      "T14"
+    ]
+  },
+  {
+    "id": "NEWC1-10",
+    "area": "long table cells",
+    "claim": "A few cells were too long to review: one test row held the figures of four parametrized rows, and the Step 5 change lists were single paragraphs of two to three thousand characters. Most rows were fine.",
+    "note": "Left as it is: the finding is cosmetic. The plan is scaffolding that is deleted after the live run, no information is missing and nothing that is built changes.",
+    "tasks": [
+      "T05",
+      "T12"
+    ]
+  },
+  {
+    "id": "NEWC1-11",
+    "area": "glossary layer",
+    "claim": "The glossary said a layer is a 'depth of dependency', but the layers are build batches. The clause after that phrase was true; the first phrase was not.",
+    "note": "The glossary row for 'Layer' was reworded and now calls a layer 'a build batch'. The change was made in the same set of plan-text fixes that added the 'Mapping' row.",
+    "tasks": []
+  },
+  {
+    "id": "NEWC1-12",
+    "area": "unused dataclasses",
+    "claim": "T06 declared five dataclasses (`RatioRow`, `RatioSplit`, `TotalEffects`, `FunnelStep` and `Analysis`) that only T11 builds and tests. This is stated, but it is code that nothing exercises for five tasks, against the rule to keep as little as possible.",
+    "note": "They stay. The final code uses all five and the delivered tree is the same wherever they are declared; moving them to T11 would re-quote `decompose.py` for no change in what is delivered, and T06 already says why they are declared at once.",
+    "tasks": [
+      "T06",
+      "T11"
+    ]
+  },
+  {
+    "id": "NEWC1-13",
+    "area": "small text defects",
+    "claim": "Small text defects: one clause was repeated word for word in the T07 Limits, T02 had a double comma ('for the other four,, which is'), and quoted tracebacks were handled differently from task to task.",
+    "note": "The repeated T07 clause was already single, removed earlier by the citation fixes, so nothing was edited for it here. The double comma in T02 was removed. The instructions for whoever builds the plan now say once how quoted tracebacks are shortened: interpreter import-machinery lines are left out or given with the usual system path, while project-file lines and the error itself must match.",
+    "tasks": [
+      "T02",
+      "T07"
+    ]
+  },
+  {
+    "id": "NEW2-01",
+    "area": "cut-line limit",
+    "claim": "The T25 Limit said `diagnosis.json` still lists D1 to D19 as verified at the cut line 'as the contract's section 9.3 prescribes'. Section 9.3 is Actions, and nothing in the design or contract requires it; Q17 treats the same choice as open, so the Limit made the plan's own choice look mandated.",
+    "note": "T25 Limits now says that `diagnosis.json` still lists D1 to D19 as verified, from the first version of the report on, that this is the plan's choice and not the contract's, and that Q17 asks whether it should. The wording keeps the sentence shape that a build check reads, so that check still passes.",
+    "tasks": [
+      "T25"
+    ]
+  },
+  {
+    "id": "NEW2-02",
+    "area": "example tallies",
+    "claim": "The plan's own running tallies of example sentences at the cut line summed to `64`, not `65`, yet the front matter, the verification evidence and the Refinements said `65`. The explanation of the gap from the design's `66` also gave `64`, and the later chain to `164` built on the unrecounted figure.",
+    "note": "The cut line is `64`: the count of rows by text and verdict at or before T25 gives `64`, which is `66` minus the two sentences the Refinements entry names. The front matter, the verification evidence and the Refinements now print `64` from T25's record, and assembly refuses unless design step 4 minus two equals the cut task's count; a deliberate change of T25's count to `65` was refused. The sections no longer carry running tallies.",
+    "tasks": [
+      "T18",
+      "T19",
+      "T20",
+      "T21",
+      "T22",
+      "T23",
+      "T25",
+      "T29",
+      "T36"
+    ]
+  },
+  {
+    "id": "NEW2-03",
+    "area": "origin headers",
+    "claim": "The headers of several derived files did not say fully what changed. They named kept and adapted definitions, but `tables.py` has `59` definitions and its header names `12`, and `draft.py` has `36` with no 'New here' group, so a reader could not tell new code from code never compared.",
+    "note": "The files `draft.py`, `inputs.py`, `readers/table.py`, `report.py` and `tables.py` now carry 'New here: every other definition', and `quotes.py` says 'New here: none' because all its definitions are named. The header check now reads that line as every definition no list names, none of which may be in the origin, so a changed shared definition outside Adapted is refused; it found `_FIELDS`, `_RULES`, `_CUT` and `_withheld`, which were fixed.",
+    "tasks": [
+      "T14",
+      "T16",
+      "T24"
+    ]
+  },
+  {
+    "id": "NEW2-04",
+    "area": "mutation count",
+    "claim": "The T24 evidence sentence said every one of `77` changes was refused by at least one test, but the last paragraph of the step said four changes to `window_before` are refused only by a row that T25 quotes. The riders (escaping of bare URLs, `www.`, e-mails and `$` math, the symlink-safe `_write_part`, the guard) were named only in the Why and Files prose.",
+    "note": "T24 Why now names the riders (escaping, the symlink-safe write, the `window_before` guard). The Step 5 headline now says `73` of the `77` changes were refused by a test of this task, and the four `window_before` changes are refused by the row `no_window_before_the_base` that T25 adds to `tests/test_cli.py`. The title and the index title were not changed, to avoid a cascade through the heading, the anchor and the plan data.",
+    "tasks": [
+      "T08",
+      "T10",
+      "T24",
+      "T25"
+    ]
+  },
+  {
+    "id": "NEW2-05",
+    "area": "retention flag",
+    "claim": "At the cut line a header with `headline: retention` was a dead end: two error messages sent the analyst to `--retention FILE`, but `_ROLE_FLAGS` held only header, breakdown and brief, so the parser rejected the flag, and the T25 Limits named only the `--changelog` pointer.",
+    "note": "T25 Limits has a new bullet saying that the messages of this step name `--retention FILE` and `--changelog` without either being a flag yet. `--changelog` is made in T27 and `--retention` in T34.",
+    "tasks": [
+      "T25",
+      "T27",
+      "T34"
+    ]
+  }
+]

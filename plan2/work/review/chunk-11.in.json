@@ -1,0 +1,293 @@
+[
+ {
+  "id": "NEWC1-01",
+  "severity": "minor",
+  "lens": "newcomer-1",
+  "area_critic": "Index of the tasks, Tests column (T02, T09); totals",
+  "claim_critic": "The index 'Tests' count is wrong for two tasks in this range, and T02 carries three different numbers in the plan. The grand total and the 'tasks more / fewer' sentence rest on these figures.",
+  "tasks_in_text": [
+   "T02",
+   "T09"
+  ],
+  "disposition": "fixed",
+  "group": "F24: Recompute every total and tally last",
+  "group_tasks": [
+   "T02",
+   "T09",
+   "T18",
+   "T19",
+   "T20",
+   "T21",
+   "T22",
+   "T23",
+   "T27",
+   "T29",
+   "T30",
+   "T32",
+   "T34",
+   "T35",
+   "T36",
+   "T37"
+  ],
+  "source": "triage, fix group F24 (Recompute every total and tally last): Run last: every earlier group changes row and test counts. The per-task running tallies of the contract's example sentences do not add up (increments give 75 at T27, 82 at T29, 93 at T30, 98 at T32, 105 at T34, 126 at T35; the sections say 76, 83, 94 and 95, 99, 106, 127; T36 says 132 + 32 = 164 while T35 ends at 127; the cut line says 65 and the plan's rows give 64). Drop the running tallies from Step 4 and Limits of T20 to T36 and count once: add a flag or id to the rows of tests/data/rules that come from a contract example, count them with one script, state the total once in T36 and in the README as 'the 164 example sentences that the plan finds in the contract (it states 165, see Q1)'. If tallies stay anywhere, correct T30 to 94 (and delete 'the count of 95 ... assumes T29 adds 8 rows' from 'What is not verified'), T36 to the true split, the cut line to 64 in the front matter (lines 17, 29), Verification evidence and Refinements, and make the Refinements sentence add up (66 minus the two named moves). NEWCOMER3-02: T30 Step 4: 'three rows of the battery (T1, T3, X1), which brings it to 6 of 9, and four rows of the clauses of an action (C2, C3, C5, C6, rows of frames.json that are not contract rows)'. CIT-01/NEW2-06: front matter L17 and L29 write 'the 164 example sentences that the plan finds in the contract (it states 165, Q1)'; Q1's list of edits names the four committed statements (contract 1; design 11, 12 step 4, 15). NEWC1-01: regenerate the Index 'Tests' column (and the 'more for N tasks, fewer for M' sentence and grand total) from each task's Step 1 sentence and Step 4 pass count after the last fix (today T02 says 45 against 72 collected and '71' in Step 5; T09 says 58 against 75); make T02's three numbers agree. Also recompute 4,210 tests, 216/77/139 rule rows, line counts and file counts wherever the front matter and the closing parts print them.",
+  "fixer_notes": [
+   {
+    "group": "F24",
+    "outcome": "fixed",
+    "note": "T02 record 45 -> 96 and T09 record 58 -> 75, so the Index cells now equal the Step 1 sentences (T02's five files collect 8+6+38+19+25 = 96 since F12, the finding's 72 predates it; T09 is 58+6+11 = 75). The build recomputes the sum (still 4,136, which equals the sum of the records) and the 'more for 8, fewer for 9' sentence, which I recounted by hand on the finished tree and which agrees. T02 Step 5 'Of the 71 tests' is reworded to 'Of the 71 tests that refuse at least one of the changes, 68 are the only test that refuses one of them': I recomputed 71/68/3 from work/T02/mutations.json (71 distinct refusing tests, 68 sole, 3 repeats), so 71 was never a count of the five files and now says what it counts. No lint added: Step 4 is multi-command in many tasks and T00, T04 and T15 differ from the Index only because later fixes changed what the replay will re-record, so a mechanical check would fail on a true plan."
+   }
+  ]
+ },
+ {
+  "id": "NEWC1-02",
+  "severity": "minor",
+  "lens": "newcomer-1",
+  "area_critic": "Index of the tasks, 'Depends on' column vs each task's own 'Depends on.' paragraph",
+  "claim_critic": "The index says it 'lists what the task needs', but several rows are shorter than, or differ from, the task's own paragraph. An executor who reads the index could build in an order the task's prose forbids. The two lists are not generated from each other.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F23: Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects",
+  "group_tasks": [
+   "T00",
+   "T02",
+   "T05",
+   "T07",
+   "T09",
+   "T10",
+   "T12",
+   "T24",
+   "T25",
+   "T28",
+   "T30",
+   "T31",
+   "T36"
+  ],
+  "source": "triage, fix group F23 (Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects): Plan text only; replay recomputes the recorded outputs. (1) Make the Index 'Depends on' column and each task's own **Depends on.** line the same set (T05 adds T00; T07 adds T02; T09, T10, T12 as their prose says; T25 and the others where the index lists tasks the prose lacks; T28 add T26 (readers/changelog.py) to the section; T30 add T19 (it imports _without_quotations); T31 add T01 to the Index), and have the assembly lint compare them. (2) DER-01, Base paragraph: the plan must be committed on a branch that already contains 07c17df (branch from origin/main). The recovery 'git merge 07c17df' stops with an add/add conflict in analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md and puts the 44,551-line slice 1 plan back into the tree; give the steps that were tried (git merge 07c17df, git checkout --theirs on that file, commit, remove analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md) and say that the T37 README patch applies only after the merge. (3) 'How to review': 'about half of the quoted lines (53,993 of 108,111) are superseded whole-file re-quotes; the last block of a path is the one that counts; a task that modifies an old file says in prose what changed'. (4) Step 5 of T00 to T17: add 'tried on the earlier base; not repeated on this code' unless the Verification table says 'again on this tree' (generate it from the table). (5) T10 Why: replace 'the first command that works' by the test that runs the same command through `main`; the typed demo is T37's. (6) Glossary: 'Mapping' (the header block, the JSON key, the model stage `mapping` = slice 1's stage name for the premise step and the replay key); 'retention words' (D19/D10 words) versus the lifecycle list of T32; 'writers' (the planner agents that built a task); 'Layer' (a build batch: a task depends only on lower layers); a row 'Reference papers' with a locator for each (Bhagwan et al., NSDI 2014, Tables 2-4; Das Gupta, Census Bureau P23-186, Examples 5.1 and 2.1-2.3) and which values match a printed figure (Das Gupta outputs reproduced by recomputation in the review, Wilson and Newcombe literals checked against scipy), and qualify the front-box phrase 'held to outside figures' accordingly. (7) NEW2-04: T24 headline: '73 of 77 changes were refused by a test of this task; the 4 changes of window_before are refused by the row no_window_before_the_base that T25 adds', and name the riders (escaping of bare URLs, www., e-mails and $ math, the symlink-safe _write_part, the guard) in the Index title or Why. (8) NEW2-05, T25 Limits: '--retention and --changelog are named in two messages at this step and are not yet flags'. (9) NEWCOMER3-07: T36 Step 5 or 'For the executor': the two '$ ' commands in Step 5 are typed, they are the evidence of the deletion. (10) CIT-09: under Verification evidence: 'the build notes and the planning record are kept outside the repository and are not part of this plan; the figures taken from them cannot be re-checked from it'. (11) NEWC1-13: delete the repeated clause in T07 Limits (section references of the blockers table), the double comma in T02, and say once in 'For the executor' how quoted tracebacks are shortened. Accepted remainder: tool-generated 'changed lines +N -M' footers under re-quotes are not built.",
+  "fixer_notes": [
+   {
+    "group": "F23",
+    "outcome": "fixed",
+    "note": "The Index Depends-on column and each task's own **Depends on.** line now name the same set of tasks. final.json depends_on was completed for 23 tasks (T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T31, T36; before-copy in work/patches/fixd-F23/final.json.before). T28 and T30 already had T26 and T19 in final.json, so their prose Depends lines were edited instead, by hand in both .md and .tpl.md. assembly/lint_document.py check_row now compares the set of T-ids in the section's Depends line (ranges Tnn to Tmm expanded, self removed) with the index row and blocks on a difference (kind rows). Four mutants were all refused, one by this check. front-index.md says the two lists are equal and that the assembly checks it."
+   }
+  ]
+ },
+ {
+  "id": "NEWC1-03",
+  "severity": "minor",
+  "lens": "newcomer-1",
+  "area_critic": "Derived files: 'slice 1's plan tree' (used about 100 times; T02, T04, T08, T09, T10 headers; Base paragraph line 166)",
+  "claim_critic": "'Plan tree' is never defined, and the plan never says where a reader finds the text that a derived file is 'kept as written' from. The headers do say well what is kept, adapted and left out, but a reviewer cannot check 'kept' without reconstructing the source.",
+  "tasks_in_text": [
+   "T02",
+   "T04",
+   "T08",
+   "T09",
+   "T10"
+  ],
+  "disposition": "fixed",
+  "group": "F18: Origin headers: say what is left out and what is new; say how many derived tests have no header; where the plan tree and check_headers.py are",
+  "group_tasks": [
+   "T02",
+   "T04",
+   "T08",
+   "T09",
+   "T10",
+   "T16",
+   "T17",
+   "T24"
+  ],
+  "source": "triage, fix group F18 (Origin headers: say what is left out and what is new; say how many derived tests have no header; where the plan tree and check_headers.py are): Run after the code groups, because F5 moves names between the Kept and Adapted lists. (1) Glossary row 'plan tree': the files that slice 1's plan quotes in its own blocks, at commit d9a6907 (not on main, in the history of this branch); say how to read one file (git show d9a6907:analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md and the block named in the header); name the document and block in each header. (2) For tables.py, report.py, draft.py, quotes.py, readers/table.py and inputs.py add to the header a 'Left out here:' line (a family or a count, for example 'every definition of slice 1's mapping stage') wherever the file keeps fewer than 90 percent of the original's definitions, and a line 'New here: every other definition' (as figures.py already says for the kept side); do not list 60 names. (3) Base paragraph: '19 source files and 4 test support files carry a header; about 15 further test files are rewritten from slice 1's tests and carry none; rows kept, adapted and left out are counted only where a task says so'. (4) T08 Limits, T16 and T17: check_headers.py (and the import check) are tools of the plan, not delivered with the repository, see Verification evidence; say which tool does the header check. Names a header lists are still checked by the plan's tool at build time (0 problems for 19 of 19 pairs, re-run after the edits). No new test and no new document.",
+  "fixer_notes": [
+   {
+    "group": "F18",
+    "outcome": "fixed",
+    "note": "Glossary row 'Plan tree' added (assembly/templates/front-glossary.md, after 'Design, contract'; the commit is a counted mark): the files that slice 1's plan quotes in its own blocks at d9a6907, not on main and in the history of this branch, the git show command that prints the plan, and how a header names its block. Each of the 22 derived files now names the document and the block in its Origin sentence: the block path and the lines of its fenced text in analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md. I checked once that those lines are the heavy file, byte for byte, for all 21 blocks (draft.py: lines 16715 to 17158, and so on); slice 1's plan quotes each of the files once. T04 Files line no longer gives analyst-iv/src/analyst_iv/problems.py as a path on main (main holds no such file). The 'not in the repository' sentences (Base paragraph, Verification evidence, the amendment on the two scripts, the not-verified bullet) now say 'the plan tree is not a folder of the repository: only the plan that quotes its files is, in the history of the branch', so they agree with the new row."
+   }
+  ]
+ },
+ {
+  "id": "NEWC1-04",
+  "severity": "minor",
+  "lens": "newcomer-1",
+  "area_critic": "Whole-file re-quotes (T06-T12 and later); 'last block wins' rule",
+  "claim_critic": "About half of all quoted code is superseded whole-file re-quotes, and the plan gives no marker of what a modifying task changed. The design (re-quote) is stated; its size and the review cost are not. A reviewer of T12 gets five files (about 2,090 lines) with the changed lines described in prose only.",
+  "tasks_in_text": [
+   "T06",
+   "T12"
+  ],
+  "disposition": "fixed",
+  "group": "F23: Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects",
+  "group_tasks": [
+   "T00",
+   "T02",
+   "T05",
+   "T07",
+   "T09",
+   "T10",
+   "T12",
+   "T24",
+   "T25",
+   "T28",
+   "T30",
+   "T31",
+   "T36"
+  ],
+  "source": "triage, fix group F23 (Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects): Plan text only; replay recomputes the recorded outputs. (1) Make the Index 'Depends on' column and each task's own **Depends on.** line the same set (T05 adds T00; T07 adds T02; T09, T10, T12 as their prose says; T25 and the others where the index lists tasks the prose lacks; T28 add T26 (readers/changelog.py) to the section; T30 add T19 (it imports _without_quotations); T31 add T01 to the Index), and have the assembly lint compare them. (2) DER-01, Base paragraph: the plan must be committed on a branch that already contains 07c17df (branch from origin/main). The recovery 'git merge 07c17df' stops with an add/add conflict in analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md and puts the 44,551-line slice 1 plan back into the tree; give the steps that were tried (git merge 07c17df, git checkout --theirs on that file, commit, remove analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md) and say that the T37 README patch applies only after the merge. (3) 'How to review': 'about half of the quoted lines (53,993 of 108,111) are superseded whole-file re-quotes; the last block of a path is the one that counts; a task that modifies an old file says in prose what changed'. (4) Step 5 of T00 to T17: add 'tried on the earlier base; not repeated on this code' unless the Verification table says 'again on this tree' (generate it from the table). (5) T10 Why: replace 'the first command that works' by the test that runs the same command through `main`; the typed demo is T37's. (6) Glossary: 'Mapping' (the header block, the JSON key, the model stage `mapping` = slice 1's stage name for the premise step and the replay key); 'retention words' (D19/D10 words) versus the lifecycle list of T32; 'writers' (the planner agents that built a task); 'Layer' (a build batch: a task depends only on lower layers); a row 'Reference papers' with a locator for each (Bhagwan et al., NSDI 2014, Tables 2-4; Das Gupta, Census Bureau P23-186, Examples 5.1 and 2.1-2.3) and which values match a printed figure (Das Gupta outputs reproduced by recomputation in the review, Wilson and Newcombe literals checked against scipy), and qualify the front-box phrase 'held to outside figures' accordingly. (7) NEW2-04: T24 headline: '73 of 77 changes were refused by a test of this task; the 4 changes of window_before are refused by the row no_window_before_the_base that T25 adds', and name the riders (escaping of bare URLs, www., e-mails and $ math, the symlink-safe _write_part, the guard) in the Index title or Why. (8) NEW2-05, T25 Limits: '--retention and --changelog are named in two messages at this step and are not yet flags'. (9) NEWCOMER3-07: T36 Step 5 or 'For the executor': the two '$ ' commands in Step 5 are typed, they are the evidence of the deletion. (10) CIT-09: under Verification evidence: 'the build notes and the planning record are kept outside the repository and are not part of this plan; the figures taken from them cannot be re-checked from it'. (11) NEWC1-13: delete the repeated clause in T07 Limits (section references of the blockers table), the double comma in T02, and say once in 'For the executor' how quoted tracebacks are shortened. Accepted remainder: tool-generated 'changed lines +N -M' footers under re-quotes are not built.",
+  "fixer_notes": [
+   {
+    "group": "F23",
+    "outcome": "fixed",
+    "note": "front-review.md has a new paragraph 'Quoted twice' with three generated marks (superseded_percent, superseded_lines, quoted_lines): 51 percent, 59,824 of 116,480 lines on this tree. It says the last block of a path counts and that the task that modifies a file says in prose what changed. The brief's 53,993 of 108,111 were older counts; the marks are computed by the build (parts_front.review, new helper _superseded_lines). The tool-made 'changed lines +N -M' footers under re-quotes are the accepted remainder and are not built."
+   }
+  ]
+ },
+ {
+  "id": "NEWC1-05",
+  "severity": "minor",
+  "lens": "newcomer-1",
+  "area_critic": "Step 5 evidence of T00-T17 (T12: '95 hand-made changes ... 94 refused') vs 'Verification evidence' table",
+  "claim_critic": "Each early task's Step 5 states its mutation count as made to 'the code of this task', with no qualifier. The table shows that the changes of T00-T17 were tried on an 'earlier, larger base' before the code was moved onto main, and 'only some again on this tree'. A reader of T12's section meets an unqualified claim about code that is not the code quoted.",
+  "tasks_in_text": [
+   "T00",
+   "T12",
+   "T17"
+  ],
+  "disposition": "fixed",
+  "group": "F23: Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects",
+  "group_tasks": [
+   "T00",
+   "T02",
+   "T05",
+   "T07",
+   "T09",
+   "T10",
+   "T12",
+   "T24",
+   "T25",
+   "T28",
+   "T30",
+   "T31",
+   "T36"
+  ],
+  "source": "triage, fix group F23 (Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects): Plan text only; replay recomputes the recorded outputs. (1) Make the Index 'Depends on' column and each task's own **Depends on.** line the same set (T05 adds T00; T07 adds T02; T09, T10, T12 as their prose says; T25 and the others where the index lists tasks the prose lacks; T28 add T26 (readers/changelog.py) to the section; T30 add T19 (it imports _without_quotations); T31 add T01 to the Index), and have the assembly lint compare them. (2) DER-01, Base paragraph: the plan must be committed on a branch that already contains 07c17df (branch from origin/main). The recovery 'git merge 07c17df' stops with an add/add conflict in analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md and puts the 44,551-line slice 1 plan back into the tree; give the steps that were tried (git merge 07c17df, git checkout --theirs on that file, commit, remove analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md) and say that the T37 README patch applies only after the merge. (3) 'How to review': 'about half of the quoted lines (53,993 of 108,111) are superseded whole-file re-quotes; the last block of a path is the one that counts; a task that modifies an old file says in prose what changed'. (4) Step 5 of T00 to T17: add 'tried on the earlier base; not repeated on this code' unless the Verification table says 'again on this tree' (generate it from the table). (5) T10 Why: replace 'the first command that works' by the test that runs the same command through `main`; the typed demo is T37's. (6) Glossary: 'Mapping' (the header block, the JSON key, the model stage `mapping` = slice 1's stage name for the premise step and the replay key); 'retention words' (D19/D10 words) versus the lifecycle list of T32; 'writers' (the planner agents that built a task); 'Layer' (a build batch: a task depends only on lower layers); a row 'Reference papers' with a locator for each (Bhagwan et al., NSDI 2014, Tables 2-4; Das Gupta, Census Bureau P23-186, Examples 5.1 and 2.1-2.3) and which values match a printed figure (Das Gupta outputs reproduced by recomputation in the review, Wilson and Newcombe literals checked against scipy), and qualify the front-box phrase 'held to outside figures' accordingly. (7) NEW2-04: T24 headline: '73 of 77 changes were refused by a test of this task; the 4 changes of window_before are refused by the row no_window_before_the_base that T25 adds', and name the riders (escaping of bare URLs, www., e-mails and $ math, the symlink-safe _write_part, the guard) in the Index title or Why. (8) NEW2-05, T25 Limits: '--retention and --changelog are named in two messages at this step and are not yet flags'. (9) NEWCOMER3-07: T36 Step 5 or 'For the executor': the two '$ ' commands in Step 5 are typed, they are the evidence of the deletion. (10) CIT-09: under Verification evidence: 'the build notes and the planning record are kept outside the repository and are not part of this plan; the figures taken from them cannot be re-checked from it'. (11) NEWC1-13: delete the repeated clause in T07 Limits (section references of the blockers table), the double comma in T02, and say once in 'For the executor' how quoted tracebacks are shortened. Accepted remainder: tool-generated 'changed lines +N -M' footers under re-quotes are not built.",
+  "fixer_notes": [
+   {
+    "group": "F23",
+    "outcome": "fixed",
+    "note": "Step 5 of T00 to T17 ends its first line with 'They were tried on the earlier base and were not repeated on this code.' (T01-T08, T11-T15) or '..., and only some of them were repeated on this code.' (T00, T09, T10, T16, T17), taken from the Tried on column of the mutation table. lint_document now checks that Step 5 agrees with that column for every task (check_earlier_base): three mutants (clause removed from T05, clause added to T18, wrong clause on T09) were refused."
+   }
+  ]
+ },
+ {
+  "id": "NEWC1-06",
+  "severity": "minor",
+  "lens": "newcomer-1",
+  "area_critic": "T10 'Why' ('the first command that works') and T12; step milestones",
+  "claim_critic": "T10 calls its end state 'the first command that works' for `analyst-iv-diagnose diagnose --no-model --header header.md --breakdown breakdown.csv --out out/`, but no step of T10 or T12 types that command. Step 4 runs only pytest and ruff, and the files of the case are created inside tests. A newcomer cannot see or try the milestone before T37.",
+  "tasks_in_text": [
+   "T10",
+   "T12",
+   "T37"
+  ],
+  "disposition": "fixed",
+  "group": "F23: Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects",
+  "group_tasks": [
+   "T00",
+   "T02",
+   "T05",
+   "T07",
+   "T09",
+   "T10",
+   "T12",
+   "T24",
+   "T25",
+   "T28",
+   "T30",
+   "T31",
+   "T36"
+  ],
+  "source": "triage, fix group F23 (Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects): Plan text only; replay recomputes the recorded outputs. (1) Make the Index 'Depends on' column and each task's own **Depends on.** line the same set (T05 adds T00; T07 adds T02; T09, T10, T12 as their prose says; T25 and the others where the index lists tasks the prose lacks; T28 add T26 (readers/changelog.py) to the section; T30 add T19 (it imports _without_quotations); T31 add T01 to the Index), and have the assembly lint compare them. (2) DER-01, Base paragraph: the plan must be committed on a branch that already contains 07c17df (branch from origin/main). The recovery 'git merge 07c17df' stops with an add/add conflict in analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md and puts the 44,551-line slice 1 plan back into the tree; give the steps that were tried (git merge 07c17df, git checkout --theirs on that file, commit, remove analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md) and say that the T37 README patch applies only after the merge. (3) 'How to review': 'about half of the quoted lines (53,993 of 108,111) are superseded whole-file re-quotes; the last block of a path is the one that counts; a task that modifies an old file says in prose what changed'. (4) Step 5 of T00 to T17: add 'tried on the earlier base; not repeated on this code' unless the Verification table says 'again on this tree' (generate it from the table). (5) T10 Why: replace 'the first command that works' by the test that runs the same command through `main`; the typed demo is T37's. (6) Glossary: 'Mapping' (the header block, the JSON key, the model stage `mapping` = slice 1's stage name for the premise step and the replay key); 'retention words' (D19/D10 words) versus the lifecycle list of T32; 'writers' (the planner agents that built a task); 'Layer' (a build batch: a task depends only on lower layers); a row 'Reference papers' with a locator for each (Bhagwan et al., NSDI 2014, Tables 2-4; Das Gupta, Census Bureau P23-186, Examples 5.1 and 2.1-2.3) and which values match a printed figure (Das Gupta outputs reproduced by recomputation in the review, Wilson and Newcombe literals checked against scipy), and qualify the front-box phrase 'held to outside figures' accordingly. (7) NEW2-04: T24 headline: '73 of 77 changes were refused by a test of this task; the 4 changes of window_before are refused by the row no_window_before_the_base that T25 adds', and name the riders (escaping of bare URLs, www., e-mails and $ math, the symlink-safe _write_part, the guard) in the Index title or Why. (8) NEW2-05, T25 Limits: '--retention and --changelog are named in two messages at this step and are not yet flags'. (9) NEWCOMER3-07: T36 Step 5 or 'For the executor': the two '$ ' commands in Step 5 are typed, they are the evidence of the deletion. (10) CIT-09: under Verification evidence: 'the build notes and the planning record are kept outside the repository and are not part of this plan; the figures taken from them cannot be re-checked from it'. (11) NEWC1-13: delete the repeated clause in T07 Limits (section references of the blockers table), the double comma in T02, and say once in 'For the executor' how quoted tracebacks are shortened. Accepted remainder: tool-generated 'changed lines +N -M' footers under re-quotes are not built.",
+  "fixer_notes": [
+   {
+    "group": "F23",
+    "outcome": "fixed",
+    "note": "T10 Why no longer says 'the first command that works': it says no step of the task types the command, test_the_case_through_the_command runs the same command through main on the files of the case, and the typed demo is the README's, written in T37."
+   }
+  ]
+ },
+ {
+  "id": "NEWC1-07",
+  "severity": "minor",
+  "lens": "newcomer-1",
+  "area_critic": "Term 'mapping' (T04 Limits line about 6437, T08/T09 tests, line 12051, line 13433, README text about line 114745); glossary 'Words with two meanings' (line 352)",
+  "claim_critic": "'Mapping' names three different things and is not in the glossary's list of words with two meanings. It is used before it is explained.",
+  "tasks_in_text": [
+   "T04",
+   "T08",
+   "T09"
+  ],
+  "disposition": "fixed",
+  "group": "F23: Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects",
+  "group_tasks": [
+   "T00",
+   "T02",
+   "T05",
+   "T07",
+   "T09",
+   "T10",
+   "T12",
+   "T24",
+   "T25",
+   "T28",
+   "T30",
+   "T31",
+   "T36"
+  ],
+  "source": "triage, fix group F23 (Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects): Plan text only; replay recomputes the recorded outputs. (1) Make the Index 'Depends on' column and each task's own **Depends on.** line the same set (T05 adds T00; T07 adds T02; T09, T10, T12 as their prose says; T25 and the others where the index lists tasks the prose lacks; T28 add T26 (readers/changelog.py) to the section; T30 add T19 (it imports _without_quotations); T31 add T01 to the Index), and have the assembly lint compare them. (2) DER-01, Base paragraph: the plan must be committed on a branch that already contains 07c17df (branch from origin/main). The recovery 'git merge 07c17df' stops with an add/add conflict in analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md and puts the 44,551-line slice 1 plan back into the tree; give the steps that were tried (git merge 07c17df, git checkout --theirs on that file, commit, remove analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md) and say that the T37 README patch applies only after the merge. (3) 'How to review': 'about half of the quoted lines (53,993 of 108,111) are superseded whole-file re-quotes; the last block of a path is the one that counts; a task that modifies an old file says in prose what changed'. (4) Step 5 of T00 to T17: add 'tried on the earlier base; not repeated on this code' unless the Verification table says 'again on this tree' (generate it from the table). (5) T10 Why: replace 'the first command that works' by the test that runs the same command through `main`; the typed demo is T37's. (6) Glossary: 'Mapping' (the header block, the JSON key, the model stage `mapping` = slice 1's stage name for the premise step and the replay key); 'retention words' (D19/D10 words) versus the lifecycle list of T32; 'writers' (the planner agents that built a task); 'Layer' (a build batch: a task depends only on lower layers); a row 'Reference papers' with a locator for each (Bhagwan et al., NSDI 2014, Tables 2-4; Das Gupta, Census Bureau P23-186, Examples 5.1 and 2.1-2.3) and which values match a printed figure (Das Gupta outputs reproduced by recomputation in the review, Wilson and Newcombe literals checked against scipy), and qualify the front-box phrase 'held to outside figures' accordingly. (7) NEW2-04: T24 headline: '73 of 77 changes were refused by a test of this task; the 4 changes of window_before are refused by the row no_window_before_the_base that T25 adds', and name the riders (escaping of bare URLs, www., e-mails and $ math, the symlink-safe _write_part, the guard) in the Index title or Why. (8) NEW2-05, T25 Limits: '--retention and --changelog are named in two messages at this step and are not yet flags'. (9) NEWCOMER3-07: T36 Step 5 or 'For the executor': the two '$ ' commands in Step 5 are typed, they are the evidence of the deletion. (10) CIT-09: under Verification evidence: 'the build notes and the planning record are kept outside the repository and are not part of this plan; the figures taken from them cannot be re-checked from it'. (11) NEWC1-13: delete the repeated clause in T07 Limits (section references of the blockers table), the double comma in T02, and say once in 'For the executor' how quoted tracebacks are shortened. Accepted remainder: tool-generated 'changed lines +N -M' footers under re-quotes are not built.",
+  "fixer_notes": [
+   {
+    "group": "F23",
+    "outcome": "fixed",
+    "note": "Glossary: Mapping row added (the header block of diagnosis.md, the JSON key, and the model stage named mapping in the attempts log and as the replay key, which is slice 1's name; the Premise row points to it). Retention words (D10/D19, tests/data/rules/retention_words.json) and lifecycle words (the forms of tests/data/forms/retention_refused.json, T32) get their own row. Writers row added and 'authors' replaced by 'writers' in front-review.md and close-not-verified.md. Layer is now 'a build batch'. The file name of retention_words.json was not changed."
+   }
+  ]
+ },
+ {
+  "id": "NEWC1-08",
+  "severity": "minor",
+  "lens": "newcomer-1",
+  "area_critic": "T06 Limits, T11 Why/Limits, T03 and T07 Limits; front box 'held to outside figures'",
+  "claim_critic": "The opening says reference values were 'held to outside figures', but the task text supports this unevenly, and the outside sources cannot be found from the plan. 'Adtributor' and 'Das Gupta' are used before they are cited.",
+  "tasks_in_text": [
+   "T03",
+   "T06",
+   "T07",
+   "T11"
+  ],
+  "disposition": "fixed",
+  "group": "F23: Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects",
+  "group_tasks": [
+   "T00",
+   "T02",
+   "T05",
+   "T07",
+   "T09",
+   "T10",
+   "T12",
+   "T24",
+   "T25",
+   "T28",
+   "T30",
+   "T31",
+   "T36"
+  ],
+  "source": "triage, fix group F23 (Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects): Plan text only; replay recomputes the recorded outputs. (1) Make the Index 'Depends on' column and each task's own **Depends on.** line the same set (T05 adds T00; T07 adds T02; T09, T10, T12 as their prose says; T25 and the others where the index lists tasks the prose lacks; T28 add T26 (readers/changelog.py) to the section; T30 add T19 (it imports _without_quotations); T31 add T01 to the Index), and have the assembly lint compare them. (2) DER-01, Base paragraph: the plan must be committed on a branch that already contains 07c17df (branch from origin/main). The recovery 'git merge 07c17df' stops with an add/add conflict in analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md and puts the 44,551-line slice 1 plan back into the tree; give the steps that were tried (git merge 07c17df, git checkout --theirs on that file, commit, remove analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md) and say that the T37 README patch applies only after the merge. (3) 'How to review': 'about half of the quoted lines (53,993 of 108,111) are superseded whole-file re-quotes; the last block of a path is the one that counts; a task that modifies an old file says in prose what changed'. (4) Step 5 of T00 to T17: add 'tried on the earlier base; not repeated on this code' unless the Verification table says 'again on this tree' (generate it from the table). (5) T10 Why: replace 'the first command that works' by the test that runs the same command through `main`; the typed demo is T37's. (6) Glossary: 'Mapping' (the header block, the JSON key, the model stage `mapping` = slice 1's stage name for the premise step and the replay key); 'retention words' (D19/D10 words) versus the lifecycle list of T32; 'writers' (the planner agents that built a task); 'Layer' (a build batch: a task depends only on lower layers); a row 'Reference papers' with a locator for each (Bhagwan et al., NSDI 2014, Tables 2-4; Das Gupta, Census Bureau P23-186, Examples 5.1 and 2.1-2.3) and which values match a printed figure (Das Gupta outputs reproduced by recomputation in the review, Wilson and Newcombe literals checked against scipy), and qualify the front-box phrase 'held to outside figures' accordingly. (7) NEW2-04: T24 headline: '73 of 77 changes were refused by a test of this task; the 4 changes of window_before are refused by the row no_window_before_the_base that T25 adds', and name the riders (escaping of bare URLs, www., e-mails and $ math, the symlink-safe _write_part, the guard) in the Index title or Why. (8) NEW2-05, T25 Limits: '--retention and --changelog are named in two messages at this step and are not yet flags'. (9) NEWCOMER3-07: T36 Step 5 or 'For the executor': the two '$ ' commands in Step 5 are typed, they are the evidence of the deletion. (10) CIT-09: under Verification evidence: 'the build notes and the planning record are kept outside the repository and are not part of this plan; the figures taken from them cannot be re-checked from it'. (11) NEWC1-13: delete the repeated clause in T07 Limits (section references of the blockers table), the double comma in T02, and say once in 'For the executor' how quoted tracebacks are shortened. Accepted remainder: tool-generated 'changed lines +N -M' footers under re-quotes are not built.",
+  "fixer_notes": [
+   {
+    "group": "F23",
+    "outcome": "fixed",
+    "note": "Glossary row Reference papers with locators (Adtributor NSDI 2014, Tables 2 to 4 and Equation 4; Das Gupta P23-186, 1993, Example 5.1 and Examples 2.1 to 2.3) and which values match a printed figure. T11 Why no longer says 'held to outside figures': it says held to a published figure where the plan has one. While checking I found T06 claimed a comparison with the paper's printed tables that its own record denies; T06 was corrected to say the vectors were typed from planning notes that cite the tables and checked against the formula only."
+   }
+  ]
+ }
+]

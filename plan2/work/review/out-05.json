@@ -1,0 +1,183 @@
+[
+  {
+    "id": "GAPS-12",
+    "area": "limit premises",
+    "claim": "The reason given for the single cap on segment values (`60` values in `20` columns still took `21.5 s`) did not reproduce, and the cap does not bound the time: a `19.5 MB` table with `60` values over `7,900` cohort days was accepted and took `21.9 s`. The real bound is the `20,000,000`-byte file limit. The plan also did not say how long an echoed cell can be.",
+    "note": "Q9 now says the time bound is the `20 MB` file limit (about `22 s` and `0.6 GB` for `60` values over `7,900` cohort days, reproduced); the cap bounds the number of values, and the `21.5 s` claim is gone. Q10 now says an echoed cell is at most `131,072` characters and a message holds at most `21` cells (about `2.75 MB`, about `2 s`), reproduced; the model's own key names in a wrong-structure refusal are not capped, and the text says so in words.",
+    "tasks": [
+      "T35"
+    ]
+  },
+  {
+    "id": "RG-01",
+    "area": "extra retention column",
+    "claim": "A retention export with one extra column that is not a segment (a percent, a rate), or with total rows written blank, `All` or `(total)` instead of `all`, was read as a segment column. The user saw a misleading refusal, or a run that went on and withheld every breakdown result, and no message said that the column is no segment.",
+    "note": "`read_retention` now refuses, before the limit on segment values, a table whose one segment column holds `all` in no row: 'column <name> is not one of the fixed columns and holds `all` in no row; remove it if it is a percent, a rate or a note, and write `all` in the total rows if it is a segment'. Two such columns keep the 'two or more segment columns' refusal. Wide and percent-only files are still not read; T33 and T34 record that as not verified.",
+    "tasks": [
+      "T33",
+      "T34",
+      "T36"
+    ]
+  },
+  {
+    "id": "RG-02",
+    "area": "Word reader text",
+    "claim": "The Word reader silently dropped tab, line-break and non-breaking-hyphen elements and everything inside a body-level content control. A tab between 'fell' and the figure that follows made the two words run together, so a correct quote was rejected, and a brief wholly inside a content control was refused as having no text.",
+    "note": "`words()` now reads `w:tab`, `w:ptab`, `w:br` and `w:cr` as one space and `w:noBreakHyphen` as a hyphen; only run children count, so a tab stop in paragraph properties is no tab. A new `_through()` looks through `w:sdt` content controls at any depth for the paragraphs and tables of the body, the rows of a table and the cells of a row. A line break reads as a space because the quote check collapses white space.",
+    "tasks": [
+      "T02"
+    ]
+  },
+  {
+    "id": "RG-03",
+    "area": "event names",
+    "claim": "The marker rule for a free-text action scanned the whole sentence including the event name, so an action for an event whose name holds a marker could not be written: `iOS 3.4 to improve onboarding` or `iOS 3.4 hotfix that crashes` failed with a relative or purpose marker error. The model had to quote the name once, was told to remove words of the name, and the sentence was dropped after two repairs.",
+    "note": "`_free_text` in `verify_reasons.py` now removes the quoted gate name before the marker scan, so a marker inside an event name is no longer counted. A new fixture `named_marker` has a Pass row with the name in the sentence and a Fail row with 'to stop the crash' after it, which is still refused.",
+    "tasks": [
+      "T29"
+    ]
+  },
+  {
+    "id": "RG-04",
+    "area": "players reader",
+    "claim": "The premise that the fourth refusal of the players reader (a player with two first_seen dates) was unguarded did not match the tree: that branch has its own test row. The real unguarded point was an empty `player_id`, read as a player named '', so one empty-id row replacing a real row was accepted and the tie-out passed with a wrong new-player figure.",
+    "note": "`read_players` now refuses an empty `player_id` with `players.csv: row 2, column player_id: (empty) is not a player id; a row names a player`, counts it with the other unreadable cells and does not check it as a player for a repeat. T31's first not-verified item now says the unguarded point was the empty id, not the two-first_seen branch, which has its own row and two changes refused by it.",
+    "tasks": [
+      "T31"
+    ]
+  },
+  {
+    "id": "RG-05",
+    "area": "segment spelling",
+    "claim": "A retention file whose segment values or column name differed from the breakdown only in letter case (`ios` against `iOS`, header `Platform`) was accepted with no data check. The report showed both spellings, the installs evidence of iOS was silently not joined, and a new-players blocker appeared with nothing pointing at the spelling.",
+    "note": "`rows_complete` now fails a retention column or segment value that differs from the breakdown only in letter case and names both spellings; faults count like the other rows, and a segment the breakdown lacks in any letters is no fault. Consequence, recorded in T34's not-verified text and Limits: a failed `rows_complete` withholds every figure of the run, so a one-letter mismatch stops the figures until a file is changed. Whether that should be a failed check or a note is not yet put to the owner.",
+    "tasks": [
+      "T34",
+      "T35"
+    ]
+  },
+  {
+    "id": "RG-06",
+    "area": "reader test guards",
+    "claim": "Of the thirty-one hand-made changes to the code of T02 that no test refused, six could give a user a wrong result and needed a guard: runs joined with a space (a word split mid-word would read 'f ell'), cell paragraphs joined with no break, cleaning replaced by `strip()`, the tab and pipe delimiters untested, `Fact` not frozen, and a part with no body raising an error instead of 'has no text'.",
+    "note": "The guards are now project tests: runs of one word joined with no space, cell paragraphs separated by a line feed, cleaning is not `strip()` and a document with no body gives 'has no text' (`tests/test_reader_docx.py`); the tab and pipe delimiters as rows beside the semicolon row (`tests/test_reader_table.py`); `Fact` frozen (`tests/test_ledger.py`). All seven changes they target are caught. Seven of the thirty-one are closed, so twenty-four stay recorded as they are.",
+    "tasks": [
+      "T02"
+    ]
+  },
+  {
+    "id": "RG-07",
+    "area": "schema test helper",
+    "claim": "No test guarded `tests/schemas.py`, the helper that checks the output schemas against the provider's schema subset. Ten changes to its checks all survived its only two users, so a later edit leaving the provider's subset would pass CI and give a live HTTP `400` in T38. Under the project rule the helper earned its place only if guarded.",
+    "note": "`tests/schemas.py` and its two calls (in `test_draft.py` and `test_premise.py`) were deleted. The two schema tests now compare the whole schema with the expected one, and all seven schema-structure changes tried again are refused. T16 states the limit that the provider accepts both closed schemas is checked only by the first call of T38.",
+    "tasks": [
+      "T16",
+      "T38"
+    ]
+  },
+  {
+    "id": "RG-08",
+    "area": "README counts",
+    "claim": "The README the plan ships said `4,136` tests pass (the tree had `4,210`) and that the rules directory holds `209` rows, `74` passing and `135` refused, with `test_completeness.py` pinning these counts. The test pinned `77` and `139`, `216` rows in all, so 'pins these counts' was false for the numbers beside it, and the plan left the mismatch.",
+    "note": "The README no longer prints the test count or the rule-row counts; it says only that `test_completeness.py` pins the number of rule rows and forms without printing them. The status paragraph now holds the one sentence 'The live run has not happened.', so T38 Step 5 edits one paragraph and one bullet. The sections 'What the tests guard' and 'Decisions' and the second table were cut too.",
+    "tasks": [
+      "T37",
+      "T38"
+    ]
+  },
+  {
+    "id": "RG-09",
+    "area": "live run script",
+    "claim": "The live-run commands of T38 had gaps after a failure halfway: the rule to rerun under a new name was not enforced and a reused name overwrote the earlier stderr record; the reading script listed the five run names in a fixed list, so a rerun was never read; and the stated ledger size (`69,008` characters in `353` entries) was the ledger before the premise.",
+    "note": "`run()` now begins by refusing a name that already has a stderr file: it returns `2` with one line and runs nothing. `tee -a` was left out on purpose, since after the refusal the file never exists when `tee` starts. Step 4 and Step 3 now say to add the name of every rerun to the list. The size now reads about `70,000` characters in about `360` entries, and about `85,000` for the six-week input, all far below the `400,000` limit.",
+    "tasks": [
+      "T38"
+    ]
+  },
+  {
+    "id": "RG-10",
+    "area": "format check",
+    "claim": "The CI gate ran `ruff check` only and no format check, and the tree was not format-clean: `ruff format --check` reported two files (`tests/test_parameters.py`, `tests/test_reasons_step5.py`). The plan's T32 note that three earlier files were unformatted was stale.",
+    "note": "No format gate is added: the repository's other projects drift more under `ruff format`, and a format gate would fail four of them. T32's Limits now record that `ruff format --check` reports two files and that there is no format gate by the repository's convention.",
+    "tasks": [
+      "T00",
+      "T32"
+    ]
+  },
+  {
+    "id": "RG-11",
+    "area": "test minimalism",
+    "claim": "The critique sampled the ten largest test files for redundant rows and showed none redundant with confidence in eight of them. One cut was justified on content: the hex row of the character-reference test in `test_figures.py`, which exercised `html.unescape` and never the slice's fallback. Several identical-body D2 tests differed only in their data rows.",
+    "note": "The hex row is out of the character-reference test, which keeps four rows: `html.unescape` takes a hex reference of any length, so the row never reached the fallback, and with the fallback removed the three decimal rows fail while the hex row passes. No other row was cut on this evidence, because the sampled kills were shared with other rows.",
+    "tasks": [
+      "T19"
+    ]
+  },
+  {
+    "id": "VER1-01",
+    "area": "binding triggers",
+    "claim": "The binding-side D10 triggers (the reversal form such as 'although the rate fell in both platforms', and `shifted toward`) searched the raw text with one literal space. A double space, line break, no-break space, thin space or tab inside the phrase skipped the whole D10 check while `check 4` still let the phrase stand, so a false sentence passed.",
+    "note": "Every trigger of the binding check (the reversal form, `shifted toward`, the audience, enumeration, accounts and concentration patterns, the effect words, `marginal`, the dimension and the N-day pattern) is now searched in the text as `check 4` reads it, once per reading of a blank character. A tab, line break, no-break or thin space, double space or Braille blank no longer skips D10. The patterns keep single literal spaces on purpose, because the fold squeezes white space.",
+    "tasks": [
+      "T22",
+      "T36"
+    ]
+  },
+  {
+    "id": "VER1-02",
+    "area": "figure roles",
+    "claim": "Nothing read which figure played which role. D2 only asked that some cited entry hold each figure, and D6 read 'from A to B' only against the direction word, so a sentence with base and current swapped ('rose from `5,234.4` to `5,688.7`' for a fall) or with the window dates swapped passed; thirty-one of forty-three swap attempts passed. The not-verified text did not name the class.",
+    "note": "The owner is asked whether the code should read the role of each figure (base against current, the mix effect against the rate effect, the two ends of an interval, the two windows' dates) or whether that is only disclosed as not verified. The plan builds disclosure only now, linked from the not-verified text, the T36 Limits and the README; reading the roles of the closed forms is the recommended option.",
+    "tasks": [
+      "T36"
+    ]
+  },
+  {
+    "id": "VER1-03",
+    "area": "retention roles",
+    "claim": "The same any-cited-entry reading let a retention sentence put its figures in the wrong role: the mix effect and the rate effect swapped, the change written as an end of its own interval, or the two retention rates or window dates swapped. D10 never read which number followed which name; twenty-three of one hundred and fifty-one swapped Pass rows still passed.",
+    "note": "The owner is asked, in the same question as the figure roles, whether the code should read these roles or only disclose them as not verified. The mix-versus-rate split is the product's causal claim for a ratio metric. The plan builds disclosure only now; reading the roles of the closed forms is the recommended option.",
+    "tasks": [
+      "T36"
+    ]
+  },
+  {
+    "id": "VER1-04",
+    "area": "figure direction",
+    "claim": "`down` and `up` after a figure were read by neither check: the claims check deferred them to the figures check, which read them only before a figure. A rise written 'Android is `2.08%` down.' passed, although 'down `2.08%`', '`2.08%` below' and '`2.08%` lower' were refused.",
+    "note": "`_AFTER` in `verify_figures.py` now reads `up` and `down` after a figure, except a `down` or `up` that `to` or `by` follows, which belongs to the next figure. 'Android is `2.08%` down.' against a rise is refused as D2 direction, and honest falls such as '`7.99%` down on the week' pass. `verify_claims.py` is unchanged: its deferral to D2 now holds on both sides of the figure, and a probe shows one refusal line only.",
+    "tasks": [
+      "T19",
+      "T20"
+    ]
+  },
+  {
+    "id": "VER1-05",
+    "area": "fall words",
+    "claim": "A rise reported as a fall passed in fifty-seven of sixty-nine phrasings (verbs such as shrank, slid and dipped, nouns such as 'a `2.08%` decline', adjectives such as worse or 'off by'), while a fall reported as a rise was refused in thirty-three of thirty-three. The plan recorded only fall verbs outside the D6 list.",
+    "note": "The owner is asked whether to extend the direction word lists of the contract. The cheapest closed fix is to refuse the fall lemmas and their noun and adjective forms beside an unsigned figure cited against a positive change. The plan still builds the closed lists unchanged; the one-sided hole is recorded in the question, in the not-verified word-list bullet and in the T20 limits.",
+    "tasks": [
+      "T20"
+    ]
+  },
+  {
+    "id": "VER1-06",
+    "area": "age words",
+    "claim": "Only ASCII `D<n>` and `<n>-day` were read as ages, so any other age written beside one `D1` stood: `d7`, `Wk1`, `W4`, `seventh-day`, `day-two`, full-width or Arabic-Indic digits. The rule that a sentence writes the age it declares and no other held only for the ASCII spelling.",
+    "note": "Ages are now `D<n>`, `W<n>` and `Wk<n>` in any case on the folded text, with non-ASCII decimal digits mapped to the ASCII ones, so `d7`, `Wk1`, `W4` and the full-width and Arabic-Indic forms beside one declared `D1` are refused as two ages. An ISO week such as `2026-W47` is not an age. A lone `d1` is now age one and a lone `W1` is refused as another age. Number-word ages (`seventh-day`, `day-two`, `long-term`) remain accepted.",
+    "tasks": [
+      "T22",
+      "T36"
+    ]
+  },
+  {
+    "id": "VER1-07",
+    "area": "looks phrase",
+    "claim": "The slots K and M of 'K of M looks exceeded' were read against the looks entries only inside that exact phrase. The same numbers in any other wording needed only to exist among the cited entries, so `7 of 7 looks excluded zero`, `7 of 3 looks excluded zero` and `all 7 looks exceeded` passed.",
+    "note": "`look` and `looks` in a sentence that cites a looks entry now stand only inside the registered phrase 'K of M looks exceeded'; any other use is refused as `D8 range phrase form ('looks')` with a message naming the phrase. The scope is narrow on purpose, so a premise or an event name containing `looks` is not falsely rejected, and a guard test pins that.",
+    "tasks": [
+      "T30",
+      "T36"
+    ]
+  }
+]

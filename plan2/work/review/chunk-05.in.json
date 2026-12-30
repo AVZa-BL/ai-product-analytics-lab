@@ -1,0 +1,262 @@
+[
+ {
+  "id": "GAPS-12",
+  "severity": "nit",
+  "lens": "known-gaps-a",
+  "area_critic": "plan Q9 and Q10 (limits); readers/retention.py _MAX_SEGMENT_VALUES, inputs._LIMITS, csv field limit",
+  "claim_critic": "Q9's reason for the single 60-value cap ('60 values in 20 columns still took 21.5 s') does not reproduce, and the cap is not what bounds the time: a 19.5 MB retention table with 60 values over 7,900 cohort days is accepted and takes 21.9 s and 621 MB; the real bound is the 20,000,000-byte file limit. Q10 does not state how long an echoed cell can be: the CSV field limit (131,072 characters) caps it, so the worst message is about 21 echoes = 2.75 MB, produced in 2.3 s.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F21: Correct the premises of seven owner questions",
+  "group_tasks": [
+   "T35"
+  ],
+  "source": "triage, fix group F21 (Correct the premises of seven owner questions): Run before F24 (Q1 is edited by both). Plan text only. Q1: replace its text and the README line with the arithmetic (the contract counts 169 cells - 4 repeats - 1 report text + 1 hidden = 165; the tables hold 170 text cells, 5 textual repeats of which D15 Pass 1 equals D8 Pass 1, and 2 report texts: 170 - 5 - 2 + 1 = 164), drop option 2 (there is no 165th sentence to name), close Q1 as 'count 164, correct contract line 30 and the three design statements'. Q5: its example is not a passing sentence (it is refused for D2 'no figure'); use 'Survival at D1 fell by 2.08 pp in the current week.', and add the measured fact: 13 of 15 contract words pass in a retention-only sentence, `churned` needs no late_arriving_data check there, and 'individual players' is a false statement (a cohort table holds no player identity). Q9: the time bound is the 20 MB file limit (about 22 s and 0.6 GB for 60 values and 7,900 cohort days), the '21.5 s' reason does not reproduce. Q10: an echoed cell is at most 131,072 characters, at most 21 cells (about 2.75 MB, 2.3 s); the model's own key names in the wrong-structure line are not capped (see Q-LIVEFAIL). Q11: the effect is that a column named `(total)` loses its own block and a column named `(crossed)` is merged into the crossed-cell table, not that it 'relabels'. Q12: the claim is half wrong: a `product_action` under another kind is refused by D16 and has a Fail row; only kind `acts` with a plain action (provide_data, rerun_when_complete) passes; KIND_RULES is deleted (F1). Q18: withdraw it with its mentions (T35 limits, 'What is not verified', amendment 24(j), the owner box, the summary table): the gate line prints the p_min entry's own text (Fraction of the entry, 0.0313 for 1/32, checked on a 33-week case), so the defect does not exist; keep the numbers of Q19 to Q30 unchanged (leave one row 'Q18 withdrawn') so that no anchor moves; optionally one assertion in an existing gate test that a range.p_min text 0.0313 is printed as 0.0313. Q25 and the Defaults row: '(9.1)' is the contract's section 9.1 (the cause table), not the design's; the removed text ' (9.1)' is six characters. Recompute the counts in the owner box (30 -> 29 live questions plus the new questions of this triage).",
+  "fixer_notes": [
+   {
+    "group": "F21",
+    "outcome": "fixed",
+    "note": "Q9: the time bound is the door's 20 MB file limit (about 22 s and 0.6 GB for 60 values over 7,900 cohort days, reproduced 21.9-23.5 s, 621 MB); the cap bounds the number of values (5,000 values refused in 1.2 s; with the cap lifted it had not finished after 8 minutes); the '21.5 s' claim is gone (20 columns of 3 values took 2.4 s). Q10: an echoed cell is at most 131,072 characters (longer cell: refused as 'field larger than field limit', none of it echoed), a message holds at most 21 cells (about 2.75 MB, about 2 s), reproduced; the model's own key names in a wrong-structure refusal are not capped, said in words with no link to Q-LIVEFAIL (it does not exist yet)."
+   }
+  ]
+ },
+ {
+  "id": "RG-01",
+  "severity": "major",
+  "lens": "known-gaps-b",
+  "area_critic": "T34/readers/retention.py: read_retention (every non-fixed column is a segment); T36 data checks",
+  "claim_critic": "A retention export with one extra column that is not a segment (a percent, a rate), or with total rows labelled blank/All/(total) instead of `all`, is read as a segment column. The user then sees a misleading refusal, or a run that proceeds and withholds EVERY breakdown result. Five variants verified: (a) extra retention_pct column with 1-decimal values: 'its segment columns hold 62 distinct values ... group the small ones'; (b) rounded to whole percent: '56 cell(s) cannot be read; first: row 2 has two or more segment columns that are not all (platform, retention_pct)'; (c) total rows only plus a percent column: reader accepts, data checks FAIL ('182 missing or duplicate rows; first: 2026-11-16 D1 all has no row', 'the rows of retention_pct do not add to the all row at D1') and all breakdown results are withheld; (d)/(e) total rows labelled blank or 'All': same 'D1 all has no row' / 'parts sum to total' failure. No message says 'this column is no segment'. The plan records only that real exports were never tried (lines 114881, 115973, 116003) and that wide form is not built (114936); it does not record that an extra column is read as a segment.",
+  "tasks_in_text": [
+   "T34",
+   "T36"
+  ],
+  "disposition": "fixed",
+  "group": "F11: Readers: a non-segment extra column, an empty player id, segment spelling that differs from the breakdown",
+  "group_tasks": [
+   "T31",
+   "T33",
+   "T34",
+   "T35"
+  ],
+  "source": "triage, fix group F11 (Readers: a non-segment extra column, an empty player id, segment spelling that differs from the breakdown): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps: t9/guard_try.py, t1/players_attack2.py, t5/e12.py. Test first: (1) three rows in tests/test_retention_reader.py's refusal table: a percent column on every row, total rows only plus a percent column, total rows labelled blank or 'All' instead of `all`; each refused with 'column retention_pct is not one of the fixed columns and holds `all` in no row; remove it if it is a percent, a rate or a note' (guard in read_retention before _refuse_too_many_values: exactly one segment column that holds `all` in no row; two such columns keep the existing 'two or more segment columns' refusal); (2) one row in tests/test_players.py 'an-empty-player_id' (a blank id is refused: 'player_id is empty; a row names a player'; the guard prototype failed on the unpatched source with DID NOT RAISE); (3) one row for a segment value or column that equals a breakdown value or dimension case-insensitively but not exactly ('ios', header 'Platform'): a data-check failure naming both spellings; prototype it first, the critic did not (the join sits in the retention-versus-breakdown check). Then the code. Record in T34's 'not verified' that wide and percent-only files are still not read, and in T31's that the unguarded point was the empty id, not the two-first_seen branch (that branch has its own row and two mutants caught).",
+  "fixer_notes": [
+   {
+    "group": "F11",
+    "outcome": "fixed",
+    "note": "read_retention now refuses a table whose one segment column holds `all` in no row, before the limit on segment values. A percent column on every row (61 rows too), total rows written `All`, and total rows left blank are refused with 'column <name> is not one of the fixed columns and holds `all` in no row; remove it if it is a percent, a rate or a note, and write `all` in the total rows if it is a segment'. Two such columns keep the 'two or more segment columns' refusal. Deviation from the brief: the text adds ', and write `all` in the total rows if it is a segment' to the brief's wording, because a real segment with mislabelled totals needs that hint. Wide and percent-only files are still not read (recorded in T33 and T34 unverified). The brief's row 'total rows only plus a percent column' was cut (see cuts)."
+   }
+  ]
+ },
+ {
+  "id": "RG-02",
+  "severity": "minor",
+  "lens": "known-gaps-b",
+  "area_critic": "T02/readers/docx.py: words() and body handling",
+  "claim_critic": "The Word reader silently drops w:tab, w:br (Shift+Enter), w:noBreakHyphen and everything inside a body-level content control (w:sdt). Real hand-typed Word briefs use all four. The user sees the text of the brief read wrong with no refusal: 'fell' TAB '8% week over week' reads 'fell8% week over week' and quote_in(..., 'Daily active players fell 8% week over week') is False, so a correct quote is rejected; a line break joins 'week.iOS looks worst.'; a non-breaking hyphen gives 'weekover-week'; a brief wholly inside a content control is refused with the misleading 'has no text; add the text of the brief to it'. Split runs, NBSP and cell paragraphs are fine. None of this is among T02's 31 recorded uncaught changes; the README says 'hand-built files only' without listing these.",
+  "tasks_in_text": [
+   "T02"
+  ],
+  "disposition": "fixed",
+  "group": "F12: Word reader: tab, line break, non-breaking hyphen, content controls, wider hidden-text refusal, and the seven guards of T02",
+  "group_tasks": [
+   "T02"
+  ],
+  "source": "triage, fix group F12 (Word reader: tab, line break, non-breaking hyphen, content controls, wider hidden-text refusal, and the seven guards of T02): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/recorded-gaps/t4_docx2.py, R/recorded-gaps/extra_tests/test_t02_guard.py (7 tests, pass today, kill the seven mutants), R/safety/t_docx2.py, R/derived/repro/der07_docx.sh. Test first: rows in tests/test_docx.py: w:tab reads as a space ('fell' TAB '8% week over week' must quote as 'fell 8% week over week'), w:br as a space or line break ('week.' BR 'iOS looks worst.'), w:noBreakHyphen as '-', paragraphs inside a body-level w:sdt/w:sdtContent are read, w:specVanish and w:webHidden are refused like w:vanish; plus the seven guards of test_t02_guard.py in test_docx.py and test_table.py (runs of one word joined with no space, cell paragraphs separated, cleaning is not strip(), tab and pipe delimiters as rows beside the semicolon row of the existing parametrized test, Fact frozen, a part with no body gives 'has no text'). Code: map the elements in words(); extend the hidden-text element check to w:specVanish and w:webHidden. Narrow every statement about hidden text to what is built (README, reader docstring, T02 Limits, Amendment 8, contract-facing text in the plan): 'refuses text marked hidden directly on a run or paragraph mark (w:vanish, w:specVanish, w:webHidden); text hidden through a style, white or tiny text, and text-box text inside a paragraph may be read'. Accepted remainder: the other 25 of the 31 uncaught T02 changes stay recorded as they are (base class, list vs tuple, trust order, wording of fix hints). Re-expand every section that quotes readers/docx.py or readers/table.py.",
+  "fixer_notes": [
+   {
+    "group": "F12",
+    "outcome": "fixed",
+    "note": "Reproduced: tab read 'fell8% week over week' (quote_in False), line break 'week.iOS looks worst.', non-breaking hyphen 'weekover-week', a brief inside a body-level w:sdt gave 'has no text'. words() now reads only what a run holds: w:t as text, w:tab, w:ptab, w:br, w:cr as one space, w:noBreakHyphen as '-' (a tab stop in a paragraph's properties is no tab, because only run children count). A new _through() looks through w:sdt/w:sdtContent, at any depth, for the paragraphs and tables of the body, the rows of a table and the cells of a row. Class covered: every element Word writes in place of text in a run, and every content control the reader walks through. A line break is read as a space (the quote check collapses white space, so a space and a line feed are the same to it)."
+   }
+  ]
+ },
+ {
+  "id": "RG-03",
+  "severity": "minor",
+  "lens": "known-gaps-b",
+  "area_critic": "T29/verify_reasons.py _free_text, amendment 15, Q13",
+  "claim_critic": "The all-clause marker rule is stricter than the contract (confirmed, recorded), and it scans the whole sentence including the event name, which the record does not mention. A free-text action for an event whose NAME holds a marker is unwritable: 'iOS 3.4' and 'iOS 3.4 onboarding' pass; 'iOS 3.4 to improve onboarding' fails 'D16 free text: relative or purpose marker `to improve`'; 'iOS 3.4 hotfix that crashes' fails on `that`; 'Hotfix to stop crash loop', 'Fix that crash', 'Reward event for players who return', 'Bug fix to prevent logout', 'Whale offer behind paywall' hit markers too. The model must quote the name once, the repair message tells it to remove words of the name, the sentence is dropped after 2 repairs, listed under Not supported, 3 calls spent. The typed run_check form is not scanned. The contract's first-clause text has the same hole. The all-clause rule itself is guarded (mutant 'first clause only' is caught by test_reasons_step5 [a-marker-in-a-later-clause]).",
+  "tasks_in_text": [
+   "T29"
+  ],
+  "disposition": "fixed",
+  "group": "F3: Close the gate bypasses in verify_reasons: investigate shape, condition 7 discharge, conditions 5 and 6 read in their clauses, week-grain installs clause, event names with a marker",
+  "group_tasks": [
+   "T23",
+   "T29"
+  ],
+  "source": "triage, fix group F3 (Close the gate bypasses in verify_reasons: investigate shape, condition 7 discharge, conditions 5 and 6 read in their clauses, week-grain installs clause, event names with a marker): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/gates/repro_investigate_bypass.py, repro_discharge.py, repro_unread_first_clause.py, repro_weekcohorts_deadlock.py, R/recorded-gaps/t2/name_marker.py. Test first (red run before code): add rows to tests/data/rules/reasons.json, parametrized by the existing rules harness. Fail rows: (1) an `investigate` sentence in recommendations that does not read `Read the <registered source name> for <segment>: <observation>` ('Roll back iOS 3.4 for iOS players and read the release notes for iOS: ...', 'Run a holdout of iOS 3.4 for 20% of new iOS players for 4 weeks; read ...'), on retention6w (ev5 closed) and on case; (2) condition 7 not discharged by 'Ignore the acquisition calendar for iOS:', 'Do not read ...', 'The acquisition calendar for iOS was read:', 'Check iOS:', 'Pause paid acquisition for iOS and read ...', 'Resume iOS paid acquisition and read ...'; (3) a free text whose first clause says the unread checks 'all passed' or 'were checked' and holds no 'could not be checked' clause; (4) a marker after an event name ('iOS 3.4 to improve onboarding ... that crashes'). Pass rows: (5) fixture weekcohorts with the installs clause that _installs_allowed names ('the daily installs of the scope were not read' and 'the installs of the scope were not read'), typed run_check and free text; (6) an event named 'iOS 3.4 to improve onboarding' with a clean action. Then code: apply the contract's D16 shape to every sentence of action `investigate` (kind hypothesis) in any section, not only section == 'reasons' (verify_reasons.py:155), the source named must be one of the sentence's own `check` read_source sources, and only a sentence that passes the shape counts in _order; look for each gate.unread phrase only in the clause that ends 'could not be checked' and for the counts and 'the log may be incomplete' only in the statement clauses; let _statements and _holds accept the installs clause _installs_allowed returns for the scope; remove the quoted gate.name before the marker scan in _free_text. Update test_completeness's pinned row counts. Rewrite the T23/T29 'not verified' text and plan line 36: the unread investigate frame is gone, say what is still free: the observation after the colon of an investigate sentence and the first clause of a free-text action (known passes A1/C14, checked by figures, cites and word classes). Accepted remainder: none for these five. Re-expand every section that quotes verify_reasons.py, verify_gates.py or reasons.json.",
+  "fixer_notes": [
+   {
+    "group": "F3",
+    "outcome": "fixed",
+    "note": "Reproduced: an event named 'iOS 3.4 to improve onboarding' gave 'relative or purpose marker `to improve`'. _free_text now scans sentence.text.replace(gate.name, ' '). New fixture named_marker; Pass row with the name, Fail row with 'to stop the crash' after it (still refused)."
+   }
+  ]
+ },
+ {
+  "id": "RG-04",
+  "severity": "minor",
+  "lens": "known-gaps-b",
+  "area_critic": "T31/readers/players.py (items: 'refused in four ways')",
+  "claim_critic": "The lens premise does not match the final tree: the FOURTH refusal (a player with two first_seen dates) IS guarded by its own row, test_players.py row a-player-with-two-first_seen-dates; mutants 'branch removed' and 'last first_seen wins' are both caught, and so is the duplicate-on-a-date branch. The only T31 change no test refuses is the equivalent clause size(A)=retained+churned (recorded in T31 'not verified', lines 116198-116206; Q14 116563-116569 records the added refusal). The real unguarded point is an EMPTY player_id, which read_players accepts as a player named '': one empty-id row replacing a real row is accepted silently and the tie-out passes with new = 602 instead of 601 (a wrong figure); one extra empty-id row fails the tie-out ('players file counts 5202 and the breakdown 5201') and every lifecycle entry is withheld; five empty-id rows on one day are refused as '(empty) is listed twice on the same date', which is misleading. Also, when a whole block of players carries a wrong first_seen the message calls the earlier row right ('2026-12-05 is not 2026-04-27, the first_seen of P000978 in an earlier row').",
+  "tasks_in_text": [
+   "T31"
+  ],
+  "disposition": "fixed",
+  "group": "F11: Readers: a non-segment extra column, an empty player id, segment spelling that differs from the breakdown",
+  "group_tasks": [
+   "T31",
+   "T33",
+   "T34",
+   "T35"
+  ],
+  "source": "triage, fix group F11 (Readers: a non-segment extra column, an empty player id, segment spelling that differs from the breakdown): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps: t9/guard_try.py, t1/players_attack2.py, t5/e12.py. Test first: (1) three rows in tests/test_retention_reader.py's refusal table: a percent column on every row, total rows only plus a percent column, total rows labelled blank or 'All' instead of `all`; each refused with 'column retention_pct is not one of the fixed columns and holds `all` in no row; remove it if it is a percent, a rate or a note' (guard in read_retention before _refuse_too_many_values: exactly one segment column that holds `all` in no row; two such columns keep the existing 'two or more segment columns' refusal); (2) one row in tests/test_players.py 'an-empty-player_id' (a blank id is refused: 'player_id is empty; a row names a player'; the guard prototype failed on the unpatched source with DID NOT RAISE); (3) one row for a segment value or column that equals a breakdown value or dimension case-insensitively but not exactly ('ios', header 'Platform'): a data-check failure naming both spellings; prototype it first, the critic did not (the join sits in the retention-versus-breakdown check). Then the code. Record in T34's 'not verified' that wide and percent-only files are still not read, and in T31's that the unguarded point was the empty id, not the two-first_seen branch (that branch has its own row and two mutants caught).",
+  "fixer_notes": [
+   {
+    "group": "F11",
+    "outcome": "fixed",
+    "note": "read_players now refuses an empty player_id with 'players.csv: row 2, column player_id: (empty) is not a player id; a row names a player', counted with the other unreadable cells, and the row is not checked as a player for a repeat. Deviation from the brief's wording ('player_id is empty; a row names a player'), which would print '(empty) is empty'. T31 unverified item 1 now says the unguarded point was the empty id, not the two-first_seen branch, which has its own row and two changes refused by it."
+   }
+  ]
+ },
+ {
+  "id": "RG-05",
+  "severity": "minor",
+  "lens": "known-gaps-b",
+  "area_critic": "T34/T35 retention join to the breakdown (segment value spelling)",
+  "claim_critic": "Segment values or the column name in the retention file that differ from the breakdown only in case (ios/android, header 'Platform') are accepted with no data check. The report prints 'ios' rows beside 'iOS'; the installs evidence of iOS is silently not joined: the gate says 'the scope is not a segment column of the retention table' and 'new players were not read', the iOS installs fit no longer reads 'fits (iOS installs -49.40% ...)', and the blocker new_players_not_read appears. No wrong figure, but a user cannot tell that a spelling is the cause. Not recorded.",
+  "tasks_in_text": [
+   "T34",
+   "T35"
+  ],
+  "disposition": "fixed",
+  "group": "F11: Readers: a non-segment extra column, an empty player id, segment spelling that differs from the breakdown",
+  "group_tasks": [
+   "T31",
+   "T33",
+   "T34",
+   "T35"
+  ],
+  "source": "triage, fix group F11 (Readers: a non-segment extra column, an empty player id, segment spelling that differs from the breakdown): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps: t9/guard_try.py, t1/players_attack2.py, t5/e12.py. Test first: (1) three rows in tests/test_retention_reader.py's refusal table: a percent column on every row, total rows only plus a percent column, total rows labelled blank or 'All' instead of `all`; each refused with 'column retention_pct is not one of the fixed columns and holds `all` in no row; remove it if it is a percent, a rate or a note' (guard in read_retention before _refuse_too_many_values: exactly one segment column that holds `all` in no row; two such columns keep the existing 'two or more segment columns' refusal); (2) one row in tests/test_players.py 'an-empty-player_id' (a blank id is refused: 'player_id is empty; a row names a player'; the guard prototype failed on the unpatched source with DID NOT RAISE); (3) one row for a segment value or column that equals a breakdown value or dimension case-insensitively but not exactly ('ios', header 'Platform'): a data-check failure naming both spellings; prototype it first, the critic did not (the join sits in the retention-versus-breakdown check). Then the code. Record in T34's 'not verified' that wide and percent-only files are still not read, and in T31's that the unguarded point was the empty id, not the two-first_seen branch (that branch has its own row and two mutants caught).",
+  "fixer_notes": [
+   {
+    "group": "F11",
+    "outcome": "fixed",
+    "note": "rows_complete now fails a retention column or segment value that differs from the breakdown only in letter case, naming both spellings ('retention platform=ios and breakdown platform=iOS differ only in letter case'; 'retention column Platform and breakdown column platform differ only in letter case'). Faults count like the other rows (N missing or duplicate rows; first: ...). A segment the breakdown lacks in any letters is no fault. Consequence, recorded in T34 unverified and Limits: a failed rows_complete withholds every figure of the run (action fix_tracking), so a one-letter spelling mismatch now stops the figures until a file is changed. Whether that should be a failed check or a note is the plan's choice and not an owner question yet."
+   }
+  ]
+ },
+ {
+  "id": "RG-06",
+  "severity": "minor",
+  "lens": "known-gaps-b",
+  "area_critic": "T02 recorded gap: 31 of 260 hand-made changes refused by no test",
+  "claim_critic": "Confirmed as recorded (work/T02/mutations.json, final_report_notes.md:113). Most of the 31 are low or equivalent (InputError base class, list vs tuple, trust-level order, units, cap boundary, zip/encrypted wording, fix-hint wording, one backslash/angle removal since forging needs both < and >). Six can give a user a wrong result and need a guard: #22 runs joined with a space (Word splits words into runs mid-word, so 'fell' would read 'f ell' and every quote of it fails; the notes call it the gap most likely to matter), #23 cell paragraphs joined with no break, #21 cleaning replaced by strip(), #26/#27 tab and pipe delimiter entries untested (a tab-separated spreadsheet export is the most likely real non-CSV file; only the semicolon row exists), #8 Fact not frozen, #24 a part with no body gives TypeError instead of 'has no text'. The recording is enough for the other 25.",
+  "tasks_in_text": [
+   "T02"
+  ],
+  "disposition": "fixed",
+  "group": "F12: Word reader: tab, line break, non-breaking hyphen, content controls, wider hidden-text refusal, and the seven guards of T02",
+  "group_tasks": [
+   "T02"
+  ],
+  "source": "triage, fix group F12 (Word reader: tab, line break, non-breaking hyphen, content controls, wider hidden-text refusal, and the seven guards of T02): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/recorded-gaps/t4_docx2.py, R/recorded-gaps/extra_tests/test_t02_guard.py (7 tests, pass today, kill the seven mutants), R/safety/t_docx2.py, R/derived/repro/der07_docx.sh. Test first: rows in tests/test_docx.py: w:tab reads as a space ('fell' TAB '8% week over week' must quote as 'fell 8% week over week'), w:br as a space or line break ('week.' BR 'iOS looks worst.'), w:noBreakHyphen as '-', paragraphs inside a body-level w:sdt/w:sdtContent are read, w:specVanish and w:webHidden are refused like w:vanish; plus the seven guards of test_t02_guard.py in test_docx.py and test_table.py (runs of one word joined with no space, cell paragraphs separated, cleaning is not strip(), tab and pipe delimiters as rows beside the semicolon row of the existing parametrized test, Fact frozen, a part with no body gives 'has no text'). Code: map the elements in words(); extend the hidden-text element check to w:specVanish and w:webHidden. Narrow every statement about hidden text to what is built (README, reader docstring, T02 Limits, Amendment 8, contract-facing text in the plan): 'refuses text marked hidden directly on a run or paragraph mark (w:vanish, w:specVanish, w:webHidden); text hidden through a style, white or tiny text, and text-box text inside a paragraph may be read'. Accepted remainder: the other 25 of the 31 uncaught T02 changes stay recorded as they are (base class, list vs tuple, trust order, wording of fix hints). Re-expand every section that quotes readers/docx.py or readers/table.py.",
+  "fixer_notes": [
+   {
+    "group": "F12",
+    "outcome": "fixed",
+    "note": "The seven guards of test_t02_guard.py (they passed on the unmutated code) are now tests of the project: runs of one word joined with no space, cell paragraphs separated by a line feed, cleaning is not strip(), a document with no body gives 'has no text' (all in tests/test_reader_docx.py), the tab and pipe delimiters as rows beside the semicolon row of the refusal table (tests/test_reader_table.py), and Fact frozen (tests/test_ledger.py, the Fact's own test file, not a docx or table file). All seven mutants are caught by them. Seven of the 31 uncaught changes are closed, so 24 stay recorded (the brief says 25: it counts the tab and the pipe as one)."
+   }
+  ]
+ },
+ {
+  "id": "RG-07",
+  "severity": "minor",
+  "lens": "known-gaps-b",
+  "area_critic": "tests/schemas.py (api_schema_problems, assert_api_schema)",
+  "claim_critic": "Confirmed: no test guards tests/schemas.py (recorded at plan lines 115384-115388, 115806-115812). Ten mutants of its checks all survive the only two users (test_draft.py:529 draft_schema and test_premise.py:71 PREMISE_SCHEMA; 109 tests pass each): checker returns [], KEYWORDS gains minItems/pattern/anyOf, TYPES gains null, enum-strings check off, additionalProperties check off, required check off, FORBIDDEN_NAMES empty, arrays not descended, properties not descended, assert_api_schema does nothing. Consequence: nothing today (the real schemas are static); a later edit of the checker or of draft_schema that leaves the provider's schema subset passes CI and gives a live HTTP 400 in T38 (Step 3 table: 'stop; copy the text whole'). Under CLAUDE.md the helper earns its place only if guarded, or it should go.",
+  "tasks_in_text": [
+   "T38"
+  ],
+  "disposition": "fixed",
+  "group": "F2: Share duplicated test helpers, merge twin tests, cut tests that pin prose or an unguarded helper",
+  "group_tasks": [
+   "T07",
+   "T12",
+   "T16",
+   "T18",
+   "T19",
+   "T26",
+   "T29",
+   "T31",
+   "T33",
+   "T35",
+   "T36"
+  ],
+  "source": "triage, fix group F2 (Share duplicated test helpers, merge twin tests, cut tests that pin prose or an unguarded helper): Tests and test helpers only; no source file changes except the deletion of tests/schemas.py. (a) Move `case` and `two_weeks` (test_computed_table.py 57/574 and test_tables.py 64/107) and `event_gate` (test_draft.py 561 and test_gate_actions.py 152), identical by AST, into tests/recipes.py and import them; no test is removed. (b) One parametrized test over the readers replaces test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept in test_changelog, test_players, test_retention_reader, test_breakdown and test_reader_table; keep a per-reader row so each loop still stops at the cap, leave the readers' source alone (no errors.py helper). (c) One tests/test_gate_seeds.py parametrized over (set, rules file, fixture filter) x SEEDS with one order_problems; T35 changes the file T29 created, it no longer creates a twin; the T37 'What the tests guard' table is cut anyway (F19). (d) In test_the_prompt_teaches_the_age_the_definition_and_the_two_effects and test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks drop the English-sentence fragments and keep the *ACT_MARKERS loop (it ties the prompt to a list code checks), the field names and the caps. (e) In test_figures.py drop the hex row of test_a_character_reference_is_written_out_however_many_digits_it_has (it exercises html.unescape, not the slice's fallback). (f) Delete tests/schemas.py and its two calls (test_draft.py:529 draft_schema, test_premise.py:71 PREMISE_SCHEMA): ten mutants of it survive both users, it encodes provider rules that cannot be checked offline, and a rejected schema is found at the first call of T38 at no token cost; add one line to the limits: 'the provider accepts both closed schemas is checked only by the first call of T38'. (g) Delete the ledger recipe `ratio` if no rules row or test names the fixture (grep tests/data/rules for fixture \"ratio\" first); otherwise set header.headline for it so its gate states read 'closed: relations are computed for additive headlines'; record it in the T18 limits. Evidence for each cut: per-file coverage unchanged (run coverage per test function as the minimalism critic did) or the same mutants still refused; state what stays unverified. Update the rule-row counts that test_completeness pins if a rules row goes.",
+  "fixer_notes": [
+   {
+    "label": "a",
+    "outcome": "fixed",
+    "note": "case, two_weeks and event_gate now come from tests/recipes.py (builders case_computed, two_weeks, event_gate); test_computed_table, test_tables, test_draft and test_gate_actions import them and quote them whole in T36."
+   },
+   {
+    "label": "b",
+    "outcome": "fixed",
+    "note": "The five unreadable-cells tests (table reader, breakdown, change log, players, retention) are one parametrized test of 5 rows in the new tests/test_reader_cap.py (quoted in T33). Reader source untouched. Fifteen cap mutants (5 readers x one more, one fewer, keep all) are each refused by their own row. The breakdown row asserts first, last and count, not all 20 problems."
+   },
+   {
+    "label": "c",
+    "outcome": "fixed",
+    "note": "tests/test_gate_seeds.py is now one test of 6 rows and test_gate_seeds_retention.py is deleted. T35 changes the file T29 created. The three order-rule mutants that failed before fail the same rows after (6 of 6, 3 and 3). Three mutants survived both versions and are not new."
+   },
+   {
+    "label": "d",
+    "outcome": "fixed",
+    "note": "The English fragments are out of both prompt tests. test_the_prompt_lists_every_marker_that_code_checks keeps the ACT_MARKERS loop. test_the_prompt_teaches_the_age_the_definition_and_the_two_effects is deleted (it held only sentences). Cost: with four prose sentences removed from the system prompt the whole suite still passes, so those prose mutants are now refused by no test (T29 entries 57, 76, 77 and T36 entry 43, recorded as uncaught with a reason)."
+   },
+   {
+    "label": "e",
+    "outcome": "fixed",
+    "note": "The hex row is out of the charref test of test_figures.py (4 rows left). html.unescape takes a hex reference of any length, so the row never reaches the except ValueError fallback. With the fallback removed the three decimal rows fail and the hex row passes."
+   },
+   {
+    "label": "f",
+    "outcome": "fixed",
+    "note": "tests/schemas.py and its two calls (test_draft, test_premise) are deleted. The two schema tests compare the whole schema with the expected one. All 7 schema-structure mutants tried again are refused. T16 has the limit line that the provider accepts both closed schemas is checked only by the first call of T38. The close-not-verified template had a sentence about schemas.py, now reworded to the same limit."
+   },
+   {
+    "label": "g",
+    "outcome": "fixed",
+    "note": "The ratio recipe was named, so it was not deleted. It now sets header.headline to retention (and the header metric to the retention metric), so the gates read closed: relations are computed for additive headlines. LedgerRecipe.headline and a fixture() change in rules_harness.py (T36) do it. A new guard test in test_harness.py catches the three mutants that the old suite did not. Recorded in the T18 limits."
+   }
+  ],
+  "note_missing": "no note names this finding; the group's own notes are given"
+ },
+ {
+  "id": "RG-08",
+  "severity": "minor",
+  "lens": "known-gaps-b",
+  "area_critic": "T37 README: statements that are false in the shipped README",
+  "claim_critic": "The README the plan ships says '4,136 tests pass' (tree: 4,210) and 'tests/data/rules holds 209 rows, 74 that must pass and 135 that must be refused ... tests/test_completeness.py pins these counts' (the test pins 77 pass, 139 fail = 216 rows; the README's 487 forms and 9 marker variants are right). So the sentence 'pins these counts' is false for the numbers printed beside it. The plan records the mismatch exactly (line 115810, and 115069) and chooses to leave it; T38 Step 5 corrects only the test count, only by hand after a live run, never the rule counts. Other README checks hold: HEADER_KEYS 21, the 20 MB door limit, replay keys mapping/draft, the offline demo (exit 0, 'status: ok', 1.7 s). The three T37 shell checks pass on the final tree (9 of 9 names, 15 of 15 methods, 3 of 3 places); check 2 uses grep -qiF so case is ignored, harmless. The README limits do not list the Word reader's dropped tab/br/sdt content (RG-02).",
+  "tasks_in_text": [
+   "T37",
+   "T38"
+  ],
+  "disposition": "fixed",
+  "group": "F19: README: remove counts and mirrors that rot, add what is sent, correct three false statements",
+  "group_tasks": [
+   "T37",
+   "T38"
+  ],
+  "source": "triage, fix group F19 (README: remove counts and mirrors that rot, add what is sent, correct three false statements): Run after F12 and F16 (their wording lands in the README). Cut, because nothing is missed without them (design 12 step 8 lists the README's contents; evidence: 'listed not existing []' and 'existing not listed []' today, and the counts are already wrong): the numbers '4,136 tests pass' and '209 rows, 74 pass, 135 fail' (the tree has 4,210 and 216/77/139; keep no number a run prints) and the sentence 'test_completeness pins these counts' (say instead that it pins the number of rule rows and forms without printing them); the section 'What the tests guard' (one entry for each of 78 test files); the section 'Decisions' (design section 2 is in git); the second table 'How the tests stand in for the model' except two sentences (no test calls a model; tests/conftest.py guards it); say 'the live run has not happened' in one place so T38 Step 5 edits one place and its grep needs one pattern. Keep How it works, Install and run, The inputs, What the report holds, What is not verified, Limits, Imported names, Named and never computed. Add next to the paragraph on the key (specwright/README.md:63-66 is the model): what is sent (brief and header lines verbatim, change-log text verbatim, segment names and per-segment figures, file base names, the closed-set schemas, and on a repair the previous answer and the problem lines; up to 400,000 characters per draft call, about 70,000 for the case), that it goes to the Anthropic API and, with the default fallback setting, possibly to the provider's fallback model, 'do not use it on files you may not send there', and add 'the repository holds no production, customer or employer data' to the synthetic-data line; the same sentence on T38's introduction. Reword the fence sentence to 'untrusted text in message content reaches a prompt only inside a fenced block; segment and metric names also appear as enum values in the output schema, where the checks, not the fence, bind them' (fence.py's docstring is slice 1's and stays; record that as accepted). Correct the sentence 'a paraphrase that uses no listed word passes': inflected and hedged forms of listed words ('culprits', 'effects of', 'owes to', 'it was due in part to') also pass, 28 of 28 tried; whether to close them is the owner's under Q6 (add the class to Q6's text with the recommendation to write the inflections out and let the multiword causal phrases take up to two filler words). Remainder accepted: the root README row stays as built.",
+  "fixer_notes": [
+   {
+    "group": "F19",
+    "outcome": "fixed",
+    "note": "'The live run has not happened.' now stands in one place (the status paragraph); the first not-verified bullet that repeated it is removed. The T38 grep needs one pattern per place (status line, heading, rates bullet), and T38 Step 5 edits one status paragraph and one bullet."
+   }
+  ]
+ }
+]

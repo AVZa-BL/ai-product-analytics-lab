@@ -260,6 +260,160 @@
     ],
     "value": 6
   },
+  "critique_blocker_fixed": {
+    "how": "findings of data/review.json with severity blocker and disposition fixed",
+    "parts": [
+      "62-review"
+    ],
+    "value": 1
+  },
+  "critique_blocker_left_on_purpose": {
+    "how": "findings of data/review.json with severity blocker and disposition left_on_purpose",
+    "parts": [
+      "62-review"
+    ],
+    "value": 0
+  },
+  "critique_blocker_owner_question": {
+    "how": "findings of data/review.json with severity blocker and disposition owner_question",
+    "parts": [
+      "62-review"
+    ],
+    "value": 0
+  },
+  "critique_blocker_refuted": {
+    "how": "findings of data/review.json with severity blocker and disposition refuted",
+    "parts": [
+      "62-review"
+    ],
+    "value": 0
+  },
+  "critique_findings": {
+    "how": "findings of data/review.json",
+    "parts": [
+      "62-review"
+    ],
+    "value": 147
+  },
+  "critique_fixed": {
+    "how": "findings of data/review.json with disposition fixed",
+    "parts": [
+      "62-review"
+    ],
+    "value": 109
+  },
+  "critique_left_on_purpose": {
+    "how": "findings of data/review.json with disposition left_on_purpose",
+    "parts": [
+      "62-review"
+    ],
+    "value": 18
+  },
+  "critique_lenses": {
+    "how": "lenses of data/review.json",
+    "parts": [
+      "62-review"
+    ],
+    "value": 19
+  },
+  "critique_major_fixed": {
+    "how": "findings of data/review.json with severity major and disposition fixed",
+    "parts": [
+      "62-review"
+    ],
+    "value": 20
+  },
+  "critique_major_left_on_purpose": {
+    "how": "findings of data/review.json with severity major and disposition left_on_purpose",
+    "parts": [
+      "62-review"
+    ],
+    "value": 0
+  },
+  "critique_major_owner_question": {
+    "how": "findings of data/review.json with severity major and disposition owner_question",
+    "parts": [
+      "62-review"
+    ],
+    "value": 6
+  },
+  "critique_major_refuted": {
+    "how": "findings of data/review.json with severity major and disposition refuted",
+    "parts": [
+      "62-review"
+    ],
+    "value": 0
+  },
+  "critique_minor_fixed": {
+    "how": "findings of data/review.json with severity minor and disposition fixed",
+    "parts": [
+      "62-review"
+    ],
+    "value": 68
+  },
+  "critique_minor_left_on_purpose": {
+    "how": "findings of data/review.json with severity minor and disposition left_on_purpose",
+    "parts": [
+      "62-review"
+    ],
+    "value": 6
+  },
+  "critique_minor_owner_question": {
+    "how": "findings of data/review.json with severity minor and disposition owner_question",
+    "parts": [
+      "62-review"
+    ],
+    "value": 12
+  },
+  "critique_minor_refuted": {
+    "how": "findings of data/review.json with severity minor and disposition refuted",
+    "parts": [
+      "62-review"
+    ],
+    "value": 1
+  },
+  "critique_nit_fixed": {
+    "how": "findings of data/review.json with severity nit and disposition fixed",
+    "parts": [
+      "62-review"
+    ],
+    "value": 20
+  },
+  "critique_nit_left_on_purpose": {
+    "how": "findings of data/review.json with severity nit and disposition left_on_purpose",
+    "parts": [
+      "62-review"
+    ],
+    "value": 12
+  },
+  "critique_nit_owner_question": {
+    "how": "findings of data/review.json with severity nit and disposition owner_question",
+    "parts": [
+      "62-review"
+    ],
+    "value": 0
+  },
+  "critique_nit_refuted": {
+    "how": "findings of data/review.json with severity nit and disposition refuted",
+    "parts": [
+      "62-review"
+    ],
+    "value": 1
+  },
+  "critique_owner_question": {
+    "how": "findings of data/review.json with disposition owner_question",
+    "parts": [
+      "62-review"
+    ],
+    "value": 18
+  },
+  "critique_refuted": {
+    "how": "findings of data/review.json with disposition refuted",
+    "parts": [
+      "62-review"
+    ],
+    "value": 2
+  },
   "cut_battery": {
     "how": "battery rows passed after the cut task, from its first assertion in final.json",
     "parts": [

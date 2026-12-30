@@ -1,0 +1,100 @@
+[
+ {
+  "id": "SIGNAL-02",
+  "severity": "major",
+  "lens": "statistics-signal",
+  "area_critic": "cohorts.cell_state and header.retention.kind versus contract section 3 (line 63) and 4.6",
+  "claim_critic": "retention.kind (on, on_or_after, bracket a-b) is validated and echoed in the 'definition' line and nothing else: cell_state reads only window_model and lag_days. The contract's input table says .kind feeds 'cell states, intervals, the definition entry'. For on_or_after the cell is open-ended (the count of players who returned on day a or later keeps growing until as_of), and for bracket a-b the cell closes at cohort_end + b, not cohort_end + age. The code declares both observable at cohort_end + age, so a base-week cohort (observed through as_of - 1, 8 to 14 days) and a current-week cohort (1 to 7 days) are compared as if equally mature. The younger window is biased low, towards a spurious retention fall, a spurious 'distinguishable' interval, a spurious retention range beyond_all and, through the contrast, a spurious condition-6 fit. The report prints the kind in the definition line, so the reader is not blind to it, but nothing withholds or marks the comparison, and 'What is not verified' and the design section 15 do not list it. Magnitude for a given product is not computed here (it depends on the return rates on days 2 to 7); the direction is certain.",
+  "tasks_in_text": [],
+  "disposition": "owner_question",
+  "question": "Q33",
+  "source": "triage: owner question Q-KIND (live Q33): What should happen to the header key retention.kind (on, on_or_after, bracket a-b), which is validated and echoed but changes no cell state? Why it matters: The committed contract's input table says .kind feeds 'cell states, intervals, the definition entry'. The code reads only window_model and lag_days. For on_or_after the cell is open-ended (it keeps growing until as_of) and for a bracket a-b the cell closes at cohort end + b, so a current-week cohort (1 to 7 days old) is compared with a base-week cohort (8 to 14 days old) as if equally mature; the younger window is biased low towards a false retention fall, a false 'distinguishable' and a false range. The three kinds give identical reports apart from the printed kind. Recommended: b. Refuse on_or_after and bracket in this version. Built: see the question.",
+  "fixer_notes": [
+   {
+    "label": "Q-KIND",
+    "outcome": "fixed",
+    "note": "Q33 (kind), built option c (as built, 'Keep all three kinds and list the limit'), recommended 'Refuse the two other kinds'. Linked from close-not-verified.md 'Decisions' bullet, T33 Limits (tpl, re-expanded) and README limit 'retention.kind is printed, not read'."
+   }
+  ]
+ },
+ {
+  "id": "SIGNAL-03",
+  "severity": "minor",
+  "lens": "statistics-signal",
+  "area_critic": "cohorts.installs (sizes.get(cohort, 0)) with a retention table that has no segment column",
+  "claim_critic": "installs() sums sizes.get(cohort, 0), so a cohort row that the table lacks counts as 0 installs. rows_complete does not fault an absent row for a cell that is not yet due (the contract reads it as not_yet_observable), and for a table of 'all' rows only, parts_sum_to_total has no segment to check. The Installs table then prints a fall that is partly the missing day. With segment columns the case is caught, but only by accident and with a wrong reason: segment_sum returns False for a missing row, and the report says 'the rows of platform do not add to the all row at D1' when the rows are absent.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F10: A window the table does not reach is never valued as zero; an absent cohort row is never 0 installs",
+  "group_tasks": [
+   "T05",
+   "T06",
+   "T07",
+   "T33"
+  ],
+  "source": "triage, fix group F10 (A window the table does not reach is never valued as zero; an absent cohort row is never 0 installs): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/signal: repro_trunc.sh, repro_installs.sh. Test first, one parametrized test row each: a day-grain breakdown that ends inside the current window (case file set B cut at 2026-11-27) and one that starts inside the base window (rows from 2026-11-19): the data check `missing or duplicate rows` must be `failed`, the first missing day named, the family withheld as for any other hole, and no change printed (today -34.84% and +56.75% print with the checks passed; the true change is -7.99%); the same table with an honest data_through must still fail; a total-only retention table without the cohort row of 2026-11-29 (not yet due at D1): the Installs table reads `cannot_say` for the window and not 6438 -> 3810 (-40.82), and segment_sum's failure for an absent row says 'no row for <cohort>' and not 'the rows of <dimension> do not add to the all row'. Code: rows_complete also requires every day of W1, of W0 and of the window before the base (when a rank is asked) to lie between the table's first and last period and to have a row; decompose._values / window_value raise instead of dividing by window.days when a window day is absent; cohorts.installs returns cannot_say (or withholds the installs family) when any cohort of a window has no row at the headline age. Do not use data_through for this: it is the analyst's word about the export time, not about the rows. Record in Refinements that contract 4.1 is silent on windows the table does not reach and that the plan values a window only when the table holds all its days; add the wording to contract-facing text only in the plan (the committed contract is not edited). Re-expand every section that quotes quality.py, decompose.py or cohorts.py.",
+  "fixer_notes": [
+   {
+    "group": "F10",
+    "outcome": "fixed",
+    "note": "cohorts.installs no longer uses sizes.get(cohort, 0): a row is left out when a cohort of either window has no row at any age (the Installs table then says the installs of the scope were not read, the rival fit reads cannot_say). Cell sizes cohort_size_base/cohort_size_current are None when a cohort of the window has no row (a size from a row of another age still counts; a blank is a size). RetentionCell gained absent_row; segment_sum is false for an absent row and parts_sum_to_total now says 'no row for <cohort> D<age> <row>' (e.g. 'no row for 2026-11-29 D1 all') instead of 'the rows of <dim> do not add to the all row'. The segment_sum_failed blocker wording is unchanged on purpose (the ledger flag stays yes/no)."
+   }
+  ]
+ },
+ {
+  "id": "SIGNAL-04",
+  "severity": "minor",
+  "lens": "statistics-signal",
+  "area_critic": "gates._onset_read (gates.py lines 272, 787 to 792) versus contract 4.3 and the blocker onset_not_located",
+  "claim_critic": "The gate line and gate.state print 'the onset is not located' for both onset results 'none' (no day qualifies; the series did not fall) and 'not_located' (the move began on or just before the base window's first day). Contract 4.3 gives the two different meanings, and the blocker onset_not_located (advice: move --current and --base so the base starts before the fall) fires only for not_located. For an event whose scope series has no fall (Android on the case), the gate text sends the reader to move the windows when the finding is that nothing fell. The events table itself prints 'none' correctly.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F9: Gate line for an onset that does not exist",
+  "group_tasks": [
+   "T28",
+   "T35"
+  ],
+  "source": "triage, fix group F9 (Gate line for an onset that does not exist): Test first: change the T28 test rows `no-onset` and `an-onset-that-is-not-located` so that they expect different texts, and the case-report assertions for ev1 and ev4 (Android, onset `none`); they fail today because both read 'the onset is not located'. Code (gates._onset_read and gate.state): keep the contract's text 'the onset is not located' (contract 9.4 row 4, line 555) for `not_located` only, and print a distinct phrase for `none`: 'no onset was found: the series does not move in the headline's direction on any day of the pair'. Condition 4 stays closed for both; the blocker onset_not_located stays raised for `not_located` only. Update every quoted gate line and README demo line that carries the old text (T28, T35, T37 demo). The contract is silent on the text for `none`, so record this in Refinements as a default the plan took. Re-expand every section that quotes gates.py.",
+  "fixer_notes": [
+   {
+    "group": "F9",
+    "outcome": "fixed",
+    "note": "Reproduced with critique2/defaults/reproduce_def02.sh and with tables.gate_line on the case: ev1 and ev4 (Android, onset none) read '4 FAIL; the onset is not located'. gates._onset_read now has a branch for onset 'none' that returns the new words in both the reason (gate.state: 'closed at condition 4: no onset was found: the series does not move in the headline's direction on any day of the pair') and the reading (line 4); 'not_located' keeps the contract's 'the onset is not located'. Condition 4 stays closed for both; the blocker onset_not_located is still raised for not_located only (mutant that also raised it for none is caught by 3 existing test_log_pipeline tests). The phrase is the one the lead's brief gave, verbatim."
+   }
+  ]
+ },
+ {
+  "id": "SIGNAL-05",
+  "severity": "nit",
+  "lens": "statistics-signal",
+  "area_critic": "events.candidates chance count versus contract 4.3 (line 256)",
+  "claim_critic": "The contract says the chance count runs 'over the days on which 4.3 can place an onset, the 14 days of the pair of windows', and the code counts all 14 days (DateRange(base.first, current.last)). The first day of the pair can never be reported as a date (an onset there is not_located), so strictly 13 days qualify. On the case the first day has only one event meeting its interval, so the strict count is 11 of 13, not 11 of 14. A descriptive count with a uniform-onset assumption, so the change is cosmetic, but the sentence and the tested figure do not match.",
+  "tasks_in_text": [],
+  "disposition": "left_on_purpose",
+  "source": "triage, deferred: Contract 4.3 line 256 says the chance count runs 'over the days on which 4.3 can place an onset, the 14 days of the pair'; the first day can never be reported (an onset there is not_located), so strictly 13 days qualify (11 of 13 on the case, not 11 of 14). A descriptive count under a uniform-onset assumption: the wording is the contract's. Recorded as: deferred item for the design's owner: contract line 256 (and design 15 where it quotes the count): write 'the 14 days of the pair of windows' and drop 'on which 4.3 can place an onset'; the printed '11 of 14' stays",
+  "fixer_notes": [
+   {
+    "group": "FD",
+    "outcome": "cut",
+    "note": "Second entry of the new subsection in close-not-verified.md: contract line 256 (section 4.9), proposed 'the 14 days of the pair of windows' without 'on which 4.3 can place an onset', printed '11 of 14' stays (strictly 13 days qualify, 11 of 13), quotation in design 15 noted, the plan builds the committed text."
+   }
+  ]
+ },
+ {
+  "id": "SIGNAL-06",
+  "severity": "nit",
+  "lens": "statistics-signal",
+  "area_critic": "contract 4.2, rationale paragraph (line 168): simulated beyond_all rates",
+  "claim_critic": "The sentence 'simulated ... 17.4%, 9.2%, 7.4%, 4.9% when the weekly levels are independent, and in 29.0%, 12.2%, 9.1%, 5.7% with a centre taken from the earlier n alone' reads as if both clauses belong to the independent-levels world. They do not: with independent levels and a centre from the earlier n alone I get 26.2, 11.4, 8.6, 5.5 (n = 4, 9, 12, 19); the quoted 29.0, 12.2, 9.1, 5.7 are the rates for exchangeable changes with that centre (mine 29.05, 12.3, 9.1, 5.6). The first clause reproduces (mine 17.2, 9.2, 7.2, 4.8 with 1,000,000 draws per n; the contract's 100,000 draws have a Monte Carlo spread of about 0.1 to 0.2 pp). The claim the paragraph supports (a centre over all n + 1 changes is the exact one under exchangeability, and the printed p is not a false-alarm rate) stands in both readings.",
+  "tasks_in_text": [],
+  "disposition": "left_on_purpose",
+  "source": "triage, deferred: Contract 4.2 rationale (line 168) reads as if both rate clauses belong to independent levels; 29.0, 12.2, 9.1, 5.7 are the rates for exchangeable changes with a centre from the earlier n alone (reproduced: 29.05, 12.3, 9.1, 5.6), while independent levels give 26.2, 11.4, 8.6, 5.5. The claim the paragraph supports is unchanged. Recorded as: deferred item for the design's owner: contract line 168: name the world of the second clause ('for exchangeable changes with a centre from the earlier n alone: 29.0, ...; independent levels give 26.2, 11.4, 8.6, 5.5'); no plan change",
+  "fixer_notes": [
+   {
+    "group": "FD",
+    "outcome": "cut",
+    "note": "Third entry of the new subsection: contract line 168 (section 4.2), proposed wording names the world of the second clause (exchangeable changes with a centre from the earlier n alone: 29.0, 12.2, 9.1, 5.7; independent levels give 26.2, 11.4, 8.6, 5.5); no plan change."
+   }
+  ]
+ }
+]

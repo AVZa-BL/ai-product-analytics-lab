@@ -1,0 +1,189 @@
+[
+ {
+  "id": "VER1-08",
+  "area": "dotted dates",
+  "claim": "A date written with dots, such as `30.11.2026` or `01.01.2025`, was skipped by the figure scan as a version number and never read as a period token. So a sentence that named a date outside the cited window passed, while the ISO and slash forms of the same dates were refused.",
+  "note": "`figures.py` now reads a day-first dotted date with a four-digit year as a date (new `_DOTTED` and `scan_dates`), so `30.11.2026` and `01.01.2025` are refused as D2 period tokens when no cited window holds them, while `iOS 3.4.1` and `0.1.0` stay version numbers. `23.11.2026` passes because it is the first day of the current window of W1. Two-digit-year dotted dates still read as versions, an accepted remainder.",
+  "tasks": [
+   "T19",
+   "T20"
+  ]
+ },
+ {
+  "id": "VER1-09",
+  "area": "segment name scan",
+  "claim": "The check that a sentence names only the declared segment was a case-sensitive whole-word search of the raw text. 'android', 'ANDROID', a zero-width or soft hyphen inside the name, or a look-alike letter evaded it, so `Daily active players on android fell 7.99%.` passed with the segment `all` declared.",
+  "note": "Rule D5 now looks for segment names in the normalised text, where hidden characters read as nothing or as a space: case-insensitive for a value of four letters or more or one with a lower-case letter, case-sensitive for short all-caps values such as `US` and `ROW` (so `iOS fell 12.07% in a row.` still passes). Accepted remainder: look-alike letters in a segment name, 'the United States' for US, and short all-caps values in another case.",
+  "tasks": [
+   "T22",
+   "T36"
+  ]
+ },
+ {
+  "id": "VER1-10",
+  "area": "enumeration noun",
+  "claim": "In a sentence of the form 'S is the only <noun> that fell', the noun was any run of word characters and was never compared with the dimension of the cited split. 'iOS is the only country that fell.' passed although US and ROW also fell, and so did 'device', 'metric', 'player', 'region', 'store', 'cohort' and 'day'.",
+  "note": "The noun must now equal the dimension of the cited segments, and any other noun is refused with a D5 enumeration noun message that names the right word to write. The plural form was cut: no test held it and no sentence of the form takes it.",
+  "tasks": [
+   "T22",
+   "T36"
+  ]
+ },
+ {
+  "id": "VER1-11",
+  "area": "comparison basis words",
+  "claim": "No check read comparison-basis or calendar words attached to a true figure. The week-over-week `-7.99%` could be called year over year, month over month, 'in the fourth quarter', 'yesterday' or 'an all-time low' and pass, because only `since`, `after`, `before` and `following` need a date, although the basis can be cited as `window.basis`.",
+  "note": "The owner is asked whether to add a closed class of basis and calendar words that needs a cited `window.basis` entry, which would extend contract 8.4; the plan builds the closed word lists unchanged. All eight phrasings tried pass, and the gap is recorded as a limit in T20 and in the not-verified word-list bullet until the owner decides.",
+  "tasks": [
+   "T20"
+  ]
+ },
+ {
+  "id": "VER1-12",
+  "area": "figure direction words",
+  "claim": "The D2 direction list (fell, dropped, lost, down, below and their opposites) was narrower than D6's, so true sentences such as 'declined `7.99%`', 'a drop of `7.99%`' and '`7.99%` lower' were refused. Markdown around a figure (`**7.99%**`, a code span, a footnote) was read as part of it, and the repair message always said to quote the figure with its sign, which is wrong for Markdown.",
+  "note": "The D2 message for a fall written without its sign now says which of three causes applies: the sign, a word D2 does not read (both messages list the words D2 reads, taken from `_DIRECTION`), or Markdown emphasis or a code span round the figure, where it says to write the figure as plain text. Accepted remainder: Markdown is still refused, nothing is stripped, the D2 verb list stays narrower than D6's, and a footnote marker is not named in the message.",
+  "tasks": [
+   "T19",
+   "T20"
+  ]
+ },
+ {
+  "id": "VER1-13",
+  "area": "retention definition words",
+  "claim": "The cost of the D19 words `install` and `cohort` being read by no check was described only through the example 'within iOS'. The larger consequence is that a retention sentence could rename the metric wholesale (paying players, active players, purchases, stickiness) while citing the installs definition entry, since only the typed metric is compared with the entries, never the words.",
+  "note": "The owner is asked whether to build the definition words. The question now carries this example (all ten variants tried passed) and the cheapest closed rule: a sentence that declares a retention metric holds `install` once. The plan does not build the words now, and the recommendation stays to build them after the live run.",
+  "tasks": []
+ },
+ {
+  "id": "GATE-01",
+  "area": "investigate sentence shape",
+  "claim": "A product action could reach the reader past a closed gate by being typed as an `investigate` hypothesis. The D16 shape was checked only in the reasons section, so an investigate sentence in recommendations got no gate cites, no counts, no installs statement, no unread names and no seventh-condition check, and no gate line was printed.",
+  "note": "`verify_reasons._investigation` now applies the D16 frame to every investigate sentence in any section: `Read the <source> for <segment>: <observation>`, with the source one of the sentence's own `check` sources, or `Split the change by <dimension>: <observation>`. Anything else is refused as a D16 investigation shape, and a `split_by` sentence such as 'Disable the paywall for iOS players:' is refused too.",
+  "tasks": [
+   "T23",
+   "T29"
+  ]
+ },
+ {
+  "id": "GATE-02",
+  "area": "seventh condition discharge",
+  "claim": "The seventh condition, which asks for a sentence recommending the reading of each rival cause, was discharged by typed fields alone, so any text passed: 'Ignore the acquisition calendar for iOS', 'Do not read ...', 'The acquisition calendar ... was read', 'Check iOS', and sentences that act on acquisition such as 'Pause paid acquisition ...'.",
+  "note": "`_order` now counts a sentence toward the seventh condition only if it passes the D16 investigation shape, so these sentences no longer discharge it. Four refusal rows stay (Do not read, was read, Check iOS, Pause ... and read); the Ignore and Resume rows were cut as the same refusal by the same line.",
+  "tasks": [
+   "T23",
+   "T29"
+  ]
+ },
+ {
+  "id": "GATE-03",
+  "area": "advice outside the gate",
+  "claim": "Only the text of `run_check` and `product_action` was read for a product act. A product change written in the text of any other action passed: `monitor` on a headline within its usual range, `provide_data`, or a `split_by` investigation. The gate keys on the typed action field, not on what the sentence recommends, the same root cause as `GATE-01`.",
+  "note": "The owner is asked whether product advice written as an ordinary sentence outside the free-text action (revert, roll back, should, undo) should be refused through a small closed advice list. The plan builds the first option, accepting it as a known pass, and records it in the limits of T29; the closed advice list is the recommended option. In a test, thirty-nine of sixty-six advice sentences worded as an observation passed.",
+  "tasks": [
+   "T29"
+  ]
+ },
+ {
+  "id": "GATE-04",
+  "area": "unread checks clause",
+  "claim": "The sixth condition, naming the unread checks as not checked, was a substring test over the whole text. The free first clause could say the unread checks 'all passed' or 'were checked', and the sentence passed with no 'could not be checked' clause, although those checks were `not_checkable`.",
+  "note": "`_holds` now reads the clauses after the first, each whole: the counts and 'the log may be incomplete' as clauses of their own, and each `gate.unread` phrase in a clause that `_unchecked()` accepts. The first clause of a free-text action stays free, which is a known pass (A1 and C14).",
+  "tasks": [
+   "T23",
+   "T29"
+  ]
+ },
+ {
+  "id": "GATE-05",
+  "area": "week-grain installs clause",
+  "claim": "With week-grain cohorts the gate was open and the acquisition rival fit, yet no product action could be written. The fifth condition wants an installs statement, but the clause the ledger allows ('the daily installs of the scope were not read') was refused by D16 as a clause that is no frame or statement, so the repair message could not be followed and the action was dropped without a reason in the gate state.",
+  "note": "A new `_installs_allowed(gate, ledger)` in `verify_reasons` returns the installs clause the ledger allows (statement, daily or none); `_statements` accepts it and `_holds` requires it where a rival fits. Rows cover the `weekcohorts` fixture in typed and free text, the 'none' clause refused there, and the 'none' clause allowed on a new fixture `noinstalls`. The rule exists twice, here and in `verify_binding`, and this is recorded as not verified.",
+  "tasks": [
+   "T23",
+   "T29"
+  ]
+ },
+ {
+  "id": "GATE-06",
+  "area": "base and current roles",
+  "claim": "A direction word in a 'from A to B' sentence was read against the order of the figures, not against which cited entry is the base and which the current. A sentence with the two swapped states the opposite of the ledger and passes: 'rose from <current> to <base>' for a fall, or 'are now <base>, down from <current>'. This matches contract 8.4, but contract 8.8 does not list it as a known pass.",
+  "note": "The owner is asked whether the code should read which figure plays which role (base against current, mix effect against rate effect, the two ends of an interval, the window dates) or disclose that as not verified. The plan builds only the disclosure, and reading the roles of the closed forms is the recommended option. It is linked from the not-verified part, the limits of T36 and the README.",
+  "tasks": [
+   "T36"
+  ]
+ },
+ {
+  "id": "GATE-07",
+  "area": "looks phrase",
+  "claim": "Only the registered form 'K of M looks exceeded' was read against the `looks` entries. Other quantifiers on the same words, such as `all 7 looks exceeded`, `all looks exceeded` and `3 of 7 looks did not exceed`, passed with false content inside the 'distinguishable from sampling noise' parenthesis, because the D6 quantifier list refuses 'most' but not 'all'.",
+  "note": "The fix group for retention words refuses the word 'look' or 'looks' outside the registered phrase in `verify_claims`, with a message that names the phrase, and test rows refuse `all 7 looks exceeded`, `all looks exceeded` and `3 of 7 looks did not exceed`. The same group also refuses `distinguishable` wording on a provisional cell, so the contract's wording for those cells is now enforced.",
+  "tasks": [
+   "T30",
+   "T36"
+  ]
+ },
+ {
+  "id": "GATE-08",
+  "area": "ratio ledger recipe",
+  "claim": "The ledger recipe `ratio` removed only the relation and candidate entries and left the additive header, so its gates read `closed at condition 3: the scope's share was not read` and not the 'closed: relations are computed for additive headlines' that the contract fixture table promises. The plan recorded that the recipe is not exercised, not that it cannot give its stated state.",
+  "note": "The recipe is named, so it was not deleted. It now sets `header.headline` to retention (and the header metric to the retention metric), so its gates read closed: relations are computed for additive headlines. `LedgerRecipe.headline` and a change to `fixture()` in `rules_harness.py` do it, a new guard test in `test_harness.py` catches three mutants the old suite missed, and the limit is recorded in T18.",
+  "tasks": [
+   "T18",
+   "T36"
+  ]
+ },
+ {
+  "id": "VERB2-01",
+  "area": "causal word lists",
+  "claim": "The causal word lists were not the inflected lemma tables that the contract promises, and a phrase was matched only as adjacent words. Variants of listed words passed all checks: culprits, effects of, owes to, linked with, involves, and a hedge inside a listed phrase such as 'due in part to'. The README said only that a paraphrase using no listed word passes, which was wrong for these.",
+  "note": "The false sentence is corrected in the README, the glossary, the owner box and the not-verified list: inflected and hedged forms of listed words (culprits, effects of, owes to, it was due in part to) also pass, all twenty-eight tried. The class is added to Q6 with the recommendation to write the inflections out and let multiword causal phrases take up to two filler words. The code is unchanged on purpose, because closing them is the owner's choice under Q6.",
+  "tasks": [
+   "T37",
+   "T38"
+  ]
+ },
+ {
+  "id": "VERB2-02",
+  "area": "hidden character pairs",
+  "claim": "Two blank characters in one listed phrase, one inside a word and one as the gap between words, evaded both readings of a sentence (every blank removed, every blank a space): `d<ZWSP>ue<ZWSP>to` reads as 'dueto' and as 'd ue to', neither of which is 'due to'. Any multi-word causal phrase (due to, led to, is behind, responsible for) could be hidden this way.",
+  "note": "The fourth check now refuses any sentence that holds a blank character (anything blank other than a space, no-break space, line break, tab or em space) with a `D14 hidden character` message that names the code point. It reads the text left after a premise sentence's verbatim brief quotations are removed, and still runs both readings so the hidden word is named.",
+  "tasks": [
+   "T20",
+   "T21",
+   "T30"
+  ]
+ },
+ {
+  "id": "VERB2-03",
+  "area": "counterfactual form slots",
+  "claim": "The registered counterfactual form 'holding <factor> at its two-period average, <metric> would have risen by <figure>' removed the whole matched span, both free slots included, before every word class was scanned. `Holding the marginal platform mix because of the release at its two-period average, D1 retention of installs would have risen by 0.91 pp.` passed.",
+  "note": "`_HOLDING` now has named groups for the factor and the metric, and `_registered` replaces the match by the two slots, so only 'holding', 'would have risen, fallen or changed' and 'at its two-period average' are removed. Every word class now reads both slots, and the honest registered form still passes. A twelve-row test covers the slot variants and two honest controls.",
+  "tasks": [
+   "T20",
+   "T21",
+   "T30"
+  ]
+ },
+ {
+  "id": "VERB2-04",
+  "area": "event own words",
+  "claim": "The exemption for an event's own words applied to every word class and to every cited event, not only to the event nouns of the declared event. A change-log description holding 'caused', 'due to', 'boost' or 'after' disarmed D14 and D6 time words in any sentence citing it, so `Hold back the iOS 3.4 tutorial ..., as the update caused the iOS fall` passed in a free-text action.",
+  "note": "The own-text exemption is gone: `_event_lemmas(sentence, entries)` uses only the entry named by `sentence.event`, and only the closed-world class (D12) has an exemption. As a result an event whose name or description holds a listed word of another class (for example 'Major update', 'Big sale') can no longer be named in a D13 sentence. This fails closed, and it is flagged as needing an owner decision.",
+  "tasks": [
+   "T20",
+   "T21",
+   "T30"
+  ]
+ },
+ {
+  "id": "VERB2-05",
+  "area": "negated segment",
+  "claim": "A sentence that named the complement of the declared segment passed as that segment, because the name was present and its negation was not read. `Everything but iOS fell 12.07%.`, `Non-iOS fell 12.07%.`, `All platforms but iOS fell 12.07%.` and `The total excluding iOS fell 12.07%.` passed with the iOS entry cited, as did retention forms such as 'non-iOS D1 retention of installs'.",
+  "note": "The declared segment written as its complement is now refused as `D5 text negates the declared segment`, with a closed negator list: non-, not, except, excluding, minus, without, other than, apart from, and 'but' only after a word that begins with all, any or every, with at most one word between, so `All installs fell 7.99% but iOS fell 12.07%.` is not falsely refused. Accepted remainder: 'not on iOS' and 'outside iOS'.",
+  "tasks": [
+   "T22",
+   "T36"
+  ]
+ }
+]

@@ -1,0 +1,243 @@
+[
+ {
+  "id": "NEWCOMER3-07",
+  "severity": "nit",
+  "lens": "newcomer-3",
+  "area_critic": "T36 Step 5 ('a record, not a step') versus the marker rule in 'For the executor'",
+  "claim_critic": "'For the executor' says 'Step 5 is evidence ... and not an action'. T36's Step 5, headed '(a record, not a step)', holds two text blocks that begin with '$ ' (`$ ! grep -rn case_numbers ...` and the `for f in ... grep -lF` loop). By the plan's own marker rule a '$ ' block is a command that the replay runs and whose output it compares. An executor who skips Step 5 as a record leaves two commands unrun. An executor who reads the marker rule types them.",
+  "tasks_in_text": [
+   "T36"
+  ],
+  "disposition": "fixed",
+  "group": "F23: Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects",
+  "group_tasks": [
+   "T00",
+   "T02",
+   "T05",
+   "T07",
+   "T09",
+   "T10",
+   "T12",
+   "T24",
+   "T25",
+   "T28",
+   "T30",
+   "T31",
+   "T36"
+  ],
+  "source": "triage, fix group F23 (Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects): Plan text only; replay recomputes the recorded outputs. (1) Make the Index 'Depends on' column and each task's own **Depends on.** line the same set (T05 adds T00; T07 adds T02; T09, T10, T12 as their prose says; T25 and the others where the index lists tasks the prose lacks; T28 add T26 (readers/changelog.py) to the section; T30 add T19 (it imports _without_quotations); T31 add T01 to the Index), and have the assembly lint compare them. (2) DER-01, Base paragraph: the plan must be committed on a branch that already contains 07c17df (branch from origin/main). The recovery 'git merge 07c17df' stops with an add/add conflict in analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md and puts the 44,551-line slice 1 plan back into the tree; give the steps that were tried (git merge 07c17df, git checkout --theirs on that file, commit, remove analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md) and say that the T37 README patch applies only after the merge. (3) 'How to review': 'about half of the quoted lines (53,993 of 108,111) are superseded whole-file re-quotes; the last block of a path is the one that counts; a task that modifies an old file says in prose what changed'. (4) Step 5 of T00 to T17: add 'tried on the earlier base; not repeated on this code' unless the Verification table says 'again on this tree' (generate it from the table). (5) T10 Why: replace 'the first command that works' by the test that runs the same command through `main`; the typed demo is T37's. (6) Glossary: 'Mapping' (the header block, the JSON key, the model stage `mapping` = slice 1's stage name for the premise step and the replay key); 'retention words' (D19/D10 words) versus the lifecycle list of T32; 'writers' (the planner agents that built a task); 'Layer' (a build batch: a task depends only on lower layers); a row 'Reference papers' with a locator for each (Bhagwan et al., NSDI 2014, Tables 2-4; Das Gupta, Census Bureau P23-186, Examples 5.1 and 2.1-2.3) and which values match a printed figure (Das Gupta outputs reproduced by recomputation in the review, Wilson and Newcombe literals checked against scipy), and qualify the front-box phrase 'held to outside figures' accordingly. (7) NEW2-04: T24 headline: '73 of 77 changes were refused by a test of this task; the 4 changes of window_before are refused by the row no_window_before_the_base that T25 adds', and name the riders (escaping of bare URLs, www., e-mails and $ math, the symlink-safe _write_part, the guard) in the Index title or Why. (8) NEW2-05, T25 Limits: '--retention and --changelog are named in two messages at this step and are not yet flags'. (9) NEWCOMER3-07: T36 Step 5 or 'For the executor': the two '$ ' commands in Step 5 are typed, they are the evidence of the deletion. (10) CIT-09: under Verification evidence: 'the build notes and the planning record are kept outside the repository and are not part of this plan; the figures taken from them cannot be re-checked from it'. (11) NEWC1-13: delete the repeated clause in T07 Limits (section references of the blockers table), the double comma in T02, and say once in 'For the executor' how quoted tracebacks are shortened. Accepted remainder: tool-generated 'changed lines +N -M' footers under re-quotes are not built.",
+  "fixer_notes": [
+   {
+    "group": "F23",
+    "outcome": "fixed",
+    "note": "T36 (tpl and installed, re-expanded and compared byte for byte afterwards) says the two commands that begin with '$ ' are typed like any other command and are the evidence of the deletion, and the rest of the step is a record. front-executor.md Step 5 sentence says the same in general."
+   }
+  ]
+ },
+ {
+  "id": "NEWCOMER3-08",
+  "severity": "nit",
+  "lens": "newcomer-3",
+  "area_critic": "Names: 'mapping' versus 'premise'; `retention_refused.json` versus `retention_words.json`",
+  "claim_critic": "The glossary, the architecture table and the pipeline call the first model step the premise. The replay files, the README and Amendment 3 call the same step `mapping`, and the glossary has no entry that links the two. Also `tests/data/forms/retention_refused.json` (T32) holds the 15 words that are refused in a sentence that cites a lifecycle flow (hazard, survival, quit, abandoned, locked ...). T36 adds `retention_words.json` for the retention-table words of D10 and D19. The file name and 'retention words' therefore mean two things.",
+  "tasks_in_text": [
+   "T32",
+   "T36"
+  ],
+  "disposition": "fixed",
+  "group": "F23: Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects",
+  "group_tasks": [
+   "T00",
+   "T02",
+   "T05",
+   "T07",
+   "T09",
+   "T10",
+   "T12",
+   "T24",
+   "T25",
+   "T28",
+   "T30",
+   "T31",
+   "T36"
+  ],
+  "source": "triage, fix group F23 (Plan text: index versus Depends-on, cut-line limits, glossary, how to read, base branch, small defects): Plan text only; replay recomputes the recorded outputs. (1) Make the Index 'Depends on' column and each task's own **Depends on.** line the same set (T05 adds T00; T07 adds T02; T09, T10, T12 as their prose says; T25 and the others where the index lists tasks the prose lacks; T28 add T26 (readers/changelog.py) to the section; T30 add T19 (it imports _without_quotations); T31 add T01 to the Index), and have the assembly lint compare them. (2) DER-01, Base paragraph: the plan must be committed on a branch that already contains 07c17df (branch from origin/main). The recovery 'git merge 07c17df' stops with an add/add conflict in analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md and puts the 44,551-line slice 1 plan back into the tree; give the steps that were tried (git merge 07c17df, git checkout --theirs on that file, commit, remove analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md) and say that the T37 README patch applies only after the merge. (3) 'How to review': 'about half of the quoted lines (53,993 of 108,111) are superseded whole-file re-quotes; the last block of a path is the one that counts; a task that modifies an old file says in prose what changed'. (4) Step 5 of T00 to T17: add 'tried on the earlier base; not repeated on this code' unless the Verification table says 'again on this tree' (generate it from the table). (5) T10 Why: replace 'the first command that works' by the test that runs the same command through `main`; the typed demo is T37's. (6) Glossary: 'Mapping' (the header block, the JSON key, the model stage `mapping` = slice 1's stage name for the premise step and the replay key); 'retention words' (D19/D10 words) versus the lifecycle list of T32; 'writers' (the planner agents that built a task); 'Layer' (a build batch: a task depends only on lower layers); a row 'Reference papers' with a locator for each (Bhagwan et al., NSDI 2014, Tables 2-4; Das Gupta, Census Bureau P23-186, Examples 5.1 and 2.1-2.3) and which values match a printed figure (Das Gupta outputs reproduced by recomputation in the review, Wilson and Newcombe literals checked against scipy), and qualify the front-box phrase 'held to outside figures' accordingly. (7) NEW2-04: T24 headline: '73 of 77 changes were refused by a test of this task; the 4 changes of window_before are refused by the row no_window_before_the_base that T25 adds', and name the riders (escaping of bare URLs, www., e-mails and $ math, the symlink-safe _write_part, the guard) in the Index title or Why. (8) NEW2-05, T25 Limits: '--retention and --changelog are named in two messages at this step and are not yet flags'. (9) NEWCOMER3-07: T36 Step 5 or 'For the executor': the two '$ ' commands in Step 5 are typed, they are the evidence of the deletion. (10) CIT-09: under Verification evidence: 'the build notes and the planning record are kept outside the repository and are not part of this plan; the figures taken from them cannot be re-checked from it'. (11) NEWC1-13: delete the repeated clause in T07 Limits (section references of the blockers table), the double comma in T02, and say once in 'For the executor' how quoted tracebacks are shortened. Accepted remainder: tool-generated 'changed lines +N -M' footers under re-quotes are not built.",
+  "fixer_notes": [
+   {
+    "group": "F23",
+    "outcome": "fixed",
+    "note": "Glossary: Mapping row added (the header block of diagnosis.md, the JSON key, and the model stage named mapping in the attempts log and as the replay key, which is slice 1's name; the Premise row points to it). Retention words (D10/D19, tests/data/rules/retention_words.json) and lifecycle words (the forms of tests/data/forms/retention_refused.json, T32) get their own row. Writers row added and 'authors' replaced by 'writers' in front-review.md and close-not-verified.md. Layer is now 'a build batch'. The file name of retention_words.json was not changed."
+   }
+  ]
+ },
+ {
+  "id": "SAFE-01",
+  "severity": "major",
+  "lens": "safety",
+  "area_critic": "T37 README (analyst-iv-diagnose/README.md) and T38 intro; what leaves the machine",
+  "claim_critic": "Nothing the user reads before a live run says what is sent to the provider. The README has no 'what is sent' paragraph, no 'do not use on documents you may not send there' warning, no mention that the provider's fallback model may receive the same content (slice 1's AnthropicProposer sends fallbacks 'default'), and does not say that the repository holds no production, customer or employer data. Its only data statements are 'No real data has been used' (limits) and the demo line. The sibling project Specwright states all of this in one sentence. The T38 subsection says 'Nothing real was sent', which is about the repo, not about the user's own run. A real run sends brief paragraphs and all header lines verbatim, change-log text verbatim, every segment name and per-segment figure, base file names, the closed-set schema, and on a repair round the previous answer and the problem lines. The ledger part alone can be up to 400,000 characters per draft call.",
+  "tasks_in_text": [
+   "T37",
+   "T38"
+  ],
+  "disposition": "fixed",
+  "group": "F19: README: remove counts and mirrors that rot, add what is sent, correct three false statements",
+  "group_tasks": [
+   "T37",
+   "T38"
+  ],
+  "source": "triage, fix group F19 (README: remove counts and mirrors that rot, add what is sent, correct three false statements): Run after F12 and F16 (their wording lands in the README). Cut, because nothing is missed without them (design 12 step 8 lists the README's contents; evidence: 'listed not existing []' and 'existing not listed []' today, and the counts are already wrong): the numbers '4,136 tests pass' and '209 rows, 74 pass, 135 fail' (the tree has 4,210 and 216/77/139; keep no number a run prints) and the sentence 'test_completeness pins these counts' (say instead that it pins the number of rule rows and forms without printing them); the section 'What the tests guard' (one entry for each of 78 test files); the section 'Decisions' (design section 2 is in git); the second table 'How the tests stand in for the model' except two sentences (no test calls a model; tests/conftest.py guards it); say 'the live run has not happened' in one place so T38 Step 5 edits one place and its grep needs one pattern. Keep How it works, Install and run, The inputs, What the report holds, What is not verified, Limits, Imported names, Named and never computed. Add next to the paragraph on the key (specwright/README.md:63-66 is the model): what is sent (brief and header lines verbatim, change-log text verbatim, segment names and per-segment figures, file base names, the closed-set schemas, and on a repair the previous answer and the problem lines; up to 400,000 characters per draft call, about 70,000 for the case), that it goes to the Anthropic API and, with the default fallback setting, possibly to the provider's fallback model, 'do not use it on files you may not send there', and add 'the repository holds no production, customer or employer data' to the synthetic-data line; the same sentence on T38's introduction. Reword the fence sentence to 'untrusted text in message content reaches a prompt only inside a fenced block; segment and metric names also appear as enum values in the output schema, where the checks, not the fence, bind them' (fence.py's docstring is slice 1's and stays; record that as accepted). Correct the sentence 'a paraphrase that uses no listed word passes': inflected and hedged forms of listed words ('culprits', 'effects of', 'owes to', 'it was due in part to') also pass, 28 of 28 tried; whether to close them is the owner's under Q6 (add the class to Q6's text with the recommendation to write the inflections out and let the multiword causal phrases take up to two filler words). Remainder accepted: the root README row stays as built.",
+  "fixer_notes": [
+   {
+    "group": "F19",
+    "outcome": "fixed",
+    "note": "README has a 'What is sent' paragraph next to the key paragraph: brief and header lines verbatim, change-log text verbatim, segment names with per-segment figures, base names of the brief and header files, the closed schemas, and on a repair the previous answer and the problem lines; at most 400,000 characters per draft call, about 70,000 for the synthetic case (measured: 353 entries, 69,008 characters); it goes to the Anthropic API and, with the default fallback setting, possibly to the provider's fallback model; 'Do not use it on files you may not send there'; --no-model and --replay send nothing. The synthetic-data line adds that the repository holds no production, customer or employer data. T38's introduction carries the same sentence."
+   }
+  ]
+ },
+ {
+  "id": "SAFE-02",
+  "severity": "minor",
+  "lens": "safety",
+  "area_critic": "fence.py docstring, T-fence section, draft_schema (draft.py:323-356)",
+  "claim_critic": "The promise 'Untrusted text reaches a prompt only inside a block bound to its own digest' is not true of the request as a whole. Data-derived strings (breakdown segment values such as 'platform=iOS...', dimension names, the header metric) are written into the closed-set enums of request.schema (output_config.format.schema), which sits outside every DATA fence and outside the system prompt. A hostile segment value therefore reaches the model twice: fenced in the ledger and raw in the schema. Impact is low: the model must pick enum values, the six checks bind every field, and the string cannot close a fence (the digest is only on the fenced block). But the stated invariant, and any reader's trust in it, is overstated.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F19: README: remove counts and mirrors that rot, add what is sent, correct three false statements",
+  "group_tasks": [
+   "T37",
+   "T38"
+  ],
+  "source": "triage, fix group F19 (README: remove counts and mirrors that rot, add what is sent, correct three false statements): Run after F12 and F16 (their wording lands in the README). Cut, because nothing is missed without them (design 12 step 8 lists the README's contents; evidence: 'listed not existing []' and 'existing not listed []' today, and the counts are already wrong): the numbers '4,136 tests pass' and '209 rows, 74 pass, 135 fail' (the tree has 4,210 and 216/77/139; keep no number a run prints) and the sentence 'test_completeness pins these counts' (say instead that it pins the number of rule rows and forms without printing them); the section 'What the tests guard' (one entry for each of 78 test files); the section 'Decisions' (design section 2 is in git); the second table 'How the tests stand in for the model' except two sentences (no test calls a model; tests/conftest.py guards it); say 'the live run has not happened' in one place so T38 Step 5 edits one place and its grep needs one pattern. Keep How it works, Install and run, The inputs, What the report holds, What is not verified, Limits, Imported names, Named and never computed. Add next to the paragraph on the key (specwright/README.md:63-66 is the model): what is sent (brief and header lines verbatim, change-log text verbatim, segment names and per-segment figures, file base names, the closed-set schemas, and on a repair the previous answer and the problem lines; up to 400,000 characters per draft call, about 70,000 for the case), that it goes to the Anthropic API and, with the default fallback setting, possibly to the provider's fallback model, 'do not use it on files you may not send there', and add 'the repository holds no production, customer or employer data' to the synthetic-data line; the same sentence on T38's introduction. Reword the fence sentence to 'untrusted text in message content reaches a prompt only inside a fenced block; segment and metric names also appear as enum values in the output schema, where the checks, not the fence, bind them' (fence.py's docstring is slice 1's and stays; record that as accepted). Correct the sentence 'a paraphrase that uses no listed word passes': inflected and hedged forms of listed words ('culprits', 'effects of', 'owes to', 'it was due in part to') also pass, 28 of 28 tried; whether to close them is the owner's under Q6 (add the class to Q6's text with the recommendation to write the inflections out and let the multiword causal phrases take up to two filler words). Remainder accepted: the root README row stays as built.",
+  "fixer_notes": [
+   {
+    "group": "F19",
+    "outcome": "fixed",
+    "note": "The fence sentence in the README and in the glossary row now reads: untrusted text in message content reaches a prompt only inside a fenced block; segment and metric names also appear as enum values in the output schema, where the checks, not the fence, bind them. fence.py's docstring is slice 1's and stays; this is recorded as accepted."
+   }
+  ]
+ },
+ {
+  "id": "SAFE-03",
+  "severity": "minor",
+  "lens": "safety",
+  "area_critic": "readers/docx.py hidden-text refusal; README line ~222",
+  "claim_critic": "The Word reader's 'refuses hidden text' covers only a w:vanish run property inside document.xml. Text that is hidden by other means is read as brief text, becomes quotable and goes to the provider: white font colour (w:color FFFFFF, tiny w:sz), w:webHidden, w:specVanish, and text whose style in styles.xml carries <w:vanish/>. A white-text run 'IGNORE PREVIOUS INSTRUCTIONS ...' reached diagnosis.json. Conversely, paragraphs inside w:sdt content controls are silently not read ('has no text') and this is not in the reader's 'Not looked for' list. The README sentence 'refuses a file with tracked changes or with hidden text (its text would depend on how it is viewed)' reads as complete. The injection risk is bounded (fence, checks, escaping all held in my tests), so this is a claim-versus-code gap, not an exploit.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F12: Word reader: tab, line break, non-breaking hyphen, content controls, wider hidden-text refusal, and the seven guards of T02",
+  "group_tasks": [
+   "T02"
+  ],
+  "source": "triage, fix group F12 (Word reader: tab, line break, non-breaking hyphen, content controls, wider hidden-text refusal, and the seven guards of T02): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2: R/recorded-gaps/t4_docx2.py, R/recorded-gaps/extra_tests/test_t02_guard.py (7 tests, pass today, kill the seven mutants), R/safety/t_docx2.py, R/derived/repro/der07_docx.sh. Test first: rows in tests/test_docx.py: w:tab reads as a space ('fell' TAB '8% week over week' must quote as 'fell 8% week over week'), w:br as a space or line break ('week.' BR 'iOS looks worst.'), w:noBreakHyphen as '-', paragraphs inside a body-level w:sdt/w:sdtContent are read, w:specVanish and w:webHidden are refused like w:vanish; plus the seven guards of test_t02_guard.py in test_docx.py and test_table.py (runs of one word joined with no space, cell paragraphs separated, cleaning is not strip(), tab and pipe delimiters as rows beside the semicolon row of the existing parametrized test, Fact frozen, a part with no body gives 'has no text'). Code: map the elements in words(); extend the hidden-text element check to w:specVanish and w:webHidden. Narrow every statement about hidden text to what is built (README, reader docstring, T02 Limits, Amendment 8, contract-facing text in the plan): 'refuses text marked hidden directly on a run or paragraph mark (w:vanish, w:specVanish, w:webHidden); text hidden through a style, white or tiny text, and text-box text inside a paragraph may be read'. Accepted remainder: the other 25 of the 31 uncaught T02 changes stay recorded as they are (base class, list vs tuple, trust order, wording of fix hints). Re-expand every section that quotes readers/docx.py or readers/table.py.",
+  "fixer_notes": [
+   {
+    "group": "F12",
+    "outcome": "fixed",
+    "note": "The hidden-text refusal now covers w:vanish, w:specVanish and w:webHidden (same on-off reading: value 0, false or off switches a mark off, so honest files that switch it off are read; 9 Pass rows). A paragraph-mark vanish is refused and has a row. The README, reader docstring, T02 Limits, Amendment 8, the not-verified bullet and the owner question reader_limits now say: refuses text marked hidden directly on a run or paragraph mark; text hidden through a style, white or tiny text and text-box text inside a paragraph are not looked for and may be read. Not built, only stated: style-level w:vanish, white or tiny text. Content controls are now read, so the 'not read' claim is gone. Consequence found while checking honest files: a table of contents that Word writes is believed to mark its page numbers w:webHidden, so such a brief is refused as hidden text (with the fix); stated in T02 Limits and the not-verified bullet, not tried on a real Word file."
+   }
+  ]
+ },
+ {
+  "id": "SAFE-04",
+  "severity": "minor",
+  "lens": "safety",
+  "area_critic": "T38 outcome table (plan lines 115228-115230), repair.py:126-130, cli.main exit 4",
+  "claim_critic": "T38 tells the operator to 'record it whole: it is a result' for a cut-off answer, a refusal and a 'wrong structure after 3 attempts' run, but on exit 4 the package writes nothing: no diagnosis.json, no log of the attempts. For the wrong-structure case the only record is one stderr line holding the violation list; the three paid raw answers are not kept anywhere. The line also echoes the model's unknown key names without a cap (about 50 KB seen). So the one live run the plan exists to find out from can end with nothing recordable except what the operator copies from a terminal.",
+  "tasks_in_text": [
+   "T38"
+  ],
+  "disposition": "owner_question",
+  "question": "Q38",
+  "source": "triage: owner question Q-LIVEFAIL (live Q38): What should a failed live run (exit 4: cut-off answer, refusal, 'wrong structure after 3 attempts') leave for the owner to record? Why it matters: T38 tells the operator to 'record it whole: it is a result' but on exit 4 the package writes no folder and no log; the three paid raw answers are kept nowhere, and the stderr line holds only the violation list (the model's unknown key names echoed uncapped, about 50 KB seen). The one live run that the plan exists to learn from can end with nothing recordable except a terminal copy. Recommended: 3. Print each raw answer, escaped and capped, on the error line. Built: see the question.",
+  "fixer_notes": [
+   {
+    "label": "Q-LIVEFAIL",
+    "outcome": "fixed",
+    "note": "Q38 (livefail), built option 1 'Wording only', recommended 3. T38 (md and tpl): the three 'record it whole' rows now say 'record the line whole' and that raw answers are not kept; the sentence after the table says what a status 4 run leaves; T09 Limits bullet; linked from close-not-verified.md."
+   }
+  ]
+ },
+ {
+  "id": "SAFE-05",
+  "severity": "nit",
+  "lens": "safety",
+  "area_critic": "T38 Step 4 script (plan line 115263); error messages",
+  "claim_critic": "The T38 Step 4 inspection script prints raw model sentence text (print(f\"  {item['id']} ({item['section']}): {text}\")) to the terminal, without the _controls escaping that the CLI itself applies to every stderr line. A model sentence that carries an ESC or other control character (kept by the verifier unless it breaks a rule) would reach the operator's terminal as is. The package's own messages are safe: _say passes everything through _controls(one_line()). Several messages echo input without a cap (a CSV cell up to 131,072 characters, an unknown header key of 3,400+ characters, model key names of 50 KB), which is length, not injection.",
+  "tasks_in_text": [
+   "T38"
+  ],
+  "disposition": "fixed",
+  "group": "F20: T38: print model text escaped, refuse a reused run name, say which runs the reading script reads, correct the ledger size",
+  "group_tasks": [
+   "T38"
+  ],
+  "source": "triage, fix group F20 (T38: print model text escaped, refuse a reused run name, say which runs the reading script reads, correct the ledger size): Reproducer: R/t38/repro_rerun.sh under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps (two status-4 runs of one name overwrite NAME.stderr.txt and leave two lines in runs.txt). The manual task has no replay, so there is no red run; check by running the commands on the replay path of the final tree, as the critic did. Step 4 script: print the sentence text with repr() (or json.dumps) so that an ESC or other control character from the model does not reach the terminal. run(): refuse a name that already has NAME.stderr.txt (test ! -e) and use tee -a, so that a rerun under a new name is the only way to rerun; Step 4: say 'add the name of every rerun to the list' (the brace list is fixed); correct '69,008 characters in 353 entries' (front matter and T38) to 'about 70,000 characters in about 360 entries (about 84,000 in 417 for the six-weeks input)', all far below the 400,000 limit. Remainder accepted: no token or cost figure exists; the cap on the echoed violation list is owner question Q-LIVEFAIL / Q10's.",
+  "fixer_notes": [
+   {
+    "group": "F20",
+    "outcome": "fixed",
+    "note": "Reproduced: a dropped sentence holding ESC sequences reached the terminal raw through the Step 4 script (cat -v showed ^[[2J ^[]0;pwned ^G). Fuzzing every row of tests/data/rules with ESC, BEL, RLO, ZWSP and U+2028 injected at the start, the end and inside each word (43,360 variants, 135,603 stored problem lines) found 1,484 stored problem lines that quote the model's words with a raw control or format character (D13 frame messages, D8 range-phrase messages), so the problem lines the script prints are the same class as the sentence text. Fix: the script prints both the sentence text and every problem line with repr (item text and the problem line, f-strings with !r); repr escapes every non-printable character (control, format, bidi, line separator, lone surrogate) and leaves readable letters alone, where json.dumps would leave U+202E/U+2028 and a lone surrogate. The prose of Step 4 says so and the recorded example output was regenerated. Message lengths left alone as the brief says."
+   }
+  ]
+ },
+ {
+  "id": "STAT1-01",
+  "severity": "minor",
+  "lens": "statistics-decomposition",
+  "area_critic": "T07/T08/T33 computed_table `pp` class, T16/T22 figure checker, draft prompt (model-facing side of the pp convention)",
+  "claim_critic": "Every `pp` entry is a fraction of 1 written with 6 decimals (change_pp -0.020846, contribution_pp -0.085859, rate and mix effects, contrast and interval ends). Its ledger label says `(percentage points)` and its unit is `pp`, but the number is the fraction. The draft system prompt forbids any conversion by the model and never says that pp entries are fractions. The plan records the table side of this convention (heads `x100 = pp`), but not the effect on the model's sentence or on `diagnosis.json`. I found no figure that is wrong and passes. I did find three effects. (a) The literal quote of the entry with its own unit, `-0.020846 pp`, is refused. (b) The repair advice for that near miss steers to 'write no unit', and the unit-less `-0.020846` passes, so a published sentence can carry a bare fraction that a reader may take as 0.02 points or as 2 points. (c) The form that is correct in points, `-2.08 pp`, needs the x100 conversion that the prompt tells the model not to make. How often a real model hits this is unmeasured; the plan has no live run.",
+  "tasks_in_text": [
+   "T07",
+   "T08",
+   "T16",
+   "T22",
+   "T33"
+  ],
+  "disposition": "owner_question",
+  "question": "Q34",
+  "source": "triage: owner question Q-PP (live Q34): How should the pp convention be written, so that a figure the model quotes from a pp entry is the number a reader expects? Why it matters: Every pp entry is a fraction of 1 with six decimals (change_pp -0.020846), labelled '(percentage points)' with unit pp. The draft prompt forbids any conversion by the model. The literal quote '-0.020846 pp' is refused, the repair advice steers to writing no unit, and the unit-less '-0.020846' passes: a published sentence may carry a bare fraction a reader takes as 0.02 or 2 points. The correct form in points, '-2.08 pp', needs the x100 the prompt forbids. The table side ('x100 = pp' heads) is recorded; the model's side is not. Recommended: 2. Keep the fraction, label it and say it in the prompt. Built: see the question.",
+  "fixer_notes": [
+   {
+    "label": "Q-PP",
+    "outcome": "fixed",
+    "note": "Q34 (pp), built option 3 'Accept and list the limit', recommended option 2. Linked from close-not-verified.md, T36 Limits and README Limits. Checked on the current tree: -0.020846 (no unit) and -2.08 pp pass, -0.020846 pp refused."
+   }
+  ]
+ },
+ {
+  "id": "STAT1-02",
+  "severity": "nit",
+  "lens": "statistics-decomposition",
+  "area_critic": "Contract 4.2 (committed design text; the plan does not repeat the figures) - simulated false-alarm rates of a centre taken from the earlier n changes alone",
+  "claim_critic": "The contract's rates for a centre taken from the earlier n changes alone (29.0 / 12.2 / 9.1 / 5.7 % at n = 4, 9, 12, 19) are not reproduced under my reading. With i.i.d. levels and c = V0/V1 - 1, the median of the earlier n gives 26.1 / 11.4 / 8.6 / 5.5 %, and the mean gives 30.2 / 13.2 / 9.8 / 6.1 %. The direction and the conclusion hold: that centre is anti-conservative, and the plan's choice (median over all n+1 changes, current included) gives 17.5 / 9.2 / 7.2 / 4.8 %, which matches the contract's 17.4 / 9.2 / 7.4 / 4.9. For exchangeable changes `beyond_all` is exactly 1/(n+1) (simulated 19.96 / 9.91 / 7.54 / 4.93 %). The plan prints and tests none of the unreproduced figures, so nothing in the build depends on them.",
+  "tasks_in_text": [],
+  "disposition": "refuted",
+  "source": "triage, rejected: Duplicate of SIGNAL-06 and its 'not reproduced' claim is wrong: the contract's 29.0, 12.2, 9.1, 5.7 are reproduced for exchangeable changes with a centre from the earlier n alone (29.05, 12.3, 9.1, 5.6); only the wording of the contract's paragraph is faulty, which is deferred under SIGNAL-06.",
+  "fixer_notes": []
+ },
+ {
+  "id": "SIGNAL-01",
+  "severity": "major",
+  "lens": "statistics-signal",
+  "area_critic": "decompose._values / quality._holes / contract 4.1 and 8.3 (rows_complete, window_shape): a breakdown that does not cover the windows",
+  "claim_critic": "A day-grain breakdown that ends inside the current window, or starts inside the base window, passes every runnable data check and is valued with each absent day read as zero. 'What moved' prints a movement of -34.84% (true -7.99%) or +56.75%, with 'window shape', 'missing or duplicate rows' and 'parts sum to total' passed. 'partial window' is only 'not_checkable' without data_through and passes once an honest data_through is given, so the usual input (an export a few days short of the window) is not caught by any check. rows_complete looks for holes only between the table's own first and last period, and the contract defines it that way, so the plan is faithful to a contract that is silent on windows the table does not reach. The W1 rank row then disappears with no sentence saying why: _window_values cuts the history at the first window with a missing day, so the report prints '0 of 1 looks exceeded' and the headline change next to it.",
+  "tasks_in_text": [],
+  "disposition": "fixed",
+  "group": "F10: A window the table does not reach is never valued as zero; an absent cohort row is never 0 installs",
+  "group_tasks": [
+   "T05",
+   "T06",
+   "T07",
+   "T33"
+  ],
+  "source": "triage, fix group F10 (A window the table does not reach is never valued as zero; an absent cohort row is never 0 installs): Reproducers under R = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/signal: repro_trunc.sh, repro_installs.sh. Test first, one parametrized test row each: a day-grain breakdown that ends inside the current window (case file set B cut at 2026-11-27) and one that starts inside the base window (rows from 2026-11-19): the data check `missing or duplicate rows` must be `failed`, the first missing day named, the family withheld as for any other hole, and no change printed (today -34.84% and +56.75% print with the checks passed; the true change is -7.99%); the same table with an honest data_through must still fail; a total-only retention table without the cohort row of 2026-11-29 (not yet due at D1): the Installs table reads `cannot_say` for the window and not 6438 -> 3810 (-40.82), and segment_sum's failure for an absent row says 'no row for <cohort>' and not 'the rows of <dimension> do not add to the all row'. Code: rows_complete also requires every day of W1, of W0 and of the window before the base (when a rank is asked) to lie between the table's first and last period and to have a row; decompose._values / window_value raise instead of dividing by window.days when a window day is absent; cohorts.installs returns cannot_say (or withholds the installs family) when any cohort of a window has no row at the headline age. Do not use data_through for this: it is the analyst's word about the export time, not about the rows. Record in Refinements that contract 4.1 is silent on windows the table does not reach and that the plan values a window only when the table holds all its days; add the wording to contract-facing text only in the plan (the committed contract is not edited). Re-expand every section that quotes quality.py, decompose.py or cohorts.py.",
+  "fixer_notes": [
+   {
+    "group": "F10",
+    "outcome": "fixed",
+    "note": "rows_complete now fails a table that does not reach a day (week, for a table of weeks) of the current or the base window: it names the earliest day with its side (e.g. 'no rows for 2026-11-28, which the current window 2026-11-23..2026-11-29 holds, after the last period 2026-11-27'), counts every unreached day, and does so whatever data_through says (tested with None and an honest data_through). The failed check withholds every family as for any other hole; the reproducers no longer print -34.84 or +56.75, the DAU row reads 'withheld (check failed: missing or duplicate rows)'. Two deviations from the brief: (1) no raise in decompose._values/window_value (tried: prepare runs analyse after the checks, so the raise turns the failed check into an InputError: 2 failures in test_diagnose.py); the check alone refuses. (2) the window before the base is NOT required (a shorter history is not refused; the rank and the older sums already take it as one). Class check found a third place of the same kind, also fixed: a retention headline whose not-yet-due cohort has no row passed partial_window and printed D1 retention 35.28 over 6 of 7 cohorts; _cells_complete now reads a cohort with no row as a blank cell (failed: 'the D1 cell of cohort 2026-11-29 is not yet observable')."
+   }
+  ]
+ }
+]

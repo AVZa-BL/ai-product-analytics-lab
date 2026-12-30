@@ -1,0 +1,269 @@
+[
+  {
+    "id": "NEW2-06",
+    "area": "example sentence count",
+    "claim": "The front matter called `164` the contract's count of example sentences, while every task section from T13 to T25 said the contract's `165`, and Q1 says the contract states `165` and the plan finds `164`. The owner box did not point to Q1 there, so one number was given two ways and a reader saw an unexplained gap.",
+    "note": "The front matter now says that the tests run the `164` example sentences the plan finds in the contract (it states `165`, Q1), and the cut-line sentence reads the same way, with `64` of the `164` and one of the nine battery rows passing at the line. Both figures are filled in from counted values, and the owner box was trimmed by a few words to keep its length.",
+    "tasks": [
+      "T13",
+      "T25"
+    ]
+  },
+  {
+    "id": "NEW2-07",
+    "area": "origin headers",
+    "claim": "The Base paragraph said that nineteen source files and four test files were adapted from slice 1's plan tree and each starts with a header. It did not say that other test files are derived too and carry no header, as the Limits of T02, T18, T19, T20 and T25 do, so the opening understated how much of the test suite has no recorded origin.",
+    "note": "The Base paragraph now says that each file with a header is adapted from a block of slice 1's plan tree, naming the block and what is kept, adapted, left out and new, and that about fifteen further test files are rewritten from slice 1's tests and carry none, their rows being counted only where a task says so. The header counts stay counted automatically (nineteen source files, now three test support files after one was deleted in another fix); 'about fifteen' is a hand count of same-named test files.",
+    "tasks": [
+      "T02",
+      "T18",
+      "T19",
+      "T20",
+      "T25"
+    ]
+  },
+  {
+    "id": "NEW2-08",
+    "area": "header check tool",
+    "claim": "T16 and T17 said that `check_headers.py`, which the plan's gate runs, refuses a kept name that is missing or differs and an adapted name that is not defined. No task creates the file and the delivered repository will not hold it, yet that was stated only in Verification evidence, far from the place where a builder first needs it.",
+    "note": "T08 Limits, T16 and T17 now say that `check_headers.py` is a tool of the plan that the gate runs and that is not delivered with the repository (see Verification evidence), and T08 says it is the tool that does the header check. The Base paragraph and Verification evidence name it too. The import check needed no change: Verification evidence already says it is delivered as a test, `tests/test_independence.py`.",
+    "tasks": [
+      "T08",
+      "T16",
+      "T17"
+    ]
+  },
+  {
+    "id": "NEW2-09",
+    "area": "unread definition",
+    "claim": "`KIND_RULES` in T22 was carried on to T30 and T36 as data that nothing reads and no test touches, so a change to it could not be caught, and its comment stated a rule that no check enforces. The plan disclosed this (T22, Q12) but did not say the table should go if the owner took the second option, which is the one built.",
+    "note": "Cut: `verify_binding.KIND_RULES` and the `Kind` import it left unused were deleted rather than documented. Q12 now says that its first option would bring back the table of typed fields that each kind may fill, which the plan does not carry.",
+    "tasks": [
+      "T22",
+      "T30",
+      "T36"
+    ]
+  },
+  {
+    "id": "NEW2-10",
+    "area": "glossary terms",
+    "claim": "Step 5 of the tasks said that the writers made a number of hand-made changes, but the Glossary defined 'Planner' and not 'writers', and the front matter called the same agents 'authors'. A newcomer could not tell whether the writers were the planner agents, the builder or a separate run: one group had three names.",
+    "note": "The Glossary now has a row for 'writers', and 'authors' was replaced by 'writers' in the review part of the front matter (two places) and in the not-verified part (one place).",
+    "tasks": []
+  },
+  {
+    "id": "NEWCOMER3-01",
+    "area": "running totals",
+    "claim": "The running totals of the contract's example sentences contradicted themselves: T30 Step 4 reached `94` of `165` while its own Limits said `95`, and T36 Step 4 split `164` into `132` of the earlier tasks and `32` of its own although T35 ends at `127`. 'What is not verified' recorded only that the `95` assumes T29 adds eight rows.",
+    "note": "No running chain of counts is printed any more. T36 Step 4 now says that the rules file completes the contract's example sentences that the data files hold as rows (the limits name the three that are not) and brings the battery rows to nine of nine. The statements in T18, T22 and T23 are per-task increments of their own data file and are true, so they stay.",
+    "tasks": [
+      "T29",
+      "T30",
+      "T35",
+      "T36"
+    ]
+  },
+  {
+    "id": "NEWCOMER3-02",
+    "area": "battery rows",
+    "claim": "T30 Step 4 said the rules file adds 'seven rows of the battery' (T1, T3 and X1, plus the clause rows C2, C3, C5 and C6). Contract 8.7 has nine battery rows and the clause rows are not among them; T30's own Why says three battery rows and four clause rows, and T27, T32, T34 and T35 give the battery as three and then six of nine.",
+    "note": "T30 Step 4 now says the rules file adds eleven of the contract's example sentences (four that pass and seven that fail), three battery rows (T1, T3 and X1), which brings the battery to six of nine, and four rows of the clauses of an action (C2, C3, C5 and C6, rows of `frames.json` that are not contract rows). The battery chain of one, three, six, nine was recomputed across T19, T27, T30 and T36.",
+    "tasks": [
+      "T19",
+      "T27",
+      "T30",
+      "T32",
+      "T34",
+      "T35",
+      "T36"
+    ]
+  },
+  {
+    "id": "NEWCOMER3-03",
+    "area": "gate conditions",
+    "claim": "The seven conditions of the product-action gate were never listed in the plan's prose. The glossary gave only the last one and sent the reader to contract 9.4, which T38 Step 6 deletes, while T28 and T29 refer to conditions by number long before the first list, which is a tuple in the code of `gates.py`.",
+    "note": "Left on purpose: the glossary already links the seven conditions to contract 9.4, which the plan's readers have while the plan stands (design, contract and plan are deleted together, Q23), and a prose copy would duplicate a committed text and drift. The tuple `CONDITION_TEXTS` that held the titles in code is deleted in the cut of definitions that nothing reads.",
+    "tasks": [
+      "T28",
+      "T29",
+      "T35",
+      "T38"
+    ]
+  },
+  {
+    "id": "NEWCOMER3-04",
+    "area": "section reference",
+    "claim": "Q25 said `(9.1)` is the design's section of the cause table, but it is contract 9.1; in the design, section nine is 'Components', so an owner who looks up design 9.1 to decide Q25 finds nothing. Q25's second option also said the texts differ by five characters, while the removed text ` (9.1)` is six characters with the space.",
+    "note": "Q25 now says that `(9.1)` is contract 9.1, the cause table, not the design's, and that it is deleted with the contract and the design; it also says the removed text is six characters (a space and `(9.1)`), not five. The Defaults row of 'Decisions made while planning' says the same, and the answer to Q29 needed no change.",
+    "tasks": [
+      "T38"
+    ]
+  },
+  {
+    "id": "NEWCOMER3-05",
+    "area": "depends-on lists",
+    "claim": "For three tasks the Index and the task section disagreed on what the task needs: the Index adds T26 for T28, lists T19 for T30 (which imports `_without_quotations` from `verify_figures`) where its section does not, and lacks T01 for T31 where the section adds it. The layer rule was checked against one of the two lists and the reader could not tell which was the source.",
+    "note": "The Index column and each task's own Depends-on line now name the same set of tasks: the task data was completed for twenty-three tasks, and the section lines of T28 and T30 were edited to add T26 and T19. The document lint now compares the two sets and blocks on a difference; four changes tried were all refused, one of them by this check.",
+    "tasks": [
+      "T01",
+      "T19",
+      "T26",
+      "T28",
+      "T30",
+      "T31"
+    ]
+  },
+  {
+    "id": "NEWCOMER3-06",
+    "area": "deletion order",
+    "claim": "T38 Step 5 said that after a bad live result nothing is edited by hand and the fix is a new task with a new row, but Step 6 deleted the design, contract and plan 'only when the README records the live run', which a bad result also satisfies. The follow-up tasks need the contract's example rows and rule text, and Q23 weighed only 'merge' against 'live run recorded'.",
+    "note": "The owner is asked whether the design, contract and plan are deleted as soon as the README records the live run, whatever the result, or only after an acceptable recorded result with the follow-up tasks done first; that second order is now a third option in the question. The built and recommended options are unchanged: until the owner decides, Step 6 of T38 runs once the README records the live run, and follow-up tasks are written against the documents as git keeps them.",
+    "tasks": [
+      "T38"
+    ]
+  },
+  {
+    "id": "NEWCOMER3-07",
+    "area": "record step",
+    "claim": "The notes on how to read the plan said that Step 5 is evidence and not an action, and T36 Step 5 was headed as a record, not a step, yet it holds two text blocks that begin with '$ ', which by the plan's marker rule are commands that the replay runs. A builder who skips the step as a record leaves two commands unrun; one who follows the marker rule types them.",
+    "note": "T36 now says that the two commands that begin with '$ ' are typed like any other command and are the evidence of the deletion, and that the rest of the step is a record. The notes on how to read the plan say the same for Step 5 in general.",
+    "tasks": [
+      "T36"
+    ]
+  },
+  {
+    "id": "NEWCOMER3-08",
+    "area": "mapping and retention names",
+    "claim": "The glossary, the architecture table and the pipeline called the first model step the premise, while the replay files, the README and an amendment called it `mapping`, and the glossary linked the two nowhere. Also `retention_refused.json` (T32) holds fifteen lifecycle words, while T36 adds `retention_words.json` for the D10 and D19 retention-table words, so 'retention words' meant two things.",
+    "note": "The glossary has a new Mapping row: the header block, the JSON key, and the model stage named `mapping` in the attempts log and as the replay key, which is slice 1's name; the Premise row points to it. Retention words (D10 and D19, `retention_words.json`) and lifecycle words (the forms of `retention_refused.json`, T32) now have a row of their own. The file name `retention_words.json` was not changed.",
+    "tasks": [
+      "T32",
+      "T36"
+    ]
+  },
+  {
+    "id": "SAFE-01",
+    "area": "what is sent",
+    "claim": "Nothing the user reads before a live run said what is sent to the provider: the README had no 'what is sent' paragraph, no warning against files the user may not send there, no note that the fallback model may get the same content, and no statement that the repository holds no real data. T38 said 'Nothing real was sent', which is about the repository, not the user's own run.",
+    "note": "The README now has a 'What is sent' paragraph beside the key paragraph: brief and header lines, change-log text, segment names with figures, base file names, the closed schemas and, on a repair, the previous answer and problem lines; at most `400,000` characters per draft call, about `70,000` for the synthetic case. It names the Anthropic API and the possible fallback model, warns against files the user may not send there, and says `--no-model` and `--replay` send nothing. The data line and T38's introduction add that the repository holds no production, customer or employer data.",
+    "tasks": [
+      "T37",
+      "T38"
+    ]
+  },
+  {
+    "id": "SAFE-02",
+    "area": "fence promise",
+    "claim": "The promise that untrusted text reaches a prompt only inside a block bound to its own digest was not true of the whole request: segment values, dimension names and the header metric are written into the closed-set enums of the output schema, outside every data fence, so a hostile segment value reaches the model twice. The impact is low, but the stated invariant was overstated.",
+    "note": "The fence sentence in the README and the glossary row now reads: untrusted text in message content reaches a prompt only inside a fenced block; segment and metric names also appear as enum values in the output schema, where the checks, not the fence, bind them. The docstring of `fence.py` is slice 1's and stays; this is recorded as accepted.",
+    "tasks": [
+      "T37"
+    ]
+  },
+  {
+    "id": "SAFE-03",
+    "area": "hidden text",
+    "claim": "The Word reader's refusal of hidden text covered only a `w:vanish` run property. Text hidden in other ways (white or tiny font, `w:webHidden`, `w:specVanish`, a style carrying `<w:vanish/>`) was read as brief text and sent to the provider, and paragraphs inside content controls were silently not read, which the 'Not looked for' list did not say; the README sentence read as complete.",
+    "note": "The refusal now covers `w:vanish`, `w:specVanish` and `w:webHidden`, a paragraph-mark vanish has a row, and content controls are now read. README, reader docstring, T02 Limits and the not-verified text say that only text marked hidden directly on a run or paragraph mark is refused; hiding through a style, white or tiny text and text-box text are not looked for. A Word table of contents probably marks page numbers hidden, so such a brief is refused; not tried on a real file.",
+    "tasks": [
+      "T02"
+    ]
+  },
+  {
+    "id": "SAFE-04",
+    "area": "failed live run",
+    "claim": "T38 told the operator to 'record it whole: it is a result' for a cut-off answer, a refusal and a 'wrong structure' run, but on exit status `4` the package writes no folder and no log. The only record is one error line with the violation list, which echoes the model's unknown key names uncapped (about `50 KB` seen), and the paid raw answers are kept nowhere.",
+    "note": "The owner is asked what a failed live run (exit status `4`) should leave to record. The plan builds the first option, wording only: T38 now says 'record the line whole' and that raw answers are not kept, and says what a status `4` run leaves; T09 Limits has a bullet on it. The recommended third option prints each raw answer, escaped and capped, on the error line.",
+    "tasks": [
+      "T38",
+      "T09"
+    ]
+  },
+  {
+    "id": "SAFE-05",
+    "area": "terminal output",
+    "claim": "The T38 Step 4 inspection script printed raw model sentence text to the terminal, without the control-character escaping that the command line tool applies to every error line, so an escape or other control character kept by the verifier would reach the operator's terminal as is. Several messages also echo input without a cap, which is length, not injection.",
+    "note": "A dropped sentence holding escape sequences was reproduced reaching the terminal raw, and fuzzing the rule rows with control and format characters also found stored problem lines that quote the model's words raw (D13 frame messages, D8 range-phrase messages). The script now prints both the sentence text and every problem line with `repr`, which escapes every non-printable character; the Step 4 prose says so and the recorded example output was regenerated. Message lengths were left alone.",
+    "tasks": [
+      "T38"
+    ]
+  },
+  {
+    "id": "STAT1-01",
+    "area": "pp convention",
+    "claim": "Every `pp` entry was a fraction of one written with six decimals (`change_pp` was `-0.020846`) but was labelled '(percentage points)', and the draft prompt forbade any conversion and never said so. The literal quote `-0.020846 pp` was refused, the repair advice steered to writing no unit so that a bare fraction passed, and the correct form `-2.08 pp` needed the conversion the prompt forbade.",
+    "note": "The owner is asked how the pp convention should be written so that a quoted figure is the number a reader expects. The plan builds the third option, accept and list the limit, while the recommended second option keeps the fraction, labels it and says so in the prompt; the limit is linked from the not-verified part, T36 Limits and README Limits. Checked on the current tree: `-0.020846` (no unit) and `-2.08 pp` pass, `-0.020846 pp` is refused.",
+    "tasks": [
+      "T07",
+      "T08",
+      "T16",
+      "T22",
+      "T33",
+      "T36"
+    ]
+  },
+  {
+    "id": "STAT1-02",
+    "area": "false alarm rates",
+    "claim": "The contract's false-alarm rates for a centre taken from the earlier `n` changes alone (`29.0`, `12.2`, `9.1`, `5.7` percent at `n` of `4`, `9`, `12`, `19`) were not reproduced: the critique got `26.1`, `11.4`, `8.6`, `5.5` with the median. The plan's own choice, a median over all changes, matched, and the build prints and tests none of the unreproduced figures.",
+    "note": "Refuted: the contract's rates do reproduce for exchangeable changes with a centre from the earlier changes alone (`29.05`, `12.3`, `9.1`, `5.6`); the critique's figures are for independent levels. Only the wording of the contract's paragraph is faulty, and that is deferred under `SIGNAL-06`, which this finding duplicates.",
+    "tasks": []
+  },
+  {
+    "id": "SIGNAL-01",
+    "area": "window coverage",
+    "claim": "A day-grain breakdown that ends inside the current window or starts inside the base window passed every runnable data check and was valued with each absent day read as zero, so 'What moved' printed `-34.84%` (true `-7.99%`) or `+56.75%`. An honest `data_through` made 'partial window' pass as well, and the rank row then vanished with no sentence saying why.",
+    "note": "`rows_complete` now fails a table that does not reach a day of the current or the base window, names the earliest such day with its side and counts every unreached day, whatever `data_through` says; the failed check withholds every family. Two things were deliberately not done: no raise in `decompose._values` (it turned the failed check into an input error and broke two tests), and the window before the base is not required. A retention headline whose not-yet-due cohort has no row now also fails as not yet observable.",
+    "tasks": [
+      "T05",
+      "T06",
+      "T07",
+      "T33"
+    ]
+  },
+  {
+    "id": "SIGNAL-02",
+    "area": "retention kind",
+    "claim": "The header key `retention.kind` (`on`, `on_or_after`, a bracket `a-b`) was validated and echoed in the definition line and changed nothing else: cell state read only `window_model` and `lag_days`. For the open-ended and bracket kinds a younger current-week cohort was compared with an older base-week cohort as if equally mature, biasing retention low towards a false fall, and nothing marked the comparison.",
+    "note": "The owner is asked what should happen to `retention.kind`. The plan builds the option that keeps all three kinds and lists the limit; the recommended alternative refuses the two other kinds. The limit is linked from the 'Decisions' bullet of the not-verified part, T33 Limits and the README limit 'retention.kind is printed, not read'.",
+    "tasks": [
+      "T33"
+    ]
+  },
+  {
+    "id": "SIGNAL-03",
+    "area": "absent cohort rows",
+    "claim": "`cohorts.installs` summed `sizes.get(cohort, 0)`, so a cohort row that the table lacks counted as zero installs; for a table of 'all' rows only nothing checked it, and the Installs table printed a fall partly caused by the missing day. With segment columns the case was caught only by accident and with a wrong reason: 'the rows of platform do not add to the all row'.",
+    "note": "`cohorts.installs` no longer defaults to zero: a row is left out when a cohort of either window has no row at any age, the Installs table then says the installs of the scope were not read, and the rival fit reads `cannot_say`. Cell sizes are `None` for a cohort with no row, `segment_sum` is false for an absent row, and `parts_sum_to_total` now says 'no row for <cohort> D<age> <row>'. The blocker wording is unchanged on purpose.",
+    "tasks": [
+      "T05",
+      "T06",
+      "T07",
+      "T33"
+    ]
+  },
+  {
+    "id": "SIGNAL-04",
+    "area": "onset wording",
+    "claim": "The gate line and `gate.state` printed 'the onset is not located' both for onset result `none` (no day qualifies, the series did not fall) and for `not_located` (the move began on or just before the base window's first day), though contract 4.3 gives them different meanings. For Android on the case the text sent the reader to move the windows when the finding was that nothing fell.",
+    "note": "`gates._onset_read` now has a branch for `none` that prints 'no onset was found: the series does not move in the headline's direction on any day of the pair', in both the reason and the reading; `not_located` keeps the contract's text. Condition four stays closed for both, and the blocker `onset_not_located` is still raised for `not_located` only (a change that also raised it for `none` was caught by three existing tests).",
+    "tasks": [
+      "T28",
+      "T35"
+    ]
+  },
+  {
+    "id": "SIGNAL-05",
+    "area": "chance count",
+    "claim": "The contract said the chance count runs over the days on which an onset can be placed, 'the `14` days of the pair of windows', and the code counted all fourteen. The first day can never be reported as a date, so strictly thirteen days qualify (`11 of 13` on the case, not `11 of 14`); the change is cosmetic, since it is a descriptive count, but the sentence and the tested figure did not match.",
+    "note": "Left on purpose: the wording is the committed contract's and the count is descriptive under a uniform-onset assumption. It is recorded as a deferred item for the design's owner (write 'the `14` days of the pair of windows' and drop the clause on where an onset can be placed; the design's quotation is noted), and the plan builds the committed text, so the printed `11 of 14` stays.",
+    "tasks": []
+  },
+  {
+    "id": "SIGNAL-06",
+    "area": "contract rationale",
+    "claim": "The rationale paragraph of contract 4.2 read as if both simulated rate clauses belong to independent weekly levels, but the second set (`29.0`, `12.2`, `9.1`, `5.7` percent, centre from the earlier `n` alone) belongs to exchangeable changes; independent levels give `26.2`, `11.4`, `8.6`, `5.5`. The claim the paragraph supports stands in both readings.",
+    "note": "Left on purpose: only the wording of a committed contract paragraph is at fault and the claim it supports is unchanged, so the plan changes nothing. It is recorded as a deferred item for the design's owner: name the world of the second clause (exchangeable changes with a centre from the earlier `n` alone: `29.0`, `12.2`, `9.1`, `5.7`; independent levels give `26.2`, `11.4`, `8.6`, `5.5`).",
+    "tasks": []
+  }
+]
