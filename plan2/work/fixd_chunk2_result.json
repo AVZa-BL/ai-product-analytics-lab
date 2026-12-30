@@ -1,0 +1,898 @@
+{
+ "fixed": [
+  {
+   "group": "F4",
+   "findings": [
+    {
+     "id": "VER1-01",
+     "outcome": "fixed",
+     "note": "Reproduced: a tab, a line break, a no-break or thin space, a double space or a Braille blank inside the reversal form or `shifted toward` skipped D10 (5 of 5 blank kinds accepted). Every trigger of the binding check (_REVERSAL, _SHIFTED, _AUDIENCE, _ENUMERATION, _ACCOUNTS, _CONCENTRATED, the effect words, `marginal`, the dimension, N-day) is now searched in the text as check 4 reads it: `_plain`, squeezed, once per reading of a blank character, through `_found`. The patterns keep single literal spaces on purpose: the fold squeezes white space, so `\\s+` would be an equivalent change."
+    },
+    {
+     "id": "VER1-06",
+     "outcome": "fixed",
+     "note": "Reproduced: `d7`, `Wk1`, `W4`, `w4`, `WK2`, fullwidth `D7`, Arabic-Indic `D7` and Cyrillic-look-alike forms passed beside one declared D1. Ages are now `D<n>`, `W<n>`, `Wk<n>` in any case on the folded text, with non-ASCII decimal digits mapped to 0-9; an ISO week such as `2026-W47` is not an age (`_periods`). Behaviour change: a lone `d1` for age 1 is now the age 1; a lone `W1` is refused as another age. Accepted remainder: number-word ages (`seventh-day`, `day-two`, `long-term`)."
+    },
+    {
+     "id": "VER1-09",
+     "outcome": "fixed",
+     "note": "Reproduced: `android`, `ANDROID`, `An<ZWSP>droid`, `An<SHY>droid`, `ios`, `i<ZWSP>OS`, `U<ZWSP>S` evaded the D5 scan. Names are now looked for in the `_normal` text (case kept, hidden characters read as nothing or as a space): case-insensitive for a value of four letters or more or with a lower-case letter, case-sensitive for short all-caps values (`US`, `ROW`; `iOS fell 12.07% in a row.` still passes). Accepted remainder: look-alike letters in a segment name, `the United States` for US, short all-caps values in another case."
+    },
+    {
+     "id": "VER1-10",
+     "outcome": "fixed",
+     "note": "Reproduced: `country`, `device`, `metric`, `player`, `day` were accepted as the noun of `S is the only <noun> that fell`. The noun must now equal the dimension of the cited segments (`D5 enumeration noun: ...; write `platform``). The plural was cut: no test held it and no sentence of the form takes it."
+    },
+    {
+     "id": "VERB2-05",
+     "outcome": "fixed",
+     "note": "Reproduced: non-iOS, `All platforms but iOS`, except, excluding, minus, other than, not and apart from passed as the declared segment (`without` was refused only by check 4's counterfactual words). The declared segment written as its complement is refused with `D5 text negates the declared segment`. Closed negator list: non-, not, except (for), excluding, minus, without, other than, apart from, and `but` only after `all`/`any*`/`every*` with at most one word between (my refinement of the brief's plain `but`, so that `All installs fell 7.99% but iOS fell 12.07%.` and `... fell 7.99%, but iOS fell 12.07%.` are not falsely refused). Accepted remainder: `not on iOS`, `outside iOS`."
+    }
+   ],
+   "tests_added_or_changed": [
+    "tests/test_verify_binding.py::test_a_segment_is_named_however_it_is_written (8 rows, new): android, ANDROID, An<ZWSP>droid, An<SHY>droid, ios under declared Android, U<ZWSP>S, emea refused with `D5 text names a segment`; `iOS fell 12.07% in a row.` passes (short all-caps value ROW read as written). Guards VER1-09.",
+    "tests/test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else (15 rows, new, parametrized by declared segment): 13 complement forms (Non-iOS, Non-i<ZWSP>OS, Non-US, All platforms but, except, except for, excluding, minus, without, other than, Other-than-iOS, apart from, not) refused; `iOS did not rise; it fell 12.07%.` and `All installs fell 7.99% but iOS fell 12.07%.` pass. Guards VERB2-05 and the `but` guard.",
+    "tests/test_verify_binding.py::test_another_age_is_refused_in_whatever_spelling (6 rows, new): d7, Wk1, W4, fullwidth D7, D<Arabic-Indic 7>, D<ZWSP>7 beside a declared D1 give `D19 two ages`. Guards VER1-06.",
+    "tests/test_verify_binding.py::test_an_iso_week_is_no_age (1 row, new): 2026-W47 in a retention sentence is no age. Passes on old and new code; guards the `_periods` exemption (mutant M15).",
+    "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites (5 cases added): hidden character in an enumeration noun, in `audience`, in `mix effect`, in `platform` and `marginal` (a Pass), and a non-breaking hyphen in `7-day`. Guards VER1-01 for the triggers that no rule row reaches.",
+    "tests/test_verify_binding.py::test_the_split_words_are_written_by_a_sentence_of_kind_accounts_only (1 case added): `iOS ac<ZWSP>counts for the fall.`",
+    "tests/test_verify_binding.py: the closed segments of `lines()` gain `region=EMEA` (a four-letter value no cited entry holds).",
+    "tests/data/rules/retention_words.json (53 -> 60 rows, 23 Pass and 37 Fail): D10-reversal-blank, D10-reversal-hidden (emphasis, Cyrillic o, Braille blank), D10-shifted-blank, D5-negated (Everything but iOS), D5-but (Pass), D5-enum-noun, D5-negated-retention (Non-iOS). The three D5 rows were first written into binding.json (T22) and moved here so that binding.json (T22) is unchanged and T36 stays the only section to change.",
+    "tests/test_completeness.py: typed row counts 84/155 -> 85/161 Pass/Fail."
+   ],
+   "red_confirmed": true,
+   "green": true,
+   "suite_summary": "4265 passed in 143.41s (4222 before + 43 new: 7 rule rows, 30 new parametrized cases, 6 added cases of existing tests). Red evidence: the final test files against the old verify_binding.py give 38 failed, 304 passed in test_verify_binding.py + test_rules.py (6 rows + 32 tests); the Pass cases and the ISO-week test pass on both.",
+   "ruff_clean": true,
+   "assemble_exit": 0,
+   "mutations": [
+    {
+     "task": "T36",
+     "change": "verify_binding.py: the folded text of the binding check is not squeezed (a tab, a line break or a run of spaces stays between the words of D10)",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:54:D10-reversal-blank-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: only the reading of the text that leaves a blank character out is searched, not the one that reads it as a space",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:55:D10-reversal-hidden-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: the words are looked for in the text with its case and look-alike letters kept (the normal form of the claims check, not its plain form)",
+     "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the age agrees]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: fullwidth and Arabic-Indic digits of an age are not read as digits",
+     "caught_by": "test_verify_binding.py::test_another_age_is_refused_in_whatever_spelling[D\\u0667]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: the name of a segment is looked for in the case it is written, whatever its length",
+     "caught_by": "test_verify_binding.py::test_a_segment_is_named_however_it_is_written[android fell 12.07%.-platform=iOS-Android]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: the name of a segment is looked for in any case, also a short value in capitals (`US`, `ROW`)",
+     "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a capital value is not read in lower case]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: a value is looked for in any case from five letters, not from four",
+     "caught_by": "test_verify_binding.py::test_a_segment_is_named_however_it_is_written[emea fell 12.07%.-platform=iOS-EMEA]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: a value of fewer than four letters with a lower-case letter is looked for as written",
+     "caught_by": "test_verify_binding.py::test_a_segment_is_named_however_it_is_written[ios fell 12.07%.-platform=Android-iOS]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: the names of segments are looked for in the raw text and not in the folded one",
+     "caught_by": "test_verify_binding.py::test_a_segment_is_named_however_it_is_written[An\\u200bdroid fell 12.07%.-platform=iOS-Android]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: `but` is a negator of the declared segment after any words, not only after `all`, `any` or `every`",
+     "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[All installs fell 7.99% but iOS fell 12.07%.-platform=iOS-False]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: `but` after `all`, `any` or `every` is a negator only with no word between",
+     "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[All platforms but iOS fell 12.07%.-platform=iOS-True]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: `for` after a negator is not allowed (`except for iOS`)",
+     "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[Everything except for iOS fell 12.07%.-platform=iOS-True]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: `non-` is not a negator of the declared segment",
+     "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[Non-iOS fell 12.07%.-platform=iOS-True]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: the negators of the declared segment are read in the case written",
+     "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[Non-US fell 12.07%.-country=US-True]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: the declared segment written as its complement is not looked for",
+     "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[Non-iOS fell 12.07%.-platform=iOS-True]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: an ISO week such as `2026-W47` is read as an age",
+     "caught_by": "test_verify_binding.py::test_an_iso_week_is_no_age",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: `Wk<n>` is not read as an age",
+     "caught_by": "test_verify_binding.py::test_another_age_is_refused_in_whatever_spelling[Wk1]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: `W<n>` is not read as an age",
+     "caught_by": "test_verify_binding.py::test_another_age_is_refused_in_whatever_spelling[W4]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: only `D<n>` is read as an age",
+     "caught_by": "test_verify_binding.py::test_another_age_is_refused_in_whatever_spelling[Wk1]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: the noun of `is the only <noun> that fell` is not compared with the dimension",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:59:D5-enum-noun-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: the enumeration `is the only <noun> that fell` is looked for in the raw text",
+     "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an enumeration with a hidden character]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: `marginal` is looked for in the raw text",
+     "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[hidden characters in the dimension and in marginal]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: the dimension of a split is looked for in the raw text",
+     "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[hidden characters in the dimension and in marginal]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: `mix effect` and `rate effect` are looked for in the raw text",
+     "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a hidden character in mix effect]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: `audience` is looked for in the raw text",
+     "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a hidden character in audience]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: `shifted toward` in the rule of the two effects is looked for in the raw text",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:56:D10-shifted-blank-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: `shifted toward` in the rule of the two shares is looked for in the raw text",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:56:D10-shifted-blank-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: the reversal form is looked for in the raw text",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:54:D10-reversal-blank-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: the split words of D9 are looked for in the raw text",
+     "caught_by": "test_verify_binding.py::test_the_split_words_are_written_by_a_sentence_of_kind_accounts_only[iOS ac\\u200bcounts for the fall.]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: the `N-day` form of an age is looked for in the raw text",
+     "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an age written N-day with a non-breaking hyphen]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_binding.py: the folded text is only case-folded: dashes, look-alike letters and emphasis marks are not folded",
+     "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an age written N-day with a non-breaking hyphen]",
+     "caught": true
+    }
+   ],
+   "files_changed": [
+    "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py",
+    "sandbox2/analyst-iv-diagnose/tests/test_verify_binding.py",
+    "sandbox2/analyst-iv-diagnose/tests/test_completeness.py",
+    "sandbox2/analyst-iv-diagnose/tests/data/rules/retention_words.json",
+    "sections/T36.tpl.md",
+    "sections/T36.md",
+    "sections/T36.red.txt",
+    "status/T36.result.json",
+    "work/T36/mutations.json",
+    "assembly/templates/close-questions.md",
+    "status/fixd-F4.log"
+   ],
+   "tasks_touched": [
+    "T36"
+   ],
+   "sections_regenerated": [
+    "T36 (re-expanded from T36.tpl.md; section_state said safe; 24 blocks equal the sandbox, 0 differ). T22 and T30 quote older versions of verify_binding.py and test_verify_binding.py that T36 supersedes: not touched. T36.red.txt re-recorded by running the Step 2 command on the tree before T36 (git archive 6b94fa9 of work/partial-i/root) with the Step 1 files copied in and PYTHONPATH=src: 109 failed, 690 passed. The same procedure reproduced the F3 record exactly (103 failed, 689 passed) before the new rows went in. INCLUDE ranges now lines=14-20 and lines=123-233."
+   ],
+   "contract_changes": [
+    "D19 (contract amendment 24 (a), `writes the age it declares as D<n> and no other`): still holds, but the code reads more: an age is `D<n>`, `W<n>` or `Wk<n>` in any case, with any decimal digits. `d7`, `Wk1`, `W4` beside the declared D1 give `two ages`. A lone `d1` for age 1 is now the age 1 (before: `writes no age`); a lone `W1` is `the age written is W1`. `W0`/`W1`, the window labels of the tables, count as ages. An ISO week is no age.",
+    "D5, new reading to add to item 25 of section 14: a segment name that is not the declared one is found in any case when it has four letters or more or a lower-case letter, as written when short and in capitals (US, ROW), and with hidden characters folded; the declared segment written as its complement (non-, not, except (for), excluding, minus, without, other than, apart from, `but` after all/any/every with at most one word between) is refused with `D5 text negates the declared segment`; the noun of `S is the only <noun> that fell` must be the dimension.",
+    "D10, D9, D19 and the enumeration of D5: the words they look for are searched in the text as check 4 reads it (white space, hidden characters, emphasis marks, look-alike letters, case, dashes folded), not in the raw text. The lead should add this as a sub-item to item 25 and as a ninth/tenth owner question; I corrected only the factual statement in owner question 1 (assembly/templates/close-questions.md), which said that `d1`, `W1` and a full-width digit are refused as `writes no age`."
+   ],
+   "cuts": [
+    "The plural allowance for the enumeration noun (`platforms`): no test held it and no grammatical sentence of the form takes it; the noun is compared with the dimension only. Mutation M19 (noun not compared) is caught by the D5-enum-noun row.",
+    "`\\s+` in the single-space patterns of _REVERSAL, _SHIFTED, _AUDIENCE and the others: not added, because the folded text is squeezed, so the change that put it back could not be told from the code (an equivalent change).",
+    "Three rows first written into binding.json were moved to retention_words.json, so binding.json (T22) is unchanged and no other section had to change. No test or helper was kept that repeats another."
+   ],
+   "unverified": [
+    "No replay and no gate were run (the lead does). The whole suite (4265 passed), ruff, check_sections --latest-per-file (0 problems), stale_terms (0) and assemble.sh (exit 0) were run in the sandbox.",
+    "No model has run against the stricter binding check (T38 is run by hand by the owner). OPEN RISK: `W0` and `W1` are the window labels in the tables and in the typed fields, and the prompt teaches them (`windows: W1 (the current window), W0 (the base window)`). A model that writes `W1` in the prose of a retention sentence beside its own `D<n>` is now refused with `D19 two ages`, which costs a retry; no replay or test sentence does this (W1 occurs only in cite locations and typed fields). I followed the brief literally (`W<n>` is an age) and did not exempt W0/W1; if the first model call shows it, exempting exactly `W0` and `W1` is a one-line change to `_AGE` in verify_binding.py with one row.",
+    "Accepted remainder, now in the T36 Limits: number-word ages (`seventh-day`, `day-two`, `long-term`) are no age; look-alike letters (Greek, Cyrillic) inside a segment name are not folded; `the United States` is not `US`; short all-caps values (US, ROW) are read only as written, so `us` and `row` never name a segment; `not on iOS` and `outside iOS` are not read as a complement; `but` counts only after all/any/every with at most one word between; a hyphen `mix-effect` still evades the D10 trigger (it did before; the claims check's closed list is unchanged).",
+    "The `but` negator needs a leading `all`/`any*`/`every*`: this is my refinement of the brief's plain `but` and is a guess at what honest sentences look like. A plain `but iOS` after other words (`Players but iOS`) is not read.",
+    "Recorded RUN outputs: the T36 Step 4 `736 passed` and `835 passed` lines were re-run by the re-expansion and now read 743 and 871; the whole-suite count (4222 -> 4265) is quoted nowhere in T36 to T38. The T22 and T30 sections quote older files and run older states: unchanged. The RUN outputs of T04, T15, T19 and others named in the lead's notes are not touched by this group.",
+    "check_deps.py reports 40 missing (39 known + 1 new): `T22 verify_binding.py: imports verify_claims (made by T20), not in depends_on [T15, T16, T18, T19]`. It comes from the T36 version of verify_binding.py (new import of `_normal`, `_plain` from verify_claims; there is no cycle, verify_claims does not import verify_binding); T36's depends_on already holds T30 and T32 and verify_claims exists from T20. It is the same kind of artifact as the known `T22 verify_binding.py: imports readers.changelog (made by T26)`. I did not edit final.json.",
+    "collected_tests in status/T36.result.json was raised 128 -> 135 (the 7 rows added to retention_words.json, a file T36 creates); the 36 new cases in test_verify_binding.py are not counted, since T36 modifies that file and the field is the writer's count of the task's own files. Adjust if the lead counts it otherwise."
+   ],
+   "final_json_notes": [
+    "No change needed: T36 already lists verify_binding.py, test_verify_binding.py, test_completeness.py and retention_words.json (modifies_existing or created) and its depends_on holds T30 and T32. binding.json (T22) is unchanged.",
+    "check_deps shows one new hit that is an artifact of the T36 version of verify_binding.py (imports verify_claims), see unverified. If the lead wants it silent, the only honest edits are in the tool's allow-list of known hits, not in depends_on of T22."
+   ],
+   "notes_for_later_tasks": [
+    "T36 is the last quote of verify_binding.py, test_verify_binding.py, test_completeness.py and retention_words.json. Any later change to them re-expands T36 from T36.tpl.md after `section_state.py T36` says safe; T36.red.txt is re-recorded only if the Step 2 command's result changes (procedure: git archive 6b94fa9 of work/partial-i/root into a scratch folder, copy the 8 Step 1 files of T36 from the sandbox, run `PYTHONPATH=src <sandbox venv python> -m pytest tests/test_retention_words.py tests/test_retention_replay.py tests/test_completeness.py tests/test_rules.py tests/test_each_form.py -q --tb=line`, strip the scratch folder prefix from the output, install as sections/T36.red.txt and move the two INCLUDE ranges in the template: the line of `= FAILURES =` + 1 for 7 lines, and the `short test summary info` line to the end).",
+    "verify_binding.py now reads every word it looks for through `_found`/`_reads` (the folded text of check 4, once per reading of a blank character) and segment names through the `_normal` text with the case kept (`_name`, `_complement`). A new trigger word added to this file must go through `_found`, not `pattern.search(sentence.text)`, or it will not see hidden characters.",
+    "The owner question 1 in assembly/templates/close-questions.md was corrected for the new age reading; the lead may want to add one question for the D5 reading (complement of the declared segment, case rule for segment names, enumeration noun) and one for the fold of the text, per contract_changes."
+   ]
+  },
+  {
+   "group": "F5",
+   "findings": [
+    {
+     "id": "VER1-04",
+     "outcome": "fixed",
+     "note": "`_AFTER` in verify_figures.py now reads `up` and `down` after a figure, except a `down`/`up` that `to` or `by` follows (it belongs to the next figure). `Android is 2.08% down.` (E83 holds +2.08) is refused as `D2 direction`; `Daily active players are 7.99% down on the week.`, `fell from 5,688.7 down to 5,234.4` and `5,234.4 down by 7.99%` pass, so the false reject of an honest fall is gone. verify_claims.py is NOT changed (brief said stop deferring): its deferral to D2 now holds on both sides of the figure and a probe shows exactly one refusal line (figures:D2), none from claims, so a word is told once."
+    },
+    {
+     "id": "VER1-08",
+     "outcome": "fixed",
+     "note": "figures.py: new `_DOTTED` (day first, four-digit year, day 1-31, month 1-12, not glued to a word, a dot or another digit) and `scan_dates` merges dotted and ISO stamps in text order; a date that does not exist (31.02.2026) is only its text. `30.11.2026` and `01.01.2025` are now refused as `D2 period token`. NOTE: the brief's example `23.11.2026` is the first day of W1's current window (E41 holds 2026-11-23), so it is a Pass row; `30.11.2026` is the Fail row."
+    },
+    {
+     "id": "VER1-12",
+     "outcome": "fixed",
+     "note": "The D2 message for a fall written without its sign now says which of three it is: the sign (`quote it with its minus sign, or next to one of the words that say a fall (fell, dropped, lost, down, below; no other word is read)`, list taken from `_DIRECTION`), a word D2 does not read (same message, with the list), or Markdown round the figure (`**7.99%**`, a code span: `the figure stands in Markdown emphasis / a code span, ... write the figure as plain text next to one of ...`). Accepted remainder, as briefed: Markdown is still refused (nothing is stripped), D2's verb list stays narrower than D6's, two-digit-year dotted dates read as versions. I cut the footnote-marker naming (`[1]`) that I had first added: it was not asked for and four mutants of it survived."
+    }
+   ],
+   "tests_added_or_changed": [
+    "tests/data/rules/figures.json: 7 rows (15 -> 22). Red before the fix: `Android is 2.08% down.`, `Android, 2.08% down on the week.`, `iOS is 12.07% up on the week.` (Fail D2 direction), `Daily active players are 7.99% down on the week.` (Pass, was a false reject), `...began on 30.11.2026` (Fail D2 period token). Guards, green before and after: `fell from 5,688.7 down to 5,234.4` (Pass), `...began on 23.11.2026` (Pass, held by E41).",
+    "tests/test_verify_figures.py DIRECTION test `test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction`: 31 -> 42 rows: down/up after the figure over the right and the wrong sign, `down to` and `down by` as the next figure's, `downloaded` is no direction word, `declined` told with the words that are read, `**7.99%**` and a code span told as Markdown, a bold line that does not touch the figure is not told as the cause. The `to`/`by`/`downloaded`/not-touching rows are guards (green before the fix) pinned by mutants.",
+    "tests/test_verify_figures.py `test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[the-minus-sign-of-a-negative-entry-is-missing]`: expected message text changed to the new advice.",
+    "tests/test_figures.py: new `test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version` (7 rows): dates in text order with ISO dates, 31.02.2026 as text, the day/month bounds, versions and long chains stay versions and are no figure.",
+    "tests/test_completeness.py: pinned counts 85 Pass / 161 Fail -> 88 / 165 (the 3 Pass and 4 Fail rows added)."
+   ],
+   "red_confirmed": false,
+   "green": true,
+   "suite_summary": "4290 passed in 139.23s (0:02:19)",
+   "ruff_clean": true,
+   "assemble_exit": 0,
+   "mutations": [
+    {
+     "task": "T19",
+     "change": "figures.py: a day of 32 or more is read as a date (day bound 3[01] widened to 3[0-2])",
+     "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+     "caught": true
+    },
+    {
+     "task": "T19",
+     "change": "figures.py: a month of 13 is read as a date (month bound 1[0-2] widened to 1[0-3])",
+     "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+     "caught": true
+    },
+    {
+     "task": "T19",
+     "change": "figures.py: a day of 0 is read as a date",
+     "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+     "caught": true
+    },
+    {
+     "task": "T19",
+     "change": "figures.py: a month of 0 is read as a date",
+     "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+     "caught": true
+    },
+    {
+     "task": "T19",
+     "change": "figures.py: a date written with dots may have a year of two digits (01.01.25 is read as a date)",
+     "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[in iOS 3.4.1, 0.1.0 and v1.12.2026, as in 01.01.25 and 10.0.12.2026-days5]",
+     "caught": true
+    },
+    {
+     "task": "T19",
+     "change": "figures.py: a dotted date may follow a letter or a dot (v1.12.2026 and 10.0.12.2026 are read as dates)",
+     "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+     "caught": true
+    },
+    {
+     "task": "T19",
+     "change": "figures.py: a dotted date may be followed by a dot or a digit (1.12.2026.1 and 1.12.20265 are read as dates)",
+     "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[in builds 1.12.2026.1 and 1.12.20265-days6]",
+     "caught": true
+    },
+    {
+     "task": "T19",
+     "change": "figures.py: the day and the month of a date written with dots are swapped",
+     "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[the week that began on 23.11.2026.-days0]",
+     "caught": true
+    },
+    {
+     "task": "T19",
+     "change": "figures.py: a date written with dots that does not exist (31.02.2026) is left out of the dates and not kept as its text",
+     "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 31.02.2026-days3]",
+     "caught": true
+    },
+    {
+     "task": "T19",
+     "change": "figures.py: the ISO dates are listed before the dates written with dots, not in the order of the text",
+     "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[from 31.12.2026 to 2026-12-30-days2]",
+     "caught": true
+    },
+    {
+     "task": "T19",
+     "change": "figures.py: scan_dates reads no date written with dots",
+     "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[the week that began on 23.11.2026.-days0]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "verify_figures.py: `up` and `down` are no longer read after a figure (only `below` and `above`)",
+     "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-after-the-figure-reads-it-as-a-fall]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "verify_figures.py: `up` is no longer read after a figure (`down` is)",
+     "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[up-after-the-figure-over-a-fall-is-refused]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "verify_figures.py: `down` is no longer read after a figure (`up` is)",
+     "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-after-the-figure-reads-it-as-a-fall]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "verify_figures.py: a `down` or an `up` that `to` follows is read as the direction of the figure before it",
+     "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-to-after-a-figure-is-no-direction-of-that-figure]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "verify_figures.py: a `down` or an `up` that `by` follows is read as the direction of the figure before it",
+     "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-by-after-a-figure-is-the-direction-of-the-next-figure]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "verify_figures.py: a `down` or an `up` that `to` or `by` follows is read as the direction of the figure before it, both",
+     "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-to-after-a-figure-is-no-direction-of-that-figure]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "verify_figures.py: a word that starts with `down` after a figure (`downloaded`) is read as `down`",
+     "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-word-that-starts-with-down-after-a-figure-is-no-direction-word]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "verify_figures.py: the advice for a missing minus sign lists the words that say a rise, not a fall",
+     "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-word-that-is-not-read-is-told-with-the-words-that-are]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "verify_figures.py: any mark after a figure, not only the same mark on both sides, is told as Markdown round it",
+     "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[emphasis-that-does-not-touch-the-figure-is-not-the-cause]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "verify_figures.py: a code span round a figure is not told as the cause",
+     "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-a-code-span-is-told-to-be-plain-text]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "verify_figures.py: emphasis marks round a figure are not told as the cause",
+     "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-emphasis-is-told-to-be-plain-text]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "verify_figures.py: the advice for a figure in Markdown is left out (the sign is told instead)",
+     "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-emphasis-is-told-to-be-plain-text]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "verify_figures.py: every fall written without its sign is told that its figure stands in Markdown",
+     "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[the-minus-sign-of-a-negative-entry-is-missing]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "verify_figures.py: the Markdown that a figure stands in is not handed to the judgement of the figure",
+     "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-emphasis-is-told-to-be-plain-text]",
+     "caught": true
+    }
+   ],
+   "files_changed": [
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/figures.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_figures.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/data/rules/figures.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_figures.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_verify_figures.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_completeness.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T19.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T19.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T20.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T20.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T19/mutations.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T30/mutations.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T19.result.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T30.result.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-not-verified.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixd-F5.log"
+   ],
+   "tasks_touched": [
+    "T19",
+    "T20",
+    "T30",
+    "T36"
+   ],
+   "sections_regenerated": [
+    "T36 (re-expanded from its template with embed.py after test_completeness.py changed; its live test_rules run now reads 750 passed). T19, T20 and T30 are unsafe and were patched by hand: T19 prose (section and template) and its five fenced bodies, T20 one count in the prose (section and template), T30 prose (section and template) and the verify_figures.py body."
+   ],
+   "contract_changes": [
+    "D2, direction word (contract 8.2 row). Was: `below` and `above` also read the figure before them. Now: `below`, `above`, `up` and `down` also read the figure before them (`7.99% down`), except a `down` or an `up` that `to` or `by` follows, which belongs to the next figure (`fell from 5,688.7 down to 5,234.4`, `5,234.4 down by 7.99%`); the message for a fall written without its sign says which of three it is: the sign, a word D2 does not read (the words that are read are listed), or Markdown round the figure. Why: `Android is 2.08% down.` over an entry that rose +2.08% passed D2 and an honest `7.99% down` was refused (critique VER1-04, VER1-12). The committed contract row still says only `below` and `above`, so it contradicts the code until it is revised.",
+    "D2, period tokens (contract 8.2 row). Was: ISO dates, ranges and ISO weeks are taken out before the scan and must appear in the text of a cited entry. Now: a date written with dots, day first and a four-digit year (`30.11.2026`), is a date too and must be held by a cited entry like an ISO date; a day that does not exist (`31.02.2026`) is only text; any other dotted chain (`3.4.1`, `01.01.25`, `1.12.2026.1`) stays a version. Why: `01.01.2025` and `30.11.2026` passed as versions although outside the window (critique VER1-08). The committed contract row still lists only ISO forms."
+   ],
+   "cuts": [
+    "tests/data/rules/figures.json: the brief's row for `01.01.2025` (a second Fail of D2 period token) not added. Evidence: it runs the same `_DOTTED` pattern and the same `period token` refusal as the `30.11.2026` row and the 7-row dotted test (which holds 1.1.2025 and 07.01.2025); the 11 changes to figures.py (day/month/year bounds, both edges, order, missing day, no dotted read) are all refused by rows that stay. Unverified: that no future change of the held-date comparison treats 2025 differently.",
+    "tests/test_verify_figures.py: the brief's two sentences with other words before `down` (`came out`, a colon) not added. Evidence: `_word_for` reads only the text right after the figure, so the words before `down` cannot matter; the 14 changes to `_AFTER`, the `to`/`by` exclusion, the word edge and the advice are refused by rows that stay.",
+    "verify_figures.py: the footnote-marker branch (`_MARKER`, `[1]` named as one, its row) was written and cut again: four of its mutants (no `[^`, any unit, not a whole number, any text) survived, the brief did not ask for it, and each guard would have needed its own row. A footnote marker is the figure 1 and is refused like any number.",
+    "verify_figures.py: `~` in `_AROUND` was dropped before the mutation run (strikethrough is not emphasis and nothing tested it)."
+   ],
+   "unverified": [
+    "verify_claims.py is NOT changed although the brief said to stop deferring `up`/`down`: it defers every `_DIRECTION` word beside an unsigned figure to D2 (`_READ_BY_CHECK_2`), and D2 now reads `up`/`down` on both sides of the figure, so making D6 read them again would print one fault twice. Checked by a probe (Android 2.08% down, iOS 12.07% up): one refusal line, from figures:D2, none from claims. Not run: a case where D2 defers but D6 would have read the word differently.",
+    "The brief says `23.11.2026` should be refused and `2.08% lower` is a D2 gap: `23.11.2026` is the start of W1's current window (E41 holds 2026-11-23) so it passes (Pass row); `30.11.2026` is the Fail row. `2.08% lower` is refused by D6 (`claims:D6 direction`), not D2, and was left alone.",
+    "Placement deviation: T19's own (earlier) quote of verify_figures.py also carries the change, patched with the same edit script on T19's text (not copied from the later sandbox text), because the rows that guard it are in T19-only files; T30's quote, the last, is the sandbox text. T19's two test files (674 rows) pass against T19's patched text in an isolated tree, and so do the figure rows of test_rules.py (29 passed). `check_headers.py` reports 0 problems for figures.py, verify_figures.py and T19's block.",
+    "red_confirmed is false: the rows that pin the changed behaviour were red before the fix (11 failed in the two test files, plus rules rows 16, 17, 18, 19, 22), but the guard rows (`down to`, `down by`, `downloaded`, the emphasis-not-touching row, the rules rows for `down to` and `23.11.2026`, the `builds` version row) pass before and after by design; they are shown by mutants, not by a red run.",
+    "Accepted remainders, recorded under What is not verified (T19 and T30): Markdown round a figure is refused (no stripping, and a footnote marker is the figure 1); D2's verb list is narrower than D6's (`declined`, `decreased`, `a drop of 7.99%` are told as unread words); a two-digit-year dotted date (`01.01.25`) is read as a version and passes whatever it says; `5.1% down from 7.0%` with no comma after the level is read as a fall of 5.1 and refused against a positive level (consistent with `below`/`above`).",
+    "Not run: no model; how often a real model writes `X% down`, `down` before `to`/`by` or a dotted date is unmeasured. `up to`/`up by` are covered by the same exclusion as `down to`/`down by` but have no row of their own (the exclusion is one group over `up|down`).",
+    "The mutation runs are hand-made, 25 changes in all (11 figures.py, 14 verify_figures.py), run to the first failing test; no coverage tool is installed, so line coverage was not compared. One mutant (the sign-advice branch guarded by `markup is None`) is equivalent and was not counted.",
+    "Pre-existing: T19.tpl.md and T19.md prose disagreed before this group (the template said 471/657 rows and the old row of the reference test; the section said 470/656 and 4 rows). I synced the three lines of the template to the section and then updated both. The count of rows kept from slice 1 (403/33/6/1) was not recomputed; the new total (477 and 197 rows) is read from the collection."
+   ],
+   "final_json_notes": [
+    "No change to final.json needed for this group: no new file, no new import and no new dependency (T19 still creates the same files; T30 and T36 still modify the same files). T20 was touched for one prose count only."
+   ],
+   "notes_for_later_tasks": [
+    "Recorded outputs this group made false (the lead's final replay re-records them): T19 Step 4 `656 passed` is now 674 and its `tests/test_rules.py` run `20 passed` is now 27; T20 Step 4 test_rules run (7 more rows); whole-suite counts quoted from T19 on rise by 25 (4,265 -> 4,290). T36 was re-expanded and already shows the live 750 passed for test_rules.",
+    "T19's red run (T19.red.txt) is a collection error and is unchanged. T20's prose now says `the 21 of this task beside the 22 of Check 2`.",
+    "The T19 section now says figures.json has 22 rows (15 are the contract's own sentences, 7 were added after the review); the 4 Fail and 3 Pass rows raise the pins in test_completeness.py to 88 Pass / 165 Fail.",
+    "Scripts, mutant outputs and suite logs of this group are in work/fixd-F5; before-copies of every file changed are in work/patches/fixd-F5; the scratch copies of files were removed."
+   ]
+  },
+  {
+   "group": "F6",
+   "findings": [
+    {
+     "id": "VERB2-02",
+     "outcome": "fixed",
+     "note": "Reproduced (due to / led to / is behind / responsible for / result in with a zero-width space inside a word and another, or a Hangul filler, as the gap, all passed). check 4 now refuses any sentence that holds a blank character (figures.is_blank) with 'D14 hidden character (U+XXXX) ...', on the text left after a premise sentence's verbatim brief quotations are removed; the two readings are still run so the hidden word is still named. Space, no-break space, line break, tab and em space are not blank characters. Tests: 7 refusal rows, 2 space rows, 1 quotation row, all in tests/test_verify_claims.py (see unverified for why there are no rows in claims_a.json)."
+    },
+    {
+     "id": "VERB2-03",
+     "outcome": "fixed",
+     "note": "Reproduced (11 of 12 slot variants of the holding form passed). _HOLDING now has named groups factor and metric and _registered replaces the match by ' <factor> , <metric> ', so only 'holding', 'would have risen|fallen|changed' and 'at its two-period average' leave; both slots are read by every class. The honest registered form still passes. 12-row test: factor slot (4 causal, quantifier, forecast), metric slot (causal, 2 time word, counterfactual), 2 honest controls."
+    },
+    {
+     "id": "VERB2-04",
+     "outcome": "fixed",
+     "note": "Applied as the brief said (finding is needs_owner): the own-text exemption (_own_text and the own parameter of every helper) is gone; _event_lemmas(sentence, entries) uses only the entry whose ev key is sentence.event, and only the closed-world (D12) class has an exemption. Verified consequence: an event whose name or description holds a listed word of another class (Major update, Big sale, Good Friday release: D6 quantifier) can no longer be named in a D13 sentence (checked: passed before, refused now). Fail-closed, never a false pass. Needs an owner decision (see contract_changes and unverified)."
+    },
+    {
+     "id": "VERB2-09",
+     "outcome": "fixed",
+     "note": "Reproduced (Cyrillic ha, Greek chi, je, script g, qa and a small capital L all passed). Added x (U+0445, U+03C7), j (U+0458), g (U+0261), q (U+051B), r (U+0433, found missing too) and the dotless i (U+0131) to _LOOK_ALIKES; deleted the false comment 'no listed word has a j, an x or a z'; 11 rows added to the look-alike test (the critic's 'q in quit' is a non-finding, quit is read only beside a lifecycle entry, so 'subsequently' is the q row). Accepted remainder kept and extended in the docstring: small capitals, the alphabets with no table, and now the lower-case b f m n t z (no Cyrillic or Greek letter is drawn like them) and the Greek capital zeta (hazard is the one listed word with a z, read only beside a lifecycle entry)."
+    }
+   ],
+   "tests_added_or_changed": [
+    "tests/test_verify_claims.py::test_a_sentence_that_holds_a_blank_character_is_refused (new, 7 rows): two blanks cutting due to / led to, Hangul filler, Braille blank, tag character, soft hyphen in a figure, variation selector after a figure are refused with D14 hidden character",
+    "tests/test_verify_claims.py::test_a_space_that_is_drawn_as_one_is_no_blank_character (new, 2 rows): no-break space, line break, tab, em space are no blank characters",
+    "tests/test_verify_claims.py::test_a_blank_character_in_a_verbatim_quotation_of_a_premise_sentence_is_the_briefs_own (new): a ZWSP in a verbatim brief quotation passes in a premise sentence and is refused elsewhere (guards that the hidden check runs after quotation removal)",
+    "tests/test_verify_claims.py::test_the_slots_of_the_counterfactual_form_are_read_by_every_class (new, 12 rows): both slots read by every class, honest form passes",
+    "tests/test_verify_claims.py::test_a_cause_word_that_the_declared_event_writes_is_allowed_and_no_other (replaces the old own-text test): declared and cited event only, closed world only; refused with no event declared, another event declared, event not cited, cited past the cap, and for a word no description writes",
+    "tests/test_verify_claims.py::test_a_word_of_another_class_is_refused_though_the_declared_event_writes_it (new, 6 rows): caused, due to, after, the event name, hypothesis and acts kinds stay refused",
+    "tests/test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like (11 rows added, 42 now): x (ha, chi, two words each), j, g, q, dotless i, r, Cyrillic capitals Ha and Je",
+    "tests/test_verify_claims.py::test_a_message_names_each_word_once_as_it_is_read (changed): now expects the hidden-character line first, then one causal line naming 'caused' once",
+    "tests/test_verify_claims.py: EVENT fixture description now holds sale, discount, update, caused by, due to, after",
+    "tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma and ::test_a_cause_word_is_read_in_the_kind_of_a_cited_event_with_its_underscore_a_space (changed, same ids): the rows declare the event (ev9, ev8, ev7), since only the declared event's words are its own now; they pass on the older engine of T34 as well",
+    "tests/test_event_frames.py::test_a_word_that_the_cited_event_writes_itself_is_not_a_singling_out_word (deleted): it pinned the all-class exemption that VERB2-04 removes; the change that allows every class again is still refused by the six another-class rows"
+   ],
+   "red_confirmed": true,
+   "green": true,
+   "suite_summary": "4328 passed in 131.73s (0:02:11)",
+   "ruff_clean": true,
+   "assemble_exit": 0,
+   "mutations": [
+    {
+     "task": "T36",
+     "change": "verify_claims.py: a sentence that holds a blank character is not refused as a hidden character (the D14 line is left out, so a blank inside a word and one for the space between two words hide a listed phrase)",
+     "caught_by": "test_verify_claims.py::test_a_sentence_that_holds_a_blank_character_is_refused[due-to-inside-and-gap] (and 8 more)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the hidden character is looked for in the whole text of a premise sentence, the verbatim quotations of the brief not taken out first",
+     "caught_by": "test_verify_claims.py::test_a_blank_character_in_a_verbatim_quotation_of_a_premise_sentence_is_the_briefs_own",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the counterfactual form is removed whole, its two slots with it, before the word classes are searched",
+     "caught_by": "test_verify_claims.py::test_the_slots_of_the_counterfactual_form_are_read_by_every_class[the marginal platform mix because of the release-D1 retention of installs-D14 causal] (and 9 more)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the metric slot of the counterfactual form is removed with its words and so is searched by no class",
+     "caught_by": "test_verify_claims.py::test_the_slots_of_the_counterfactual_form_are_read_by_every_class[the marginal platform mix-D1 retention of installs because of fewer new players-D14 causal] (and 3 more)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the factor slot of the counterfactual form is removed with its words and so is searched by no class",
+     "caught_by": "test_verify_claims.py::test_the_slots_of_the_counterfactual_form_are_read_by_every_class[the marginal platform mix because of the release-D1 retention of installs-D14 causal] (and 5 more)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the closed-world words that a cited event writes are allowed whichever event the sentence declares",
+     "caught_by": "test_verify_claims.py::test_a_cause_word_that_the_declared_event_writes_is_allowed_and_no_other",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the words of every class (causal, time, hypothesis, act) that the declared event writes in its description are allowed again, not those of the closed world only",
+     "caught_by": "test_verify_claims.py::test_a_word_of_another_class_is_refused_though_the_declared_event_writes_it[The update caused the iOS fall.-describes-D14 causal] (and 5 more)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the Cyrillic ha is not read as an x (explain, expected)",
+     "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+0445_0] (and 2 more)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the Greek chi is not read as an x",
+     "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+03C7_0] (and 1 more)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the Cyrillic je is not read as a j (major)",
+     "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+0458] (and 1 more)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the Latin script g is not read as a g (good)",
+     "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+0261]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the Cyrillic qa is not read as a q (subsequently)",
+     "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+051B]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the Cyrillic ghe is not read as an r (drove)",
+     "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+0433]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the Latin dotless i is not read as an i (spike)",
+     "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+0131]",
+     "caught": true
+    }
+   ],
+   "files_changed": [
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_verify_claims.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_claims_b.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_event_frames.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T36/mutations.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T36.result.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixd-F6.log"
+   ],
+   "tasks_touched": [
+    "T36",
+    "T34"
+   ],
+   "sections_regenerated": [
+    "T36 (re-expanded twice from T36.tpl.md, safe: new prose paragraph before the verify_claims block, 7 rows in the Step 1 test table, Step 5 mutation paragraph and cut paragraph, two Limits bullets; MUTATIONS marker now says 152; Step 4 RUN now 909 passed (was 871))",
+    "T34 (patched by hand: only the fenced body of the tests/test_claims_b.py block, no re-expansion; T34 is unsafe)"
+   ],
+   "contract_changes": [
+    "8.4 (check 4, hidden characters): a sentence that holds a blank character (figures.is_blank: zero-width and format characters, fillers, Braille blank, tag characters) is refused with 'D14 hidden character (U+XXXX)', outside premise quotations of the brief. Section 8.4 says only that the engine reads hidden characters as a person does, so it should state the refusal.",
+    "8.4 'Event nouns' and the D12 row: say that only the closed-world (D12) words of the DECLARED event's own text, when its entry is cited, are the event's own words (the contract names no class, and the D12 row says 'a cited event's text or kind'). The finding is an owner question: the owner may instead exempt the name phrase of the declared event (events named Major update, Big sale, Good Friday release cannot be named now). Needs an owner-question entry if the lead wants one.",
+    "Counterfactual row (8.4): the slots <factor> and <metric> of the registered counterfactual form are read by every class like any other words (no wording change needed if the row only registers the form's own words)."
+   ],
+   "cuts": [
+    "tests/test_event_frames.py::test_a_word_that_the_cited_event_writes_itself_is_not_a_singling_out_word deleted with the rule it held (check 4 now refuses 'single' there). Evidence: the mutant that allows the declared event's words in every class again is refused by 6 tests of test_verify_claims.py; the old test would now fail. Unverified: the D13 apposition path itself (binding reads the event's own words) has no test of an apposition with a listed word of another class.",
+    "_own_text and the own parameter of _words, _fit, _shares, _singling, _absence, _lifecycle, _agreement and _read removed (dead once the exemption is closed-world only); the old own-text test replaced, not kept.",
+    "No rows in tests/data/rules/claims_a.json (quoted last by T20, whose engine is the old one) or in retention_words.json: the blank, slot and event rows are unit rows in test_verify_claims.py (last quote T36), so the tests run against the engine that has the fix."
+   ],
+   "unverified": [
+    "Replay and gate were not run (the lead does). Whole suite 4328 passed; ruff check clean.",
+    "Event names or descriptions holding a listed word of a non-closed-world class (Major update, Big sale, Good Friday release: D6 quantifier) cannot be named in a D13 sentence, which must begin with the name; checked on those three names, passed before the fix and refused now. The alternative (exempt the declared event's name phrase) was not built because the brief said closed-world only. Contract lines 414 (apposition of the event's own words, which verify_binding still reads) and 424 ('Event nouns', no class named) are read against that rule and conflict at the margin; the owner has not decided.",
+    "Look-alikes still unread: lower-case b f m n t z (no Cyrillic or Greek letter is drawn alike, by the Unicode confusables list fetched for this), the Greek capital zeta (hazard is the one listed word with a z, read only beside a lifecycle entry), small capitals, other alphabets. Letter shapes were not compared with any real font.",
+    "The quotation exemption is tested for the ZWSP case only: other blank characters inside a verbatim brief quote follow the same code path, not each tested.",
+    "The 'rows of claims_a.json' of the brief are unit rows in test_verify_claims.py instead (claims_a.json is last quoted by T20, before the engine changes).",
+    "Recorded outputs made false: T36 Step 4 '871 passed' was re-recorded by the re-expansion (now 909). Quoted whole-suite counts of earlier tasks (T04 on) change again: the suite is now 4328 (4290 before this group); the lead's final replay re-records them. No other section quotes a changed count: T34's RUN counts are unchanged (same number of tests in test_claims_b.py), T20/T21/T30/T32 quote older states of verify_claims.py and stay as the replay writes them."
+   ],
+   "final_json_notes": [
+    "none: T34 already modifies tests/test_claims_b.py; T36 already modifies verify_claims.py, test_verify_claims.py and test_event_frames.py; no depends_on change."
+   ],
+   "notes_for_later_tasks": [
+    "A ruff format run over src and tests reformatted two files that belong to other tasks (tests/test_parameters.py of T03, tests/test_reasons_step5.py of T29); they were restored from their section blocks and check_sections --latest-per-file reports 0 problems. Do not run 'ruff format' over the whole tree: the plan's files are only 'ruff check' clean.",
+    "The Origin header of verify_claims.py had to change: _LOOK_ALIKES moved from 'Kept as written there' to 'Adapted here' (tools/check_headers.py now reports 0 problems against base/analyst-iv/src/analyst_iv/verify_claims.py).",
+    "The 80-not-verified-tasks part of the assembly refuses record items that hold words such as 'the lead' or 'sandbox'; keep result-record text free of them (assemble exit was 1 until reworded).",
+    "Chat rename not done: this is one group of the fix run, the title is the lead's to set when the whole run is done."
+   ]
+  },
+  {
+   "group": "F7",
+   "findings": [
+    {
+     "id": "VERB2-06",
+     "outcome": "fixed",
+     "note": "Reproduced before the fix: `isn't`, `isn’t`, `is hardly`, `is not quite`, `is no longer` and `is never distinguishable from sampling noise` were accepted against the interval -3.92 to -0.24 (only `barely` was refused, by D6), and the true negation `isn't distinguishable` was refused against -1.54 to +4.56 with advice that pointed the wrong way. Now `n't` (either apostrophe) is read as ` not`, a denial is `not distinguishable from sampling noise` alone, and a phrase with not, never, hardly, barely, scarcely, neither, without, cannot or no longer in the three words before it is refused with a message naming the denial that is read. The true negation is accepted on the holding interval (row 65). Remainder (Q6): a negation worded outside the closed negator list (`fails to be`, `by no means`) still passes as an affirmation."
+    },
+    {
+     "id": "GAPS-01",
+     "outcome": "fixed",
+     "note": "Reproduced: `distinguishable from zero`, `at the 95% level` and `from the base window` passed on lag1 (provisional cell E287) and against an interval that holds 0; `indistinguishable` and `non-distinguishable` passed too. Now a word of the stem `distinguish` stands only inside the two registered phrases in a sentence that cites a retention or contrast entry; a stray use is refused with a message naming the phrase and, when it applies, the cell need. The unregistered synonyms (`excludes zero`, `sampling error`, `chance`) still pass and are recorded as Q6's."
+    },
+    {
+     "id": "GAPS-02",
+     "outcome": "fixed",
+     "note": "Reproduced: every range phrase on retention6w (larger than all 4 earlier changes, within the range, cannot be judged) was refused with 'needs an entry of the `range` family of the declared series', because `_series` looked entries up without the age key that retention range entries carry. `_series` now takes the age the sentence declares, and the median clause is compared on the text the entry prints (`0.490%` is refused where the entry prints `0.49%`). The pp scale is untouched (owner question Q-PP). A wrong N on retention6w is refused with the D8 message (row 70)."
+    },
+    {
+     "id": "VER1-07",
+     "outcome": "fixed",
+     "note": "Reproduced: `7 of 7 looks excluded zero`, `7 of 3 looks excluded zero`, `all 7 looks exceeded`, `all looks exceeded` and `3 of 7 looks did not exceed` were accepted. Now `look`/`looks` in a sentence that cites a looks entry stands only inside `K of M looks exceeded`; any other use is refused with `D8 range phrase form ('looks')` and a message naming the phrase. The scope is deliberately narrow (sentences citing a looks entry only) so a premise or an event name with `looks` is not falsely rejected; a guard test pins that."
+    },
+    {
+     "id": "GATE-07",
+     "outcome": "fixed",
+     "note": "Same defect as GAPS-01 seen from the gate: the lag1 / provisional-cell sentence with `distinguishable from zero` passed. It is refused now (row 61, and the cell need is part of the stray-use message). The contract line 219 wording ('no distinguishable wording with provisional cells') is now enforced for any word of the stem."
+    }
+   ],
+   "tests_added_or_changed": [
+    "tests/data/rules/retention_words.json: 10 rows appended (70 rows, 26 Pass, 44 Fail): 3 D19w-stem Fail (lag1 distinguishable from zero; iOS holding interval at the 97.5% level; case from the base window), D19w-negation Fail and Pass (isn't), D19w-negator Fail (hardly), D19w-negator-far Pass guard (a `does not hold zero, so ...` clause far from the phrase), D8-looks-words Fail (all 7 looks exceeded), D8-range-retention Pass (retention6w, larger than all 4 earlier changes with the median clause) and Fail (wrong N 10)",
+    "tests/test_retention_words.py: test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused (10 rows: never, hardly, barely, scarcely, neither, without, not quite, no longer, cannot be, never really so; guards each negator and the 3-word window)",
+    "tests/test_retention_words.py: test_a_denial_with_the_apostrophe_of_a_word_processor_is_read_as_not (2 rows, curly apostrophe against both interval kinds)",
+    "tests/test_retention_words.py: READ_AGAINST gains 6 cases of test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell (11 rows now): indistinguishable, distinguished, non-distinguishable, phrase then another use, word in a sentence that cites no interval, hardly against a holding interval",
+    "tests/test_retention_words.py: test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded (4 rows), test_the_word_looks_is_read_only_in_a_sentence_that_cites_the_looks (scope guard), test_the_stem_distinguish_is_read_only_in_a_sentence_that_cites_a_retention_entry (scope guard), test_the_other_range_phrases_are_read_on_a_retention_series_too (2 rows: within, cannot be judged)",
+    "tests/test_verify_claims.py: one case 'median-is-not-written-as-the-entry-prints-it' in test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists (guards the printed-text median compare)",
+    "tests/test_completeness.py: counts 88/165 -> 91/172 (Pass/Fail)"
+   ],
+   "red_confirmed": true,
+   "green": true,
+   "suite_summary": "4365 passed in 134.51s (exit 0); ruff check src tests: All checks passed; ruff format --check on the 4 changed py files: already formatted",
+   "ruff_clean": true,
+   "assemble_exit": 0,
+   "mutations": [
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the stem `distinguish` is never looked for outside the two registered phrases",
+     "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell (8 failed)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the stem is only the word `distinguishable` (`distinguished` is no stem)",
+     "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[another form of the word]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: a hyphen no longer joins a prefix to the stem (`non-distinguishable` read as the phrase)",
+     "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[a hyphen before the word]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the stem is read in every sentence, not only one that cites a retention or a contrast entry",
+     "caught_by": "test_retention_words.py::test_the_stem_distinguish_is_read_only_in_a_sentence_that_cites_a_retention_entry",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: a stray use of the stem is not read against the cell of the interval",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:61:D19w-stem-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: `n't` is not read as ` not`",
+     "caught_by": "test_retention_words.py::test_a_denial_with_the_apostrophe_of_a_word_processor_is_read_as_not (4 failed)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: only the straight apostrophe of `n't` is read, not the curly one",
+     "caught_by": "test_retention_words.py::test_a_denial_with_the_apostrophe_of_a_word_processor_is_read_as_not (2 failed)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: a negator is looked for in the two words before the phrase and not in three",
+     "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is never really so]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: a phrase with another negator before it is read as an affirmation against the interval and not refused as a denial",
+     "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused (10 failed)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the lookup of the `range` entries of a series does not take the age the sentence declares",
+     "caught_by": "test_retention_words.py::test_the_other_range_phrases_are_read_on_a_retention_series_too (4 failed with the Pass row)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the median clause is compared as a number and not as the text the `median` entry prints",
+     "caught_by": "test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[median-is-not-written-as-the-entry-prints-it]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the word `look` is not refused outside the registered phrase",
+     "caught_by": "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded (5 failed)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: the word `look` is refused in every sentence and not only in one that cites a looks entry",
+     "caught_by": "test_retention_words.py::test_the_word_looks_is_read_only_in_a_sentence_that_cites_the_looks",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: only `looks` is refused, not `look`",
+     "caught_by": "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[3 of 7 look exceeded]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: only `look` is refused, not `looks`",
+     "caught_by": "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded (4 failed)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "verify_claims.py: each of not, never, hardly, barely, scarcely, neither, without, cannot, no longer dropped from the closed list of negators (9 mutants, each caught by its own param of the negator test; hardly also by the READ_AGAINST case)",
+     "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused",
+     "caught": true
+    }
+   ],
+   "files_changed": [
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_words.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_verify_claims.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_completeness.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/data/rules/retention_words.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.red.txt",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T36.result.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T36/mutations.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-questions.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/data/measured.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixd-F7.log"
+   ],
+   "tasks_touched": [
+    "T36"
+   ],
+   "sections_regenerated": [
+    "T36 (re-expanded with tools/embed.py from sections/T36.tpl.md, moved over only after exit 0; its RUN lines now read 143 failed 699 passed (red), 82 passed, 760 passed, 910 passed; section_state: 24 blocks equal the sandbox, 0 differ). Not regenerated: T37 and every other section (the README holds no sentence about negations or synonyms; only the T36 Limits bullet and the T36 record did). assemble.sh re-measured assembly/data/measured.json (tests_collected 4365, rules 91 Pass 172 Fail)."
+   ],
+   "contract_changes": [
+    "Item 25 (lead, scratch contract section 14), amends 24(g): the registered phrases of D19 are read more closely. In a sentence that cites a retention or a contrast entry a word of the stem `distinguish` (indistinguishable, distinguished, non-distinguishable, distinguishable from zero / at the 95% level / from the base window) stands only inside `distinguishable from sampling noise` and `not distinguishable from sampling noise`; a stray use is read against the cell of the interval (provisional or unobservable refuses it). `n't` (straight or curly apostrophe) is read as ` not`; a denial is `not distinguishable from sampling noise` alone, and a phrase with not, never, hardly, barely, scarcely, neither, without, cannot or no longer in the three words before it is refused whatever the interval says. Replace the sentence of 24(g) 'The registered phrase list gets no synonyms (chance, sampling error, excludes zero, isn't distinguishable still pass, by design: closed lists)' with: 'The registered phrase list gets no synonyms (chance, sampling error, excludes zero, and a negation worded with a word outside the closed negator list still pass, by design: closed lists, owner question 6); `isn't distinguishable` and a denial with a listed negator are read.' Also 24(f)/(i) wording of the looks phrase if it says the phrase is read for its numbers only.",
+    "Item 26: range phrases on a retention series (D8). The lookup of the `range` entries of a series takes the age the sentence declares (retention range entries carry `age`), and the median clause of `larger than all N earlier changes` is compared with the text that the `median` entry prints, not with its value as a number. The pp scale of the median is NOT changed (owner question Q-PP).",
+    "Item 27: the word `look` or `looks` in a sentence that cites a `looks` entry stands only inside `K of M looks exceeded`; any other use (`all 7 looks exceeded`, `7 of 7 looks excluded zero`, `3 of 7 looks did not exceed`) is refused with `D8 range phrase form ('looks')`. The contract's D8 row lists no loose form of the looks; add `look`, `looks` beside the phrase to the loose forms of that row."
+   ],
+   "cuts": [
+    "Dropped before commit (not a cut of existing code): the exception 'unless the match starts with not' in the negator window, because the window lies before the match and only a double negative differed; one rule now, `_negated`.",
+    "No existing test, helper or document was removed. test_the_stem_distinguish_is_read_only_in_a_sentence_that_cites_a_retention_entry and the looks scope test are kept because the mutations 'stem read in every sentence' and 'looks refused in every sentence' survive every other test."
+   ],
+   "unverified": [
+    "A negator window of four words, the second registered use in a sentence (only one stray-use case per kind), and the premise paraphrase are not pinned by any test: a mutant that widens the window to four words survives.",
+    "The three words before the phrase are counted across punctuation and clauses, so `was not 0, is distinguishable from sampling noise` is refused although it affirms (a known false reject, probed, recorded under T36 Limits and unverified).",
+    "A negation worded with a word outside the closed list (`fails to be distinguishable`, `by no means`, `is nowhere near`) is read as an affirmation and passes against an interval that leaves out 0 (probed); the synonyms `excludes zero`, `sampling error`, `chance` still pass (Q6). No model run saw how often a model writes either.",
+    "The word `look(s)` is read only in a sentence that cites a looks entry; a looks phrase written in a sentence with no looks entry is not read by this rule.",
+    "Committed contract lines the code now goes beyond or contradicts: line 219 ('with provisional cells it is printed as provisional and no \"distinguishable\" wording is allowed': now any stem word is refused there in a sentence that cites a retention or contrast entry), line 443 (D19 row: 'allowed with the interval entries cited: distinguishable from sampling noise, not distinguishable from sampling noise, binomial noise only': the stem and a denial with another negator are now refused beside them), line 434 (D8 row: lists no loose form of the looks).",
+    "T36.red.txt was recorded on a tree rebuilt as the deviations of the T36 record describe (final earlier files from the sandbox, T36's source and helper files backed out to 6b94fa9, one edit to recipes.py `label_of(put.location)` that an earlier fix needs); with the old files this tree reproduces the previous record exactly (109 failed, same FAILED set), so the new record (143 failed, 699 passed) differs only by the new tests and rows. It was not produced from a replay of the sections.",
+    "check_deps reports 40 missing, as F6 did (no new hit versus F6's 40; lead's 39 count differs by one known hit).",
+    "README.md of the project holds no sentence about negations or synonyms of `distinguishable`; the sentences that did (T36 Limits bullet, T36 record `unverified` item 13 that feeds the not-verified list) are corrected. The README numbers were not chased (F19)."
+   ],
+   "final_json_notes": [
+    "No change to final.json: T36 already lists verify_claims.py, tests/test_verify_claims.py, tests/test_retention_words.py, tests/test_completeness.py and tests/data/rules/retention_words.json (modifies_existing / creates); no new file and no new dependency."
+   ],
+   "notes_for_later_tasks": [
+    "T36 is the last quote of verify_claims.py, test_retention_words.py, test_completeness.py (91 Pass, 172 Fail) and retention_words.json (70 rows); tests/test_verify_claims.py gains one case. Anyone changing the retention words later must re-expand T36 (section_state reports it safe) and re-record T36.red.txt (include lines 14-20 and 157-301).",
+    "parts_close.py: the CURATED key (\"T36\", 13, \"0eec764f\") was removed because the text of T36 `unverified` item 13 was rewritten (including its 'decision of the plan' wording); a later edit of any T36 `unverified` item must keep the hashes of the CURATED keys in step (tidy_item raises on a stale hash).",
+    "T36 `unverified` now has 31 items (3 new F7 items at the end, item 13 corrected), `contract_changes` 20, mutations 176 (identical in work/T36/mutations.json and status/T36.result.json), collected_tests 171.",
+    "Owner question wording changed: Q2 (the word `looks` stands only in the phrase), Q3 items 5 and 7 (the stem, denial negators, the looks word), Q6 (isn't and listed-negator denials are read; only synonyms and unlisted negations pass). Q-PP (the pp scale of the median) is untouched.",
+    "Do not run ruff format over src and tests (it reformats test_parameters.py and test_reasons_step5.py); only the changed files were formatted."
+   ]
+  }
+ ],
+ "failed": []
+}

@@ -1,0 +1,251 @@
+[
+ {
+  "id": "stem-off",
+  "change": "the stem is never searched (`about` and stray found, then ignored)",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[a word of the stem in no registered phrase]",
+   "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[another form of the word]",
+   "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[a hyphen before the word]",
+   "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the phrase and then another use of the word]",
+   "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the word in a sentence that cites no interval]",
+   "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:61:D19w-stem-fail]",
+   "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:62:D19w-stem-fail]",
+   "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:63:D19w-stem-fail]"
+  ],
+  "summary": "8 failed, 552 passed in 28.20s"
+ },
+ {
+  "id": "stem-only-distinguishable",
+  "change": "the stem is only the word `distinguishable` (no `distinguished`, `distinguishes`)",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[another form of the word]"
+  ],
+  "summary": "1 failed, 559 passed in 28.35s"
+ },
+ {
+  "id": "stem-no-hyphen",
+  "change": "a hyphen no longer joins a prefix to the stem (`non-distinguishable` reads as the phrase)",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[a hyphen before the word]"
+  ],
+  "summary": "1 failed, 559 passed in 29.04s"
+ },
+ {
+  "id": "stem-any-sentence",
+  "change": "the stem is read in every sentence, not only one that cites a retention or contrast entry",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_the_stem_distinguish_is_read_only_in_a_sentence_that_cites_a_retention_entry"
+  ],
+  "summary": "1 failed, 559 passed in 28.35s"
+ },
+ {
+  "id": "stem-no-cell",
+  "change": "a stray use does not read the cell of the interval",
+  "caught": true,
+  "failed": [
+   "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:61:D19w-stem-fail]"
+  ],
+  "summary": "1 failed, 559 passed in 29.65s"
+ },
+ {
+  "id": "no-contraction",
+  "change": "`n't` is not read as ` not`",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_a_denial_with_the_apostrophe_of_a_word_processor_is_read_as_not[against an interval that leaves out 0]",
+   "test_retention_words.py::test_a_denial_with_the_apostrophe_of_a_word_processor_is_read_as_not[against an interval that holds 0]",
+   "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:64:D19w-negation-fail]",
+   "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:65:D19w-negation-pass]"
+  ],
+  "summary": "4 failed, 556 passed in 27.68s"
+ },
+ {
+  "id": "contraction-straight-only",
+  "change": "only the straight apostrophe contracts",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_a_denial_with_the_apostrophe_of_a_word_processor_is_read_as_not[against an interval that leaves out 0]",
+   "test_retention_words.py::test_a_denial_with_the_apostrophe_of_a_word_processor_is_read_as_not[against an interval that holds 0]"
+  ],
+  "summary": "2 failed, 558 passed in 27.48s"
+ },
+ {
+  "id": "window-two",
+  "change": "a negator is looked for in the two words before the phrase",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is never really so]"
+  ],
+  "summary": "1 failed, 559 passed in 28.55s"
+ },
+ {
+  "id": "loose-denial-unsigned",
+  "change": "a denial written with another negator is read against the interval as an affirmation",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is never]",
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is hardly]",
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is barely]",
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is scarcely]",
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is neither]",
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is without]",
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is not quite]",
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is no longer]",
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[cannot be]",
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is never really so]"
+  ],
+  "summary": "10 failed, 550 passed in 28.14s"
+ },
+ {
+  "id": "series-no-age",
+  "change": "the range entries of a retention series are looked up without the age",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_the_other_range_phrases_are_read_on_a_retention_series_too[within the range]",
+   "test_retention_words.py::test_the_other_range_phrases_are_read_on_a_retention_series_too[cannot be judged]",
+   "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:69:D8-range-retention-pass]",
+   "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:70:D8-range-retention-fail]"
+  ],
+  "summary": "4 failed, 556 passed in 31.99s"
+ },
+ {
+  "id": "median-as-float",
+  "change": "the median clause is compared as a float, not as the entry prints it",
+  "caught": true,
+  "failed": [
+   "test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[median-is-not-written-as-the-entry-prints-it]"
+  ],
+  "summary": "1 failed, 559 passed in 27.98s"
+ },
+ {
+  "id": "looks-not-read",
+  "change": "the word `looks` is not refused",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[7 of 7 looks excluded zero]",
+   "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[all looks exceeded]",
+   "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[3 of 7 looks did not exceed]",
+   "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[3 of 7 look exceeded]",
+   "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:68:D8-looks-words-fail]"
+  ],
+  "summary": "5 failed, 555 passed in 28.32s"
+ },
+ {
+  "id": "looks-any-sentence",
+  "change": "the word `looks` is refused in every sentence, not only one that cites a looks entry",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_the_word_looks_is_read_only_in_a_sentence_that_cites_the_looks"
+  ],
+  "summary": "1 failed, 559 passed in 28.96s"
+ },
+ {
+  "id": "looks-plural-only",
+  "change": "only `looks` is read, not `look`",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[3 of 7 look exceeded]"
+  ],
+  "summary": "1 failed, 559 passed in 32.35s"
+ },
+ {
+  "id": "looks-singular-only",
+  "change": "only `look` is read, not `looks`",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[7 of 7 looks excluded zero]",
+   "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[all looks exceeded]",
+   "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[3 of 7 looks did not exceed]",
+   "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:68:D8-looks-words-fail]"
+  ],
+  "summary": "4 failed, 556 passed in 30.38s"
+ },
+ {
+  "id": "negator-not",
+  "change": "`not` is no negator of the list",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is not quite]"
+  ],
+  "summary": "1 failed, 559 passed in 36.59s"
+ },
+ {
+  "id": "negator-never",
+  "change": "`never` is no negator of the list",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is never]",
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is never really so]"
+  ],
+  "summary": "2 failed, 558 passed in 35.07s"
+ },
+ {
+  "id": "negator-hardly",
+  "change": "`hardly` is no negator of the list",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[a denial that no negator but `not` writes, against an interval that holds 0]",
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is hardly]",
+   "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:66:D19w-negator-fail]"
+  ],
+  "summary": "3 failed, 557 passed in 30.06s"
+ },
+ {
+  "id": "negator-barely",
+  "change": "`barely` is no negator of the list",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is barely]"
+  ],
+  "summary": "1 failed, 559 passed in 29.16s"
+ },
+ {
+  "id": "negator-scarcely",
+  "change": "`scarcely` is no negator of the list",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is scarcely]"
+  ],
+  "summary": "1 failed, 559 passed in 32.98s"
+ },
+ {
+  "id": "negator-neither",
+  "change": "`neither` is no negator of the list",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is neither]"
+  ],
+  "summary": "1 failed, 559 passed in 28.34s"
+ },
+ {
+  "id": "negator-without",
+  "change": "`without` is no negator of the list",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is without]"
+  ],
+  "summary": "1 failed, 559 passed in 28.02s"
+ },
+ {
+  "id": "negator-cannot",
+  "change": "`cannot` is no negator of the list",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[cannot be]"
+  ],
+  "summary": "1 failed, 559 passed in 28.91s"
+ },
+ {
+  "id": "negator-no-longer",
+  "change": "`no longer` is no negator of the list",
+  "caught": true,
+  "failed": [
+   "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is no longer]"
+  ],
+  "summary": "1 failed, 559 passed in 28.01s"
+ }
+]

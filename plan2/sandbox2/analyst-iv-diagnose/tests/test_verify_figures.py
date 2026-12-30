@@ -253,7 +253,7 @@ V2 = [
         {"text": "The difference was a loss of 2.00 pp."},
         [
             "2.00 pp is not -0.020000 (E10) at the stated rounding; E10 is negative: quote it "
-            "with its minus sign, or right after a word that says the fall"
+            "with its minus sign, or next to one of the words that say a fall"
         ],
         id="the-minus-sign-of-a-negative-entry-is-missing",
     ),
@@ -1086,6 +1086,82 @@ DIRECTION = [
         ("E1",),
         ["[D2] S1: figure: 7.99% is not -7.99 (E1) at the stated rounding; E1 is negative: "],
         id="an-unsigned-figure-with-no-direction-word-is-compared-as-written",
+    ),
+    pytest.param(
+        "Daily active players are 7.99% down on the week.",
+        ("E1",),
+        [],
+        id="down-after-the-figure-reads-it-as-a-fall",
+    ),
+    pytest.param(
+        "Android is 2.08% up on the week.",
+        ("E5",),
+        [],
+        id="up-after-the-figure-reads-it-as-a-rise",
+    ),
+    pytest.param(
+        "Android is 2.08% down on the week.",
+        ("E5",),
+        ["[D2] S1: direction: 'down' reads 2.08% as a fall, but E5 holds 2.08, which is a rise"],
+        id="down-after-the-figure-over-a-rise-is-refused",
+    ),
+    pytest.param(
+        "Daily active players are 7.99% up on the week.",
+        ("E1",),
+        ["[D2] S1: direction: 'up' reads 7.99% as a rise, but E1 holds -7.99, which is a fall"],
+        id="up-after-the-figure-over-a-fall-is-refused",
+    ),
+    pytest.param(
+        "Daily active players fell from 5,688.7 down to 5,234.4.",
+        ("E1", "E2", "E3"),
+        [],
+        id="down-to-after-a-figure-is-no-direction-of-that-figure",
+    ),
+    pytest.param(
+        "Daily active players are at 5,234.4 down by 7.99%.",
+        ("E1", "E3"),
+        [],
+        id="down-by-after-a-figure-is-the-direction-of-the-next-figure",
+    ),
+    pytest.param(
+        "Daily active players declined 7.99%.",
+        ("E1",),
+        [
+            "[D2] S1: figure: 7.99% is not -7.99 (E1) at the stated rounding; E1 is negative: "
+            "quote it with its minus sign, or next to one of the words that say a fall (fell, "
+            "dropped, lost, down, below; no other word is read)"
+        ],
+        id="a-word-that-is-not-read-is-told-with-the-words-that-are",
+    ),
+    *[
+        pytest.param(
+            f"Daily active players fell {written}.",
+            ("E1",),
+            [
+                "[D2] S1: figure: 7.99% is not -7.99 (E1) at the stated rounding; E1 is negative, "
+                f"and the figure stands in {markup}, which comes between it and the word that says"
+            ],
+            id=f"a-figure-in-{name}-is-told-to-be-plain-text",
+        )
+        for written, markup, name in (
+            ("**7.99%**", "Markdown emphasis", "emphasis"),
+            ("`7.99%`", "a code span", "a-code-span"),
+        )
+    ],
+    pytest.param(
+        "**Daily active players declined 7.99%**",
+        ("E1",),
+        [
+            "[D2] S1: figure: 7.99% is not -7.99 (E1) at the stated rounding; E1 is negative: "
+            "quote it with its minus sign"
+        ],
+        id="emphasis-that-does-not-touch-the-figure-is-not-the-cause",
+    ),
+    pytest.param(
+        "Android: 2.08% downloaded the update.",
+        ("E5",),
+        [],
+        id="a-word-that-starts-with-down-after-a-figure-is-no-direction-word",
     ),
 ]
 

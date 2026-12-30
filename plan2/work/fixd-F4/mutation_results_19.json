@@ -1,8 +1,0 @@
-[
- [
-  19,
-  "enumeration noun not compared",
-  "caught",
-  "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:59:D5-enum-noun-fail]"
- ]
-]

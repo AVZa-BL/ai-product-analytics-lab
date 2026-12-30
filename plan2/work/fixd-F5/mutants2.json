@@ -1,0 +1,72 @@
+[
+ {
+  "name": "vf-after-no-up-down",
+  "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-after-the-figure-reads-it-as-a-fall]",
+  "last": "1 failed, 132 passed in 21.08s"
+ },
+ {
+  "name": "vf-after-no-up",
+  "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[up-after-the-figure-over-a-fall-is-refused]",
+  "last": "1 failed, 135 passed in 19.35s"
+ },
+ {
+  "name": "vf-after-no-down",
+  "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-after-the-figure-reads-it-as-a-fall]",
+  "last": "1 failed, 132 passed in 18.00s"
+ },
+ {
+  "name": "vf-after-to-not-excluded",
+  "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-to-after-a-figure-is-no-direction-of-that-figure]",
+  "last": "1 failed, 136 passed in 17.92s"
+ },
+ {
+  "name": "vf-after-by-not-excluded",
+  "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-by-after-a-figure-is-the-direction-of-the-next-figure]",
+  "last": "1 failed, 137 passed in 18.67s"
+ },
+ {
+  "name": "vf-after-nothing-excluded",
+  "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-to-after-a-figure-is-no-direction-of-that-figure]",
+  "last": "1 failed, 136 passed in 18.61s"
+ },
+ {
+  "name": "vf-after-word-edge",
+  "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-word-that-starts-with-down-after-a-figure-is-no-direction-word]",
+  "last": "1 failed, 142 passed in 18.18s"
+ },
+ {
+  "name": "vf-falls-lists-rises",
+  "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-word-that-is-not-read-is-told-with-the-words-that-are]",
+  "last": "1 failed, 138 passed in 18.87s"
+ },
+ {
+  "name": "vf-markup-any-mark",
+  "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[emphasis-that-does-not-touch-the-figure-is-not-the-cause]",
+  "last": "1 failed, 141 passed in 19.10s"
+ },
+ {
+  "name": "vf-markup-code-span-not-read",
+  "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-a-code-span-is-told-to-be-plain-text]",
+  "last": "1 failed, 140 passed in 19.87s"
+ },
+ {
+  "name": "vf-markup-emphasis-not-read",
+  "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-emphasis-is-told-to-be-plain-text]",
+  "last": "1 failed, 139 passed in 19.41s"
+ },
+ {
+  "name": "vf-near-miss-no-markup-branch",
+  "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-emphasis-is-told-to-be-plain-text]",
+  "last": "1 failed, 139 passed in 18.27s"
+ },
+ {
+  "name": "vf-markup-always-told",
+  "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[the-minus-sign-of-a-negative-entry-is-missing]",
+  "last": "1 failed, 12 passed in 0.30s"
+ },
+ {
+  "name": "vf-markup-not-passed",
+  "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-emphasis-is-told-to-be-plain-text]",
+  "last": "1 failed, 139 passed in 18.39s"
+ }
+]

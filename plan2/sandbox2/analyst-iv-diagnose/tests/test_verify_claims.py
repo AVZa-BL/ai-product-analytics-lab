@@ -169,6 +169,44 @@ def test_a_word_is_found_however_it_is_written(text: str, word: str) -> None:
     assert names(said(text), word)
 
 
+# Two blank characters in one phrase (one inside a word, one for the space) are read as neither
+# `dueto` nor `d ue to`, so no reading finds the phrase: a blank character is refused as it is.
+@pytest.mark.parametrize(
+    "text",
+    [
+        pytest.param("The iOS fall is d\u200bue\u200bto the page.", id="due-to-inside-and-gap"),
+        pytest.param("The new page l\u200bed\u200bto the iOS fall.", id="led-to-inside-and-gap"),
+        pytest.param("The iOS fall is due\u3164to the page.", id="a-hangul-filler-for-the-space"),
+        pytest.param("The iOS fall is due\u2800to the page.", id="a-braille-blank-for-the-space"),
+        pytest.param("The iOS fall is due\U000e0020to the page.", id="a-tag-character"),
+        pytest.param("The iOS fall is 12.07\u00ad%.", id="a-soft-hyphen-in-a-figure"),
+        pytest.param("The iOS fall is 12.07%.\ufe0f", id="a-variation-selector-after-a-figure"),
+    ],
+)
+def test_a_sentence_that_holds_a_blank_character_is_refused(text: str) -> None:
+    assert refused(said(text), "D14 hidden character")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The iOS fall\u00a0is 12.07%.\nIt is listed\tin the table.",  # no-break space, LF, tab
+        "The iOS fall\u2003is 12.07%.",  # an em space is a space
+    ],
+)
+def test_a_space_that_is_drawn_as_one_is_no_blank_character(text: str) -> None:
+    assert not refused(said(text), "D14 hidden character")
+
+
+def test_a_blank_character_in_a_verbatim_quotation_of_a_premise_sentence_is_the_briefs_own() -> (
+    None
+):
+    text = 'The brief asks "is it re\u200bal".'
+
+    assert not refused(said(text, (PARAGRAPH,), section="premise"), "D14 hidden character")
+    assert refused(said(text, (OWN_IOS, PARAGRAPH)), "D14 hidden character")
+
+
 # A letter of another alphabet that looks like a Latin one, put in a listed word. A capital is
 # read as the Latin capital it looks like before the case is folded: folded first, it is a letter
 # the small table lacks, or the wrong one (the lower case of Greek nu looks like a v).
@@ -204,6 +242,17 @@ ALIKE = [
     ("\u0422", "t", "thanks to"),  # Cyrillic te
     ("\u03a4", "t", "thanks to"),  # Greek tau
     ("\u03a5", "y", "surely"),  # Greek upsilon
+    ("\u0445", "x", "explain"),  # Cyrillic ha
+    ("\u03c7", "x", "explain"),  # Greek chi
+    ("\u0445", "x", "expected"),
+    ("\u03c7", "x", "expected"),
+    ("\u0458", "j", "major"),  # Cyrillic je
+    ("\u0261", "g", "good"),  # Latin script g
+    ("\u051b", "q", "subsequently"),  # Cyrillic qa
+    ("\u0131", "i", "spike"),  # Latin dotless i
+    ("\u0433", "r", "drove"),  # Cyrillic ghe
+    ("\u0425", "x", "explain"),  # Cyrillic capital ha, read as the letter its lower case is
+    ("\u0408", "j", "major"),  # Cyrillic capital je
 ]
 
 
@@ -317,31 +366,57 @@ def test_a_quotation_is_exempt_only_when_it_is_verbatim_long_and_cited_in_a_prem
 
 EVENT = Fact(
     label="",
-    text="ev9 | 2026-11-20 | campaign | all | Boosted weekend: a weekend of boosted installs",
+    text=(
+        "ev9 | 2026-11-20 | campaign | all | Boost weekend: a sale with a discount and an update "
+        "that fixes a crash caused by a bug, due to the boost, after the weekend"
+    ),
     file="changelog.csv",
     location=make("event", ev="ev9", stat="description"),
     trust="computed",
 )
 
 
-def test_a_listed_word_that_the_text_of_a_cited_event_writes_is_allowed_and_no_other() -> None:
+def test_a_cause_word_that_the_declared_event_writes_is_allowed_and_no_other() -> None:
     held = fixture("case").ledger.extended([EVENT])
-    text = "The Boosted weekend campaign started on 2026-11-20."
+    cites = (OWN_IOS, EVENT.location)
+    text = "The campaign of the sale, the discount and the update started on 2026-11-20."
     past_the_cap = tuple(entry.location for entry in list(held)[:MAX_CITES]) + (EVENT.location,)
 
-    assert said(text, (OWN_IOS, EVENT.location), ledger=held) == []
-    assert refused(said(text, (OWN_IOS,), ledger=held), "D14 causal")  # the event is not cited
-    assert refused(said(text, past_the_cap, ledger=held), "D14 causal")  # nor read past the cap
-    assert refused(  # `boost` is a part of `boosted`, not a word of the text
-        said("The boost started on 2026-11-20.", (OWN_IOS, EVENT.location), ledger=held),
-        "D14 causal",
-    )
-    assert refused(
-        said("The weekend caused a boost.", (OWN_IOS, EVENT.location), ledger=held), "D14 causal"
+    assert said(text, cites, ledger=held, event="ev9") == []
+    assert refused(said(text, cites, ledger=held), "D12 cause word")  # no event is declared
+    assert refused(said(text, cites, ledger=held, event="ev5"), "D12 cause word")  # another is
+    assert refused(said(text, (OWN_IOS,), ledger=held, event="ev9"), "D12 cause word")  # not cited
+    assert refused(said(text, past_the_cap, ledger=held, event="ev9"), "D12 cause word")  # nor read
+    assert refused(  # the event writes no `release`
+        said("The release started on 2026-11-20.", cites, ledger=held, event="ev9"),
+        "D12 cause word",
     )
     assert refused(  # the words of a brief paragraph, which is cited, are no one's own
         said("The tutorial caused it.", (PARAGRAPH,), section="premise"), "D14 causal"
     )
+
+
+# What an event's own text writes is allowed to the closed world only: the words of the other
+# classes are the model's to write, not the log's, and a sentence that says what caused a change
+# does not become one that the log says by a description that holds `caused`, `due to` or `after`.
+@pytest.mark.parametrize(
+    ("text", "kind", "phrase"),
+    [
+        ("The update caused the iOS fall.", "describes", "D14 causal"),
+        ("The iOS fall is due to the sale.", "describes", "D14 causal"),
+        ("The iOS fall began after the sale.", "describes", "D6 time word"),
+        ("Boost weekend started on 2026-11-20.", "describes", "D14 causal"),  # its own name
+        ("Hold back the sale, as the update caused the iOS fall.", "acts", "D14 causal"),
+        ("The sale that caused sessions to fail is one hypothesis.", "hypothesis", "D14 causal"),
+    ],
+)
+def test_a_word_of_another_class_is_refused_though_the_declared_event_writes_it(
+    text: str, kind: str, phrase: str
+) -> None:
+    held = fixture("case").ledger.extended([EVENT])
+    fields = {"kind": kind, "event": "ev9", "cause_kind": "campaign"}
+
+    assert refused(said(text, (OWN_IOS, EVENT.location), ledger=held, **fields), phrase)
 
 
 @pytest.mark.parametrize("compound", ["mix", "rate", "volume", "numerator", "denominator"])
@@ -402,6 +477,41 @@ def test_the_counterfactual_form_is_registered_only_with_an_effect_cited(
     assert refused(said(text, cites, ledger=held), "D6 counterfactual") is is_refused
 
 
+FACTOR, RETAINED = "the marginal platform mix", "D1 retention of installs"
+
+
+# Only the words of the form are registered (`holding`, `at its two-period average`, `would have
+# risen by <figure>`); the two slots are read as any other words of the sentence are.
+@pytest.mark.parametrize(
+    ("factor", "metric", "phrase"),
+    [
+        (FACTOR, RETAINED, None),
+        ("the marginal country mix", "D7 retention of installs", None),
+        (f"{FACTOR} because of the release", RETAINED, "D14 causal"),
+        (f"{FACTOR} due to fewer new players", RETAINED, "D14 causal"),
+        (f"{FACTOR} that is behind the fall", RETAINED, "D14 causal"),
+        (f"{FACTOR} the reason for the fall", RETAINED, "D14 causal"),
+        (f"{FACTOR} of most players", RETAINED, "D6 quantifier"),
+        (f"{FACTOR} that will persist", RETAINED, "D6 forecast"),
+        (FACTOR, f"{RETAINED} because of fewer new players", "D14 causal"),
+        (FACTOR, f"{RETAINED} after the release", "D6 time word"),
+        (FACTOR, f"{RETAINED} when the release came", "D6 time word"),
+        (FACTOR, f"{RETAINED} without the release", "D6 counterfactual"),
+    ],
+)
+def test_the_slots_of_the_counterfactual_form_are_read_by_every_class(
+    factor: str, metric: str, phrase: str | None
+) -> None:
+    fact = effect("rate_effect_pp")
+    held = fixture("case").ledger
+    held = held if any(entry.location == fact.location for entry in held) else held.extended([fact])
+    text = f"Holding {factor} at its two-period average, {metric} would have risen by 0.91 pp."
+
+    found = said(text, (OWN_IOS, fact.location), ledger=held)
+
+    assert (found == []) if phrase is None else refused(found, phrase)
+
+
 @pytest.mark.parametrize(
     ("text", "is_refused"),
     [
@@ -446,6 +556,7 @@ RANGE = {"section": "range", "segment": "all"}
         (f"The change of -7.99% is {LARGER}0.49%.", FIVE, FORM),  # no smallest p
         (f"The change of -7.99% is larger than all 12 earlier changes; {SMALLEST}.", FIVE, FORM),
         (f"The change of -7.99% is {LARGER}0.50%; {SMALLEST}.", FIVE, FORM),  # M is not the median
+        (f"The change of -7.99% is {LARGER}0.490%; {SMALLEST}.", FIVE, FORM),  # nor as it prints
         (f"The change of -7.99% is {LARGER}0.49%; {SMALLEST}.", FIVE[:2] + FIVE[3:], FORM),
         (f"The change of -7.99% is {LARGER}0.49%; {SMALLEST}.", FIVE[:3] + FIVE[4:], FORM),
         (f"The change of -7.99% is {LARGER}0.49%; {SMALLEST}.", FIVE[:4], FORM),  # no looks
@@ -458,6 +569,7 @@ RANGE = {"section": "range", "segment": "all"}
         "no-smallest-p",
         "no-median-clause",
         "median-is-not-the-entry",
+        "median-is-not-written-as-the-entry-prints-it",
         "median-not-cited",
         "p-min-not-cited",
         "looks-not-cited",
@@ -709,9 +821,8 @@ def test_the_nine_classes_of_this_part_hold_the_forms_of_their_lists_and_no_othe
 def test_a_message_names_each_word_once_as_it_is_read() -> None:
     found = said("The page c\u0430used it, and Caused\u200b it, and caused it too.")
 
-    assert len(found) == 1
-    assert found[0].startswith("D14 causal")
-    assert found[0].count("'caused'") == 1
+    assert [line.split(" (")[0] for line in found] == ["D14 hidden character", "D14 causal wording"]
+    assert found[1].count("'caused'") == 1  # one line for the two readings and the three spellings
 
 
 def test_a_rule_names_at_most_max_problem_lines_words_and_lines_and_counts_the_rest(

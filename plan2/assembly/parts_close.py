@@ -1437,7 +1437,6 @@ CURATED: dict[tuple[str, int, str], list[tuple[str, str]] | None] = {
                               ("holds for 163 of 164 until the contract change is applied",
                                "does not hold for them, nor for a D13 Fail sentence (the owner questions, Q1, give what is known)")],
     ("T37", 6, "f86f9ac8"): _OMIT,
-    ("T36", 13, "0eec764f"): [("(a lead decision, not a bug)", "(a decision of the plan, not a bug)")],
 }
 
 # the review that a fix-run group label of a record answers, by the task whose record carries it

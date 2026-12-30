@@ -1,0 +1,57 @@
+[
+ {
+  "name": "fg-day-31",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+  "last": "1 failed, 403 passed in 19.76s"
+ },
+ {
+  "name": "fg-month-12",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+  "last": "1 failed, 403 passed in 20.11s"
+ },
+ {
+  "name": "fg-day-0",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+  "last": "1 failed, 403 passed in 20.61s"
+ },
+ {
+  "name": "fg-month-0",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+  "last": "1 failed, 403 passed in 20.73s"
+ },
+ {
+  "name": "fg-two-digit-year",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[in iOS 3.4.1, 0.1.0 and v1.12.2026, as in 01.01.25 and 10.0.12.2026-days5]",
+  "last": "1 failed, 404 passed in 20.98s"
+ },
+ {
+  "name": "fg-no-left-edge",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+  "last": "1 failed, 403 passed in 20.79s"
+ },
+ {
+  "name": "fg-no-right-edge",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[in builds 1.12.2026.1 and 1.12.20265-days6]",
+  "last": "1 failed, 405 passed in 19.35s"
+ },
+ {
+  "name": "fg-day-month-swapped",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[the week that began on 23.11.2026.-days0]",
+  "last": "1 failed, 399 passed in 19.71s"
+ },
+ {
+  "name": "fg-missing-date-dropped",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 31.02.2026-days3]",
+  "last": "1 failed, 402 passed in 21.77s"
+ },
+ {
+  "name": "fg-text-order-lost",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[from 31.12.2026 to 2026-12-30-days2]",
+  "last": "1 failed, 401 passed in 21.40s"
+ },
+ {
+  "name": "fg-dotted-not-read",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[the week that began on 23.11.2026.-days0]",
+  "last": "1 failed, 399 passed in 20.15s"
+ }
+]

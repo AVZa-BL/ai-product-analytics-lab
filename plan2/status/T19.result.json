@@ -11,7 +11,7 @@
   "analyst-iv-diagnose/tests/test_verify_figures.py",
   "analyst-iv-diagnose/tests/data/rules/figures.json"
  ],
- "collected_tests": 656,
+ "collected_tests": 674,
  "examples_passing": 18,
  "red_confirmed": true,
  "green": true,
@@ -562,6 +562,61 @@
    "change": "unescaped: a decimal reference of more than seven digits is kept as written and not read as U+FFFD",
    "caught_by": "test_figures.py::test_a_character_reference_is_written_out_however_many_digits_it_has (the rows of 5,000 and of 4,301 digits)",
    "caught": true
+  },
+  {
+   "change": "figures.py: a day of 32 or more is read as a date (the day bound 3[01] widened to 3[0-2])",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a month of 13 is read as a date (the month bound 1[0-2] widened to 1[0-3])",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a day of 0 is read as a date",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a month of 0 is read as a date",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a date written with dots may have a year of two digits (01.01.25 is read as a date)",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[in iOS 3.4.1, 0.1.0 and v1.12.2026, as in 01.01.25 and 10.0.12.2026-days5]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a dotted date may follow a letter or a dot (v1.12.2026 and 10.0.12.2026 are read as dates)",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a dotted date may be followed by a dot or a digit (1.12.2026.1 and 1.12.20265 are read as dates)",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[in builds 1.12.2026.1 and 1.12.20265-days6]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the day and the month of a date written with dots are swapped",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[the week that began on 23.11.2026.-days0]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a date written with dots that does not exist (31.02.2026) is left out of the dates and not kept as its text",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 31.02.2026-days3]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the ISO dates are listed before the dates written with dots, not in the order of the text",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[from 31.12.2026 to 2026-12-30-days2]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: scan_dates reads no date written with dots",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[the week that began on 23.11.2026.-days0]",
+   "caught": true
   }
  ],
  "cuts": [
@@ -570,7 +625,8 @@
   "Slice 1's rows that test what a diagnosis has not (31 of 241 in test_verify_figures.py): the 15 rows that counted the parts of a test, the 5 rows of arm names and the row of a test of a hypothesis, the 8 rows of arm names made of digits, the test of fifty figures in a test of a hypothesis and the test that read a Referee run; the last is replaced by a test over the case's ledger.",
   "Contract rows not added to figures.json: D2 names, interval, age and counts (8 rows) wait for entries that no task has written yet or for a fixture with a players file; the second Pass of D3 and the D8 Fail wait for the words check.",
   "tests/test_verify_figures.py: 112 of the 126 rows of test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space (slice 1's grid of 18 blank characters in 7 places), cut after the review of the cut line to 2 characters, a zero-width space and the Braille blank (the one character with a branch of its own in figures.py), 14 rows. Evidence: tests/test_figures.py holds all 18 characters, and each of them made non-blank alone fails 1 to 6 of its rows (work/fixcut-G4/perchar_cut.out), so the 16 characters cut gave the grid 4 or 5 rows each (none for U+3164 and U+FFA0, which NFKC folds into U+1160) that those rows already gave (work/fixcut-G4/perchar_full.out); six hand-made changes of figures.py and verify_figures.py (the last six mutations) are each refused with the 14-row grid, the two that make one of the kept characters non-blank by 4 grid rows each and the two that read a text in one way only by 10 each.",
-  "tests/test_figures.py: the row of a hexadecimal reference of 5,000 digits of test_a_character_reference_is_written_out_however_many_digits_it_has: html.unescape has no limit for a hexadecimal reference, so the row never reaches the fallback that the decimal rows reach; with the fallback left out the three decimal rows fail and this row passes, and the line and branch coverage of figures.py is the same with and without it"
+  "tests/test_figures.py: the row of a hexadecimal reference of 5,000 digits of test_a_character_reference_is_written_out_however_many_digits_it_has: html.unescape has no limit for a hexadecimal reference, so the row never reaches the fallback that the decimal rows reach; with the fallback left out the three decimal rows fail and this row passes, and the line and branch coverage of figures.py is the same with and without it",
+  "figures.json, test_verify_figures.py (review of the figure scan): the row of the rules for 01.01.2025, two sentences with other words in front of `down` (`came out`, a colon) and a footnote marker `[1]` named as one were not added or were taken out again. Evidence: each runs a pattern that a row which stays runs, and each of the 25 changes to the dotted dates, to the words read after a figure and to the advice for a sign (11 in figures.py, 14 in verify_figures.py) is refused by a row that stays; four changes to the branch that named a footnote marker survived, so the branch was cut."
  ],
  "contract_changes": [],
  "deviations_from_task": [
@@ -583,7 +639,8 @@
   "A wrong-number sentence in what_moved, range or where gets the no-figure line beside its figure line (a wrong number holds nothing); a figure of the wrong direction or hedge counts as held and gets no second line.",
   "A segment value (other) is not excluded from the names that are taken out; the docstring of spelled_quantities is adapted and the module docstrings of figures.py and verify_figures.py say D2 and D4 and no longer name slice 1's rule ids or a README.",
   "The event id and name are blanked from an event description before its figures are read (contract); this is a no-op for ids of the form ev<N> and is tested with a digit-only id.",
-  "figures.json holds 15 rows: the 13 of D2 to D4 that the case's ledger can hold, the first Pass of D3 (added in the end) and the battery row S7; the second Pass of D3 and the D8 Fail are left to the words check."
+  "figures.json holds 15 rows: the 13 of D2 to D4 that the case's ledger can hold, the first Pass of D3 (added in the end) and the battery row S7; the second Pass of D3 and the D8 Fail are left to the words check.",
+  "verify_figures.py as quoted by this task carries the change of the review of the figure scan (the words read after a figure, the advice for a sign) although T30 quotes the file last: the rows that guard it are in this task's files, which run against this task's text of the file."
  ],
  "notes_for_later_tasks": [
   "tables.py (T24) imports figures.is_blank and T20 imports figures.is_blank, readings and unescaped: all three are public and kept as slice 1 wrote them.",
@@ -592,12 +649,13 @@
   "Rows waiting for entries: D2 names (event ev4, relation in_window, coverage caveat) with the change-log and relation tasks; D2 interval, age and the counts Fail (movement and retention rows of D1 retention, age 1) with the retention tasks; the counts Pass 'Three checks could not be run' needs a fixture with a players file (the case fixture of the harness holds 4 checks that could not be run, and the check correctly says 3 is not 4); D3 Pass 2 and the D8 Fail with the words check.",
   "Entries with value None (paragraphs) hold figures as written (unsigned, positive); a quotation of the brief in a premise sentence is exempt only when it is verbatim, at least MIN_QUOTE_CHARS (8) characters after strip, and the paragraph is cited.",
   "A rule row is a Fail when startswith(f'{code} {message}') of the row's why: D2 messages start direction:, period token:, figure:, no figure:, spelled quantity:; D3 parsed entry outside the premise:; D4 hedge:.",
-  "Chat rename after a fully successful task: `✅ [done] <original title>`; a subagent has no session-title tool, so the parent does it (or tells the user to run /rename)."
+  "Chat rename after a fully successful task: `✅ [done] <original title>`; a subagent has no session-title tool, so the parent does it (or tells the user to run /rename).",
+  "verify_claims.py is unchanged by the figure-scan fix: it defers each word of verify_figures._DIRECTION that stands beside an unsigned figure to D2, and D2 now reads `up` and `down` on both sides of the figure, so the deferral holds in both places and a word is told once."
  ],
  "unverified": [
   "No real model call: every sentence is typed by hand; how a model words figures against this check is shown by no test.",
   "Event-name masking has not been run against the change-log entries of a run (they do not exist yet); only against hand-typed events in the contract form.",
-  "A positive level entry quoted as 'below 5%' is refused as a direction and as a hedge (literal reading); no test says whether a real report writes that.",
+  "A positive level entry quoted as 'below 5%' is refused as a direction and as a hedge (literal reading); no test says whether a real report writes that. `up` and `down` after a figure are read the same way: `5.1% down from 7.0%` with no comma is a fall of 5.1.",
   "Of the contract's 165 example sentences 18 run (4 of Check 1 and 14 of D2 to D4) and 1 of the 9 battery rows (S7); 8 rows of D2 and 2 of D3/D8 wait for entries or the words check.",
   "A Word-authored brief and the case's change log are not used; the 101 mutations are hand-made and not exhaustive.",
   "The row accounting against slice 1's files was computed by comparing parameter values and test bodies, not by reading each row.",

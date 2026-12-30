@@ -5,3 +5,7 @@
 2026-12-30T00:12:31Z fix green: whole suite 4258 passed (4222 + 36), test_completeness counts 85/161
 2026-12-30T00:28:29Z mutation check: 31 mutants of the fix, all caught (M13 needed a Non-US case, added); section work next
 2026-12-30T00:29:05Z plural noun cut (no test, no grammatical form takes it); D5 rows moved to retention_words.json so binding.json (T22) stays as it was
+2026-12-30T00:36:31Z final mutation run started (31 mutants, against the final tests and code); T36.red.txt re-recorded procedure validated (git archive 6b94fa9 + Step 1 files reproduces the recorded F3 red output exactly): new red 109 failed, 690 passed
+2026-12-30T00:48:57Z mutations: 31 appended to work/T36/mutations.json and status/T36.result.json (all caught); unverified item 14 corrected, item 25 added; collected_tests 128 -> 135; owner question 1 (close-questions.md) corrected
+2026-12-30T00:55:03Z records and sections done: T36 re-expanded (verify_binding.py, test_verify_binding.py, test_completeness.py, retention_words.json, red.txt re-recorded 109 failed/690 passed), close-questions.md item 1, T36.result.json; check_sections 0, stale_terms 0, check_deps 40 (one new: T22 verify_binding.py imports verify_claims, an artifact of the T36 version), assemble exit 0; whole suite 4265 passed, ruff clean; scratch deleted
+2026-12-30T00:56:02Z red re-confirmed on the final tests against the old verify_binding.py: 38 failed (6 rows + 32 tests), the Pass cases and the ISO week test pass on both; file restored; returning

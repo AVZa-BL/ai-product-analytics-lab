@@ -543,5 +543,60 @@
   "change": "unescaped: a decimal reference of more than seven digits is kept as written and not read as U+FFFD",
   "caught_by": "test_figures.py::test_a_character_reference_is_written_out_however_many_digits_it_has (the rows of 5,000 and of 4,301 digits)",
   "caught": true
+ },
+ {
+  "change": "figures.py: a day of 32 or more is read as a date (the day bound 3[01] widened to 3[0-2])",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: a month of 13 is read as a date (the month bound 1[0-2] widened to 1[0-3])",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: a day of 0 is read as a date",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: a month of 0 is read as a date",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: a date written with dots may have a year of two digits (01.01.25 is read as a date)",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[in iOS 3.4.1, 0.1.0 and v1.12.2026, as in 01.01.25 and 10.0.12.2026-days5]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: a dotted date may follow a letter or a dot (v1.12.2026 and 10.0.12.2026 are read as dates)",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: a dotted date may be followed by a dot or a digit (1.12.2026.1 and 1.12.20265 are read as dates)",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[in builds 1.12.2026.1 and 1.12.20265-days6]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the day and the month of a date written with dots are swapped",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[the week that began on 23.11.2026.-days0]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: a date written with dots that does not exist (31.02.2026) is left out of the dates and not kept as its text",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 31.02.2026-days3]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the ISO dates are listed before the dates written with dots, not in the order of the text",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[from 31.12.2026 to 2026-12-30-days2]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: scan_dates reads no date written with dots",
+  "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[the week that began on 23.11.2026.-days0]",
+  "caught": true
  }
 ]

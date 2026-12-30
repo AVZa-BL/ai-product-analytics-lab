@@ -567,21 +567,6 @@ def test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_onl
     assert refused(found, "D13 singling-out word") is is_refused
 
 
-def test_a_word_that_the_cited_event_writes_itself_is_not_a_singling_out_word() -> None:
-    case = fixture("case")
-    own = DESCRIPTION.replace("new tutorial", "single sign-on")
-    held = apply(
-        case.ledger, LedgerRecipe(put=(Put(location=EVENT, text=own),)), windows=case.windows
-    )
-    text = "iOS 3.4, a release with single sign-on, is dated 2026-11-19."
-    report = DraftReport(sentences=(sentence(text, LAG, held),))
-
-    found = [*check_claims(report, held, case.closed, case.gates)]
-    found += check_binding(report, held, case.closed)
-
-    assert [p for p in found if p.code == "D13"] == []
-
-
 @pytest.mark.parametrize(
     ("zero", "is_refused"), [(0, False), (1, True)], ids=["it reads 0", "it reads 1"]
 )

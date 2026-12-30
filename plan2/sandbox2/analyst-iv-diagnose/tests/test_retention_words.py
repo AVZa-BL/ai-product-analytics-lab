@@ -228,6 +228,14 @@ THE_TOTALS = [
     for cite in SEGMENT["cites"]
 ]
 IN_WORDS = "D19 distinguishable from sampling noise: it needs "
+STEM = (
+    "the word `distinguish...` only inside `distinguishable from sampling noise` or "
+    "`not distinguishable from sampling noise`"
+)
+DENIAL = (
+    "a denial written `not distinguishable from sampling noise`, with no other negator within "
+    "three words before it"
+)
 READ_AGAINST = {
     "the negation against an interval that leaves out 0": (
         TOTAL,
@@ -259,6 +267,47 @@ READ_AGAINST = {
         {"fixture": "lag1", "text": SEGMENT["text"].replace("3 of 7", "2 of 4")},
         "an observable cell",
     ),
+    "a word of the stem in no registered phrase": (
+        TOTAL,
+        {
+            "text": TOTAL["text"].replace(
+                "is distinguishable from sampling noise", "is indistinguishable from zero"
+            )
+        },
+        STEM,
+    ),
+    "another form of the word": (
+        TOTAL,
+        {
+            "text": TOTAL["text"].replace(
+                "is distinguishable from sampling noise", "is distinguished from zero"
+            )
+        },
+        STEM,
+    ),
+    "a hyphen before the word": (
+        TOTAL,
+        {"text": TOTAL["text"].replace("is distinguishable", "is non-distinguishable")},
+        STEM,
+    ),
+    "the phrase and then another use of the word": (
+        TOTAL,
+        {"text": TOTAL["text"].replace("noise (", "noise and distinguishable from zero (")},
+        STEM,
+    ),
+    "the word in a sentence that cites no interval": (
+        TOTAL,
+        {
+            "text": "The change of -2.08 pp in D1 retention of installs is distinguishable from 0.",
+            "cites": [c for c in TOTAL["cites"] if "movement" in c or "definition" in c],
+        },
+        STEM,
+    ),
+    "a denial that no negator but `not` writes, against an interval that holds 0": (
+        SEGMENT,
+        {"text": SEGMENT["text"].replace("is not distinguishable", "is hardly distinguishable")},
+        DENIAL,
+    ),
 }
 
 
@@ -269,6 +318,36 @@ def test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and
     row, change, needs = READ_AGAINST[name]
 
     assert unmet(row, **change, ok=False, why=IN_WORDS + needs) is None
+
+
+@pytest.mark.parametrize(
+    "words",
+    ["is never", "is hardly", "is barely", "is scarcely", "is neither", "is without"]
+    + ["is not quite", "is no longer", "cannot be", "is never really so"],
+)
+def test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused(
+    words: str,
+) -> None:
+    text = TOTAL["text"].replace("is distinguishable", f"{words} distinguishable")
+    holds = "; an interval that holds 0"  # what the interval says of the denial that they write
+
+    assert unmet(TOTAL, text=text, ok=False, why=IN_WORDS + DENIAL + holds) is None
+
+
+@pytest.mark.parametrize(
+    ("row", "old", "ok", "why"),
+    [
+        (TOTAL, "is distinguishable", False, IN_WORDS + "an interval that holds 0"),
+        (SEGMENT, "is not distinguishable", True, ""),
+    ],
+    ids=["against an interval that leaves out 0", "against an interval that holds 0"],
+)
+def test_a_denial_with_the_apostrophe_of_a_word_processor_is_read_as_not(
+    row: dict[str, Any], old: str, ok: bool, why: str
+) -> None:
+    text = row["text"].replace(old, "isn\u2019t distinguishable")
+
+    assert unmet(row, text=text, ok=ok, why=why) is None
 
 
 def test_the_negation_is_refused_against_an_interval_above_0_as_against_one_below_it(
@@ -319,6 +398,67 @@ def test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order(s
     )
 
     assert found is None
+
+
+# The word `look` stands only in `K of M looks exceeded`, in a sentence that cites the looks: no
+# other count of them (`all`, a verb that is not `exceeded`) is read against `k` and `m`.
+@pytest.mark.parametrize(
+    "words",
+    ["7 of 7 looks excluded zero", "all looks exceeded", "3 of 7 looks did not exceed"]
+    + ["3 of 7 look exceeded"],
+)
+def test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded(words: str) -> None:
+    text = TOTAL["text"].replace("3 of 7 looks exceeded", words)
+
+    assert unmet(TOTAL, text=text, ok=False, why="D8 range phrase form ('look") is None
+
+
+def test_the_stem_distinguish_is_read_only_in_a_sentence_that_cites_a_retention_entry() -> None:
+    row = met("D5-metrics", fixture_name="case")
+    text = row["text"].replace("fell 12.07%.", "fell 12.07%, which distinguishes the two.")
+    assert text != row["text"]
+
+    assert unmet(row, text=text) is None
+
+
+def test_the_word_looks_is_read_only_in_a_sentence_that_cites_the_looks() -> None:
+    row = met("D14-verdict")
+    text = row["text"].replace("45.85%.", "45.85%, and iOS looks worst.")
+
+    assert unmet(row, text=text) is None
+
+
+# The two range phrases that the row `D8-range-retention` does not write, read on a retention
+# series: `within` needs the position `within` (the ledger of retention6w says beyond_all) and
+# `cannot be judged` an n below n_min (the case has no earlier change of a retention series).
+RETENTION = "D1 retention of installs"
+POSITION = make("range", metric=RETENTION, win="W1", seg="all", age="1", stat="position")
+THE_SERIES = [c for c in met("D8-range-retention")["cites"] if 'stat="median"' not in c]
+RANGE_PHRASES = {
+    "within the range": (
+        "is within the range of the 4 earlier changes; the smallest p this check can give "
+        "with 4 earlier changes is 0.2000",
+        "retention_within",
+        THE_SERIES,
+    ),
+    "cannot be judged": (
+        "cannot be judged: history too short",
+        "case",
+        [c for c in THE_SERIES if 'stat="p_min"' not in c],
+    ),
+}
+
+
+@pytest.mark.parametrize("name", RANGE_PHRASES)
+def test_the_other_range_phrases_are_read_on_a_retention_series_too(
+    name: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    phrase, name_of_fixture, cites = RANGE_PHRASES[name]
+    within = Put(location=POSITION, text="within")
+    monkeypatch.setitem(LEDGER, "retention_within", LedgerRecipe(base="retention6w", put=(within,)))
+    text = f"The change of -2.08 pp in {RETENTION} {phrase}."
+
+    assert unmet(met("D8-range-retention"), fixture=name_of_fixture, text=text, cites=cites) is None
 
 
 # A sentence that writes `mix effect` or `rate effect` is about one, whatever it cites: it cites

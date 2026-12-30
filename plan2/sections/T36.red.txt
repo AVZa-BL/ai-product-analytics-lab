@@ -1,14 +1,15 @@
-FFFFFFF.FFF.FFF.F.FFFFFFFFFFFF.FFFFFFFFFFFF....FFFFF.FF................. [  9%]
-...........................................FFFF......................... [ 18%]
-....................................................................FFFF [ 27%]
-FFF.......FFFFF.FFF...........FFFF..........FF....FF.FFFFFFFFFF.......FF [ 36%]
-F.FFFFF................................................................. [ 45%]
-........................................................................ [ 54%]
-........................................................................ [ 63%]
-........................................................................ [ 72%]
-........................................................................ [ 81%]
-........................................................................ [ 90%]
-...........................................................FFFFFFFFFFFFF [100%]
+FFFFFFF.FFF.FFF.F.FFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF....FFFF..F [  8%]
+FFFFFF.FF............................................................FFF [ 17%]
+F....................................................................... [ 25%]
+.............................FFFFFFF.......FFFFF.FFF...........FFFF..... [ 34%]
+.....FF....FF.FFFFFFFFFF.......FFF.FFFFFFFFF.FFFFFFFFFFFF............... [ 42%]
+........................................................................ [ 51%]
+........................................................................ [ 59%]
+........................................................................ [ 68%]
+........................................................................ [ 76%]
+........................................................................ [ 85%]
+........................................................................ [ 94%]
+.....................................FFFFFFFFFFFFF                       [100%]
 =================================== FAILURES ===================================
 tests/test_retention_words.py:68: assert "no problem begins with 'D13 frame slot'; the problems are: ['D2 figure: 45.58% is not 6 (E292), 45.57 (E401), 42.65 (...r the name come frames (is dated, has scope, precedes the onset of, is one of) joined by and, a comma or a semicolon']" is None
 tests/test_retention_words.py:68: assert "no problem begins with 'D13 frame slot'; the problems are: ['D2 figure: 42.66% is not 6 (E292), 45.57 (E401), 42.65 (...r the name come frames (is dated, has scope, precedes the onset of, is one of) joined by and, a comma or a semicolon']" is None
@@ -42,17 +43,41 @@ tests/test_retention_words.py:189: assert "no problem begins with 'D10 shares'; 
 tests/test_retention_words.py:189: assert "no problem begins with 'D10 shares'; the problems are: ['D2 no figure: the sentence writes no figure or date that a c...t writes it', 'D5 declared segment not carried: no cited entry is of platform=Android; cite an entry of that segment']" is None
 tests/test_retention_words.py:214: assert [] != []
 tests/test_retention_words.py:214: assert [] != []
-tests/test_retention_words.py:271: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs an interval that holds 0\'; the problems a..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
-tests/test_retention_words.py:271: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs an interval that holds 0\'; the problems a..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
-tests/test_retention_words.py:271: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs an interval that leaves out 0\'; the probl..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
-tests/test_retention_words.py:271: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs the interval entries of the declared segme..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:320: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs an interval that holds 0\'; the problems a..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:320: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs an interval that holds 0\'; the problems a..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:320: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs an interval that leaves out 0\'; the probl..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:320: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs the interval entries of the declared segme..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
 tests/rules_harness.py:138: KeyError: 'lag1'
-tests/test_retention_words.py:297: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs an interval that holds 0\'; the problems a..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
-tests/test_retention_words.py:347: assert "no problem begins with 'D10 both effects'; the problems are: []" is None
-tests/test_retention_words.py:347: assert "no problem begins with 'D10 both effects'; the problems are: []" is None
-tests/test_retention_words.py:347: assert "no problem begins with 'D10 both effects'; the problems are: []" is None
-tests/test_retention_words.py:347: assert "no problem begins with 'D10 refused phrase'; the problems are: []" is None
-tests/test_retention_words.py:347: assert "no problem begins with 'D10 refused phrase'; the problems are: []" is None
+tests/test_retention_words.py:320: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs the word `distinguish...` only inside `dis..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:320: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs the word `distinguish...` only inside `dis..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:320: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs the word `distinguish...` only inside `dis..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:320: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs the word `distinguish...` only inside `dis..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:320: assert "no problem begins with 'D19 distinguishable from sampling noise: it needs the word `distinguish...` only inside `distinguishable from sampling noise` or `not distinguishable from sampling noise`'; the problems are: []" is None
+tests/test_retention_words.py:320: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs a denial written `not distinguishable from..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:334: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs a denial written `not distinguishable from..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:334: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs a denial written `not distinguishable from..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:334: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs a denial written `not distinguishable from..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:334: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs a denial written `not distinguishable from..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:334: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs a denial written `not distinguishable from..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:334: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs a denial written `not distinguishable from..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:334: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs a denial written `not distinguishable from..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:334: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs a denial written `not distinguishable from..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:334: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs a denial written `not distinguishable from..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:334: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs a denial written `not distinguishable from..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:350: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs an interval that holds 0\'; the problems a..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:350: assert "a Pass row gave problems: D8 noise word ('noise') is refused: write the figure and where it stands among the earlier ...it is; D8 range phrase form: '3 of 7 looks exceeded' needs an entry of the `range` family of the declared series cited" is None
+tests/test_retention_words.py:376: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs an interval that holds 0\'; the problems a..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_retention_words.py:413: assert 'no problem begins with "D8 range phrase form (\'look"; the problems are: ["D8 noise word (\'noise\') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"]' is None
+tests/test_retention_words.py:413: assert 'no problem begins with "D8 range phrase form (\'look"; the problems are: ["D8 noise word (\'noise\') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"]' is None
+tests/test_retention_words.py:413: assert 'no problem begins with "D8 range phrase form (\'look"; the problems are: ["D8 noise word (\'noise\') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"]' is None
+tests/test_retention_words.py:413: assert 'no problem begins with "D8 range phrase form (\'look"; the problems are: ["D8 noise word (\'noise\') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"]' is None
+tests/test_retention_words.py:461: assert "a Pass row gave problems: D8 range phrase form: 'within the range of the 4 earlier changes' needs an entry of the `range` family of the declared series cited" is None
+tests/test_retention_words.py:461: assert "a Pass row gave problems: D8 range phrase form: 'cannot be judged: history too short' needs an entry of the `range` family of the declared series cited" is None
+tests/test_retention_words.py:487: assert "no problem begins with 'D10 both effects'; the problems are: []" is None
+tests/test_retention_words.py:487: assert "no problem begins with 'D10 both effects'; the problems are: []" is None
+tests/test_retention_words.py:487: assert "no problem begins with 'D10 both effects'; the problems are: []" is None
+tests/test_retention_words.py:487: assert "no problem begins with 'D10 refused phrase'; the problems are: []" is None
+tests/test_retention_words.py:487: assert "no problem begins with 'D10 refused phrase'; the problems are: []" is None
 tests/test_retention_replay.py:90: AssertionError: assert (4, ['mapping...) to repair']) == (0, ['mapping...no problems'])
 tests/test_retention_replay.py:124: AssertionError: assert (4, ['mapping...) to repair']) == (0, ['mapping...no problems'])
 tests/test_rules.py:21: AssertionError: assert 'a Pass row gave problems: D13 frame: no frame of D13 stands at `has iOS installs retaining 45.`; after the name come frames (is dated, has scope, precedes the onset of, is one of) joined by and, a comma or a semicolon' is None
@@ -100,6 +125,22 @@ tests/rules_harness.py:138: KeyError: 'lag1'
 tests/rules_harness.py:138: KeyError: 'lag1'
 tests/test_rules.py:21: assert "a Pass row gave problems: D8 noise word ('noise') is refused: write the figure and where it stands among the earlier ...it is; D8 range phrase form: '3 of 7 looks exceeded' needs an entry of the `range` family of the declared series cited" is None
 tests/test_rules.py:21: assert "no problem begins with 'D10 refused phrase'; the problems are: []" is None
+tests/test_rules.py:21: assert 'no problem begins with \'D10 reversal form: the rate fell in both\'; the problems are: [\'D5 seg of a cited entry is ...figure of the cited entry, not a share or a size in words", "D6 direction: \'fell\' disagrees with a cited rate term"]' is None
+tests/test_rules.py:21: assert 'no problem begins with \'D10 reversal form: the rate fell in both\'; the problems are: [\'D5 seg of a cited entry is ...figure of the cited entry, not a share or a size in words", "D6 direction: \'fell\' disagrees with a cited rate term"]' is None
+tests/test_rules.py:21: assert "no problem begins with 'D10 shifted toward a falling share'; the problems are: []" is None
+tests/test_rules.py:21: assert "no problem begins with 'D5 text negates the declared segment'; the problems are: []" is None
+tests/test_rules.py:21: assert "no problem begins with 'D5 enumeration noun'; the problems are: []" is None
+tests/test_rules.py:21: assert "no problem begins with 'D5 text negates the declared segment'; the problems are: []" is None
+tests/rules_harness.py:138: KeyError: 'lag1'
+tests/test_rules.py:21: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs the word `distinguish...` only inside\'; t..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_rules.py:21: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs the word `distinguish...` only inside\'; t..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_rules.py:21: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs an interval that holds 0\'; the problems a..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_rules.py:21: assert "a Pass row gave problems: D8 noise word ('noise') is refused: write the figure and where it stands among the earlier ...it is; D8 range phrase form: '3 of 7 looks exceeded' needs an entry of the `range` family of the declared series cited" is None
+tests/test_rules.py:21: assert 'no problem begins with \'D19 distinguishable from sampling noise: it needs a denial written `not distinguishable from..., "D8 range phrase form: \'3 of 7 looks exceeded\' needs an entry of the `range` family of the declared series cited"]' is None
+tests/test_rules.py:21: assert "a Pass row gave problems: D8 noise word ('noise') is refused: write the figure and where it stands among the earlier ...it is; D8 range phrase form: '3 of 7 looks exceeded' needs an entry of the `range` family of the declared series cited" is None
+tests/test_rules.py:21: assert 'no problem begins with "D8 range phrase form (\'looks\')"; the problems are: ["D8 noise word (\'noise\') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"]' is None
+tests/test_rules.py:21: assert "a Pass row gave problems: D8 range phrase form: 'larger than all 4 earlier changes' needs an entry of the `range` family of the declared series cited" is None
+tests/test_rules.py:21: assert 'no problem begins with "D8 range phrase form: \'larger than all 10 earlier changes\' writes N 10"; the problems are: ...hrase form: \'larger than all 10 earlier changes\' needs an entry of the `range` family of the declared series cited"]' is None
 tests/test_each_form.py:76: assert "no problem begins with 'D10 refused phrase'; the problems are: []" is None
 tests/test_each_form.py:76: assert "no problem begins with 'D10 refused phrase'; the problems are: []" is None
 tests/test_each_form.py:76: assert "no problem begins with 'D10 refused phrase'; the problems are: []" is None
@@ -151,7 +192,31 @@ FAILED tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_ag
 FAILED tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the wording against an interval that holds 0]
 FAILED tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the interval of the total beside a sentence of iOS]
 FAILED tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation, in a cell that is provisional]
+FAILED tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[a word of the stem in no registered phrase]
+FAILED tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[another form of the word]
+FAILED tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[a hyphen before the word]
+FAILED tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the phrase and then another use of the word]
+FAILED tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the word in a sentence that cites no interval]
+FAILED tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[a denial that no negator but `not` writes, against an interval that holds 0]
+FAILED tests/test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is never]
+FAILED tests/test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is hardly]
+FAILED tests/test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is barely]
+FAILED tests/test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is scarcely]
+FAILED tests/test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is neither]
+FAILED tests/test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is without]
+FAILED tests/test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is not quite]
+FAILED tests/test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is no longer]
+FAILED tests/test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[cannot be]
+FAILED tests/test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is never really so]
+FAILED tests/test_retention_words.py::test_a_denial_with_the_apostrophe_of_a_word_processor_is_read_as_not[against an interval that leaves out 0]
+FAILED tests/test_retention_words.py::test_a_denial_with_the_apostrophe_of_a_word_processor_is_read_as_not[against an interval that holds 0]
 FAILED tests/test_retention_words.py::test_the_negation_is_refused_against_an_interval_above_0_as_against_one_below_it
+FAILED tests/test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[7 of 7 looks excluded zero]
+FAILED tests/test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[all looks exceeded]
+FAILED tests/test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[3 of 7 looks did not exceed]
+FAILED tests/test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[3 of 7 look exceeded]
+FAILED tests/test_retention_words.py::test_the_other_range_phrases_are_read_on_a_retention_series_too[within the range]
+FAILED tests/test_retention_words.py::test_the_other_range_phrases_are_read_on_a_retention_series_too[cannot be judged]
 FAILED tests/test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a mix effect]
 FAILED tests/test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a rate effect]
 FAILED tests/test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[plural and capitals]
@@ -204,6 +269,22 @@ FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:51:D19w-cell-pass]
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:52:D19w-segment-pass]
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:53:D10-written-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:54:D10-reversal-blank-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:55:D10-reversal-hidden-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:56:D10-shifted-blank-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:57:D5-negated-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:59:D5-enum-noun-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:60:D5-negated-retention-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:61:D19w-stem-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:62:D19w-stem-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:63:D19w-stem-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:64:D19w-negation-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:65:D19w-negation-pass]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:66:D19w-negator-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:67:D19w-negator-far-pass]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:68:D8-looks-words-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:69:D8-range-retention-pass]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:70:D8-range-retention-fail]
 FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:no mix effect]
 FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:no rate effect]
 FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:pure rate change]
@@ -217,4 +298,4 @@ FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix
 FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:not in what players do]
 FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_hypothesis_only:cohort quality]
 FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_hypothesis_only:the release hit everyone]
-103 failed, 689 passed in 32.61s
+143 failed, 699 passed in 30.67s

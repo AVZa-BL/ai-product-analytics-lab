@@ -1,0 +1,32 @@
+CAUGHT    fg-day-31 <- tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on
+CAUGHT    fg-month-12 <- tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on
+CAUGHT    fg-day-0 <- tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on
+CAUGHT    fg-month-0 <- tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on
+CAUGHT    fg-two-digit-year <- tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[in
+CAUGHT    fg-no-left-edge <- tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on
+CAUGHT    fg-no-right-edge <- tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[in
+CAUGHT    fg-day-month-swapped <- tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[the
+CAUGHT    fg-missing-date-dropped <- tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on
+CAUGHT    fg-text-order-lost <- tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[from
+CAUGHT    fg-dotted-not-read <- tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[the
+CAUGHT    vf-after-no-up-down <- tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-after-the-figure-reads-it-as-a-fall]
+CAUGHT    vf-after-no-up <- tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[up-after-the-figure-over-a-fall-is-refused]
+CAUGHT    vf-after-no-down <- tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-after-the-figure-reads-it-as-a-fall]
+CAUGHT    vf-after-to-not-excluded <- tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-to-after-a-figure-is-no-direction-of-that-figure]
+CAUGHT    vf-after-by-not-excluded <- tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-by-after-a-figure-is-the-direction-of-the-next-figure]
+CAUGHT    vf-after-nothing-excluded <- tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-to-after-a-figure-is-no-direction-of-that-figure]
+CAUGHT    vf-after-word-edge <- tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-word-that-starts-with-down-after-a-figure-is-no-direction-word]
+CAUGHT    vf-falls-lists-rises <- tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-word-that-is-not-read-is-told-with-the-words-that-are]
+CAUGHT    vf-markup-any-mark <- tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[emphasis-that-does-not-touch-the-figure-is-not-the-cause]
+CAUGHT    vf-markup-code-span-not-read <- tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-a-code-span-is-told-to-be-plain-text]
+CAUGHT    vf-markup-emphasis-not-read <- tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-emphasis-is-told-to-be-plain-text]
+SURVIVED  vf-marker-no-caret <- 929 passed in 28.33s
+CAUGHT    vf-marker-no-plain-bracket <- tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-footnote-marker-is-named]
+SURVIVED  vf-marker-any-unit <- 929 passed in 28.45s
+SURVIVED  vf-marker-not-whole-number <- 929 passed in 29.69s
+SURVIVED  vf-marker-any-text <- 929 passed in 29.74s
+CAUGHT    vf-near-miss-no-markup-branch <- tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-emphasis-is-told-to-be-plain-text]
+SURVIVED  vf-near-miss-markup-for-positive <- 929 passed in 30.28s
+SURVIVED  vf-near-miss-markup-never-sign-advice <- 929 passed in 31.62s
+CAUGHT    vf-marker-advice-not-given <- tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-footnote-marker-is-named]
+CAUGHT    vf-markup-not-passed <- tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-emphasis-is-told-to-be-plain-text]

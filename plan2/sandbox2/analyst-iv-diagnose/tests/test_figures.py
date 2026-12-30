@@ -714,6 +714,29 @@ def test_a_date_is_held_by_its_day_and_an_instant_by_its_moment(stated, written,
 
 
 @pytest.mark.parametrize(
+    ("text", "days"),
+    [
+        # a day and a month that exist and four digits of year are a date, in the order of the text
+        ("the week that began on 23.11.2026.", ["2026-11-23"]),
+        ("between 1.1.2025 and 07.01.2025", ["2025-01-01", "2025-01-07"]),
+        ("from 31.12.2026 to 2026-12-30", ["2026-12-31", "2026-12-30"]),
+        # a day that is none is only the text it is written as
+        ("on 31.02.2026", ["31.02.2026"]),
+        # the bounds of a day and of a month
+        ("on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026", []),
+        # every other dotted chain is a version number
+        ("in iOS 3.4.1, 0.1.0 and v1.12.2026, as in 01.01.25 and 10.0.12.2026", []),
+        ("in builds 1.12.2026.1 and 1.12.20265", []),
+    ],
+)
+def test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version(
+    text, days
+) -> None:
+    assert [stamp.day for stamp in scan_dates(text)] == days
+    assert scan(text) == ()
+
+
+@pytest.mark.parametrize(
     ("text", "value", "unit", "expected"),
     [
         # an entry with a value is its number with its unit and the decimals its text writes

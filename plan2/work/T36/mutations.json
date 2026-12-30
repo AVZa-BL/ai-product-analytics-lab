@@ -533,5 +533,350 @@
   "change": "tests/rules_harness.py: the earlier investigations of a row are written as `x`, not in the frame",
   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:5:D16-free-pass]",
   "caught": true
+ },
+ {
+  "change": "verify_binding.py: the folded text of the binding check is not squeezed (a tab, a line break or a run of spaces stays between the words of D10)",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:54:D10-reversal-blank-fail]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: only the reading of the text that leaves a blank character out is searched, not the one that reads it as a space",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:55:D10-reversal-hidden-fail]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: the words are looked for in the text with its case and look-alike letters kept (the normal form of the claims check, not its plain form)",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the age agrees]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: fullwidth and Arabic-Indic digits of an age are not read as digits",
+  "caught_by": "test_verify_binding.py::test_another_age_is_refused_in_whatever_spelling[D\\u0667]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: the name of a segment is looked for in the case it is written, whatever its length",
+  "caught_by": "test_verify_binding.py::test_a_segment_is_named_however_it_is_written[android fell 12.07%.-platform=iOS-Android]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: the name of a segment is looked for in any case, also a short value in capitals (`US`, `ROW`)",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a capital value is not read in lower case]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: a value is looked for in any case from five letters, not from four",
+  "caught_by": "test_verify_binding.py::test_a_segment_is_named_however_it_is_written[emea fell 12.07%.-platform=iOS-EMEA]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: a value of fewer than four letters with a lower-case letter is looked for as written",
+  "caught_by": "test_verify_binding.py::test_a_segment_is_named_however_it_is_written[ios fell 12.07%.-platform=Android-iOS]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: the names of segments are looked for in the raw text and not in the folded one",
+  "caught_by": "test_verify_binding.py::test_a_segment_is_named_however_it_is_written[An\\u200bdroid fell 12.07%.-platform=iOS-Android]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: `but` is a negator of the declared segment after any words, not only after `all`, `any` or `every`",
+  "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[All installs fell 7.99% but iOS fell 12.07%.-platform=iOS-False]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: `but` after `all`, `any` or `every` is a negator only with no word between",
+  "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[All platforms but iOS fell 12.07%.-platform=iOS-True]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: `for` after a negator is not allowed (`except for iOS`)",
+  "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[Everything except for iOS fell 12.07%.-platform=iOS-True]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: `non-` is not a negator of the declared segment",
+  "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[Non-iOS fell 12.07%.-platform=iOS-True]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: the negators of the declared segment are read in the case written",
+  "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[Non-US fell 12.07%.-country=US-True]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: the declared segment written as its complement is not looked for",
+  "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[Non-iOS fell 12.07%.-platform=iOS-True]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: an ISO week such as `2026-W47` is read as an age",
+  "caught_by": "test_verify_binding.py::test_an_iso_week_is_no_age",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: `Wk<n>` is not read as an age",
+  "caught_by": "test_verify_binding.py::test_another_age_is_refused_in_whatever_spelling[Wk1]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: `W<n>` is not read as an age",
+  "caught_by": "test_verify_binding.py::test_another_age_is_refused_in_whatever_spelling[W4]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: only `D<n>` is read as an age",
+  "caught_by": "test_verify_binding.py::test_another_age_is_refused_in_whatever_spelling[Wk1]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: the noun of `is the only <noun> that fell` is not compared with the dimension",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:59:D5-enum-noun-fail]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: the enumeration `is the only <noun> that fell` is looked for in the raw text",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an enumeration with a hidden character]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: `marginal` is looked for in the raw text",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[hidden characters in the dimension and in marginal]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: the dimension of a split is looked for in the raw text",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[hidden characters in the dimension and in marginal]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: `mix effect` and `rate effect` are looked for in the raw text",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a hidden character in mix effect]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: `audience` is looked for in the raw text",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a hidden character in audience]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: `shifted toward` in the rule of the two effects is looked for in the raw text",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:56:D10-shifted-blank-fail]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: `shifted toward` in the rule of the two shares is looked for in the raw text",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:56:D10-shifted-blank-fail]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: the reversal form is looked for in the raw text",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:54:D10-reversal-blank-fail]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: the split words of D9 are looked for in the raw text",
+  "caught_by": "test_verify_binding.py::test_the_split_words_are_written_by_a_sentence_of_kind_accounts_only[iOS ac\\u200bcounts for the fall.]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: the `N-day` form of an age is looked for in the raw text",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an age written N-day with a non-breaking hyphen]",
+  "caught": true
+ },
+ {
+  "change": "verify_binding.py: the folded text is only case-folded: dashes, look-alike letters and emphasis marks are not folded",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an age written N-day with a non-breaking hyphen]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: a sentence that holds a blank character is not refused as a hidden character (the D14 line is left out, so a blank inside a word and one for the space between two words hide a listed phrase)",
+  "caught_by": "test_verify_claims.py::test_a_sentence_that_holds_a_blank_character_is_refused[due-to-inside-and-gap] (and 8 more)",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the hidden character is looked for in the whole text of a premise sentence, the verbatim quotations of the brief not taken out first",
+  "caught_by": "test_verify_claims.py::test_a_blank_character_in_a_verbatim_quotation_of_a_premise_sentence_is_the_briefs_own",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the counterfactual form is removed whole, its two slots with it, before the word classes are searched",
+  "caught_by": "test_verify_claims.py::test_the_slots_of_the_counterfactual_form_are_read_by_every_class[the marginal platform mix because of the release-D1 retention of installs-D14 causal] (and 9 more)",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the metric slot of the counterfactual form is removed with its words and so is searched by no class",
+  "caught_by": "test_verify_claims.py::test_the_slots_of_the_counterfactual_form_are_read_by_every_class[the marginal platform mix-D1 retention of installs because of fewer new players-D14 causal] (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the factor slot of the counterfactual form is removed with its words and so is searched by no class",
+  "caught_by": "test_verify_claims.py::test_the_slots_of_the_counterfactual_form_are_read_by_every_class[the marginal platform mix because of the release-D1 retention of installs-D14 causal] (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the closed-world words that a cited event writes are allowed whichever event the sentence declares",
+  "caught_by": "test_verify_claims.py::test_a_cause_word_that_the_declared_event_writes_is_allowed_and_no_other",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the words of every class (causal, time, hypothesis, act) that the declared event writes in its description are allowed again, not those of the closed world only",
+  "caught_by": "test_verify_claims.py::test_a_word_of_another_class_is_refused_though_the_declared_event_writes_it[The update caused the iOS fall.-describes-D14 causal] (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the Cyrillic ha is not read as an x (explain, expected)",
+  "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+0445_0] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the Greek chi is not read as an x",
+  "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+03C7_0] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the Cyrillic je is not read as a j (major)",
+  "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+0458] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the Latin script g is not read as a g (good)",
+  "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+0261]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the Cyrillic qa is not read as a q (subsequently)",
+  "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+051B]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the Cyrillic ghe is not read as an r (drove)",
+  "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+0433]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the Latin dotless i is not read as an i (spike)",
+  "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+0131]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the stem `distinguish` is never looked for outside the two registered phrases",
+  "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[a word of the stem in no registered phrase]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the stem is only the word `distinguishable` (`distinguished` and `distinguishes` are no stem)",
+  "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[another form of the word]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: a hyphen no longer joins a prefix to the stem (`non-distinguishable` is read as the phrase)",
+  "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[a hyphen before the word]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the stem is read in every sentence and not only in one that cites a retention or a contrast entry",
+  "caught_by": "test_retention_words.py::test_the_stem_distinguish_is_read_only_in_a_sentence_that_cites_a_retention_entry",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: a stray use of the stem is not read against the cell of the interval",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:61:D19w-stem-fail]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: `n't` is not read as ` not`",
+  "caught_by": "test_retention_words.py::test_a_denial_with_the_apostrophe_of_a_word_processor_is_read_as_not[against an interval that leaves out 0]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: only the straight apostrophe of `n't` is read, not the curly one",
+  "caught_by": "test_retention_words.py::test_a_denial_with_the_apostrophe_of_a_word_processor_is_read_as_not[against an interval that leaves out 0]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: a negator is looked for in the two words before the phrase and not in three",
+  "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is never really so]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: a phrase with another negator before it is read as an affirmation against the interval and not refused as a denial",
+  "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is never]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the lookup of the `range` entries of a series does not take the age that the sentence declares",
+  "caught_by": "test_retention_words.py::test_the_other_range_phrases_are_read_on_a_retention_series_too[within the range]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the median clause is compared as a number and not as the text that the `median` entry prints",
+  "caught_by": "test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[median-is-not-written-as-the-entry-prints-it]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the word `look` is not refused outside the registered phrase",
+  "caught_by": "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[7 of 7 looks excluded zero]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: the word `look` is refused in every sentence and not only in one that cites a looks entry",
+  "caught_by": "test_retention_words.py::test_the_word_looks_is_read_only_in_a_sentence_that_cites_the_looks",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: only `looks` is refused, not `look`",
+  "caught_by": "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[3 of 7 look exceeded]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: only `look` is refused, not `looks`",
+  "caught_by": "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[7 of 7 looks excluded zero]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: `not` is not a negator of the closed list",
+  "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is not quite]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: `never` is not a negator of the closed list",
+  "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is never]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: `hardly` is not a negator of the closed list",
+  "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[a denial that no negator but `not` writes, against an interval that holds 0]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: `barely` is not a negator of the closed list",
+  "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is barely]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: `scarcely` is not a negator of the closed list",
+  "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is scarcely]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: `neither` is not a negator of the closed list",
+  "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is neither]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: `without` is not a negator of the closed list",
+  "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is without]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: `cannot` is not a negator of the closed list",
+  "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[cannot be]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: `no longer` is not a negator of the closed list",
+  "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is no longer]",
+  "caught": true
  }
 ]

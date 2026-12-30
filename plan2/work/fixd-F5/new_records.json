@@ -1,0 +1,131 @@
+{
+ "T19": [
+  {
+   "change": "figures.py: a day of 32 or more is read as a date (the day bound 3[01] widened to 3[0-2])",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a month of 13 is read as a date (the month bound 1[0-2] widened to 1[0-3])",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a day of 0 is read as a date",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a month of 0 is read as a date",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a date written with dots may have a year of two digits (01.01.25 is read as a date)",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[in iOS 3.4.1, 0.1.0 and v1.12.2026, as in 01.01.25 and 10.0.12.2026-days5]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a dotted date may follow a letter or a dot (v1.12.2026 and 10.0.12.2026 are read as dates)",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 32.12.2026, 31.13.2026, 0.12.2026 and 12.0.2026-days4]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a dotted date may be followed by a dot or a digit (1.12.2026.1 and 1.12.20265 are read as dates)",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[in builds 1.12.2026.1 and 1.12.20265-days6]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the day and the month of a date written with dots are swapped",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[the week that began on 23.11.2026.-days0]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a date written with dots that does not exist (31.02.2026) is left out of the dates and not kept as its text",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[on 31.02.2026-days3]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the ISO dates are listed before the dates written with dots, not in the order of the text",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[from 31.12.2026 to 2026-12-30-days2]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: scan_dates reads no date written with dots",
+   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[the week that began on 23.11.2026.-days0]",
+   "caught": true
+  }
+ ],
+ "T30": [
+  {
+   "change": "verify_figures.py: `up` and `down` are no longer read after a figure (only `below` and `above`)",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-after-the-figure-reads-it-as-a-fall]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: `up` is no longer read after a figure (`down` is)",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[up-after-the-figure-over-a-fall-is-refused]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: `down` is no longer read after a figure (`up` is)",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-after-the-figure-reads-it-as-a-fall]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a `down` or an `up` that `to` follows is read as the direction of the figure before it",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-to-after-a-figure-is-no-direction-of-that-figure]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a `down` or an `up` that `by` follows is read as the direction of the figure before it",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-by-after-a-figure-is-the-direction-of-the-next-figure]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a `down` or an `up` that `to` or `by` follows is read as the direction of the figure before it, both",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-to-after-a-figure-is-no-direction-of-that-figure]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a word that starts with `down` after a figure (`downloaded`) is read as `down`",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-word-that-starts-with-down-after-a-figure-is-no-direction-word]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the advice for a missing minus sign lists the words that say a rise, not a fall",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-word-that-is-not-read-is-told-with-the-words-that-are]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: any mark after a figure, not only the same mark on both sides, is told as Markdown round it",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[emphasis-that-does-not-touch-the-figure-is-not-the-cause]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a code span round a figure is not told as the cause",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-a-code-span-is-told-to-be-plain-text]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: emphasis marks round a figure are not told as the cause",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-emphasis-is-told-to-be-plain-text]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the advice for a figure in Markdown is left out (the sign is told instead)",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-emphasis-is-told-to-be-plain-text]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: every fall written without its sign is told that its figure stands in Markdown",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[the-minus-sign-of-a-negative-entry-is-missing]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the Markdown that a figure stands in is not handed to the judgement of the figure",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-emphasis-is-told-to-be-plain-text]",
+   "caught": true
+  }
+ ]
+}

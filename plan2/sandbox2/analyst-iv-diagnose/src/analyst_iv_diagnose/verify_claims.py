@@ -1,9 +1,10 @@
 # Origin: slice 1's verify_claims.py as its plan tree wrote it (commit d9a6907; not on main).
-# Kept as written there: _BETWEEN_WORDS, _GAP, _phrase, _alternatives, _pattern, _LOOK_ALIKES,
-# _HYPHENS, _SAME, _CAPITAL_LOOK_ALIKES, _CAPITALS, _SYMBOL_LETTER, _DRAWN_AS, _normal, _lowered,
-# _MARKS, _unmarked, _plain, _quoted.
+# Kept as written there: _BETWEEN_WORDS, _GAP, _phrase, _alternatives, _pattern, _HYPHENS, _SAME,
+# _CAPITAL_LOOK_ALIKES, _CAPITALS, _SYMBOL_LETTER, _DRAWN_AS, _normal, _lowered, _MARKS, _unmarked,
+# _plain, _quoted.
 # Adapted here: _readings (the text of a sentence, which has no test), _used (one reading; no
-# design value), check_claims (the word classes of the contract: one problem line for each).
+# design value), check_claims (the word classes of the contract: one problem line for each),
+# _LOOK_ALIKES (the letters x, j, g, q, r and the dotless i are added).
 # Left out here: CAUSAL_WORDS, SHIP_WORDS, _NOUN_VERBS, _MODALS, _VERDICT_WORDS, _REFEREE_VERBS,
 # _RECOMMEND, _READ, _EFFECT_FIGURE, _BETWEEN_PHRASES, _verdicts, _within, _DESIGN_VALUE, _CAUSAL,
 # _SHIP, _RECOMMENDS_SHIP, _REFEREE, _BY_REFEREE, _NEAR_VERDICT, _REFEREE_SAYS, _ABBREVIATION,
@@ -14,11 +15,12 @@
 # New here: WordClass, WORD_CLASSES, _LEMMAS, _LEMMA_OF, _UNUSUAL, _AFTER, _AFTER_KINDS,
 # _OWN_KINDS, _LOOSE, _FIT, _AGREE, _SIGN, _AT_A_FIGURE, _CHANGES, _PREMISE_STATS,
 # _FAULTS, _SEARCH, _COMPOUNDS, _RERUN, _HOLDING, _EFFECTS, _DATE, _BEFORE_FIGURE, _FROM, _TO,
-# _Line, _stat, _effect_cited, _own_text, _words, _said, _registered, _series, _declared,
+# _Line, _stat, _effect_cited, _words, _said, _registered, _series, _declared,
 # _parameter, _faults, _unusual, _fit, _shares, _event_lemmas, _named_checks, _causes, _contrary,
 # _directions, _premise_cite, _agreement, _read, _lines, _COINCIDENCE, _ABSENCE, _ENUMERATION,
 # _FRAME_PHRASES, _about_an_event, _singling, _absence, _lifecycle, _HYPOTHESIS_ONLY, _REVERSAL,
-# _DISTINGUISHABLE, _BINOMIAL, _INTERVAL, _UNOBSERVED, _EFFECT_WORDS, _against, _distinguishable.
+# _DISTINGUISHABLE, _BINOMIAL, _STEM, _CONTRACTION, _NEGATORS, _INTERVAL, _UNOBSERVED,
+# _EFFECT_WORDS, _unobserved, _against, _negated, _distinguishable, _hidden.
 """Check 4: the words of a sentence (D6, D8, D9, D10, D12, D13, D14, D15, D18 and D19; the word
 classes of the contract).
 
@@ -31,19 +33,23 @@ capital that looks like a Latin one is read as it, case is folded, and every das
 character that draws as nothing or as a blank (`figures.is_blank`) may stand inside a word or in
 place of the space between two words, so a text that holds one is read twice (`figures.readings`),
 once with each such character removed and once with each as a space, and a listed word found in
-either reading is found. The words of a phrase are separated by whitespace or a hyphen, and `...`
-stands in a phrase for up to three words, none of them `to` or `out`. A word is found whole only.
+either reading is found. One blank inside a word and another for the space between two words are
+read as neither, so a sentence that holds a blank character is refused (`hidden character`), the
+quotations of a premise sentence apart. The words of a phrase are separated by whitespace or a
+hyphen, and `...` stands in a phrase for up to three words, none of them `to` or `out`. A word is
+found whole only.
 
-What a class is searched in is the sentence without three things: in a `premise` sentence the
+What a class is searched in is the sentence without two things: in a `premise` sentence the
 quotations that are a verbatim snippet of a cited brief paragraph (the quotations that check 2
-reads in the same way); the registered phrases (the compounds `mix effect`, `rate effect`, `volume
-effect`, `numerator effect` and `denominator effect`, `rerun when <ISO date> is complete`, the
-counterfactual form `holding <factor> at its two-period average, <metric> would have <risen,
-fallen or changed> by <figure>` when the sentence cites a rate, mix, numerator or denominator
-effect, and the range phrases); and the words that the description of a cited event writes itself.
-The classes are searched in the order of the contract: causal wording, confidence words,
-quantifiers, counterfactual words, equivalence words, noise words, the range phrases, the
-comparatives of a sentence that cites a `range` entry, the time words and the forecast words.
+reads in the same way); and the registered phrases (the compounds `mix effect`, `rate effect`,
+`volume effect`, `numerator effect` and `denominator effect`, `rerun when <ISO date> is complete`,
+the words of the counterfactual form `holding <factor> at its two-period average, <metric> would
+have <risen, fallen or changed> by <figure>` when the sentence cites a rate, mix, numerator or
+denominator effect, which leaves `<factor>` and `<metric>` to be searched like any other words,
+and the range phrases). The classes are searched in the order of the contract: causal wording,
+confidence words, quantifiers, counterfactual words, equivalence words, noise words, the range
+phrases, the comparatives of a sentence that cites a `range` entry, the time words and the
+forecast words.
 
 The words of the mix and rate class are refused in a sentence that cites a rate, mix, numerator or
 denominator effect or that writes `mix effect` or `rate effect` (in the plural and in any case),
@@ -55,8 +61,14 @@ declared segment; the first two also write `binomial noise only`, cite the `k` a
 looks and are refused beside a contrast. They are read against the interval too: `distinguishable`
 needs both ends of it on one side of 0 and the negation needs the interval to hold 0 (the printed
 ends decide, as the gates read them), and neither stands where the cell of the interval is
-provisional or not yet observable. The reversal form `although the rate rose in both <noun>` is
-registered too (D10); check 3 reads what it cites.
+provisional or not yet observable. A word of the stem `distinguish` (`indistinguishable`,
+`distinguished`, `non-distinguishable`) stands only inside the first two, in a sentence that cites a
+retention or a contrast entry, and a denial is written `not distinguishable from sampling noise`
+alone: `n't` is read as `not`, and a negator (`not`, `never`, `hardly`, `barely`, `scarcely`,
+`neither`, `without`, `cannot`, `no longer`) in the three words before the phrase is refused,
+whatever the interval says. Other words for what the interval shows (`excludes zero`, `sampling
+error`, `chance`) are no listed words and pass. The reversal form `although the rate rose in both
+<noun>` is registered too (D10); check 3 reads what it cites.
 
 `unusual` and `unusually` are allowed only beside `larger than all N earlier changes`, and only when
 the smallest p of the declared series is at most `p_min_act`. The five after-words of the time
@@ -64,14 +76,16 @@ class are refused in the kinds `coincides`, `hypothesis` and `acts`, and elsewhe
 sentence holds an ISO date; the five when-words are refused in every kind.
 
 A range phrase is allowed only when the `range` entry of the declared series (the metric, window
-and segment of the sentence) and a `looks` entry are cited. `larger than all N earlier changes`
-needs the position `beyond_all` and `measured from the median of the N and this change, M`, with M
-the `median` entry cited; `within the range of the N earlier changes` needs the position `within`;
-`cannot be judged: history too short` needs an `n` below `n_min`. N is the `n` entry, and the
-first two write `the smallest p this check can give` with the `p_min` entry cited. At the position
-`edge` neither phrase is allowed. `K of M looks exceeded` has no position of its own, and stands
+and segment of the sentence, and the age that a retention sentence declares) and a `looks` entry
+are cited. `larger than all N earlier changes` needs the position `beyond_all` and `measured from
+the median of the N and this change, M`, with M the `median` entry cited, written as the entry
+prints it; `within the range of the N earlier changes` needs the position `within`; `cannot be
+judged: history too short` needs an `n` below `n_min`. N is the `n` entry, and the first two write
+`the smallest p this check can give` with the `p_min` entry cited. At the position `edge` neither
+phrase is allowed. `K of M looks exceeded` has no position of its own, and stands
 without a range entry where the sentence cites the `k` and `m` entries of the looks; K is the `k`
-entry and M the `m` entry, in that order.
+entry and M the `m` entry, in that order. In a sentence that cites a `looks` entry the word `look`
+or `looks` stands only in that phrase.
 
 The verdict, proof and refutation words are refused in every sentence (D14). The fit words are
 refused too (D15), but `is consistent with` is allowed in kind `coincides` and `matches` and `agrees
@@ -90,11 +104,13 @@ listed event`, `nothing in the log` and the other six of the contract) is refuse
 sentence cites `candidates.n_on_onset_day` and it reads 0.
 
 A cause word of the closed world (D12) is a form of one lemma of a table of six classes, one for
-each cause kind. It is allowed when a cited event writes a form of the same lemma in its kind (an
-underscore read as a space) or in its description; in kind `hypothesis` or `acts` when the lemma is
-of the class of the sentence's `cause_kind`; and when it is part of the short name of a data check
-that the sentence cites or that a cited `gate.unread` entry lists. The line says `without an event`
-when the sentence cites no event.
+each cause kind. It is allowed when the declared event, whose entry the sentence cites, writes a
+form of the same lemma in its kind (an underscore read as a space) or in its description; in kind
+`hypothesis` or `acts` when the lemma is of the class of the sentence's `cause_kind`; and when it
+is part of the short name of a data check that the sentence cites or that a cited `gate.unread`
+entry lists. These are the event's own words, and no class but this one has any: a description that
+holds `caused`, `due to` or `after` allows none of them, and no other event's text allows a word.
+The line says `without an event` when the sentence cites no event.
 
 A direction word (D6) is read against the first of these that the sentence gives: the figure right
 after it (its sign, as written, and for the words that check 2 does not read, the sign of the cited
@@ -112,12 +128,12 @@ entry that says `yes` (`no` for a disagree word) (D18).
 A problem line starts with the words that name its fault, which the rows of the rules assert. It
 names each word found once, in lower case as the check read it, at most MAX_PROBLEM_LINES of them
 and then how many more. A sentence has at most MAX_PROBLEM_LINES lines and then one that counts
-the rest. A message quotes only listed words, the range phrase it refuses and the n, p_min and
-position of the entry of the series it names.
+the rest. A message quotes only listed words, the range phrase it refuses, the code points of the
+blank characters and the n, p_min and position of the entry of the series it names.
 
-Not read: a word written in an alphabet whose look-alike letters are in no table, a digit for a
-letter (sh1p) and a digit glued to a word (cause2) can still hide a listed word. The lists are those
-of the contract; a word that is not listed is not refused.
+Not read: a small capital, a word written in an alphabet whose look-alike letters are in no table,
+a digit for a letter (sh1p) and a digit glued to a word (cause2) can still hide a listed word. The
+lists are those of the contract; a word that is not listed is not refused.
 """
 
 from __future__ import annotations
@@ -467,22 +483,30 @@ def _pattern(words: tuple[str, ...], *more: str) -> re.Pattern[str]:
     return re.compile(rf"(?<!\w)(?:{'|'.join((_alternatives(words), *more))})(?!\w)")
 
 
-# Letters that a reader takes for the Latin letter of the lists, by that letter (Cyrillic, Greek).
+# Letters that a reader takes for the Latin letter of the lists, by that letter: the Cyrillic and
+# Greek letters that are drawn like one in most fonts, and two Latin ones (the script g and the
+# dotless i). Not read: the small capitals, the letters of other alphabets and those of these two
+# that are drawn like a Latin one in some fonts only.
 _LOOK_ALIKES = {
     "a": "\u0430\u03b1",  # Cyrillic a, Greek alpha
     "c": "\u0441",  # Cyrillic es
     "d": "\u0501",  # Cyrillic komi de
     "e": "\u0435",  # Cyrillic ie
+    "g": "\u0261",  # Latin script g
     "h": "\u04bb",  # Cyrillic shha
-    "i": "\u0456\u03b9",  # Cyrillic i, Greek iota
+    "i": "\u0456\u03b9\u0131",  # Cyrillic i, Greek iota, Latin dotless i
+    "j": "\u0458",  # Cyrillic je
     "k": "\u043a\u03ba",  # Cyrillic ka, Greek kappa
     "l": "\u04cf",  # Cyrillic palochka
     "o": "\u043e\u03bf",  # Cyrillic o, Greek omicron
     "p": "\u0440\u03c1",  # Cyrillic er, Greek rho
+    "q": "\u051b",  # Cyrillic qa
+    "r": "\u0433",  # Cyrillic ghe
     "s": "\u0455",  # Cyrillic dze
     "u": "\u03c5",  # Greek upsilon
     "v": "\u03bd",  # Greek nu
     "w": "\u051d",  # Cyrillic we
+    "x": "\u0445\u03c7",  # Cyrillic ha, Greek chi
     "y": "\u0443",  # Cyrillic u
 }
 # Hyphen, figure dash, en and em dash, horizontal bar and the minus sign. The non-breaking hyphen
@@ -495,8 +519,9 @@ _SAME = str.maketrans(
 # Capitals that are drawn like a Latin capital, whose lower case is no look-alike or another one
 # (the lower case of Greek nu is a nu, which looks like a v), by that capital. They are read before
 # the case is folded. The other Cyrillic and Greek capitals that look like a Latin one (A, C, E, I,
-# K, O, P, S and Y) fold to a letter that the table above holds, and no listed word has a j, an x
-# or a z.
+# J, K, O, P, S, X and Y) fold to a letter that the table above holds. Greek zeta, the capital that
+# looks like a Z, is in no table: `hazard` is the one listed word with a z, and it is read only in a
+# sentence that cites a lifecycle entry.
 _CAPITAL_LOOK_ALIKES = {
     "B": "\u0412\u0392",  # Cyrillic ve, Greek beta
     "E": "\u0395",  # Greek epsilon
@@ -620,6 +645,11 @@ _FAULTS: Final = {
         "is no registered range phrase: write `larger than all N earlier "
         "changes` or `within the range of the N earlier changes` with the entries they need",
     ),
+    "look": (
+        "range phrase form",
+        "is read only in `K of M looks exceeded`, with K the `k` entry and M the `m` entry of "
+        "the looks: write no other count of them",
+    ),
     "forecast": ("forecast", "is refused: write what the data shows up to its last day"),
     "verdict": (
         "verdict word",
@@ -672,6 +702,7 @@ _SEARCH: Final = {
     "unusual": _pattern(tuple(f for f in WORD_CLASSES["noise"].forms if f in _UNUSUAL)),
     "comparative": _pattern(WORD_CLASSES["range_phrases"].forms),
     "loose": _pattern(_LOOSE),
+    "look": _pattern(("look", "looks")),
     "after": _pattern(tuple(f for f in WORD_CLASSES["time"].forms if f in _AFTER)),
     "when": _pattern(tuple(f for f in WORD_CLASSES["time"].forms if f not in _AFTER)),
     "verdict": _pattern(tuple(f for f in WORD_CLASSES["verdict"].forms if f not in _FIT)),
@@ -710,14 +741,23 @@ _DISTINGUISHABLE: Final = re.compile(
     r"(?<!\w)(?:not[\s-]+)?distinguishable\s+from\s+sampling\s+noise(?!\w)"
 )
 _BINOMIAL: Final = re.compile(r"(?<!\w)binomial\s+noise\s+only(?!\w)")
+# A word of the stem `distinguish` (a hyphen may join it to the words before it), which stands only
+# inside the two phrases above; `n't` is read as ` not`, and a phrase with one of these in the three
+# words before it is no denial that is read.
+_STEM: Final = re.compile(r"(?<![\w-])[\w-]*distinguish\w*")
+_CONTRACTION: Final = re.compile(r"(?<=\w)n['\u2019]t(?!\w)")
+_NEGATORS: Final = _pattern(
+    ("not", "never", "hardly", "barely", "scarcely", "neither", "without", "cannot", "no longer")
+)
 _INTERVAL: Final = frozenset(("newcombe_low", "newcombe_high", "interval_level"))
 # The states of a cell whose interval is printed as it is and that no `distinguishable` stands for.
 _UNOBSERVED: Final = ("provisional", "not_yet_observable")
 _DATE: Final = r"[0-9]{4}-[0-9]{2}-[0-9]{2}"
 _RERUN: Final = re.compile(rf"(?<!\w)rerun\s+when\s+{_DATE}\s+is\s+complete(?!\w)")
 _HOLDING: Final = re.compile(
-    r"(?<!\w)holding\s[^,;:.]+?\sat\s+its\s+two[\s-]+period\s+average,\s+[^,;:]+?\s+would\s+have"
-    r"\s+(?:risen|fallen|changed)\s+by\s+-?[0-9][0-9.,]*(?:\s*(?:pp|%))?"
+    r"(?<!\w)holding\s(?P<factor>[^,;:.]+?)\sat\s+its\s+two[\s-]+period\s+average,"
+    r"\s+(?P<metric>[^,;:]+?)\s+would\s+have\s+(?:risen|fallen|changed)\s+by\s+-?[0-9][0-9.,]*"
+    r"(?:\s*(?:pp|%))?"
 )
 # The phrases of the frames of D13 that hold a listed word, registered in a sentence about an event.
 _FRAME_PHRASES: Final = re.compile(
@@ -766,18 +806,9 @@ def _effect_cited(entries: list[Entry]) -> bool:
     return any(_stat(entry) in _EFFECTS for entry in entries)
 
 
-def _own_text(entries: list[Entry]) -> str:
-    """The words that the text of the cited events writes, plain, between spaces: the name and the
-    description of an event are its own and may hold a listed word (a `Boost weekend`)."""
-    texts = [
-        entry.text.split(" | ")[-1] for entry in entries if family_of(entry.location) == "event"
-    ]
-    return " " + " ".join(re.sub(r"\W+", " ", _plain(text)).strip() for text in texts) + " "
-
-
-def _words(name: str, plain: str, own: str) -> list[str]:
-    """The words of a part that a plain text uses, but those that a cited event writes itself."""
-    return [word for word in _used(_SEARCH[name], plain) if f" {word} " not in own]
+def _words(name: str, plain: str) -> list[str]:
+    """The words of a part that a plain text uses."""
+    return _used(_SEARCH[name], plain)
 
 
 def _about_an_event(sentence: Sentence, entries: list[Entry]) -> bool:
@@ -788,15 +819,15 @@ def _about_an_event(sentence: Sentence, entries: list[Entry]) -> bool:
 def _registered(
     plain: str, sentence: Sentence, entries: list[Entry]
 ) -> tuple[str, list[tuple[str, re.Match[str]]], list[re.Match[str]]]:
-    """The plain text without its registered phrases, the range phrases that it held (the kind of
-    each and its match) and the `smallest p` phrases."""
+    """The plain text without its registered phrases (the slots of the counterfactual form stay),
+    the range phrases that it held (the kind of each and its match) and the `smallest p` phrases."""
     plain = _RERUN.sub(" ", _COMPOUNDS.sub(" ", plain))
     for pattern in (_REVERSAL, _DISTINGUISHABLE, _BINOMIAL):
         plain = pattern.sub(" ", plain)
     if _about_an_event(sentence, entries):
         plain = _FRAME_PHRASES.sub(" ", plain)
-    if _effect_cited(entries):
-        plain = _HOLDING.sub(" ", plain)
+    if _effect_cited(entries):  # the words of the form go; its two slots are the sentence's
+        plain = _HOLDING.sub(lambda form: f" {form['factor']} , {form['metric']} ", plain)
     value = (sentence.segment or "all").partition("=")[2].casefold()
     seg = rf"(?:{re.escape(value)}\s+)?" if value else ""
     changes = rf"earlier\s+{seg}changes"
@@ -822,10 +853,13 @@ def _registered(
 
 
 def _series(sentence: Sentence, at: dict[str, Entry]) -> dict[str, Entry]:
-    """The `range` entries of the declared series and window, by statistic."""
+    """The `range` entries of the declared series and window, by statistic (those of the age that
+    the sentence declares, for a retention series)."""
     if sentence.metric is None or sentence.windows is None or sentence.segment is None:
         return {}
     keys = {"metric": sentence.metric, "win": sentence.windows, "seg": sentence.segment}
+    if sentence.age is not None:
+        keys["age"] = str(sentence.age)
     stats = ("n", "p_min", "median", "position")
     found = {stat: at.get(make("range", **keys, stat=stat)) for stat in stats}
     return {stat: entry for stat, entry in found.items() if entry is not None}
@@ -917,7 +951,7 @@ def _faults(
         if match["mn"] is None:
             wrong(phrase, "needs `measured from the median of the N and this change, M`")
         elif int(match["mn"]) != int(history.value) or (
-            median is not None and float(match["m"]) != median.value
+            median is not None and match["m"] != median.text
         ):
             wrong(phrase, "writes a median clause whose N is not `n` or whose M is not the median")
         if match["mn"] is not None and entry_of("median") is None:
@@ -964,7 +998,7 @@ def _said(part: str, code: str, words: list[str]) -> list[_Line]:
     return [(code, f"{lead} ({_quoted(words)}) {advice}")] if words else []
 
 
-def _fit(plain: str, sentence: Sentence, own: str) -> list[str]:
+def _fit(plain: str, sentence: Sentence) -> list[str]:
     """The fit words that this sentence may not write: `is consistent with` is allowed in kind
     `coincides`, `matches` and `agrees with` in a premise sentence (where D18 reads them)."""
     allowed = {
@@ -972,15 +1006,15 @@ def _fit(plain: str, sentence: Sentence, own: str) -> list[str]:
         "matches": sentence.section == "premise",
         "agrees with": sentence.section == "premise",
     }
-    return [word for word in _words("fit", plain, own) if not allowed.get(word)]
+    return [word for word in _words("fit", plain) if not allowed.get(word)]
 
 
-def _shares(plain: str, sentence: Sentence, entries: list[Entry], own: str) -> list[_Line]:
+def _shares(plain: str, sentence: Sentence, entries: list[Entry]) -> list[_Line]:
     """A share word (D9) or a coincidence word (D13), allowed in kind `accounts` with a `split`
     entry cited; the coincidence words of the frames of an event sentence are registered phrases."""
     lines: list[_Line] = []
     for name, code, what in (("share", "D9", "share word"), ("coincidence", "D13", "frame word")):
-        words = _words(name, plain, own)
+        words = _words(name, plain)
         if not words:
             continue
         if sentence.kind != "accounts":
@@ -998,15 +1032,15 @@ def _shares(plain: str, sentence: Sentence, entries: list[Entry], own: str) -> l
     return lines
 
 
-def _singling(plain: str, sentence: Sentence, entries: list[Entry], own: str) -> list[_Line]:
+def _singling(plain: str, sentence: Sentence, entries: list[Entry]) -> list[_Line]:
     """D13. A singling-out word is refused in a sentence about an event; elsewhere `the only` is,
     but for the enumeration of D5."""
     if _about_an_event(sentence, entries):
-        return _said("singling", "D13", _words("singling", plain, own))
-    return _said("singling", "D13", _words("the only", _ENUMERATION.sub(" ", plain), own))
+        return _said("singling", "D13", _words("singling", plain))
+    return _said("singling", "D13", _words("the only", _ENUMERATION.sub(" ", plain)))
 
 
-def _absence(plain: str, entries: list[Entry], own: str) -> list[_Line]:
+def _absence(plain: str, entries: list[Entry]) -> list[_Line]:
     """D13. An absence form is refused unless the sentence cites the `n_on_onset_day` of its series
     and every one it cites reads 0."""
     counts = [
@@ -1014,19 +1048,31 @@ def _absence(plain: str, entries: list[Entry], own: str) -> list[_Line]:
     ]
     if counts and all(e.value == 0 for e in counts):
         return []
-    return _said("absence", "D13", _words("absence", plain, own))
+    return _said("absence", "D13", _words("absence", plain))
 
 
-def _lifecycle(plain: str, entries: list[Entry], own: str) -> list[_Line]:
+def _lifecycle(plain: str, entries: list[Entry]) -> list[_Line]:
     """D19. A sentence that cites a `lifecycle` entry is refused the words of a retention table,
     and `churn` and `churned` unless it also cites the late-arriving data check: a flow is a
     statement about two sets of days, not about what became of the players."""
     if not any(family_of(entry.location) == "lifecycle" for entry in entries):
         return []
-    lines = _said("lifecycle", "D19", _words("lifecycle", plain, own))
+    lines = _said("lifecycle", "D19", _words("lifecycle", plain))
     if SHORT_NAMES["late_arriving_data"] not in _named_checks(entries):
-        lines += _said("churn", "D19", _words("churn", plain, own))
+        lines += _said("churn", "D19", _words("churn", plain))
     return lines
+
+
+def _unobserved(interval: dict[str, Entry], at: dict[str, Entry]) -> list[str]:
+    """What the word `distinguishable` needs of the cell of the interval: to be observable."""
+    low = interval["newcombe_low"]
+    state = at.get(make("retention", **{**parse(low.location).keys, "stat": "cell_state"}))
+    if state is None or state.text not in _UNOBSERVED:
+        return []
+    return [
+        f"an observable cell ({state.id} reads {state.text}): write the interval without "
+        "`distinguishable`"
+    ]
 
 
 def _against(denied: bool, interval: dict[str, Entry], at: dict[str, Entry]) -> list[str]:
@@ -1034,13 +1080,7 @@ def _against(denied: bool, interval: dict[str, Entry], at: dict[str, Entry]) -> 
     the interval it is said of: its cell observable, and the interval leaving out 0 (holding 0, for
     `denied`), read from the printed text of its two ends as the gates read it."""
     low, high = interval["newcombe_low"], interval["newcombe_high"]
-    state = at.get(make("retention", **{**parse(low.location).keys, "stat": "cell_state"}))
-    needs = []
-    if state is not None and state.text in _UNOBSERVED:
-        needs.append(
-            f"an observable cell ({state.id} reads {state.text}): write the interval without "
-            "`distinguishable`"
-        )
+    needs = _unobserved(interval, at)
     if low.value is not None and high.value is not None:  # a withheld end says nothing
         if (Fraction(low.text) > 0 or Fraction(high.text) < 0) == denied:
             what = "holds 0" if denied else "leaves out 0"
@@ -1050,6 +1090,11 @@ def _against(denied: bool, interval: dict[str, Entry], at: dict[str, Entry]) -> 
     return needs
 
 
+def _negated(plain: str, said: re.Match[str]) -> bool:
+    """Whether a negator stands in the three words before the phrase."""
+    return _NEGATORS.search(" ".join(re.findall(r"\w+", plain[: said.start()])[-3:])) is not None
+
+
 def _distinguishable(
     plain: str, sentence: Sentence, entries: list[Entry], at: dict[str, Entry]
 ) -> list[_Line]:
@@ -1057,10 +1102,21 @@ def _distinguishable(
     `binomial noise only` cite the interval entries of the declared segment; the first two also
     write `binomial noise only`, cite the `k` and `m` of the looks and say what the interval and its
     cell say (`_against`), and a sentence that cites a contrast is refused them (the interval of a
-    contrast is its own)."""
-    said, binomial = _DISTINGUISHABLE.search(plain), _BINOMIAL.search(plain)
-    if said is None and binomial is None:
+    contrast is its own). A word of the stem `distinguish` stands only inside the first two, in a
+    sentence that cites a retention or a contrast entry, and a denial is written `not` alone (`n't`
+    is read as ` not`): any other word of the stem, or a negator beside the phrase, is refused,
+    and then the cell of the interval is read as the phrase reads it."""
+    plain = _CONTRACTION.sub(" not", plain)
+    held, binomial = list(_DISTINGUISHABLE.finditer(plain)), _BINOMIAL.search(plain)
+    about = any(family_of(e.location) in ("retention", "contrast") for e in entries)
+    stray = [
+        word
+        for word in _STEM.finditer(plain)
+        if about and not any(p.start() <= word.start() and word.end() <= p.end() for p in held)
+    ]
+    if not (held or stray or binomial):
         return []
+    said = bool(held or stray)
     cited = {(family_of(e.location), _stat(e)) for e in entries}
     segment = sentence.segment or "all"
     interval = {
@@ -1072,6 +1128,16 @@ def _distinguishable(
     }
     lead = "distinguishable from sampling noise" if said else "binomial noise only"
     needs = []
+    if stray:
+        needs.append(
+            "the word `distinguish...` only inside `distinguishable from sampling noise` or "
+            "`not distinguishable from sampling noise`"
+        )
+    if loose := [phrase for phrase in held if _negated(plain, phrase)]:
+        needs.append(
+            "a denial written `not distinguishable from sampling noise`, with no other negator "
+            "within three words before it"
+        )
     if missing := sorted(s for s in _INTERVAL if s not in interval):
         needs.append(
             f"the interval entries of the declared segment cited ({', '.join(missing)} not cited)"
@@ -1082,17 +1148,27 @@ def _distinguishable(
         needs.append("the looks entries k and m cited")
     if said and any(family == "contrast" for family, _ in cited):
         needs.append("no contrast cited: the interval of a contrast is its own")
-    if said and not missing:
-        needs += _against(said.group().startswith("not"), interval, at)
-    return [("D19", f"{lead}: it needs {'; '.join(needs)}")] if needs else []
+    if not missing:
+        if stray:  # the cell is read as the phrase reads it; its sign is for the phrase to say
+            needs += _unobserved(interval, at)
+        for denied in dict.fromkeys(
+            phrase in loose or phrase.group().startswith("not") for phrase in held
+        ):
+            needs += _against(denied, interval, at)
+    return [("D19", f"{lead}: it needs {'; '.join(dict.fromkeys(needs))}")] if needs else []
 
 
-def _event_lemmas(entries: list[Entry]) -> set[str]:
-    """The lemmas of the closed world that a cited event writes, in its kind (an underscore is a
-    space) or in its text; its id, date and scope are not words of its own."""
+def _event_lemmas(sentence: Sentence, entries: list[Entry]) -> set[str]:
+    """The lemmas of the closed world that the declared event writes, in its kind (an underscore
+    is a space) or in its text, when its entry is cited; its id, date and scope are not words of
+    its own. The words of the other classes are no event's own: a description that holds `caused`
+    or `after` does not allow them."""
     texts = []
     for entry in entries:
-        if family_of(entry.location) == "event":
+        if (
+            family_of(entry.location) == "event"
+            and parse(entry.location).keys["ev"] == sentence.event
+        ):
             fields = entry.text.split(" | ")  # id, date, kind, scope, text
             texts += [*fields[2:3], *fields[4:]]
     held = " " + re.sub(r"\W+", " ", _plain(" ".join(texts).replace("_", " "))).strip() + " "
@@ -1112,13 +1188,13 @@ def _named_checks(entries: list[Entry]) -> list[str]:
 
 
 def _causes(plain: str, sentence: Sentence, entries: list[Entry]) -> list[_Line]:
-    """The cause words of the closed world that nothing allows: no cited event writes their lemma,
-    the sentence is no hypothesis or act of the class that holds it, and they are no short name of
-    a check that the sentence cites."""
+    """The cause words of the closed world that nothing allows: the declared event, which the
+    sentence cites, writes no form of their lemma, the sentence is no hypothesis or act of the
+    class that holds it, and they are no short name of a check that the sentence cites."""
     for name in _named_checks(entries):
         plain = _pattern((name,)).sub(" ", plain)
     classes = _LEMMAS.get(sentence.cause_kind or "", {}) if sentence.kind in _OWN_KINDS else {}
-    held = _event_lemmas(entries)
+    held = _event_lemmas(sentence, entries)
     words = [
         word
         for word in _used(_SEARCH["cause"], plain)
@@ -1232,10 +1308,10 @@ def _premise_cite(entry: Entry) -> bool:
     )
 
 
-def _agreement(plain: str, sentence: Sentence, entries: list[Entry], own: str) -> list[_Line]:
+def _agreement(plain: str, sentence: Sentence, entries: list[Entry]) -> list[_Line]:
     """The agree and disagree words (D18): in a premise sentence that cites only what it may, and
     with a cited agreement entry that says yes (no, for a disagree word)."""
-    agree, disagree = _words("agree", plain, own), _words("disagree", plain, own)
+    agree, disagree = _words("agree", plain), _words("disagree", plain)
     if not agree and not disagree:
         return []
     if sentence.section != "premise" or not all(map(_premise_cite, entries)):
@@ -1265,12 +1341,11 @@ def _read(
     sentence: Sentence,
     entries: list[Entry],
     at: dict[str, Entry],
-    own: str,
 ) -> list[_Line]:
     """The problem lines of one reading of a sentence, in the order of the contract's classes."""
 
     def refuse(part: str, code: str) -> list[_Line]:
-        return _said(part, code, _words(part, plain, own))
+        return _said(part, code, _words(part, plain))
 
     # D10 reads the text as it stands, before the compounds are registered, so that `no mix
     # effect` is refused; D19 reads the words of the interval before they are.
@@ -1286,12 +1361,14 @@ def _read(
         lines += refuse(part, "D6")
     lines += mixed
     lines += refuse("noise", "D8")
-    lines += _unusual(_words("unusual", plain, own), found, series, at)
+    lines += _unusual(_words("unusual", plain), found, series, at)
     lines += _faults(entries, at, series, found, smallest, _declared(sentence, entries))
+    if any(family_of(entry.location) == "looks" for entry in entries):
+        lines += refuse("look", "D8")
     lines += refuse("loose", "D8")
     if any(family_of(entry.location) == "range" for entry in entries):
         lines += refuse("comparative", "D8")
-    after = _words("after", plain, own)
+    after = _words("after", plain)
     if after and sentence.kind in _AFTER_KINDS:
         lines.append(
             (
@@ -1308,7 +1385,7 @@ def _read(
                 "the cited entry holds",
             )
         )
-    if when := _words("when", plain, own):
+    if when := _words("when", plain):
         lines.append(
             (
                 "D6",
@@ -1318,17 +1395,29 @@ def _read(
         )
     lines += refuse("forecast", "D6")
     lines += refuse("verdict", "D14")
-    lines += _said("fit", "D15", _fit(plain, sentence, own))
+    lines += _said("fit", "D15", _fit(plain, sentence))
     lines += _directions(plain, sentence, entries)
-    lines += _shares(plain, sentence, entries, own)
-    lines += _singling(plain, sentence, entries, own)
-    lines += _absence(plain, entries, own)
+    lines += _shares(plain, sentence, entries)
+    lines += _singling(plain, sentence, entries)
+    lines += _absence(plain, entries)
     lines += _causes(plain, sentence, entries)
-    lines += _lifecycle(plain, entries, own)
+    lines += _lifecycle(plain, entries)
     if sentence.kind != "hypothesis":
         lines += refuse("hypothesis_only", "D19")
     lines += interval
-    return lines + _agreement(plain, sentence, entries, own)
+    return lines + _agreement(plain, sentence, entries)
+
+
+def _hidden(text: str) -> list[_Line]:
+    """D14. A blank character (`figures.is_blank`) is refused wherever it stands: one inside a word
+    and one for the space between two words are read as neither of the two readings of a blank,
+    so a phrase that they cut is found in none. The line names the code points, which the report
+    prints as \\uXXXX in any case."""
+    blanks = sorted(
+        {f"U+{ord(c):04X}" for c in unicodedata.normalize("NFKC", unescaped(text)) if is_blank(c)}
+    )
+    advice = "is refused: it draws as nothing or as a blank, so write the sentence without it"
+    return [("D14", f"hidden character ({_quoted(blanks)}) {advice}")] if blanks else []
 
 
 def _lines(sentence: Sentence, entries: list[Entry], at: dict[str, Entry]) -> list[_Line]:
@@ -1337,9 +1426,8 @@ def _lines(sentence: Sentence, entries: list[Entry], at: dict[str, Entry]) -> li
     if sentence.section == "premise":
         brief = [e for e in entries if e.location.startswith("para")]
         text = _without_quotations(text, brief)
-    own = _own_text(entries)
-    found = [line for plain in _readings(text) for line in _read(plain, sentence, entries, at, own)]
-    return list(dict.fromkeys(found))
+    found = [line for plain in _readings(text) for line in _read(plain, sentence, entries, at)]
+    return list(dict.fromkeys([*_hidden(text), *found]))
 
 
 def check_claims(

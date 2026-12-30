@@ -538,6 +538,76 @@
    "change": "the frames that place an event before the onset are searched in the text as written, white space and all",
    "caught_by": "tests/test_event_frames.py::test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for[f3-in-capitals-and-a-no-break-space]",
    "caught": true
+  },
+  {
+   "change": "verify_figures.py: `up` and `down` are no longer read after a figure (only `below` and `above`)",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-after-the-figure-reads-it-as-a-fall]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: `up` is no longer read after a figure (`down` is)",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[up-after-the-figure-over-a-fall-is-refused]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: `down` is no longer read after a figure (`up` is)",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-after-the-figure-reads-it-as-a-fall]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a `down` or an `up` that `to` follows is read as the direction of the figure before it",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-to-after-a-figure-is-no-direction-of-that-figure]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a `down` or an `up` that `by` follows is read as the direction of the figure before it",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-by-after-a-figure-is-the-direction-of-the-next-figure]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a `down` or an `up` that `to` or `by` follows is read as the direction of the figure before it, both",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-to-after-a-figure-is-no-direction-of-that-figure]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a word that starts with `down` after a figure (`downloaded`) is read as `down`",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-word-that-starts-with-down-after-a-figure-is-no-direction-word]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the advice for a missing minus sign lists the words that say a rise, not a fall",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-word-that-is-not-read-is-told-with-the-words-that-are]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: any mark after a figure, not only the same mark on both sides, is told as Markdown round it",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[emphasis-that-does-not-touch-the-figure-is-not-the-cause]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a code span round a figure is not told as the cause",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-a-code-span-is-told-to-be-plain-text]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: emphasis marks round a figure are not told as the cause",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-emphasis-is-told-to-be-plain-text]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the advice for a figure in Markdown is left out (the sign is told instead)",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-emphasis-is-told-to-be-plain-text]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: every fall written without its sign is told that its figure stands in Markdown",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[the-minus-sign-of-a-negative-entry-is-missing]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the Markdown that a figure stands in is not handed to the judgement of the figure",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-in-emphasis-is-told-to-be-plain-text]",
+   "caught": true
   }
  ],
  "cuts": [

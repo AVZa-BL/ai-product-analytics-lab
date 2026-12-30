@@ -1,0 +1,11 @@
+2026-12-30T00:57:07Z start: read brief, finding file, lead notes
+2026-12-30T01:03:07Z reproduced VER1-04 (down after figure accepted), VER1-08 (dotted dates accepted); note 23.11.2026 is inside W1 current week (E41 holds 2026-11-23): Pass row, not Fail; baseline suite started (work/fixd-F5/baseline.out)
+2026-12-30T01:10:00Z design: Y (patch verify_figures in T19 and T30 blocks: rows live in T19 files); verify_claims unchanged (deferral becomes true); writing tests first
+2026-12-30T01:12:55Z test red: 5 rows of figures.json (16,17,18,19,22 of 22) + 7 rows of DIRECTION + 4 rows of the new dotted-date test fail on the unfixed code (reasons: down/up after figure not read, old sign message, dotted dates not read); guards pass before and after (down to, down by, up on the week, version bounds, 23.11.2026 Pass). before-copies in work/patches/fixd-F5. Next: code
+2026-12-30T01:16:59Z code applied (figures.py _DOTTED/scan_dates; verify_figures _AFTER up/down + _markup + advice); figure tests + rules green; whole suite next
+2026-12-30T01:20:32Z fix green: whole suite 4288 passed (4265+23), ruff clean; next: two more guard rows (downloaded Pass, emphasis not touching the figure), version row longer, then mutants
+2026-12-30T01:39:21Z mutants of figures.py all caught; footnote-marker branch cut (4 survivors, not in the brief); nested near-miss; rerunning the verify_figures mutants
+2026-12-30T01:48:24Z T19 earlier text of verify_figures (edit_vf on T19 block) passes T19 tests (674) and rules rows; next: records, then section patches
+2026-12-30T01:53:52Z records written (T19 +11, T30 +14 mutations, identical in work and status); T19 section and template patched, T20 count; next T30, T36, assembly bullet, checks
+2026-12-30T01:55:35Z T30 block + prose, T36 re-expanded (85/161 -> 88/165), counts in T19/T30 Step 5
+2026-12-30T02:00:14Z records and sections done: whole suite 4290 passed, ruff clean, assemble exit 0, check_sections 0 problems, stale_terms 0, check_deps 40; scratch copies removed

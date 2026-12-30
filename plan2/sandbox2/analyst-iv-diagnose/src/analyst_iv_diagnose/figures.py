@@ -1,7 +1,7 @@
 # Origin: slice 1's figures.py as its plan tree wrote it (commit d9a6907; not on main).
 # Kept as written there: every other definition.
-# Adapted here: _EXEMPT, _PARTS, _SPELLED, spelled_quantities (its docstring only).
-# New here: _COUNTED.
+# Adapted here: _EXEMPT, _PARTS, _SPELLED, spelled_quantities (its docstring only), scan_dates.
+# New here: _COUNTED, _DOTTED.
 """Literal-preserving number matcher, cell grammar and hedge detection (pure leaf).
 
 Everything that decides "is this the same number at the stated rounding" lives here, so D2 and D4
@@ -19,7 +19,8 @@ between a sign and its digits dropped, and a character that draws as nothing or 
 character can be read two ways, as nothing and as a space (see `readings`), and the verifier reads
 it both ways, so that the character cannot be at once the gap before a number and a part of it.
 Not returned, because they are not claims about the data: ledger ids, rule ids (RES-001),
-versions, "7-day" and ISO dates, which `scan_dates` reads. Returned: "21 days", "5%", "95%
+versions, "7-day", ISO dates and dates written with dots (23.11.2026), which `scan_dates`
+reads. Returned: "21 days", "5%", "95%
 interval", "3 arms", "5 checks", every other number. A unit makes a number a figure wherever it
 stands (x99%, p7 percent); a number with no unit that follows a letter, a digit or the underscore
 of a name is a name (x10, x_5) and is not read; digits joined by underscores that are no groups of
@@ -174,6 +175,13 @@ _DATE = (
     r"(?:Z|(?P<zsign>[+-])(?P<zhour>[0-9]{2})(?::?(?P<zminute>[0-9]{2}))?)?)?"
 )
 _STAMPS = re.compile(_DATE)
+# A date written with dots, day first (23.11.2026): a day and a month that exist and four digits of
+# year. `scan` drops it with the dotted chains that are versions, and `scan_dates` reads it like an
+# ISO date. A chain with a two-digit year (01.01.25) and every other (3.4.1, 0.1.0) stays a version.
+_DOTTED = re.compile(
+    r"(?<![\w.])(?P<day>0?[1-9]|[12][0-9]|3[01])\.(?P<month>0?[1-9]|1[0-2])\."
+    r"(?P<year>[0-9]{4})(?!\.?[0-9])"
+)
 # What is not a claim about the data. Each alternative is matched and dropped before a number is
 # looked for, so its digits are never returned.
 _EXEMPT = (
@@ -490,9 +498,19 @@ def _stamp(match: re.Match[str]) -> Stamp:
 
 
 def scan_dates(text: str) -> tuple[Stamp, ...]:
-    """Return the ISO dates and instants of a text, which `scan` leaves out of its figures: V2
-    holds a date that a sentence states to the entries it cites."""
-    return tuple(_stamp(match) for match in _STAMPS.finditer(_plain(text)))
+    """Return the ISO dates and instants of a text and its dates written with dots, day first
+    (30.11.2026), in the order of the text; `scan` leaves them out of its figures. V2 holds a date
+    that a sentence states to the entries it cites. A day that does not exist (31.02.2026) is only
+    the text it is written as."""
+    plain = _plain(text)
+    found = [(match.start(), _stamp(match)) for match in _STAMPS.finditer(plain)]
+    for match in _DOTTED.finditer(plain):
+        try:
+            day = date(int(match["year"]), int(match["month"]), int(match["day"])).isoformat()
+        except ValueError:
+            day = match.group()
+        found.append((match.start(), Stamp(text=match.group(), day=day, moment=None)))
+    return tuple(stamp for _, stamp in sorted(found, key=lambda item: item[0]))
 
 
 # What a cell may be, in ASCII digits only: [sign] [currency] digits [.digits] [%], or a bare .5.

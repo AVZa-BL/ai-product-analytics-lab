@@ -2,7 +2,7 @@
 
 **Read first.** The box [*For the owner*](#for-the-owner) is the owner's part. Then the closing sections, which are the owner's too: [*Decisions for the owner*](#decisions-for-the-owner) (30 questions: 20 open, 4 answered by the owner and 6 taken as a default that the owner may veto), [*Refinements of the design spec*](#refinements-of-the-design-spec) (18 places where the plan words something differently from the design, and 25 amendments to the contract) and [*What is not verified*](#what-is-not-verified). An engineer starts from the [index](#index-of-the-tasks). A task section opens with *Why*, *Files* and *Depends on*, then has its steps ([*For the executor*](#for-the-executor)): Step 1 holds the tests, with a table that says what each test guards and what would be missed without it; Step 5 is the record of the changes tried against them; *Limits* closes the section.
 
-**Where to read it.** The plan is very long (its task sections alone are 119,427 lines, because every file is quoted whole): GitHub may show it as plain text or not at all. Read it raw or locally. To print the closing sections, from *Decisions made while planning* to the end of the file, from the repository root:
+**Where to read it.** The plan is very long (its task sections alone are 120,868 lines, because every file is quoted whole): GitHub may show it as plain text or not at all. Read it raw or locally. To print the closing sections, from *Decisions made while planning* to the end of the file, from the repository root:
 
 ```bash
 sed -n '/^## Decisions made while planning/,$p' analyst-iv-diagnose/docs/plans/2026-12-03-analyst-iv-diagnose-replayable-plan.md | less
@@ -20,7 +20,7 @@ python -m pytest -q
 Expected: `All checks passed!` from the linter and, at the end of the output of pytest, a line that says how many tests passed and in how long. The plan recorded this one; the count depends on the tree you run it on and the time on the machine:
 
 ```text
-4222 passed in 131.50s (0:02:11)
+4365 passed in 134.06s (0:02:14)
 ```
 
 **How to run one task again.** The replay tool that checked the plan is not part of the repository, so a replay is done by hand with the script of [*For the executor*](#for-the-executor): from a fresh copy of the repository, write the files of a task and type its commands, and compare each output with the quoted output (durations are written `0.XXs`). Example, for T00, from the root of the copy (the script is saved in the folder above it):
@@ -39,6 +39,6 @@ $ python -m pytest tests/test_independence.py -q
 
 The whole plan is that task after task, in the order of the index; the order matters, because each task builds on the files of the earlier ones.
 
-**How to read the mutation table.** [*Verification evidence*](#verification-evidence) holds a table of the deliberate changes that the authors of each task made to its code, to see whether its tests notice: 3,732 changes, 3,641 of them refused by at least one test and 91 not. A change that no test refuses is listed with the reason that the task's own record gives (the record calls 16 of them equivalent: a change that cannot alter behaviour). Read the not-refused rows first: each is either harmless, or a hole in the tests that the record admits. The table shows only the changes that someone thought of: a change nobody tried is not in it, and it is not a measurement of how many holes remain.
+**How to read the mutation table.** [*Verification evidence*](#verification-evidence) holds a table of the deliberate changes that the authors of each task made to its code, to see whether its tests notice: 3,826 changes, 3,735 of them refused by at least one test and 91 not. A change that no test refuses is listed with the reason that the task's own record gives (the record calls 16 of them equivalent: a change that cannot alter behaviour). Read the not-refused rows first: each is either harmless, or a hole in the tests that the record admits. The table shows only the changes that someone thought of: a change nobody tried is not in it, and it is not a measurement of how many holes remain.
 
 **How to read the list of what is not verified.** [*What is not verified*](#what-is-not-verified) states what the plan did not check and why, and what would check it; each task's own limits follow it. An item that is not in the list is not thereby verified: the list holds what the authors knew to say. Read it with the box *For the owner*, whose biggest items it repeats in full.

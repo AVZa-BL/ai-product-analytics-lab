@@ -1,0 +1,9 @@
+2026-12-30T02:03:44Z start: read brief, finding file, lead notes, journals of F4/F5
+2026-12-30T02:14:05Z reproduced all four findings on the live sandbox (work/fixd-F6/before_*.out; VERB2-09's 'q in quit' passes only because quit is read beside a lifecycle entry: the test uses subsequently); before-copies in work/patches/fixd-F6; next: tests first
+2026-12-30T02:19:26Z test red (35 new rows fail on the old verify_claims: 7 blank, 10 look-alike, 7 event, 11 slots) and code applied (verify_claims.py: hidden line, slots kept, own words closed-world+declared only, look-alikes); test_verify_claims.py green; whole suite next
+2026-12-30T02:26:46Z fix green: tests/test_verify_claims.py 214 passed; whole suite first run found 6 old tests built on the old own-words rule (5 in test_claims_b declared no event, 1 in test_event_frames pinned the exemption for D13 singling words); test_claims_b rows now declare the event, the test_event_frames test is deleted (its rule is gone, mutation below still caught); whole suite 4327 passed, ruff clean
+2026-12-30T02:32:30Z mutations done: 13 mutants of the four fixes, each caught by a new test (hidden 9, quotation 1, holding 3 mutants, declared event 1, own words all classes, 7 look-alike); records and sections next
+2026-12-30T02:36:14Z records: T36 mutations.json and result.json (+14, 152), T36.tpl.md prose patched; sections next
+2026-12-30T02:38:28Z note: a ruff format over src and tests had reformatted test_parameters.py (T03) and test_reasons_step5.py (T29); both restored from their section blocks
+2026-12-30T02:43:52Z records and sections done: T36 re-expanded (909 passed in its RUN), T34 test_claims_b block patched, header of verify_claims moved _LOOK_ALIKES to Adapted, check_sections 0, stale 0, deps 40, assemble 0; whole suite 4328 passed, ruff clean
+2026-12-30T02:44:44Z F6 done: scratch removed, final assemble 0
