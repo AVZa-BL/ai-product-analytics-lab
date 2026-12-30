@@ -30,7 +30,7 @@ from analyst_iv_diagnose import __version__ as VERSION
 from analyst_iv_diagnose.computed_table import Computed, number_fact, words_fact
 from analyst_iv_diagnose.draft import ClosedSets, DraftReport, Dropped, Sentence
 from analyst_iv_diagnose.gates import ACTIONS, EventGate, Gates
-from analyst_iv_diagnose.header import HEADER_KEYS, Header
+from analyst_iv_diagnose.header import Header
 from analyst_iv_diagnose.ledger import InputRecord, Ledger
 from analyst_iv_diagnose.locations import family_of, make, parse
 from analyst_iv_diagnose.parameters import Parameter, Section
@@ -46,6 +46,7 @@ from analyst_iv_diagnose.tables import (
     free_text_notice,
     funnel_table,
     gate_line,
+    header_values,
     installs_table,
     lifecycle_table,
     looks_line,
@@ -364,45 +365,13 @@ def _provenance(diagnosis: Diagnosis) -> list[str]:
 # ----------------------------------------------------------------------------- JSON
 
 
-def _header_values(header: Header) -> dict[str, str]:
-    """The keys of the header that hold a value, in the order of HEADER_KEYS: the values that
-    `tables.mapping_block` prints, as they are."""
-    values: dict[str, str | None] = {
-        "metric": header.metric,
-        "headline": header.headline,
-        "definition": header.definition,
-        "current": header.current.iso(),
-        "base": header.base.iso(),
-        "basis": header.basis,
-        "aggregation": header.aggregation,
-        "as_of": header.as_of.isoformat(),
-        "data_through": header.data_through,
-        "time_zone": header.time_zone,
-        "funnel_steps": " > ".join(header.funnel_steps),
-    }
-    if (retention := header.retention) is not None:
-        values |= {
-            "retention.metric": retention.metric,
-            "retention.kind": retention.kind,
-            "retention.return_event": retention.return_event,
-            "retention.anchor_event": retention.anchor_event,
-            "retention.denominator": retention.denominator,
-            "retention.window_model": retention.window_model,
-            "retention.lag_days": str(retention.lag_days),
-            "retention.ages": ", ".join(str(age) for age in retention.ages),
-        }
-    if (players := header.players) is not None:
-        values |= {"players.active": players.active, "players.first_seen": players.first_seen}
-    return {key: value for key in HEADER_KEYS if (value := values.get(key))}
-
-
 def _mapping_json(diagnosis: Diagnosis) -> dict[str, Any]:
     header, gates = diagnosis.header, diagnosis.gates
     known: dict[str, Any] = dict.fromkeys(("header", "source", "windows", "basis"))
     if header is not None:
         before = window_before(header.base)
         known = {
-            "header": _header_values(header),
+            "header": header_values(header),
             "source": header.source,
             "windows": {
                 "current": header.current.iso(),

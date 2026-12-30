@@ -8,3 +8,4 @@
 2026-12-30T06:26:44Z README bullet narrowed (sandbox), T37 re-expanded (only README block differs); parts_close 'word' (Amendment 8), close-not-verified bullet, close-questions reader_limits Why narrowed; assemble next
 2026-12-30T06:28:50Z status/T02.result.json updated (cut dropped, note, unverified 1 and 2, contract_changes +1); assemble exit 0 (lint PASS); check_deps next, then final checks
 2026-12-30T06:32:02Z T02 Step 2 red run re-made on the tree before T02 (git archive f4b7137 + Step 1 files): only difference is tests/test_ledger.py:7 -> :8 (one import line added); recorded block patched; scratch tree deleted
+2026-12-30T06:32:52Z F12 records and sections done: whole suite 4427 passed, ruff clean, assemble exit 0 (twice), check_sections 0, stale_terms 0, check_deps 40 (no new); T02 patched by hand (4 blocks from the sandbox, prose, red line), T37 re-expanded; parts_close word, close-not-verified, close-questions, status/T02.result.json updated; returning

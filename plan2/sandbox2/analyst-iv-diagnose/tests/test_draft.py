@@ -772,7 +772,7 @@ def test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks(ca
     for fragment in (
         "premise 5, what_moved 4, range 4, where 16, coincides 6, reasons 6, conclusions 4 and "
         "recommendations 6",
-        "at most 400 characters (500 for a coincides sentence that names a lag, 650 for a product "
+        "at most 400 characters (500 for a coincides sentence, 650 for a product "
         "action)",
         "each entry once and at most 16 to a sentence",
         'with "none" in every field that the sentence does not use',

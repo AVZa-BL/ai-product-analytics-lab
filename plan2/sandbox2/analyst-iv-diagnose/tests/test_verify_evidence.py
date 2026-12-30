@@ -164,8 +164,8 @@ def test_D1_a_cite_must_exist_and_every_sentence_must_cite(
     assert_lines(lines(sentence(**fields)), fragments)
 
 
-# The cap of a text is that of the sentence it belongs to: 400, 500 for a coincides sentence (the
-# frame that earns it is judged by another check), 650 for the two product actions.
+# The cap of a text is that of the sentence it belongs to: 400, 500 for a coincides sentence (of
+# any frame), 650 for the two product actions.
 CAPS = [
     pytest.param({}, 400, id="a-describing-sentence"),
     pytest.param({"kind": "coincides"}, 500, id="a-coincides-sentence"),

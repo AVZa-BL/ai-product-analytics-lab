@@ -328,5 +328,10 @@
   "change": "the five quotes of the case get no paragraph number (paragraph_of is empty)",
   "caught_by": "none: nothing reads paragraph_of before the premise sentences of a later task do",
   "caught": false
+ },
+ {
+  "change": "the 500 goes to a `coincides` sentence that holds the frame F4 (`is one of N listed events`) only, as the contract reads it",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-coincides-sentence]",
+  "caught": true
  }
 ]

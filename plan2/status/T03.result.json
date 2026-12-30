@@ -354,17 +354,17 @@
   },
   {
    "change": "parameters.py: TEXT_CHARS_F4 450 in place of 500",
-   "caught_by": "test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action",
+   "caught_by": "test_a_sentence_is_capped_at_400_characters_500_for_coincides_and_650_for_an_action",
    "caught": true
   },
   {
    "change": "parameters.py: TEXT_CHARS 399 in place of 400",
-   "caught_by": "test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action",
+   "caught_by": "test_a_sentence_is_capped_at_400_characters_500_for_coincides_and_650_for_an_action",
    "caught": true
   },
   {
    "change": "parameters.py: TEXT_CHARS_ACTION 600 in place of 650",
-   "caught_by": "test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action",
+   "caught_by": "test_a_sentence_is_capped_at_400_characters_500_for_coincides_and_650_for_an_action",
    "caught": true
   },
   {

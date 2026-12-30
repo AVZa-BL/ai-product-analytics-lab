@@ -1254,6 +1254,15 @@ def refinements(ctx: common.Ctx) -> list[str]:
          "names the row that is not there, and a retention headline's `partial_window` reads a cohort with no row as a blank cell, which is not yet "
          "observable while the cohort is not due.",
          [mod("quality.py"), mod("cohorts.py"), "T34"], None),
+        ("The 500-character cap of a `coincides` sentence",
+         [quote("contract", "500 for a `coincides` sentence with the frame F4")],
+         "The contract gives the 500 characters to a `coincides` sentence with the frame F4 (the frame that lists events) and 400 to any other. "
+         "The check of the cap reads the kind of a sentence and not the frame it holds, and no other check reads the frame for the cap. The "
+         "plan's default is that every `coincides` sentence has the 500, whatever its frame, and the prompt tells the model so (`500 for a "
+         "coincides sentence`). A sentence of the frame F3 or F6 can therefore run to 500 characters where the contract allows 400. To give the 500 to the frame F4 only, `_cap` in `verify_evidence.py` looks for the "
+         "clause `is one of N listed events` in the text, `CAPS` in `tests/test_verify_evidence.py` holds one `coincides` row of another frame at "
+         "400 and one row of the frame F4 at 500, and the prompt says `a coincides sentence that lists events`.",
+         [mod("parameters.py"), mod("draft.py"), mod("verify_evidence.py")], None),
     ]
     n = ctx.n("spec_refinements").value
     if len(R) + len(superseded(ctx)) != n:

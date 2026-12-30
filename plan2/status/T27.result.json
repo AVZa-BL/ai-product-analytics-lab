@@ -154,7 +154,7 @@
   },
   {
    "change": "relations are read for a ratio headline",
-   "caught_by": "none: a rate headline that is beyond all earlier changes needs a table of about 20 weeks of a rate, which no test builds",
+   "caught_by": "none: no test joins a daily ratio series with a log, so no run reaches the clause with a rate headline that is beyond all earlier changes (a test of T36 does)",
    "caught": false
   },
   {
@@ -385,7 +385,7 @@
  ],
  "unverified": [
   "examples_passing 76 is the lead's figure (65 reported by T26 plus the 11 contract rows of events.json, 4 Pass and 7 Fail): the rows were made from the lead's list of contract example numbers and all pass the harness, but the contract's 165 sentences were not recounted against the rule files",
-  "a rate headline that is beyond all earlier changes was not run with a log (needs about 20 weeks of a rate): the `kind != additive` clause of diagnose._with_log is written from the contract and no test refuses its removal",
+  "a rate headline that is beyond all earlier changes was not run with a log (no test joined a daily ratio series with a log): the `kind != additive` clause of diagnose._with_log is written from the contract and no test of this task refuses its removal (a test of T36 does)",
   "a retention headline through a run, an event whose scope names two dimensions through the pipeline, a log of 30 events and a ledger near 400,000 characters were not run",
   "the ramp reading of experiment_ramp_overlaps, and the onset direction for a series that moved the other way, were not compared with another reading",
   "the whole suite was not run in one command because another writer shares the sandbox; every test file that uses the pipeline or a changed module (35 files) was run one at a time after the last source change, all passed, and ruff passes on the files I changed",

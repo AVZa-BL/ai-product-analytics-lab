@@ -1,0 +1,8 @@
+2026-12-30T06:33:50Z F13 start: read findings and lead notes
+2026-12-30T06:34:56Z reproduced: MIN-01 dup_header.py prints True/True; COV-02 four rates absent from src (grep), test_rank.py ONSET_RATES pins the printed pair (T14, T27 quotes); tables.py last quote T34, report.py last quote T34
+2026-12-30T06:35:56Z test red: tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where fails (clause missing in the printed line)
+2026-12-30T06:37:07Z fix applied in sandbox (tables._HEADLINE_RATE clause, tables.header_values, report._header_values deleted); targeted tests 214 passed; whole suite running
+2026-12-30T06:42:23Z suite 4427 passed, ruff clean; mutations M1-M4,M6,M7 caught, M5 (dict order vs HEADER_KEYS order) equivalent today; one change in header_values moves test_tables (Markdown) and test_report (JSON) together
+2026-12-30T06:47:18Z sections patched by script: T27 (tables.py constant, test_rank.py block), T28/T29/T32 (tables.py constant), T34 (tables.py and report.py whole); prose and Step 5 next
+2026-12-30T06:48:34Z records and prose done: T34 mutations.json + result.json (86, 7 new, all caught), T27/T34 prose in .md and .tpl.md; checks next
+2026-12-30T06:53:38Z done: suite 4427 passed after the docstring edit, ruff clean, check_sections 0 problems, stale_terms 0, check_deps 40 (no new hit), assemble exit 0

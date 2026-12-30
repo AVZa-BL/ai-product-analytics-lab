@@ -231,7 +231,7 @@ Section: [T18](#task-t18--check-1-evidence-and-the-rule-row-harness).
 - Four of the contract's 165 example sentences run; the other 161 and the 9 battery rows are not run.
 - Data recipes noretention, daypair, retention6w and `campaign_logged`, and ledger recipes ratio, weekcohorts and rise, are not exercised by any test (the last three cannot be applied yet).
 - The paragraph numbers of the harness's quotes and the ratio recipe's base are guarded by no test (the two unrefused changes).
-- The 500 cap is applied to every coincides sentence; whether a sentence earns the frame that goes with it is a later check's.
+- The 500 cap is applied to every coincides sentence, whatever its frame; the contract gives it to the frame F4 only, and no check looks for that frame.
 - The look-alike spellings of an id are those listed in the tests; the mutation list is hand-made and not exhaustive.
 
 #### T19: Check 2: figures and quotations (D2 to D4)
@@ -338,7 +338,7 @@ Section: [T26](#task-t26--change-log-reader-relations-candidates-chance-count-an
 Section: [T27](#task-t27--the-log-in-the-pipeline-events-relations-coverage-and-the-log-blockers).
 
 - `examples_passing` 76 is a planning figure (65 reported by [T26](#task-t26--change-log-reader-relations-candidates-chance-count-and-coverage) plus the 11 contract rows of events.json, 4 Pass and 7 Fail): the rows were made from the planner's list of contract example numbers and all pass the harness, but the contract's 165 sentences were not recounted against the rule files
-- A rate headline that is beyond all earlier changes was not run with a log (needs about 20 weeks of a rate): the `kind != additive` clause of `diagnose._with_log` is written from the contract and no test refuses its removal
+- A rate headline that is beyond all earlier changes was not run with a log (no test joined a daily ratio series with a log): the `kind != additive` clause of `diagnose._with_log` is written from the contract and no test of this task refuses its removal (a test of [T36](#task-t36--retention-words-and-binding-the-retention-replay-and-the-last-cleanup) does)
 - A retention headline through a run, an event whose scope names two dimensions through the pipeline, a log of 30 events and a ledger near 400,000 characters were not run
 - The ramp reading of `experiment_ramp_overlaps`, and the onset direction for a series that moved the other way, were not compared with another reading
 - Four of the 62 hand-made changes were refused by no test (two equivalent orders, a share of 0 that is under its floor, the rate-headline guard)

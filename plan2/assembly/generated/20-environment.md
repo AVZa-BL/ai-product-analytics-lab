@@ -13,7 +13,7 @@ The second command installs slice 1 from its folder with its `llm` extra (the [S
 python -m pytest -q && ruff check src tests
 ```
 
-`python -m pytest -q` runs 4,427 test cases (140 seconds on the machine where it was run once at the end: one measurement, which varies with the machine's load) and `ruff check src tests` lints. CI installs the same two things without a venv, `python -m pip install uv && uv pip install --system -e "../analyst-iv[llm]" -e '.[dev]'`, and then runs `ruff check src tests` and `python -m pytest -q` in the job `analyst-iv-diagnose-quality-gate`.
+`python -m pytest -q` runs 4,429 test cases (136 seconds on the machine where it was run once at the end: one measurement, which varies with the machine's load) and `ruff check src tests` lints. CI installs the same two things without a venv, `python -m pip install uv && uv pip install --system -e "../analyst-iv[llm]" -e '.[dev]'`, and then runs `ruff check src tests` and `python -m pytest -q` in the job `analyst-iv-diagnose-quality-gate`.
 
 Tests need no network and no key: the guard of `tests/conftest.py` (T00) hides credentials and refuses connections in every test (its limits are in T00). T38, the live run, needs `ANTHROPIC_API_KEY` or a login made with `ant auth login`. Referee is neither installed nor imported, and nothing is imported from the analytics lab.
 

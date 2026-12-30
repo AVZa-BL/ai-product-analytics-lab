@@ -1,0 +1,259 @@
+====================================================================================================
+GROUP F12
+green: True
+red_confirmed: True
+assemble_exit: 0
+ruff_clean: True
+suite_summary: 4427 passed in 149.54s (0:02:29)
+FINDING RG-02 [fixed]: Reproduced: tab read 'fell8% week over week' (quote_in False), line break 'week.iOS looks worst.', non-breaking hyphen 'weekover-week', a brief inside a body-level w:sdt gave 'has no text'. words() now reads only what a run holds: w:t as text, w:tab, w:ptab, w:br, w:cr as one space, w:noBreakHyphen as '-' (a tab stop in a paragraph's properties is no tab, because only run children count). A new _through() looks through w:sdt/w:sdtContent, at any depth, for the paragraphs and tables of the body, the rows of a table and the cells of a row. Class covered: every element Word writes in place of text in a run, and every content control the reader walks through. A line break is read as a space (the quote check collapses white space, so a space and a line feed are the same to it).
+FINDING RG-06 [fixed]: The seven guards of test_t02_guard.py (they passed on the unmutated code) are now tests of the project: runs of one word joined with no space, cell paragraphs separated by a line feed, cleaning is not strip(), a document with no body gives 'has no text' (all in tests/test_reader_docx.py), the tab and pipe delimiters as rows beside the semicolon row of the refusal table (tests/test_reader_table.py), and Fact frozen (tests/test_ledger.py, the Fact's own test file, not a docx or table file). All seven mutants are caught by them. Seven of the 31 uncaught changes are closed, so 24 stay recorded (the brief says 25: it counts the tab and the pipe as one).
+FINDING SAFE-03 [fixed]: The hidden-text refusal now covers w:vanish, w:specVanish and w:webHidden (same on-off reading: value 0, false or off switches a mark off, so honest files that switch it off are read; 9 Pass rows). A paragraph-mark vanish is refused and has a row. The README, reader docstring, T02 Limits, Amendment 8, the not-verified bullet and the owner question reader_limits now say: refuses text marked hidden directly on a run or paragraph mark; text hidden through a style, white or tiny text and text-box text inside a paragraph are not looked for and may be read. Not built, only stated: style-level w:vanish, white or tiny text. Content controls are now read, so the 'not read' claim is gone. Consequence found while checking honest files: a table of contents that Word writes is believed to mark its page numbers w:webHidden, so such a brief is refused as hidden text (with the fix); stated in T02 Limits and the not-verified bullet, not tried on a real Word file.
+FINDING DER-07 [fixed]: Same code and the same narrowing as SAFE-03: the reader refuses w:vanish, w:specVanish and w:webHidden on a run or paragraph mark; a text-box paragraph and style-hidden text are stated as read or possibly read, not as refused or not read. Style-level refusal was not added (the brief chose the narrowing).
+--- tasks_touched
+  * T02
+  * T37
+--- sections_regenerated
+  * T37 (re-expanded from its template; only the README block differs from before)
+  * T02 (plain Markdown, patched by hand: four fenced blocks copied from the sandbox with secpatch.from_sandbox (tests/test_ledger.py, tests/test_reader_docx.py, tests/test_reader_table.py, readers/docx.py), the test table rows, the counts in Step 1, Step 3, Limits, and the recorded red run (tests/test_ledger.py:7 became :8, checked against the tree before T02); Step 5 and work/T02/mutations.json untouched as instructed)
+--- contract_changes
+  * Committed contract 2.1, Brief row (base2/.../2026-12-02-analyst-iv-diagnose-contract.md line 39): 'a Word file with tracked changes or hidden text is refused (its text would depend on how it is viewed), and text boxes, headers, footers, comments, equations and pictures are not read' should read: a Word file with tracked changes, or with text marked hidden directly on a run or a paragraph mark (w:vanish, w:specVanish, w:webHidden), is refused (its text would depend on how it is viewed); text hidden through a style, white or tiny text and the text of a text box inside a paragraph are not looked for and may be read; headers, footers, comments, equations and pictures are not read; a tab or a line break reads as a space, a non-breaking hyphen as a hyphen, and a content control is read through. Also in status/T02.result.json contract_changes (one entry).
+  * Committed design (base2/.../2026-12-02-analyst-iv-diagnose-design.md line 38, bullet for readers/docx.py): 'refuses tracked changes and hidden text; reads neither text boxes, headers, footers, comments, equations nor pictures' needs the same narrowing.
+  * Scratch CONTRACT.md section 14 item 8 ('The Word reader is light ... it refuses tracked changes and hidden text; text boxes, headers, footers, comments, equations and pictures are not read') needs the same narrowing; Amendment 8 in parts_close.py (key 'word') already carries the new words and is not tied to the item's text by anything the build checks (assemble exit 0).
+--- final_json_notes
+  * No change to modifies_existing or depends_on is needed: every code and test file changed here (readers/docx.py, test_reader_docx.py, test_reader_table.py, test_ledger.py) is created and last quoted by T02 alone, and the README is quoted by T37 alone.
+  * final.json T02 'assertions' and 'behaviours_guarded' (lines 131 and 137) say 'refuses a file with tracked changes or with hidden text': index text that is not printed in the installed document; left as it is (the lead may narrow it for tidiness).
+--- cuts
+  * No test or helper was cut. The tab and pipe rows that the T02 record listed as cut (status/T02.result.json cuts item 1) are put back, so that cut entry was removed from the record; four of the six rows Step 5 says are left out stay out (a delimiter in the first column of a header of several columns, backslash, < and >).
+  * Not built, by the brief: style-level w:vanish, white or tiny text. Not added: a w:softHyphen mapping (invisible unless the line wraps, so reading it as nothing is right).
+--- unverified
+  * No file written by Word was read. That Word writes w:webHidden on the page numbers of a table of contents (so that a brief with one is refused as hidden text, with the fix 'show or delete it and save again') is from the format as I know it, not tried; it is stated as 'believed' in T02 Limits, the not-verified bullet and the T02 record.
+  * The committed contract line 39 and the design line 38 still say 'hidden text' unqualified and 'text boxes ... are not read': they contradict the narrowed code and docs until the lead records the change (see contract_changes). final.json T02 assertions and behaviours_guarded hold the same unqualified phrase; they are not printed in the installed document (grep finds neither) and were left unedited per the brief.
+  * Recorded outputs this change makes false (left for the replay): T02 Step 4 '72 passed' (the five files now collect 96; it was already 71 before this group, one test fewer after F2); whole-suite counts quoted from T04 on (4,427 now); README line '4,136 tests pass' and its other counts are untouched (F19 removes them). T02's Step 2 red run needed one edit (tests/test_ledger.py:7 to :8) and was made again on the tree before T02.
+  * T02 Step 5 (frozen) still says the tab and pipe rows and four other rows are left out and counts 71 tests and 31 uncaught changes; a new Limits bullet of T02 states that seven of the 31 are refused since and 24 stay. The brief says 25 stay: it counts the tab and the pipe as one change; there are 31 entries in work/T02/mutations.json and 7 of them are closed.
+  * status/T02.result.json was an earlier era (title 'table reader, inputs and the copy-drift scan', 45 tests, 134 changes, test_copy_drift.py): I changed only what my change makes false (cut item removed, the delimiter note, unverified items 1 and 2 rewritten for the facts, one contract_changes entry) and left collected_tests (45), its mutations list and unverified items 0 and 5 (curated by hash in parts_close.py) as they were. collected_tests there does not match the section (the section's five files collect 96).
+  * The mutation check ran against private copies with the three test files plus none of the others; the whole suite ran on the final tree (4427 passed). The new Word-reader rows were not run against any real brief or replay: none of the tests, replays or end-to-end cases holds a tab, a line break, a non-breaking hyphen, a content control or one of the three hidden-text marks, so none of them can change.
+  * ruff format was run on tests/test_reader_docx.py only (its before-copy was already formatted); ruff check src tests is clean; the other test files kept their format.
+--- notes_for_later_tasks
+  * readers/docx.py words() reads only the children of w:r: w:t as text, w:tab, w:ptab, w:br, w:cr as one space, w:noBreakHyphen as '-'. A new element that stands for text goes into _CHARS, with a row of test_what_a_paragraph_reads_as_is_what_a_person_sees. _through(node, *tags) looks through w:sdt/w:sdtContent for the paragraphs and tables of the body, the rows of a table and the cells of a row; a paragraph inside a cell is still found by cell.iter(w:p).
+  * _HIDDEN in readers/docx.py is the list of on-off marks refused (vanish, specVanish, webHidden); a new mark needs a row in the refusal table and one in the switched-off test.
+  * A later change to what the Word reader refuses or reads edits T02 (the only quote of readers/docx.py and its tests) and the README bullet of T37 (re-expand T37), plus Amendment 8 ('word' in parts_close.py), the not-verified bullet in close-not-verified.md and the Why of the owner question reader_limits in close-questions.md; those four texts say the same thing in the same words.
+  * T02 Step 5 and work/T02/mutations.json were not edited: the Limits of T02 say which of its gaps are closed.
+--- files_changed
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/docx.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_reader_docx.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_reader_table.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_ledger.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/README.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T02.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T37.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T02.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-not-verified.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-questions.md
+--- tests_added_or_changed
+  * tests/test_reader_docx.py::test_what_a_paragraph_reads_as_is_what_a_person_sees (7 rows: runs of one word joined with no space, text cleaned like a text file, tab, positional tab, line break, carriage return, non-breaking hyphen; the cleaning row and the join row are guards, five rows are red on the old reader)
+  * tests/test_reader_docx.py::test_the_body_is_read_through_content_controls_and_a_cell_keeps_its_paragraphs (5 rows: cell paragraphs told apart (guard), a tab stop is no tab (guard), content control of the body with paragraph numbering, content controls inside each other holding a table and a paragraph, a row and a cell in a content control; three rows red on the old reader)
+  * tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix (11 to 15 rows: no-body (guard), w:specVanish, w:webHidden (red), vanish on a paragraph mark (guard of the narrowed claim))
+  * tests/test_reader_docx.py::test_a_hidden_text_mark_that_is_switched_off_is_not_hidden_text (renamed from test_a_vanish_mark_..., 3 to 9 rows: vanish, specVanish, webHidden x 0, false, off; Pass rows that keep an honest file from being refused)
+  * tests/test_reader_table.py::test_a_file_that_cannot_be_read_exactly_is_refused (11 to 13 rows: tab and pipe delimiters beside the semicolon row; guards)
+  * tests/test_ledger.py::test_a_fact_cannot_be_changed (guard: Fact is frozen)
+  * tests/test_reader_docx.py helpers document(), run(), element(), para() added; body() now builds on document()
+--- mutations
+  * {"task": "T02", "change": "hidden-text marks reduced to vanish only (specVanish and webHidden not refused)", "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-spec-vanish], [hidden-web-hidden]", "caught": true}
+  * {"task": "T02", "change": "webHidden left out of the hidden-text marks", "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-web-hidden]", "caught": true}
+  * {"task": "T02", "change": "specVanish left out of the hidden-text marks", "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-spec-vanish]", "caught": true}
+  * {"task": "T02", "change": "specVanish and webHidden refused whatever their value", "caught_by": "test_a_hidden_text_mark_that_is_switched_off_is_not_hidden_text (6 rows)", "caught": true}
+  * {"task": "T02", "change": "the value of a hidden-text mark not read (a switched-off mark is hidden)", "caught_by": "test_a_hidden_text_mark_that_is_switched_off_is_not_hidden_text (9 rows)", "caught": true}
+  * {"task": "T02", "change": "hidden-text marks looked for inside a run only (a paragraph mark is not)", "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-paragraph-mark]", "caught": true}
+  * {"task": "T02", "change": "w:tab not read as a space", "caught_by": "test_what_a_paragraph_reads_as_is_what_a_person_sees[tab]", "caught": true}
+  * {"task": "T02", "change": "w:ptab not read as a space", "caught_by": "test_what_a_paragraph_reads_as_is_what_a_person_sees[positional-tab]", "caught": true}
+  * {"task": "T02", "change": "w:br not read as a space", "caught_by": "test_what_a_paragraph_reads_as_is_what_a_person_sees[line-break]", "caught": true}
+  * {"task": "T02", "change": "w:cr not read as a space", "caught_by": "test_what_a_paragraph_reads_as_is_what_a_person_sees[carriage-return]", "caught": true}
+  * {"task": "T02", "change": "w:noBreakHyphen read as nothing", "caught_by": "test_what_a_paragraph_reads_as_is_what_a_person_sees[non-breaking-hyphen]", "caught": true}
+  * {"task": "T02", "change": "w:noBreakHyphen read as a space", "caught_by": "test_what_a_paragraph_reads_as_is_what_a_person_sees[non-breaking-hyphen]", "caught": true}
+  * {"task": "T02", "change": "w:br read as a line feed instead of a space", "caught_by": "test_what_a_paragraph_reads_as_is_what_a_person_sees[line-break]", "caught": true}
+  * {"task": "T02", "change": "every element of a paragraph counted, so the w:tab of a tab stop adds a space", "caught_by": "test_the_body_is_read_through_content_controls_and_a_cell_keeps_its_paragraphs[the-tab-stops-of-a-paragraph-are-no-tabs]", "caught": true}
+  * {"task": "T02", "change": "content control of the body not looked through", "caught_by": "test_the_body_is_read_through_content_controls_and_a_cell_keeps_its_paragraphs[a-content-control-of-the-body], [content-controls-inside-each-other-...]", "caught": true}
+  * {"task": "T02", "change": "content control of a table not looked through for its rows", "caught_by": "test_the_body_is_read_through_content_controls_and_a_cell_keeps_its_paragraphs[a-row-and-a-cell-in-a-content-control]", "caught": true}
+  * {"task": "T02", "change": "content control of a row not looked through for its cells", "caught_by": "test_the_body_is_read_through_content_controls_and_a_cell_keeps_its_paragraphs[a-row-and-a-cell-in-a-content-control]", "caught": true}
+  * {"task": "T02", "change": "content controls inside each other not looked through", "caught_by": "test_the_body_is_read_through_content_controls_and_a_cell_keeps_its_paragraphs[content-controls-inside-each-other-hold-a-table-and-a-paragraph]", "caught": true}
+  * {"task": "T02", "change": "content control read through its properties and not its content", "caught_by": "test_the_body_is_read_through_content_controls_and_a_cell_keeps_its_paragraphs (3 rows)", "caught": true}
+  * {"task": "T02", "change": "runs of a paragraph joined with a space (recorded gap #22)", "caught_by": "test_what_a_paragraph_reads_as_is_what_a_person_sees (7 rows)", "caught": true}
+  * {"task": "T02", "change": "paragraphs of a cell joined without a line break (recorded gap #23)", "caught_by": "test_the_body_is_read_through_content_controls_and_a_cell_keeps_its_paragraphs[the-paragraphs-of-a-cell-are-told-apart], [the-tab-stops-of-a-paragraph-are-no-tabs]", "caught": true}
+  * {"task": "T02", "change": "text of a paragraph stripped and not cleaned (recorded gap #21)", "caught_by": "test_what_a_paragraph_reads_as_is_what_a_person_sees[the-text-is-cleaned-like-a-text-file]", "caught": true}
+  * {"task": "T02", "change": "a document with no body read as a body (recorded gap #24)", "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[no-body]", "caught": true}
+  * {"task": "T02", "change": "the tab left out of _DELIMITERS (recorded gap #26)", "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[tab]", "caught": true}
+  * {"task": "T02", "change": "the pipe left out of _DELIMITERS (recorded gap #27)", "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[pipe]", "caught": true}
+  * {"task": "T02", "change": "Fact not frozen (recorded gap #8)", "caught_by": "test_a_fact_cannot_be_changed", "caught": true}
+====================================================================================================
+GROUP F13
+green: True
+red_confirmed: True
+assemble_exit: 0
+ruff_clean: True
+suite_summary: 4427 passed in 140.86s (0:02:20)
+FINDING coverage-contract/COV-02 [fixed]: Reproduced: the four figures 0.00%, 0.16%, 0.01% and 6.69% were in the contract and not in src (grep), and the test typed only the pair. Test first: ONSET_RATES in tests/test_rank.py (test_the_report_prints_the_usual_range_between_what_moved_and_where) now types 'not located 0.00% and 0.16%, onset_days above 7 in 0.01% and 6.69%' inside the headline line; it failed at index 12 of the section for that reason. Then tables._HEADLINE_RATE got the clause. The class covered is the four no-change rates that contract 4.3 gives for the headline onset and contract 10 asks the table to print. onset_days is printed as plain text as the brief words it. Mutants that drop the clause or change one figure of either pair are refused by that one test. No owner question was written (the review marked needs_owner).
+FINDING MIN-01 [fixed]: Reproduced: dup_header.py printed True/True (identical dictionary and branches). Now there is one public tables.header_values(header); mapping_block loops over it and report._mapping_json calls it as 'header': header_values(header); report._header_values, its docstring and the now unused HEADER_KEYS import are gone (32 lines out of report.py). Deviation from the brief: the return type is dict[str, str], not dict[str, str | None], because the function also holds the filter (keys with a value) and the order of HEADER_KEYS, so the JSON keeps leaving out empty keys and no second filter is left in report.py. No test was removed; tests/test_report.py HEADER stays as the reference value. Evidence: changing one value in header_values (time_zone + '!') fails test_tables twice (Markdown block) and test_report once (JSON); dup_header.py now stops with StopIteration since there is no second copy.
+--- tasks_touched
+  * T27
+  * T28
+  * T29
+  * T32
+  * T34
+--- sections_regenerated
+  * None re-expanded: T27, T28, T29, T32 and T34 are all unsafe (section_state), so they were patched by hand with python3 -I scripts. T34: fenced bodies of tables.py and report.py replaced by the sandbox text (last quotes), the Step 5 count paragraph (79 to 86 made, 74 to 81 refused; the 5 refused by no test unchanged), and the second Step 5 paragraph in .md and .tpl.md. T27: fenced body of tests/test_rank.py replaced by the sandbox text (last quote), the constant _HEADLINE_RATE only in its tables.py block, and one prose sentence about the rank test in .md and .tpl.md. T28, T29, T32: the constant _HEADLINE_RATE only in their tables.py blocks, because each later quote overwrites the file and the new test_rank.py (T27) would fail at T28 to T32 against the old text. T14 and T24 (and T08, T12) keep the old text, with the old test_rank.py. Backups of every touched section, mutations.json and the result file are in work/patches/fixd-F13/.
+--- contract_changes
+--- final_json_notes
+  * No change to final.json: T27 and T34 already list tables.py and report.py (and T27 test_rank.py) in modifies_existing; report.py now imports header_values from tables.py, and both files are quoted whole at T34, so check_deps.py still reports 40 (no new hit).
+--- cuts
+  * report._header_values and its docstring (32 lines) and the second copy of the 11-key header dictionary and its retention.* and players.* branches, together with the filter-and-order comprehension that was written in both places and the HEADER_KEYS import of report.py. Evidence: whole suite 4427 passed (no test removed), ruff clean, and one value changed in tables.header_values fails the Markdown mapping-block test (test_tables, 2 tests) and the JSON header test (test_report) together, so the merge loses no coverage. Unverified: see the order of the keys below.
+--- unverified
+  * The four figures (0.00%, 0.16%, 0.01%, 6.69%) are the contract's words and were not measured again; the simulation was not re-run.
+  * The order of header_values follows HEADER_KEYS: a mutant that returns the keys in the dictionary's own order (not appended to mutations.json) is refused by no test, because the two orders agree for every key today. Equivalent for now; the use of HEADER_KEYS as the order is pinned by no test.
+  * The replay was not run (the lead does that): the constant-only patches of the tables.py quotes of T28, T29 and T32 (and T27) are checked by the patch script's exact-match asserts and by check_sections for the last quotes only, not by running those steps. No recorded output becomes false: no test was added or removed, and the test counts of every Step 4 stay as they were.
+  * No red run needed re-recording: Step 2 of T27 runs test_log_pipeline.py and test_rules.py only, and T34 changed no test file.
+  * T09's status record (notes_for_later_tasks item 6, 'the dictionary of header values exists twice') is true for T09 to T33 and false from T34; it is not printed in the installed document and was left as it is.
+  * The review marked COV-02 needs_owner (whether contract 10 asks for the four figures); the brief decided it, so the code prints them and no owner question was written.
+--- notes_for_later_tasks
+  * A new header key is added in tables.header_values (and in the HEADER reference of tests/test_report.py); report.py has no copy. header_values is typed dict[str, str] (keys that hold a value, in HEADER_KEYS order), narrower than the dict[str, str | None] of the brief.
+  * _HEADLINE_RATE now carries the four no-change rates. A later change of that text must change the tables.py quotes of T27, T28, T29, T32 and T34 and the test_rank.py quote of T27 alike (T14, T24 and earlier keep the old text with the old test).
+  * The chat was not renamed with the done prefix: the session belongs to the lead's workflow, whose fix run is not finished.
+--- files_changed
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_rank.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/report.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T28.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T29.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T32.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T34/mutations.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T34.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixd-F13.log
+--- tests_added_or_changed
+  * tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where: ONSET_RATES now types the four no-change rates (not located 0.00% and 0.16%, onset_days above 7 in 0.01% and 6.69%) inside the headline line; guards the printed text of contract 4.3/10; no test added, none removed
+--- mutations
+  * {"task": "T34", "change": "the headline rate line of the usual-range table leaves out the clause of the four no-change rates (not located, onset_days above 7)", "caught_by": "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where", "caught": true}
+  * {"task": "T34", "change": "a figure of the not-located pair of that clause is changed (0.16% written 0.61%)", "caught_by": "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where", "caught": true}
+  * {"task": "T34", "change": "a figure of the onset_days pair of that clause is changed (6.69% written 6.96%)", "caught_by": "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where", "caught": true}
+  * {"task": "T34", "change": "header_values leaves out the key aggregation (the Mapping block and diagnosis.json both read the one function, and both tests refuse it)", "caught_by": "tests/test_tables.py::test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case", "caught": true}
+  * {"task": "T34", "change": "header_values keeps a key that holds no value, as an empty text", "caught_by": "tests/test_tables.py::test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case", "caught": true}
+  * {"task": "T34", "change": "header_values joins the ages of a retention header without a space", "caught_by": "tests/test_tables.py::test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case", "caught": true}
+  * {"task": "T34", "change": "header_values leaves out the two players keys", "caught_by": "tests/test_report.py::test_the_json_holds_what_the_report_says", "caught": true}
+====================================================================================================
+GROUP F14
+green: True
+red_confirmed: True
+assemble_exit: 0
+ruff_clean: True
+suite_summary: 4427 passed in 155.78s (0:02:35)
+FINDING coverage-contract/COV-01 [fixed]: Reproduced (work/fixd-F14/cap500.py on the sandbox: a coincides sentence of 476 characters with no F4 frame passes every check, 524 is refused at 500; as describes the 476 is refused at 400). The owner's default stands, so the behaviour is not changed: 500 goes to every coincides sentence, as CAPS and the sandbox pin it. What was wrong and is fixed is every statement: the verify_evidence._cap docstring (said the frame is judged by the check of coincides, no check does), the CAPS comment in tests/test_verify_evidence.py (same), the TEXT_CHARS_F4 comment, the T03 test table row and the test name (said 'in frame f4'), the T18 Limits sentence and the T18 unverified item. A 21st entry of 'Refinements of the design spec' records the contract's reading (F4 only), the plan's default, and the way to restrict it. The guess in the finding that no test fails if the 500 is restricted to F4 is wrong: the CAPS row a-coincides-sentence fails (mutation below).
+FINDING citations/CIT-06 [fixed]: Reproduced (where_is.py: contract 7.1 holds 'with the frame F4', F3 is the lag frame of 8.3). The prompt sentence in draft.py now reads '500 for a coincides sentence' (T36 re-expanded; the T16 and T29 earlier quotes carry the same one-line change because the brief names the T16 lines). tests/test_draft.py pins the new text (red before the fix: the prompt fragment was not in the system prompt), and the TEXT_CHARS_F4 comment in parameters.py (T03) now says 'every coincides sentence, whatever its frame'. 'names a lag' occurs 0 times in the installed document.
+--- tasks_touched
+  * T03
+  * T16
+  * T18
+  * T29
+  * T36
+--- sections_regenerated
+  * T36 (re-expanded from its template, embed exit 0; the diff against the old section is the two prompt lines and the 177/176 sentence of Step 5 only)
+--- contract_changes
+  * Contract 7.1 (line 319 of the committed contract) and CONTRACT.md lines 524 and 604 read '500 for a `coincides` sentence with the frame F4'; the built default (the owner's answer, the defaults stay) gives the 500 to every `coincides` sentence, whatever its frame. The committed text is not edited here; the plan records the difference as entry 21 of the refinements of the design spec. To bring the contract in line instead, those three places would read '500 for a `coincides` sentence'. The lead may record this as the next sub-item of item 25 of section 14.
+--- final_json_notes
+  * No change to modifies_existing or depends_on needed: T03 (parameters.py), T18 (verify_evidence.py) and T36 (draft.py, test_draft.py) already list the files that changed. final.json spec_refinements got a 21st entry (edited here as the brief says; round trip asserted, before-copy in work/patches/fixd-F14/before/final.json), tied to the new entry of refinements() in assembly/parts_close.py (count check passes, assemble exit 0).
+--- cuts
+  * No test cut and none added: the existing CAPS row a-coincides-sentence already pins the wider behaviour and kills the F4-only mutant, and the existing T36 prompt test pins the sentence; the T03 test was renamed instead of duplicated.
+--- unverified
+  * Contract 7.1 line 319, CONTRACT.md lines 524 and 604 still say 'with the frame F4' and so contradict the built default (500 for every coincides sentence); named here as the brief asks, not edited.
+  * The restricted reading (500 only for the frame F4: _cap looks for 'is one of N listed events', one non-F4 coincides row at 400 and one F4 row at 500 in CAPS, the prompt 'a coincides sentence that lists events') is described in refinement 21 but not built or tested.
+  * How a model reads '500 for a coincides sentence' is shown by no test (the test pins the words); only the first call of T38 shows it.
+  * T16 and T29 (earlier quotes of draft.py, T16 also of test_draft.py) were given the same one-line wording change although the earlier-quotes-stay rule would have left them, because the brief names the T16 lines; I checked only the T16-era tree (the sentence changed in both its draft.py and test_draft.py: 53 passed), not the T29 era or a whole replay.
+  * T00 to T17 rule: work/T03/mutations.json and status/T03.result.json were edited, only to rename the test in their three caught_by entries each (no mutation added); the lead may want to confirm that exception.
+  * Recorded outputs made false: none by this group (no test added, no count changed, no line moved in a file a red run quotes; T36 Step 2 does not run tests/test_draft.py, so T36.red.txt was not re-recorded). The T18 Step 5 paragraph (67 changes, 65 refused, 2 not) was patched by hand in T18.md; T36's was regenerated.
+  * The chat was not renamed with the done prefix of CLAUDE.md: this is one group of the lead's run, which is not finished.
+--- notes_for_later_tasks
+  * The constant keeps the name TEXT_CHARS_F4 (a rename would touch the parameters family and the prompt); its comment now says 'every `coincides` sentence, whatever its frame'.
+  * To restrict the 500 to the frame F4 later: _cap in verify_evidence.py (T18), the CAPS rows of tests/test_verify_evidence.py (T18), the prompt sentence in draft.py and its fragment in tests/test_draft.py (T36), the T03 test table row, the T18 Limits sentence and unverified item 4, and refinement 21 all change together.
+  * check_deps reports 40, no new hit; check_sections 0 problems; stale_terms 0; check_headers draft.py and verify_evidence.py 0 problems; the installed document holds 'names a lag' 0 times.
+--- files_changed
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/parameters.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_evidence.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_draft.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_parameters.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_verify_evidence.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T03.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T16.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T18.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T18.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T29.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T03.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T18.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T36.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T03/mutations.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T18/mutations.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T36/mutations.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/final.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixd-F14.log
+--- tests_added_or_changed
+  * tests/test_draft.py::test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks: the fragment now reads '500 for a coincides sentence, 650 for a product action' (was 'that names a lag'); guards the text the model reads; red against the old prompt, green after
+  * tests/test_parameters.py: test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action renamed test_a_sentence_is_capped_at_400_characters_500_for_coincides_and_650_for_an_action (same body, same assert (400, 500, 650)); the name no longer states the contract's reading
+  * tests/test_verify_evidence.py: comment above CAPS only (no behaviour change); the row a-coincides-sentence already pins 500 for any coincides sentence
+--- mutations
+  * {"task": "T36", "change": "draft.py: the prompt gives the 500 to a coincides sentence of a lag frame only (the old wording 'that names a lag'), not to every coincides sentence", "caught_by": "tests/test_draft.py::test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks", "caught": true}
+  * {"task": "T36", "change": "draft.py: the prompt gives the first cap (400) to a coincides sentence instead of the 500 (not appended to the records: same test, same fragment)", "caught_by": "tests/test_draft.py::test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks", "caught": true}
+  * {"task": "T18", "change": "verify_evidence._cap: the 500 goes to a coincides sentence that holds 'listed events' (the frame F4) only, as the contract reads it", "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-coincides-sentence]", "caught": true}
+  * {"task": "T18", "change": "verify_evidence._cap: a coincides sentence has the cap of any other, 400 (already in T18 mutations.json, not appended again)", "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-coincides-sentence]", "caught": true}
+  * {"task": "T03", "change": "parameters.py: TEXT_CHARS_F4 501 in place of 500 (T00 to T17: reported, not recorded; T03 already holds 450 in place of 500)", "caught_by": "tests/test_parameters.py::test_a_sentence_is_capped_at_400_characters_500_for_coincides_and_650_for_an_action", "caught": true}
+====================================================================================================
+GROUP F15
+green: True
+red_confirmed: True
+assemble_exit: 0
+ruff_clean: True
+suite_summary: 4429 passed in 138.15s (0:02:18) (4427 before + the 2 rows); log in work/fixd-F15/suite.log
+FINDING GAPS-07 [fixed]: Reproduced on the current tree (critic's rate_run.py against the sandbox): the ledger of a daily ratio table with the case log has no candidates or relation entry; the mutant without `kind != "additive"` in diagnose._with_log adds 10 `candidates` entries, relations stay empty, gate states unchanged. Test-only fix (no src change): one parametrized test in tests/test_log_pipeline.py with two rows. The brief named the ratio only; I added a funnel row because a funnel is the other rate headline that goes through the same clause, and the mutant that reads a funnel as additive in `_with_log` survived the whole suite (4,428 tests, with the ratio row only). The class covered: a ratio or a funnel total that is beyond_all on 7-day windows, with a log, never gets a relation or candidates entry. A retention headline is not reached by this path (its ranges come after _with_log). Replaced the plan's reason ('needs about 20 weeks of a rate'; four earlier changes are enough, N_MIN is 4, and the test table is six weeks) by the real one, no test joined a daily ratio series with a log, in T27 Step 5 prose, T27 Limits, T27 mutations.json and result.json (.md and .tpl.md agree). The gate-state assertion proposed in the brief was cut on purpose: the diagnose mutant leaves gate states unchanged, and a gate that opens for a rate headline is already caught by test_gate_states (mutating gates._state, test_a_headline_with_no_relations_closes_every_event_before_any_other_rule fails).
+--- tasks_touched
+  * T27
+  * T36
+--- sections_regenerated
+  * T36 (re-expanded from its template with embed.py, exit 0; the diff against the old section is the table row, the test_log_pipeline.py block, one prose paragraph, the Step 4 run of tests/test_log_pipeline.py now 912 passed (was 910), the Step 5 count 180/179/1 (was 177/176/1) and one Step 5 paragraph). T27 was not re-expanded (unsafe): two sentences edited by hand in the .md and the .tpl.md, identically.
+--- contract_changes
+--- final_json_notes
+  * No change to final.json needed: T36's modifies_existing already lists tests/test_log_pipeline.py, whose last quote is T36, and T36's depends_on (T27 among its earlier tasks via T28..T35) covers the code the new test calls. check_deps reports 40, no new hit.
+--- cuts
+  * the gate-state assertion proposed in the brief (every gate.state reads 'closed: relations are computed for additive headlines'): the diagnose mutant leaves the states unchanged, so it could not catch the finding; a gate that opens for a rate headline is caught by tests that already exist (removing the `kind != "additive"` early return of gates._state fails test_gate_states::test_a_headline_with_no_relations_closes_every_event_before_any_other_rule), so an assertion here would repeat them
+  * no new Pass rows and no rule-file rows: the group adds no check and makes none stricter (no change under src), so there is no false reject to guard; no example sentence, replay or end-to-end test needed a run beyond the whole suite
+--- unverified
+  * The test builds the table by loop (six weeks, steady for five and then falling), so the rate has no weekday pattern or noise; a rate headline with an onset in a real export was not run with a log. A table that stopped being beyond_all in the current week would fail the position assertion, not pass silently (a flat table reads `within`; checked by hand).
+  * The funnel row uses the iOS-scoped log of ratio_run, which names no series of a funnel table (no scope range is written), so the scope-series range path of _with_log was run for the ratio only; a funnel with a log that names a series of its own was not tried.
+  * A retention headline is not reached by this guard (its ranges come after _with_log); its blocker is still pinned only by the header test, as T27 recorded.
+  * The Step 4 and whole-suite counts quoted in the plan from T04 on are now 4,429 and are re-recorded by the whole-plan replay (T36 Step 4's own run of test_log_pipeline.py was re-recorded by the re-expansion). The Step 2 red run of T36 does not run tests/test_log_pipeline.py, so T36.red.txt was not re-made; the new test passes without T36's code (it guards T27's clause) and its red evidence is the mutants above, in this journal only.
+  * check_headers was not run: no file with an Origin header changed. The replay and the gate were not run (the lead does).
+--- notes_for_later_tasks
+  * tests/test_log_pipeline.py: ratio_run is now ratio_run(tmp_path, table=D1, header=RATIO_HEADER) and also builds the funnel run of the new test (the header is the funnel header); the new constants DAYS, CURRENT, RATIO_DAYS and FUNNEL_DAYS are a daily rate table of six weeks that is beyond_all in its last week and can be reused by a test that needs a rate headline on 7-day windows with a log.
+  * The review of the plan said the T27 gap needed about 20 weeks of a rate; four earlier weekly changes (N_MIN 4) are enough, so six weeks of days reach the guard.
+  * I did not rename the chat: this is one group of a larger workflow that is not complete, so the CLAUDE.md rule (rename only when the whole task is done) does not apply; the lead renames at the end.
+--- files_changed
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_log_pipeline.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T27/mutations.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T36/mutations.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T27.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T36.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixd-F15.log
+--- tests_added_or_changed
+  * tests/test_log_pipeline.py::test_a_rate_that_fell_beyond_all_its_earlier_changes_still_has_no_relation_or_candidates (2 rows, a-ratio and a-funnel): six weeks by day of a ratio table and of a funnel table, steady for five weeks and falling in the sixth, with the log of one iOS release, through prepare. Asserts the position of the total is beyond_all (so the test cannot pass without reaching the guard: a flat table reads `within`) and that the ledger holds no `relation` and no `candidates` entry. Guards the `kind != "additive"` clause of diagnose._with_log and the reading of a ratio and a funnel as rates there.
+  * tests/test_log_pipeline.py helper `ratio_run(tmp_path, table=D1, header=RATIO_HEADER)` takes the table and the header (other callers, test_gate_states and the no-relations test, use the defaults); new constants DAYS, CURRENT, RATIO_DAYS, FUNNEL_DAYS; imports of timedelta, FUNNEL_HEADER, STEPS.
+--- mutations
+  * {"task": "T36", "change": "diagnose.py: the relations and the candidates are written for a rate headline (the guard `kind != \"additive\"` of `_with_log` dropped)", "caught_by": "test_log_pipeline.py::test_a_rate_that_fell_beyond_all_its_earlier_changes_still_has_no_relation_or_candidates[a-ratio] and [a-funnel] (the mutant added 10 candidates entries on the ratio and 5 on the funnel; before the test it passed all 4,210 tests)", "caught": true}
+  * {"task": "T36", "change": "diagnose.py: a ratio headline is read as an additive one by `_with_log`", "caught_by": "test_log_pipeline.py::test_a_rate_that_fell_beyond_all_its_earlier_changes_still_has_no_relation_or_candidates[a-ratio]", "caught": true}
+  * {"task": "T36", "change": "diagnose.py: a funnel headline is read as an additive one by `_with_log`", "caught_by": "test_log_pipeline.py::test_a_rate_that_fell_beyond_all_its_earlier_changes_still_has_no_relation_or_candidates[a-funnel] (this mutant survived the whole 4,428-test suite with the ratio row only; the funnel row was added for it)", "caught": true}
+  * {"task": "T27", "change": "relations are read for a ratio headline (record kept at T27's era: not caught there; the reason is replaced)", "caught_by": "none at T27 (no test joined a daily ratio series with a log); caught from T36 by the new test", "caught": false}

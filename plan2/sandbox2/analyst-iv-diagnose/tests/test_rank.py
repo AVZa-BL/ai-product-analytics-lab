@@ -635,7 +635,8 @@ ONSET_RATES = [
     " walking level:",
     "- a fall fixed in advance: 20.0% and 23.8%",
     "- a series of a change-log scope, in the direction of its change: 26.3% and 37.7%",
-    "- a change beyond all 12 earlier changes: 38.7% and 62.1%, more with more earlier changes"
+    "- a change beyond all 12 earlier changes: 38.7% and 62.1% (not located 0.00% and 0.16%,"
+    " onset_days above 7 in 0.01% and 6.69%), more with more earlier changes"
     " (34% and 45% with 4, 41% and 72% with 25, 44% and 78% with 51); this run has 12",
 ]
 

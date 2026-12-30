@@ -268,7 +268,7 @@ MAX_SENTENCES: Final[dict[Section, int]] = {
     "recommendations": 6,
 }
 TEXT_CHARS: Final[int] = 400
-TEXT_CHARS_F4: Final[int] = 500  # a `coincides` sentence in the frame that names a lag
+TEXT_CHARS_F4: Final[int] = 500  # every `coincides` sentence, whatever its frame
 TEXT_CHARS_ACTION: Final[int] = 650  # a product action
 
 READ_SOURCES: Final[tuple[str, ...]] = (

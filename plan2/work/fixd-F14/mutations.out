@@ -1,0 +1,5 @@
+CAUGHT | draft.py: the prompt says 'a coincides sentence that names a lag' again | ['FAILED tests/test_draft.py::test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks']
+CAUGHT | draft.py: the prompt gives the first cap (400) to a coincides sentence | ['FAILED tests/test_draft.py::test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks']
+CAUGHT | verify_evidence.py: the 500 goes to a coincides sentence that lists events only | ['FAILED tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-coincides-sentence]']
+CAUGHT | verify_evidence.py: a coincides sentence has the cap of any other (400) | ['FAILED tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-coincides-sentence]']
+CAUGHT | parameters.py: TEXT_CHARS_F4 501 in place of 500 | ['FAILED tests/test_parameters.py::test_a_sentence_is_capped_at_400_characters_500_for_coincides_and_650_for_an_action']

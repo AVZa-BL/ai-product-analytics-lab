@@ -525,7 +525,7 @@ _SYSTEM = (
     "How to answer\n"
     'Return one JSON object, {"sentences": [...]}. A section holds at most this many sentences: '
     f"{_CAPS}. A sentence makes one claim in at most {TEXT_CHARS} characters ({TEXT_CHARS_F4} for "
-    f"a coincides sentence that names a lag, {TEXT_CHARS_ACTION} for a product action). Every "
+    f"a coincides sentence, {TEXT_CHARS_ACTION} for a product action). Every "
     "sentence has these fourteen fields, all present, "
     'with "none" in every field that the sentence does not use:\n'
     "- section: the section the sentence belongs to, one of the sections below.\n"

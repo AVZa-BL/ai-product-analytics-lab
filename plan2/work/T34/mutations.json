@@ -393,5 +393,40 @@
   "change": "rows_complete: the faults of other letters come in reverse order",
   "caught_by": "tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[two-values-in-other-letters-are-two]",
   "caught": true
+ },
+ {
+  "change": "the headline rate line of the usual-range table leaves out the clause of the four no-change rates (not located, onset_days above 7)",
+  "caught_by": "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+  "caught": true
+ },
+ {
+  "change": "a figure of the not-located pair of that clause is changed (0.16% written 0.61%)",
+  "caught_by": "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+  "caught": true
+ },
+ {
+  "change": "a figure of the onset_days pair of that clause is changed (6.69% written 6.96%)",
+  "caught_by": "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+  "caught": true
+ },
+ {
+  "change": "header_values leaves out the key aggregation (the Mapping block and diagnosis.json both read the one function, and both tests refuse it)",
+  "caught_by": "tests/test_tables.py::test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "header_values keeps a key that holds no value, as an empty text",
+  "caught_by": "tests/test_tables.py::test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "header_values joins the ages of a retention header without a space",
+  "caught_by": "tests/test_tables.py::test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "header_values leaves out the two players keys",
+  "caught_by": "tests/test_report.py::test_the_json_holds_what_the_report_says",
+  "caught": true
  }
 ]

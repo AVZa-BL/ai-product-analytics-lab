@@ -152,7 +152,8 @@ _ONSET_RATES: Final[tuple[str, ...]] = (
     "- a series of a change-log scope, in the direction of its change: 26.3% and 37.7%",
 )
 _HEADLINE_RATE: Final[str] = (
-    "- a change beyond all 12 earlier changes: 38.7% and 62.1%, more with more earlier changes"
+    "- a change beyond all 12 earlier changes: 38.7% and 62.1% (not located 0.00% and 0.16%,"
+    " onset_days above 7 in 0.01% and 6.69%), more with more earlier changes"
     " (34% and 45% with 4, 41% and 72% with 25, 44% and 78% with 51); this run has {n}"
 )
 ONSET_SENTENCE: Final[str] = "An onset is a timing aid, never a test."
@@ -274,9 +275,9 @@ def _range_words(window: DateRange | None) -> str:
     return window.iso() if label is None else f"{window.iso()} ({label})"
 
 
-def mapping_block(header: Header, closed: ClosedSets | None, *, header_source: str) -> list[str]:
-    """The header as parsed, the windows, the basis and, for a run that drafts, the closed sets
-    that its draft may use. A run that asked no model has none to print."""
+def header_values(header: Header) -> dict[str, str]:
+    """The keys of the header that hold a value, in the order of HEADER_KEYS. The Mapping block
+    escapes the values for the page; `diagnosis.json` holds them as they are."""
     values: dict[str, str | None] = {
         "metric": header.metric,
         "headline": header.headline,
@@ -303,11 +304,16 @@ def mapping_block(header: Header, closed: ClosedSets | None, *, header_source: s
         }
     if (players := header.players) is not None:
         values |= {"players.active": players.active, "players.first_seen": players.first_seen}
+    return {key: value for key in HEADER_KEYS if (value := values.get(key))}
+
+
+def mapping_block(header: Header, closed: ClosedSets | None, *, header_source: str) -> list[str]:
+    """The header as parsed, the windows, the basis and, for a run that drafts, the closed sets
+    that its draft may use. A run that asked no model has none to print."""
     lines = [f"- header (source: {code_span(header_source)})"]
-    for key in HEADER_KEYS:
-        if value := values.get(key):
-            note = " (a label: nothing is converted)" if key == "time_zone" else ""
-            lines.append(f"  - {key}: {escape_prose(value)}{note}")
+    for key, value in header_values(header).items():
+        note = " (a label: nothing is converted)" if key == "time_zone" else ""
+        lines.append(f"  - {key}: {escape_prose(value)}{note}")
     windows = (
         ("current", header.current),
         ("base", header.base),

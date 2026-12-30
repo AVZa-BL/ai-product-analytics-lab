@@ -12,7 +12,7 @@ from __future__ import annotations
 import functools
 import unicodedata
 from dataclasses import replace
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 
@@ -30,7 +30,7 @@ from analyst_iv_diagnose.readers.changelog import Event, Scope
 from analyst_iv_diagnose.repair import DEFAULT_MAX_REPAIRS
 from tests import recipes
 from tests.case_data import DAY_PAIR_FLAGS, edited, file_set
-from tests.test_ratio_pipeline import D1, RATIO_HEADER
+from tests.test_ratio_pipeline import D1, FUNNEL_HEADER, RATIO_HEADER, STEPS
 from tests.test_report import BLANK_LOOKING, HOSTILE, INVISIBLE, headings, section, shape
 
 M = "Daily active players"
@@ -396,9 +396,25 @@ def test_an_onset_that_is_not_located_is_a_blocker_for_the_series_an_event_is_re
     assert [(b.where, b.text.partition(":")[0]) for b in found] == ([(seg, text)] if text else [])
 
 
-def ratio_run(tmp_path):
-    (tmp_path / "header.md").write_text(RATIO_HEADER)
-    (tmp_path / "breakdown.csv").write_text(D1)
+# Six whole weeks of a rate by day, up to the end of the current week, that is steady for five
+# weeks and then falls: the ratio is iOS returning 5 of 10 installs a day (3 of 10 in the current
+# week) and Android 3 of 10; the funnel has 1,000, 800, 600 and 180 users at its four steps (100
+# at the last in the current week).
+DAYS = [date(2026, 10, 19) + timedelta(days=n) for n in range(42)]
+CURRENT = date(2026, 11, 23)
+RATIO_DAYS = "period,platform,numerator,denominator\n" + "".join(
+    f"{day},iOS,{3 if day >= CURRENT else 5},10\n{day},Android,3,10\n" for day in DAYS
+)
+FUNNEL_DAYS = "period,step,value\n" + "".join(
+    f"{day},{step},{users}\n"
+    for day in DAYS
+    for step, users in zip(STEPS, (1000, 800, 600, 100 if day >= CURRENT else 180), strict=True)
+)
+
+
+def ratio_run(tmp_path, table=D1, header=RATIO_HEADER):
+    (tmp_path / "header.md").write_text(header)
+    (tmp_path / "breakdown.csv").write_text(table)
     (tmp_path / "changelog.csv").write_text(
         "start,end,kind,scope,rollout_share,text\n"
         "2026-11-19,,release,platform=iOS,,iOS 3.4: new tutorial\n"
@@ -430,6 +446,24 @@ def test_a_log_with_a_headline_that_has_no_relations_says_so_and_prints_every_ev
     assert codes == [("relations_not_computed", ""), ("log_coverage", "")]
     assert not {family_of(e.location) for e in prepared.ledger} & {"relation", "candidates"}
     assert rows and all(line.endswith("| scope not checkable | n/a |") for line in rows)
+
+
+@pytest.mark.parametrize(
+    ("header", "table"),
+    [(RATIO_HEADER, RATIO_DAYS), (FUNNEL_HEADER, FUNNEL_DAYS)],
+    ids=["a-ratio", "a-funnel"],
+)
+def test_a_rate_that_fell_beyond_all_its_earlier_changes_still_has_no_relation_or_candidates(
+    tmp_path, header, table
+):
+    prepared = ratio_run(tmp_path, table, header)
+
+    entries = texts(prepared.ledger)
+    metric = prepared.computed.movements[0].metric
+    # only a total that is beyond all its earlier changes reaches the guard of the relations
+    position = make("range", metric=metric, win="W1", seg="all", stat="position")
+    assert entries[position] == "beyond_all"
+    assert not {family_of(location) for location in entries} & {"relation", "candidates"}
 
 
 # ----------------------------------------------------------------------------- what is printed

@@ -131,7 +131,7 @@
  },
  {
   "change": "relations are read for a ratio headline",
-  "caught_by": "none: a rate headline that is beyond all earlier changes needs a table of about 20 weeks of a rate, which no test builds",
+  "caught_by": "none: no test joins a daily ratio series with a log, so no run reaches the clause with a rate headline that is beyond all earlier changes (a test of T36 does)",
   "caught": false
  },
  {

@@ -106,8 +106,8 @@ def _cites(sentence: Sentence, ledger: Ledger) -> list[str]:
 
 
 def _cap(sentence: Sentence) -> list[str]:
-    """The text is at most 650 characters for a product action, 500 for a coincides sentence (the
-    frame that earns the 500 is judged by the check of coincides) and 400 for any other."""
+    """The text is at most 650 characters for a product action, 500 for any coincides sentence
+    (whatever its frame) and 400 for any other."""
     if sentence.action in _PRODUCT_ACTIONS:
         cap = TEXT_CHARS_ACTION
     elif sentence.kind == "coincides":

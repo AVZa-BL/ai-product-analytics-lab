@@ -112,6 +112,6 @@ def test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_re
         assert list(read) == list(held)
 
 
-def test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action():
+def test_a_sentence_is_capped_at_400_characters_500_for_coincides_and_650_for_an_action():
     caps = (parameters.TEXT_CHARS, parameters.TEXT_CHARS_F4, parameters.TEXT_CHARS_ACTION)
     assert caps == (400, 500, 650)

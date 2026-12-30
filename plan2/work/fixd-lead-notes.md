@@ -1,8 +1,8 @@
 # What earlier fix groups changed (the lead keeps this current; read it first)
 
-State after chunk 3 (groups F1 to F11), whole suite 4,402 tests, ruff clean, assemble exit 0 (gate result of chunk 3 is
-in the handover). The first part below is chunk 1; the section 'Chunk 2' lists what F4 to F7 changed and the section
-'Chunk 3' what F8 to F11 changed.
+State after chunk 4 (groups F1 to F15), whole suite 4,429 tests, ruff clean, assemble exit 0 (gate result of chunk 4 is
+in the handover). The first part below is chunk 1; the section 'Chunk 2' lists what F4 to F7 changed, 'Chunk 3' what F8 to F11
+changed and 'Chunk 4' what F12 to F15 changed.
 
 ## Code and test files (sandbox2/analyst-iv-diagnose)
 
@@ -105,3 +105,41 @@ from T04 on; T02 and T05 `N passed` lines.
   T35 `test_rules.py` run (158 passed, now 264), whole-suite counts quoted from T04 on (4,402 now); T34 mutation text says 79 hand-made changes (74
   refused, 5 not), older T34 unverified item 6 (53 made, 48 refused) was left as F10 found it.
 - T35 Step 2 red run does not run `tests/test_gate_states.py`; the red evidence for the new rows is in the fixer's journal only.
+
+## Chunk 4 (F12 to F15): what changed
+
+- F12 (RG-02, RG-06, SAFE-03, DER-07; `readers/docx.py`, `tests/test_reader_docx.py`, `tests/test_reader_table.py`, `tests/test_ledger.py`): `words()` reads only the
+  children of a run (`w:t` as text; `w:tab`, `w:ptab`, `w:br`, `w:cr` as one space; `w:noBreakHyphen` as `-`; the tab stops of a paragraph's properties are no
+  tab); `_through()` looks through content controls (`w:sdt`/`w:sdtContent`) of the body, of a table and of a row, at any depth. `_HIDDEN` (`w:vanish`,
+  `w:specVanish`, `w:webHidden`, on a run or a paragraph mark, switched off by `0`, `false`, `off`) is refused. Every statement is narrowed: text hidden through a
+  style, white or tiny text and text-box text inside a paragraph are not looked for and may be read (README, reader docstring, T02 Limits, Amendment 8 `word`
+  in `parts_close.py`, the not-verified bullet and the Why of the owner question `reader_limits`; one wording in all of them). The seven guards of
+  `test_t02_guard.py` are tests of the project now: 24 of the 31 uncaught T02 changes stay recorded. T02 patched by hand (plain Markdown), T37 re-expanded
+  (only the README block differs). A table of contents that Word writes is believed to mark its page numbers `w:webHidden` (so a brief with one is refused as
+  hidden text): from the format as the fixer knows it, no file written by Word was read.
+- F13 (COV-02, MIN-01; `tables.py`, `report.py`, `tests/test_rank.py`): `tables.header_values(header)` is the one header-value function (`mapping_block` loops over
+  it, `report._mapping_json` calls it; `report._header_values` and the `HEADER_KEYS` import of `report.py` are gone; typed `dict[str, str]`, keys that hold a
+  value, in `HEADER_KEYS` order). `tables._HEADLINE_RATE` carries the four no-change rates (`not located 0.00% and 0.16%, onset_days above 7 in 0.01% and
+  6.69%`), typed by `ONSET_RATES` in the T27 rank test. T27, T28, T29, T32 and T34 patched by hand (all unsafe; the constant only in T28, T29, T32); T14 and T24
+  keep the old text with the old test. A mutant that returns the keys in the dictionary's own order is refused by no test (the orders agree for every key).
+- F14 (COV-01, CIT-06; `parameters.py`, `verify_evidence.py`, `draft.py`, `tests/test_draft.py`, `tests/test_parameters.py`, `tests/test_verify_evidence.py`): the
+  500 characters go to every `coincides` sentence, whatever its frame (the owner's default stands; the committed contract 7.1 says `with the frame F4`). Every
+  statement says so; the prompt reads `500 for a coincides sentence` (T36 re-expanded; T16 and T29 carry the one-line change, T03 and T18 patched by hand, T03
+  records edited only to rename a test). `spec_refinements` has 21 entries; `refinements()` in `parts_close.py` has the 21st (the contract's reading, the plan's
+  default, the way to restrict it). No test added.
+- F15 (GAPS-07; `tests/test_log_pipeline.py`, test only): `test_a_rate_that_fell_beyond_all_its_earlier_changes_still_has_no_relation_or_candidates` (rows `a-ratio` and
+  `a-funnel`; the funnel row is the fixer's addition: a mutant that reads a funnel as additive in `_with_log` survived the whole suite with the ratio row only).
+  `ratio_run(tmp_path, table=D1, header=RATIO_HEADER)` takes a table and a header; constants `DAYS`, `CURRENT`, `RATIO_DAYS`, `FUNNEL_DAYS`. The plan's reason for the gap
+  (about 20 weeks of a rate) is replaced by the real one (no test joined a daily ratio series with a log). T27 prose and mutation record edited by hand, T36
+  re-expanded.
+- Test counts: 4,429 (4,402 + F12 25 + F15 2; F13 and F14 add none). Per file: test_reader_docx +22, test_reader_table +2, test_ledger +1, test_log_pipeline +2.
+- `final.json` (lead edits, before-copy `work/patches/fixd-chunk4/final.json.before`): `modifies_existing` of T21 gained `tests/test_verify_claims.py` and of T24
+  `tests/test_tables.py` (both sections quote the file whole after the task that made it; found by comparing the quotes of every section with the lists, not
+  caused by this chunk); `spec_refinements` is 21 (F14 wrote it). `check_deps.py` still reports 40.
+- Contract: item 8 of section 14 is narrowed in place (the start of the item, which the assembler matches, is unchanged); item 25 has sub-items (o) and (p) for chunk 4
+  (the Word reader; the 500 characters for every `coincides` sentence).
+- Open owner-question candidates from chunk 4 (to write in R4c): whether text hidden through a style, white text or tiny text should be refused as well (F12 only
+  narrowed the statement); whether the 500 characters go to every `coincides` sentence or to the frame F4 only (F14, the plan's default stays, the restricted
+  reading is refinement 21).
+- Recorded outputs that chunk 4 made false (the final replay re-records them): T02 Step 4 (`72 passed`; its five files collect 96), whole-suite counts quoted from T04
+  on (4,429 now), the README line `4,136 tests pass` (F19 removes it).

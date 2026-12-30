@@ -993,7 +993,8 @@
     "analyst-iv-diagnose/tests/data/rules/claims_b.json"
    ],
    "modifies_existing": [
-    "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py"
+    "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py",
+    "analyst-iv-diagnose/tests/test_verify_claims.py"
    ],
    "copies": [],
    "depends_on": [
@@ -1132,7 +1133,8 @@
     "analyst-iv-diagnose/src/analyst_iv_diagnose/report.py",
     "analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py",
     "analyst-iv-diagnose/tests/test_report.py",
-    "analyst-iv-diagnose/tests/test_cli.py"
+    "analyst-iv-diagnose/tests/test_cli.py",
+    "analyst-iv-diagnose/tests/test_tables.py"
    ],
    "copies": [],
    "depends_on": [
@@ -2165,6 +2167,11 @@
    "spec_text": "Contract 6, `rows_complete`: no missing period between the first and the last, no duplicate row, every cell present in every period.",
    "issue": "The contract says nothing of a window that the table does not reach (a table that stops inside the current window or starts inside the base window has no period missing between its first and its last), nor of a retention cohort that has no row at all, so the plan's first reading valued such a window on the days that the table holds, with the days it lacks read as nobody (a fall of 34.84% where the whole table gives 7.99%, and 6,438 to 3,810 installs where the whole table gives 4,411).",
    "plan_wording": "A window is valued only when the table holds all its days: `rows_complete` fails a table that lacks a day (for a table of weeks, the week) of the current or the base window, names the earliest one with the side it lies on, and does so whatever `data_through` says; a window before the base is not required. A cohort with no row is a size that is not known, never 0 installs: the installs of its row and the size of its window are not said, `parts_sum_to_total` names the row that is not there, and a retention headline's `partial_window` reads a cohort with no row as a blank cell (not yet observable while the cohort is not due)."
+  },
+  {
+   "spec_text": "Contract 7.1: a text is at most 400 characters, with 500 for a `coincides` sentence with the frame F4 and 650 for a product action.",
+   "issue": "The check of the cap reads the kind of a sentence and not the frame that it holds, and no other check reads the frame for the cap, so a `coincides` sentence of the frame F3 or F6 (a lag) can run to 500 characters where the contract allows 400.",
+   "plan_wording": "500 characters for every `coincides` sentence, whatever its frame (the plan's default); the prompt says `500 for a coincides sentence`. To give the 500 to the frame F4 only, as the contract reads it, `_cap` looks for the clause `is one of N listed events` in the text, `CAPS` in `tests/test_verify_evidence.py` holds one `coincides` row of another frame at 400 and one row of the frame F4 at 500, and the prompt says `a coincides sentence that lists events`."
   }
  ],
  "user_decisions": [

@@ -898,6 +898,26 @@
    "change": "verify_claims.py: `no longer` is not a negator of the closed list",
    "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is no longer]",
    "caught": true
+  },
+  {
+   "change": "draft.py: the prompt gives the 500 to a coincides sentence of a lag frame only, not to every coincides sentence",
+   "caught_by": "test_draft.py::test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the relations and the candidates are written for a rate headline (the guard `kind != \"additive\"` of `_with_log` dropped)",
+   "caught_by": "test_log_pipeline.py::test_a_rate_that_fell_beyond_all_its_earlier_changes_still_has_no_relation_or_candidates[a-ratio]",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: a ratio headline is read as an additive one by `_with_log`",
+   "caught_by": "test_log_pipeline.py::test_a_rate_that_fell_beyond_all_its_earlier_changes_still_has_no_relation_or_candidates[a-ratio]",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: a funnel headline is read as an additive one by `_with_log`",
+   "caught_by": "test_log_pipeline.py::test_a_rate_that_fell_beyond_all_its_earlier_changes_still_has_no_relation_or_candidates[a-funnel]",
+   "caught": true
   }
  ],
  "cuts": [
