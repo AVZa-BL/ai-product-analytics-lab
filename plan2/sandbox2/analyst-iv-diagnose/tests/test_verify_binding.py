@@ -128,7 +128,12 @@ def lines(text: str, cites: list[str], *, variant: str = "rich", **fields: Any) 
     closed = dataclasses.replace(
         fixture("case").closed,
         events=("ev5", "ev6"),
-        segments=(*fixture("case").closed.segments, "tier=free", "platform=iOS;tier=Gold"),
+        segments=(
+            *fixture("case").closed.segments,
+            "tier=free",
+            "platform=iOS;tier=Gold",
+            "region=EMEA",
+        ),
     )
     found = check_binding(DraftReport(sentences=(sentence,)), entries, closed)
     return [f"{problem.code} {problem.message}" for problem in found]
@@ -292,6 +297,43 @@ CASES: dict[str, tuple[str, list[str], dict[str, Any], str | None]] = {
         {"segment": IOS},
         "D5 enumeration incomplete",
     ),
+    "an enumeration with a hidden character": (
+        "Android is the only plat\u200bform that fell.",
+        [split(IOS, "own_change_pct"), split(ANDROID, "own_change_pct")],
+        {"segment": ANDROID},
+        "D5 enumeration sign",
+    ),
+    # D10 and D19: the words that bind are found in the text as it is read, a hidden character
+    # inside a word does not hide one
+    "a hidden character in audience": (
+        "The aud\u200bience fell 12.07%.",
+        [split(IOS, "own_change_pct")],
+        {"segment": IOS},
+        "D10 shares",
+    ),
+    "a hidden character in mix effect": (
+        "A m\u200bix effect of -2.99 pp.",
+        [],
+        {"segment": "all"},
+        "D10 both effects",
+    ),
+    "hidden characters in the dimension and in marginal": (
+        "By plat\u200bform, D1 retention of installs has a marg\u200binal mix effect of -2.99 pp "
+        "and a rate effect of +0.91 pp.",
+        [
+            split("all", "mix_effect_pp", metric=D1, age="1"),
+            split("all", "rate_effect_pp", metric=D1, age="1"),
+            NEW_FROM_DEFINITION,
+        ],
+        {"metric": D1, "segment": "all", "age": 1},
+        None,
+    ),
+    "an age written N-day with a non-breaking hyphen": (
+        "D1 retention of installs fell 2.08 pp; the 7\u2011day figure fell more.",
+        [NEW_FROM_DEFINITION],
+        {"metric": D1, "segment": "all", "age": 1},
+        "D19 the age is written N-day",
+    ),
     # D11: the range of a segment is the segment's own entry
     "the range of the total, no segment declared": (
         "The change is -7.99%.",
@@ -328,6 +370,84 @@ def test_a_sentence_is_bound_to_the_entries_it_cites(name: str) -> None:
         assert found == []
     else:
         assert [line for line in found if line.startswith(phrase)] != []
+
+
+# A segment's name as a sentence may write it: the text, the segment it declares and the value it
+# names. A name is found in any case when it has four letters or more or a lower-case letter, only
+# as written when it is short and in capitals (`row` and `us` are words), and no hidden character
+# hides it.
+NAMES = [
+    ("android fell 12.07%.", IOS, "Android"),
+    ("ANDROID fell 12.07%.", IOS, "Android"),
+    ("An\u200bdroid fell 12.07%.", IOS, "Android"),
+    ("An\u00addroid fell 12.07%.", IOS, "Android"),
+    ("ios fell 12.07%.", ANDROID, "iOS"),
+    ("U\u200bS fell 12.07%.", IOS, "US"),
+    ("emea fell 12.07%.", IOS, "EMEA"),
+    ("iOS fell 12.07% in a row.", IOS, None),
+]
+
+
+@pytest.mark.parametrize(("text", "declared", "named"), NAMES)
+def test_a_segment_is_named_however_it_is_written(
+    text: str, declared: str, named: str | None
+) -> None:
+    found = lines(text, [split(declared, "own_change_pct")], segment=declared)
+
+    said = [line for line in found if line.startswith("D5 text names a segment")]
+    assert said == (
+        []
+        if named is None
+        else [
+            f"D5 text names a segment that is not the declared one: {named}; the sentence "
+            f"declares {declared}"
+        ]
+    )
+
+
+@pytest.mark.parametrize(
+    ("text", "declared", "negated"),
+    [
+        ("Non-iOS fell 12.07%.", IOS, True),
+        ("Non-i\u200bOS fell 12.07%.", IOS, True),
+        ("Non-US fell 12.07%.", US, True),
+        ("All platforms but iOS fell 12.07%.", IOS, True),
+        ("Everything except iOS fell 12.07%.", IOS, True),
+        ("Everything except for iOS fell 12.07%.", IOS, True),
+        ("The total excluding iOS fell 12.07%.", IOS, True),
+        ("The total minus iOS fell 12.07%.", IOS, True),
+        ("The total without iOS fell 12.07%.", IOS, True),
+        ("Everything other than iOS fell 12.07%.", IOS, True),
+        ("Other-than-iOS fell 12.07%.", IOS, True),
+        ("The total apart from iOS fell 12.07%.", IOS, True),
+        ("Players not iOS fell 12.07%.", IOS, True),
+        ("iOS did not rise; it fell 12.07%.", IOS, False),
+        ("All installs fell 7.99% but iOS fell 12.07%.", IOS, False),
+    ],
+)
+def test_the_declared_segment_is_not_written_as_everything_else(
+    text: str, declared: str, negated: bool
+) -> None:
+    dim = declared.partition("=")[0]
+    found = lines(text, [split(declared, "own_change_pct", dim=dim)], segment=declared)
+
+    said = [line for line in found if line.startswith("D5 text negates the declared segment")]
+    assert bool(said) is negated
+
+
+@pytest.mark.parametrize("other", ["d7", "Wk1", "W4", "\uff24\uff17", "D\u0667", "D\u200b7"])
+def test_another_age_is_refused_in_whatever_spelling(other: str) -> None:
+    text = f"D1 retention of installs fell 2.08 pp; {other} retention fell more."
+
+    found = lines(text, [NEW_FROM_DEFINITION], metric=D1, segment="all", age=1)
+
+    assert [line for line in found if line.startswith("D19 two ages")] != []
+
+
+def test_an_iso_week_is_no_age() -> None:
+    text = "D1 retention of the installs of 2026-W47 is defined on installs."
+
+    assert lines(text, [NEW_FROM_DEFINITION], metric=D1, segment="all", age=1) == []
 
 
 SHARE = split(IOS, "share_of_change")
@@ -446,6 +566,7 @@ def test_a_sentence_that_accounts_names_no_event(text: str, fields: dict[str, An
     "text",
     [
         "iOS accounts for the fall.",
+        "iOS ac\u200bcounts for the fall.",
         "The fall is concentrated in iOS.",
         "Android offsets part of the fall.",
     ],

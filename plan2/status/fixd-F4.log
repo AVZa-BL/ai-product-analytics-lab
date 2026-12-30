@@ -1,0 +1,7 @@
+23:53:39 start: read findings and lead notes
+2026-12-30T00:00:10Z reproduced: all five findings on the live sandbox (probe in work/fixd-F4/probe.py, b_all.py, before_all.out)
+2026-12-30T00:02:50Z code edited in verify_binding.py (first draft, before tests)
+2026-12-30T00:08:31Z test red: 31 new tests fail on the old verify_binding (rows D10-reversal-blank/marked, D10-shifted-blank, D5-negated(-retention), D5-enum-noun + CASES in test_verify_binding), 6 Pass pass
+2026-12-30T00:12:31Z fix green: whole suite 4258 passed (4222 + 36), test_completeness counts 85/161
+2026-12-30T00:28:29Z mutation check: 31 mutants of the fix, all caught (M13 needed a Non-US case, added); section work next
+2026-12-30T00:29:05Z plural noun cut (no test, no grammatical form takes it); D5 rows moved to retention_words.json so binding.json (T22) stays as it was

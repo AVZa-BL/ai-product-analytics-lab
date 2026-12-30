@@ -5,10 +5,15 @@ D5: the kind is one of the section's; each cited entry's family is one the secti
 is `all` (a key an entry lacks is exempt, a relation's metric is exempt, and a sentence that
 declares no window is not read against the windows); the declared segment and event are carried by
 a cited entry; the segments and events that the text writes are the declared one (event names are
-taken out of the text first, a value that is an ordinary word counts only between back ticks);
-`<S> is the only <noun> that fell` cites the `own_change_pct` of every segment of the dimension and
-S alone has the sign. D9: the split words are of kind `accounts`, which cites a share that is not
-withheld and has the sign the words need. D11: a segment's range is its own entry. A hypothesis
+taken out of the text first, a value that is an ordinary word counts only between back ticks, a
+value of four letters or more or one with a lower-case letter is found in any case and a short
+value in capitals, `US`, only as it is written), and the declared segment is not written as its
+complement (`non-iOS`, `not iOS`, `except iOS`, `excluding iOS`, `minus iOS`, `without iOS`,
+`other than iOS`, `apart from iOS` and `but iOS` after `all` or `every`, with at most one word
+between); `<S> is the only <noun> that fell` cites the `own_change_pct` of every segment of the
+dimension, the noun is the dimension and S alone has the sign. D9: the split words
+are of kind `accounts`, which cites a share that is not withheld and has the sign the words need.
+D11: a segment's range is its own entry. A hypothesis
 cites an entry that its `predicts` reads, when one is written, and the entries it reads are of
 the metric it reads. D13: a sentence about an event (it declares one, cites an `event` entry or
 writes a name or an id of one) of kind `describes` or `coincides` begins with the event's name
@@ -33,10 +38,16 @@ toward(s)` needs a rising one; the reversal form `although the rate rose in both
 effects, the overall change, the `reversal` entry and the rate term of every segment, and its
 direction word agrees with each of them (the rate terms of the other segments are exempt from
 `seg`). D19: a sentence that declares an age and is about a retention metric, or cites a `contrast`
-entry, cites the retention `definition`, writes the age it declares as `D<n>` and no other, and
-never `N-day`. The check of reasons and actions reads the F3 clause of an action by `lag_frame`, the
-way a sentence about the event is read, and the check of the gates finds the frames that place an
-event before the onset by `BEFORE_ONSET`, in the same normal text.
+entry, cites the retention `definition`, writes the age it declares as `D<n>` and no other (`W<n>`
+and `Wk<n>` are ages too, in any case, and an ISO week is not one), and never `N-day`. Every word
+that this check looks for in the text of a sentence is looked for in the text as check 4 reads it:
+character references written out, NFKC, no accents, the Latin letters for their look-alikes,
+emphasis marks as spaces, lower case, each run of white space one space, and every reading of a
+blank character (a zero-width character or a soft hyphen as nothing and as a space); a segment
+name is looked for in the same text with its case kept. The check of reasons and actions reads the
+F3 clause of an action by `lag_frame`, the way a sentence about the event is read, and the check of
+the gates finds the frames that place an event before the onset by `BEFORE_ONSET`, in the same
+normal text.
 
 A problem line starts with the words that name its fault, which the rows of the rules assert; a
 sentence has at most MAX_PROBLEM_LINES lines and then one that counts the rest. A line names
@@ -46,6 +57,7 @@ entries by id and never prints a withheld entry's text or value.
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import defaultdict
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -59,11 +71,13 @@ from analyst_iv_diagnose.draft import (
     Sentence,
     more_lines,
 )
+from analyst_iv_diagnose.figures import readings
 from analyst_iv_diagnose.ledger import Entry, Ledger
 from analyst_iv_diagnose.locations import family_of, parse
 from analyst_iv_diagnose.problems import Problem
 from analyst_iv_diagnose.readers.changelog import event_name
-from analyst_iv_diagnose.verify_figures import _without_quotations
+from analyst_iv_diagnose.verify_claims import _normal, _plain
+from analyst_iv_diagnose.verify_figures import _periods, _without_quotations
 
 # A family that a section may cite in part: the key and the value its entries must hold, and the
 # sections that cite it so.
@@ -84,7 +98,9 @@ _READS: Final[Mapping[str, Mapping[str, tuple[str, ...]]]] = {
         "lifecycle": ("new_change_pct",),
     },
 }
-_ENUMERATION: Final = re.compile(r"\bis the only [\w ]+? that (fell|rose)\b", re.IGNORECASE)
+_ENUMERATION: Final = re.compile(
+    r"\bis the only (?P<noun>[\w ]+?) that (?P<verb>fell|rose)\b", re.IGNORECASE
+)
 _ACCOUNTS: Final = re.compile(r"\baccounts for\b", re.IGNORECASE)
 _CONCENTRATED: Final = re.compile(r"\bis concentrated in\b", re.IGNORECASE)
 _OFFSETS: Final = re.compile(r"\boffsets\b", re.IGNORECASE)
@@ -115,7 +131,7 @@ _EFFECT_WORDS: Final = re.compile(r"\b(?:mix|rate)\s+effects?\b", re.IGNORECASE)
 _REVERSAL: Final = re.compile(r"\balthough the rate (rose|fell) in both \w+", re.IGNORECASE)
 _AUDIENCE: Final = re.compile(r"\b(?:audience|mix shift)\b", re.IGNORECASE)
 _SHIFTED: Final = re.compile(r"\bshifted towards?\b", re.IGNORECASE)
-_AGE: Final = re.compile(r"\bD([0-9]+)\b")
+_AGE: Final = re.compile(r"\b(d|wk|w)([0-9]+)\b")  # read in the lower case of `_reads`
 _N_DAY: Final = re.compile(r"\b[0-9]+-day\b", re.IGNORECASE)
 _PERCENT: Final = r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?"
 # The installs statement: the percent (`fell` is below the base week, `rose` above it), the days on
@@ -167,6 +183,27 @@ def squeezed(text: str) -> str:
     """The text with each run of white space (a no-break space, a line break) as one space: the
     text that the frames are read in."""
     return " ".join(text.split())
+
+
+def _decimal(text: str) -> str:
+    """The text with each decimal digit of another script (full-width ones are NFKC's) as 0 to 9."""
+    return "".join(
+        str(unicodedata.digit(char)) if char.isdecimal() and not char.isascii() else char
+        for char in text
+    )
+
+
+def _reads(text: str) -> list[str]:
+    """The text as check 4 reads it, once for each reading of a blank character: its words are
+    found in lower case, with no accent, no mark of emphasis and the Latin letters for their
+    look-alikes, and a run of white space of any kind is one space, so that a trigger written with
+    one space is found however the sentence spaces it."""
+    return [squeezed(_decimal(_plain(text, blank))) for blank in readings(text)]
+
+
+def _found(pattern: re.Pattern[str], text: str) -> re.Match[str] | None:
+    """The first match of the pattern in a reading of the text (see `_reads`)."""
+    return next((found for read in _reads(text) if (found := pattern.search(read))), None)
 
 
 @dataclass(frozen=True)
@@ -221,6 +258,32 @@ def _whole(word: str, *, ignore_case: bool = True) -> re.Pattern[str]:
     return re.compile(rf"(?<!\w){re.escape(word)}(?!\w)", re.IGNORECASE if ignore_case else 0)
 
 
+def _name(value: str) -> re.Pattern[str]:
+    """How a segment's value is looked for in a text that keeps its case. A value that is an
+    ordinary word (`free`, `2`) is a name only between back ticks. Any other is found in any case
+    when it has four letters or more or a lower-case letter (`Android`, `iOS`, `EMEA`) and only as
+    it is written when it is short and in capitals (`US`, `ROW`: `us` and `row` are words)."""
+    if value == value.lower():
+        return _whole(f"`{value}`")
+    letters = sum(char.isalpha() for char in value)
+    return _whole(value, ignore_case=letters >= 4 or any(char.islower() for char in value))
+
+
+# What turns a segment into everything else: `non-iOS`, `not iOS`, `except for iOS`, `excluding`,
+# `minus`, `without`, `other than`, `apart from`, and `but` after `all` or `every` (`all platforms
+# but iOS`, `everything but iOS`), where it is no conjunction (`fell 3% but iOS fell 12%`).
+_NEGATOR: Final = (
+    r"(?<!\w)(?:non[\s-]*|(?:not|except|excluding|minus|without|other[\s-]+than|apart[\s-]+from)"
+    r"[\s-]+|(?:all|any\w*|every\w*)(?:\s+\w+)?\s+but\s+)(?:for\s+)?"
+)
+
+
+def _complement(value: str) -> re.Pattern[str]:
+    """The value of the declared segment after a word that negates it."""
+    name = _name(value)
+    return re.compile(f"(?i:{_NEGATOR}){name.pattern}", name.flags)
+
+
 def _names(
     sentence: Sentence, brief: list[Entry], events: list[_Event], closed: ClosedSets
 ) -> tuple[list[_Line], set[str]]:
@@ -228,7 +291,10 @@ def _names(
     events it writes. The quotations of the brief are the brief's words, and the names of the events
     are taken out of the text first, so that the `iOS` of `iOS 3.4` is no segment. The longest
     name is taken first, so that `iOS 3.4.1` is not read as `iOS 3.4`, and of events that carry one
-    name the declared one is, so that a name that two events share is the declared event's."""
+    name the declared one is, so that a name that two events share is the declared event's. What
+    is left is read with its case kept, in every reading of its blank characters: a segment that
+    is not the declared one is named by `_name`, and the declared one is not written as everything
+    else (`_complement`)."""
     lines: list[_Line] = []
     text = _without_quotations(sentence.text, brief)
     written: set[str] = set()
@@ -251,15 +317,26 @@ def _names(
         - own
         - {""}
     )
+    reads = [squeezed(_normal(text, blank)) for blank in readings(text)]
     for value in sorted(values):
-        plain = value == value.lower()  # `free`, `2`: an ordinary word, a name only in back ticks
-        pattern = _whole(f"`{value}`") if plain else _whole(value, ignore_case=False)
-        if pattern.search(text):
+        pattern = _name(value)
+        if any(pattern.search(read) for read in reads):
             lines.append(
                 (
                     "D5",
                     f"text names a segment that is not the declared one: {value}; the sentence "
                     f"declares {_declared(sentence.segment)}",
+                )
+            )
+    for value in sorted(own - {""}):
+        pattern = _complement(value)
+        if found := next((m for read in reads if (m := pattern.search(read))), None):
+            lines.append(
+                (
+                    "D5",
+                    f"text negates the declared segment: `{found.group()}` is the complement of "
+                    f"{value}; the sentence declares {_declared(sentence.segment)} and writes "
+                    "what that segment's own entries hold",
                 )
             )
     return lines, written
@@ -396,10 +473,10 @@ def _enumeration(
 ) -> tuple[list[_Line], set[str]]:
     """`S is the only <noun> that fell` cites the own change of every segment of one dimension, and
     S alone has the sign. The entries of the other segments are exempt from `seg`."""
-    said = _ENUMERATION.search(sentence.text)
+    said = _found(_ENUMERATION, sentence.text)
     if said is None:
         return [], set()
-    fell = said.group(1).lower() == "fell"
+    fell = said["verb"] == "fell"
     own = [c for c in cited if c.family == "split" and c.stat == "own_change_pct"]
     mine = next((c for c in own if c.keys["seg"] == sentence.segment), None)
     if mine is None:
@@ -407,6 +484,16 @@ def _enumeration(
             ("D5", "enumeration incomplete: no own_change_pct of the declared segment is cited")
         ], set()
     dim = mine.keys["dim"]
+    lines: list[_Line] = []
+    noun = squeezed(_plain(dim))
+    if said["noun"] != noun:
+        lines.append(
+            (
+                "D5",
+                f"enumeration noun: `{said['noun']}` is not the dimension of the cited segments; "
+                f"write `{dim}`",
+            )
+        )
     cites = {c.entry.id for c in own}
     group = [
         (entry, keys)
@@ -424,7 +511,6 @@ def _enumeration(
         and not keys["seg"].endswith("=(other)")
         and entry.id not in cites
     ]
-    lines: list[_Line] = []
     if missing:
         lines.append(
             (
@@ -465,7 +551,7 @@ def _split_words(sentence: Sentence, cited: list[_Cited], written: set[str]) -> 
             ("is concentrated in", _CONCENTRATED),
             ("offsets", _OFFSETS),
         )
-        if pattern.search(text)
+        if _found(pattern, text)
     ]
     if sentence.kind != "accounts":
         return [
@@ -610,8 +696,8 @@ def _mix_rate(
     lines: list[_Line] = []
     exempt: set[str] = set()
     effects = [c for c in cited if c.family == "split" and c.stat in _MIX_RATE_EFFECTS]
-    said = _REVERSAL.search(text)
-    if effects or _EFFECT_WORDS.search(_without_quotations(text, brief)):
+    said = _found(_REVERSAL, text)
+    if effects or _found(_EFFECT_WORDS, _without_quotations(text, brief)):
         stats: dict[tuple[str, ...], set[str]] = defaultdict(set)
         for c in effects:
             stats[_split_of(c)].add(c.stat)
@@ -625,16 +711,16 @@ def _mix_rate(
                 )
             )
         for dim in sorted({c.keys["dim"] for c in effects}):
-            if not re.search(rf"\b{re.escape(dim)}s?\b", text, re.IGNORECASE):
+            if not _found(re.compile(rf"\b{re.escape(dim)}s?\b", re.IGNORECASE), text):
                 lines.append(("D10", f"dimension: the sentence names no dimension; write {dim}"))
-        if not _MARGINAL.search(text):
+        if not _found(_MARGINAL, text):
             lines.append(
                 ("D10", "marginal: the effects of a split are marginal, so the sentence says so")
             )
-    if _AUDIENCE.search(text) or _SHIFTED.search(text):
+    if _found(_AUDIENCE, text) or _found(_SHIFTED, text):
         lines += _shares(sentence, cited)
     if said is not None:
-        reversal, found = _reversal(sentence, cited, ledger, said.group(1).lower(), effects)
+        reversal, found = _reversal(sentence, cited, ledger, said[1], effects)
         lines += reversal
         exempt = found
     return lines, exempt
@@ -660,7 +746,7 @@ def _shares(sentence: Sentence, cited: list[_Cited]) -> list[_Line]:
         ]
     base, current = mine["share_base"].entry, mine["share_current"].entry
     if (
-        _SHIFTED.search(sentence.text)
+        _found(_SHIFTED, sentence.text)
         and base.value is not None
         and current.value is not None
         and current.value <= base.value
@@ -726,6 +812,18 @@ def _reversal(
     return lines, set(cited_terms)
 
 
+def _ages(text: str) -> list[str]:
+    """The ages a text writes, each once, as `D<n>`, `W<n>` or `Wk<n>` whatever the case and the
+    digits (full-width, Arabic-Indic), in the order of their numbers. An ISO week (`2026-W47`) is a
+    period, not an age."""
+    found = {
+        (int(number), f"{kind.capitalize()}{number}")
+        for read in _reads(text)
+        for kind, number in _AGE.findall(_periods(read)[0])
+    }
+    return [age for _, age in sorted(found)]
+
+
 def _retention(sentence: Sentence, cited: list[_Cited], defined: set[str]) -> list[_Line]:
     """D19. A sentence that declares an age and is about a retention metric (one the ledger defines)
     or cites a `contrast` entry, which carries no metric to tie it to one, cites the `definition`
@@ -742,13 +840,13 @@ def _retention(sentence: Sentence, cited: list[_Cited], defined: set[str]) -> li
                 "cites the definition entry of that age",
             )
         )
-    ages = sorted(set(_AGE.findall(sentence.text)), key=int)
+    ages = _ages(sentence.text)
     if len(ages) > 1:
         lines.append(
             (
                 "D19",
-                f"two ages: the sentence writes {', '.join(f'D{a}' for a in ages)}; it writes one "
-                "age, the one it declares",
+                f"two ages: the sentence writes {', '.join(ages)}; it writes one age, the one it "
+                "declares",
             )
         )
     elif not ages:
@@ -759,14 +857,14 @@ def _retention(sentence: Sentence, cited: list[_Cited], defined: set[str]) -> li
                 f"`D{sentence.age}`; a sentence that is not about the retention declares no age",
             )
         )
-    elif ages != [str(sentence.age)]:
+    elif ages != [f"D{sentence.age}"]:
         lines.append(
             (
                 "D19",
-                f"the age written is D{ages[0]}; the sentence declares D{sentence.age}",
+                f"the age written is {ages[0]}; the sentence declares D{sentence.age}",
             )
         )
-    if found := _N_DAY.search(sentence.text):
+    if found := _found(_N_DAY, sentence.text):
         lines.append(
             (
                 "D19",

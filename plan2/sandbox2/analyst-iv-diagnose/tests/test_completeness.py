@@ -26,8 +26,8 @@ def test_the_data_files_hold_every_row_the_battery_and_every_form_that_the_contr
     }
 
     assert found == {
-        "pass": 84,
-        "fail": 155,
+        "pass": 85,
+        "fail": 161,
         "battery": sorted(BATTERY),
         "forms": 487,
         "marker variants": 9,
