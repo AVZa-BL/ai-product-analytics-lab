@@ -1711,7 +1711,7 @@
     "parts": [
       "22-executor"
     ],
-    "value": 116080
+    "value": 116252
   },
   "quotes_superseded": {
     "how": "file blocks that a later file block of the same path replaces or a later Delete line removes",
@@ -1726,7 +1726,7 @@
     "parts": [
       "80-not-verified"
     ],
-    "value": "it states other counts than the tree has: test cases (4,136 against 4,402); rows of the rule files (209 against 263); of them that must pass (74 against 91); of them that must be refused (135 against 172); the plan leaves them as its README task quotes them"
+    "value": "it states other counts than the tree has: test cases (4,136 against 4,427); rows of the rule files (209 against 263); of them that must pass (74 against 91); of them that must be refused (135 against 172); the plan leaves them as its README task quotes them"
   },
   "red_tasks": {
     "how": "result records with red_confirmed true",
@@ -2002,7 +2002,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": 123032
+    "value": 123208
   },
   "sections_count": {
     "how": "rows of the table of contract 7.2",
@@ -2051,7 +2051,7 @@
       "60-evidence",
       "72-refinements"
     ],
-    "value": 16306
+    "value": 16332
   },
   "spec_refinements": {
     "how": "entries of 'spec_refinements' in final.json",
@@ -2199,7 +2199,7 @@
       "12-for-the-owner",
       "60-evidence"
     ],
-    "value": 29294
+    "value": 29437
   },
   "tests_changed_tasks": {
     "how": "tasks whose section quotes again, from an earlier section, a file under analyst-iv-diagnose/tests/",
@@ -2216,7 +2216,7 @@
       "30-index",
       "60-evidence"
     ],
-    "value": 4402
+    "value": 4427
   },
   "tests_final_fewer": {
     "how": "tasks whose own test files collect fewer cases in the finished tree than their record says",

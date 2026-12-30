@@ -1,5 +1,5 @@
 {
-  "fingerprint": "1680b6f9b0c30f1f5870c850c13f03b7d926141d9b05a02bb62bdcb74274c32c",
+  "fingerprint": "14064546d737c0e5f15fe69a055e81a46aa1f5a6f4eb4118b3a66e796209f638",
   "forms": 487,
   "forms_files": 7,
   "how": "pytest --collect-only -q in the built project (Python 3.12.3, pytest 8.4.2); files and lines counted on src/ and tests/; rows and forms counted in tests/data; the ledger of the case rendered by the package's own prepare() in a temporary folder",
@@ -214,8 +214,8 @@
       "summary": "The change log: events enter only through this file, numbered ev1.. in file order."
     },
     {
-      "doc": "Word brief: the paragraphs and the cells of the tables of the body become facts.\n\nRead with the standard zip reader and defusedxml (the XML of an untrusted file may not expand\nentities). A file whose text depends on how it is viewed has no one text to quote, so it is\nrefused: tracked changes (which version?) and hidden text. Not looked for, so that it may be read\nas a paragraph or not at all: a text box, a header, a footer, a comment, an equation. Pictures are\ncounted, not read.",
-      "lines": 88,
+      "doc": "Word brief: the paragraphs and the cells of the tables of the body become facts.\n\nRead with the standard zip reader and defusedxml (the XML of an untrusted file may not expand\nentities). A file whose text depends on how it is viewed has no one text to quote, so it is\nrefused: tracked changes (which version?) and text marked hidden directly on a run or on a\nparagraph mark (w:vanish, w:specVanish, w:webHidden). Not looked for, so that it may be read: text\nhidden through a style, white or tiny text, and the text of a text box inside a paragraph. Not\nread: a header, a footer, a comment, an equation. The runs of a paragraph run together, a tab or a\nline break is a space, a non-breaking hyphen is a hyphen, and a content control (w:sdt) is looked\nthrough, in the body, in a table and in a row. Pictures are counted, not read.",
+      "lines": 114,
       "module": "analyst_iv_diagnose.readers.docx",
       "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/readers/docx.py",
       "summary": "Word brief: the paragraphs and the cells of the tables of the body become facts."
@@ -361,10 +361,10 @@
     "analyst_iv.proposers.text_block"
   ],
   "source_files": 45,
-  "source_lines": 16306,
+  "source_lines": 16332,
   "test_data_files": 23,
   "test_py_files": 77,
-  "test_py_lines": 29294,
+  "test_py_lines": 29437,
   "tests_by_file": {
     "tests/test_breakdown.py": 38,
     "tests/test_case_files.py": 9,
@@ -395,7 +395,7 @@
     "tests/test_hypotheses.py": 39,
     "tests/test_independence.py": 27,
     "tests/test_inputs.py": 25,
-    "tests/test_ledger.py": 7,
+    "tests/test_ledger.py": 8,
     "tests/test_lifecycle.py": 37,
     "tests/test_lifecycle_pipeline.py": 42,
     "tests/test_locations.py": 181,
@@ -411,8 +411,8 @@
     "tests/test_rank.py": 51,
     "tests/test_ratio_pipeline.py": 18,
     "tests/test_reader_cap.py": 5,
-    "tests/test_reader_docx.py": 16,
-    "tests/test_reader_table.py": 17,
+    "tests/test_reader_docx.py": 38,
+    "tests/test_reader_table.py": 19,
     "tests/test_reader_text.py": 6,
     "tests/test_reasons_step5.py": 77,
     "tests/test_repair.py": 11,
@@ -434,5 +434,5 @@
     "tests/test_verify_gates.py": 53,
     "tests/test_verify_reasons.py": 63
   },
-  "tests_collected": 4402
+  "tests_collected": 4427
 }

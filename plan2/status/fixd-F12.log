@@ -1,0 +1,10 @@
+2026-12-30T06:14:07Z start F12: read brief, notes
+2026-12-30T06:15:10Z reproduced RG-02 (tab, br, noBreakHyphen, sdt), SAFE-03/DER-07 (specVanish, webHidden read), RG-06 (7 guard tests pass today); probe in work/fixd-F12/probe.py
+2026-12-30T06:19:07Z test red: tests/test_reader_docx.py 10 new rows fail on old reader (specVanish, webHidden, tab, ptab, br, cr, noBreakHyphen, 3 content-control rows) for the right reasons; guards pass before (runs joined, cleaned, cell paragraphs, no-body, paragraph-mark vanish, tab/pipe delimiter rows in test_reader_table, Fact frozen in test_ledger); before-copies in work/patches/fixd-F12
+2026-12-30T06:20:07Z fix green (targeted 90 passed): readers/docx.py words() reads run content only (tab/ptab/br/cr as space, noBreakHyphen as '-'), _through() looks through w:sdt at body/table/row, _HIDDEN adds specVanish and webHidden; whole suite next
+2026-12-30T06:23:14Z fix green: whole suite 4427 passed (4402 + 25), ruff check clean; mutation check next (work/fixd-F12/mutate.py)
+2026-12-30T06:23:54Z mutation check done: 26 mutants (fix + the seven guards) all caught (work/fixd-F12/mutations1.out); records and sections next
+2026-12-30T06:25:58Z T02.md patched (4 blocks from sandbox: test_ledger, test_reader_docx, test_reader_table, readers/docx.py; table rows, counts 8/6/38/19/25, Step 3, Limits); check_sections 0, stale_terms 0; README/T37, Amendment 8, not-verified, close text next
+2026-12-30T06:26:44Z README bullet narrowed (sandbox), T37 re-expanded (only README block differs); parts_close 'word' (Amendment 8), close-not-verified bullet, close-questions reader_limits Why narrowed; assemble next
+2026-12-30T06:28:50Z status/T02.result.json updated (cut dropped, note, unverified 1 and 2, contract_changes +1); assemble exit 0 (lint PASS); check_deps next, then final checks
+2026-12-30T06:32:02Z T02 Step 2 red run re-made on the tree before T02 (git archive f4b7137 + Step 1 files): only difference is tests/test_ledger.py:7 -> :8 (one import line added); recorded block patched; scratch tree deleted

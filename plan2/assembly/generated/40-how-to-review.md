@@ -2,7 +2,7 @@
 
 **Read first.** The box [*For the owner*](#for-the-owner) is the owner's part. Then the closing sections, which are the owner's too: [*Decisions for the owner*](#decisions-for-the-owner) (30 questions: 20 open, 4 answered by the owner and 6 taken as a default that the owner may veto), [*Refinements of the design spec*](#refinements-of-the-design-spec) (20 places where the plan words something differently from the design, and 25 amendments to the contract) and [*What is not verified*](#what-is-not-verified). An engineer starts from the [index](#index-of-the-tasks). A task section opens with *Why*, *Files* and *Depends on*, then has its steps ([*For the executor*](#for-the-executor)): Step 1 holds the tests, with a table that says what each test guards and what would be missed without it; Step 5 is the record of the changes tried against them; *Limits* closes the section.
 
-**Where to read it.** The plan is very long (its task sections alone are 123,032 lines, because every file is quoted whole): GitHub may show it as plain text or not at all. Read it raw or locally. To print the closing sections, from *Decisions made while planning* to the end of the file, from the repository root:
+**Where to read it.** The plan is very long (its task sections alone are 123,208 lines, because every file is quoted whole): GitHub may show it as plain text or not at all. Read it raw or locally. To print the closing sections, from *Decisions made while planning* to the end of the file, from the repository root:
 
 ```bash
 sed -n '/^## Decisions made while planning/,$p' analyst-iv-diagnose/docs/plans/2026-12-03-analyst-iv-diagnose-replayable-plan.md | less

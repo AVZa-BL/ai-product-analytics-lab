@@ -22,11 +22,21 @@ REFUSALS = [
     pytest.param(b"arm,n\ncon\x00trol,1\n", "contains NUL characters", id="nul"),
     pytest.param(b" \n\xe2\x80\x8b,\n\x07\n", "is empty", id="nothing-but-blanks-and-invisible"),
     pytest.param(b"arm,n\n", "has a header row but no data rows", id="header-only"),
-    # One row for the other delimiters too: the word for each is in one constant.
+    # One row for each other delimiter: a tab-separated export is the likeliest non-CSV file.
     pytest.param(
         b"arm;visitors;orders\ncontrol;24310;1021\n",
         "looks semicolon-separated; export it comma-separated and try again",
         id="semicolon",
+    ),
+    pytest.param(
+        b"arm\tvisitors\torders\ncontrol\t24310\t1021\n",
+        "looks tab-separated; export it comma-separated and try again",
+        id="tab",
+    ),
+    pytest.param(
+        b"arm|visitors|orders\ncontrol|24310|1021\n",
+        "looks pipe-separated; export it comma-separated and try again",
+        id="pipe",
     ),
     pytest.param(
         b'arm,n\ncontrol,10\n"variant,12\n',

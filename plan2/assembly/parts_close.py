@@ -1288,8 +1288,10 @@ AM_PLAIN = {  # key -> (what it states, built by (file or task))
                   ["T25"]),
     "nousage": ("No usage, no token count and no count of SDK calls exists anywhere; the bound is on calls of `propose()`.", ["T25"]),
     "nocopy": ("No copy marker and no hash: a file derived from slice 1's plan tree starts with an origin header and is quoted whole.", ["T02"]),
-    "word": ("The Word reader is light (`zipfile` and `defusedxml`): it refuses tracked changes and hidden text and does not read text boxes, headers, "
-             "footers, comments, equations or pictures.", ["readers/docx.py"]),
+    "word": ("The Word reader is light (`zipfile` and `defusedxml`): it refuses tracked changes and text marked hidden directly on a run or a "
+             "paragraph mark (`w:vanish`, `w:specVanish`, `w:webHidden`), and does not read headers, footers, comments, equations or pictures; "
+             "text hidden through a style, white or tiny text and the text of a text box inside a paragraph are not looked for and may be read.",
+             ["readers/docx.py"]),
     "t25": ("Where the built file of the cut line differs from a stub, the built file wins: the progress callback, where `max_repairs` is passed, "
             "the repeat-until-clean loop of `run_draft`, the statuses of a run, and the order of the model steps.", ["T25"]),
     "t27": ("The gate of each logged event exists, in the state `not read`, from the task that reads the log; a relation's scope share under its "

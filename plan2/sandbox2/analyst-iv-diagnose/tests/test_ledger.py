@@ -1,5 +1,6 @@
 """Does the ledger keep its ids, refuse a mistyped fact, and print one line per entry?"""
 
+from dataclasses import FrozenInstanceError
 from typing import Any
 
 import pytest
@@ -80,6 +81,11 @@ def test_ids_are_stable() -> None:
 def test_fact_validation(changes: dict[str, Any], message: str) -> None:
     with pytest.raises(ValueError, match=message):
         fact(**changes)
+
+
+def test_a_fact_cannot_be_changed() -> None:
+    with pytest.raises(FrozenInstanceError):
+        fact().text = "24,311"
 
 
 def sample_ledger() -> Ledger:
