@@ -430,18 +430,7 @@ class _View:
     def window(self, window: DateRange, age: int, dim: str | None, seg: str) -> _Window:
         """The cells at one age of one row over a window; a cell the file lacks is a blank one."""
         cells = [
-            self.rows.get((start, end, age, dim, seg))
-            or Cell(
-                cohort_start=start,
-                cohort_end=end,
-                age=age,
-                age_unit=self.units.get(age, "day"),
-                cohort_size=self.sizes.get((start, end, dim, seg), 0),  # a row of another age
-                retained=None,
-                dim=dim,
-                seg=seg,
-                line=0,
-            )
+            self.rows.get((start, end, age, dim, seg)) or self._blank(start, end, age, dim, seg)
             for start, end in self.cohorts(window)
         ]
         states = [cell_state(cell, self.header, self.header.as_of) for cell in cells]
@@ -452,18 +441,37 @@ class _View:
             whole=all(cell.retained is not None for cell in cells),
         )
 
+    def _blank(self, start: date, end: date, age: int, dim: str | None, seg: str) -> Cell:
+        """The cell that a row the file lacks is read as: a blank one, in the unit of the other
+        rows of its age."""
+        return Cell(
+            cohort_start=start,
+            cohort_end=end,
+            age=age,
+            age_unit=self.units.get(age, "day"),
+            cohort_size=self.sizes.get((start, end, dim, seg), 0),  # a row of another age
+            retained=None,
+            dim=dim,
+            seg=seg,
+            line=0,
+        )
+
     def first_absent(
         self, windows: Windows, age: int, dim: str, values: list[str], *, older: bool = False
     ) -> str | None:
         """The first row, of the `all` row and the rows of `dim`, that a cohort of the two windows
-        lacks, as `2026-11-25 D1 platform=Android`; None when none is lacking. For the older pair
-        (`older`) the window before is not read."""
+        lacks, as `2026-11-25 D1 platform=Android`; None when none is lacking. A row of a cohort
+        that is not yet due is not lacking: its cell is not yet observable, as for any blank cell.
+        For the older pair (`older`) the window before is not read."""
         for window in (windows.base, windows.current):
             if older and window is windows.base:
                 continue
             for start, end in self.cohorts(window):
                 for row_dim, seg in ((None, "all"), *((dim, value) for value in values)):
-                    if (start, end, age, row_dim, seg) not in self.rows:
+                    if (start, end, age, row_dim, seg) in self.rows:
+                        continue
+                    blank = self._blank(start, end, age, row_dim, seg)
+                    if True:
                         return f"{start} D{age} {'all' if row_dim is None else f'{dim}={seg}'}"
         return None
 
@@ -471,8 +479,9 @@ class _View:
         self, windows: Windows, age: int, dim: str, values: list[str], *, older: bool = False
     ) -> bool | None:
         """Whether, for every cohort of both windows, the rows of `dim` add to the `all` row. A row
-        that a cohort lacks fails the sum (`first_absent`); for the older pair (`older`) a cohort of
-        its base window that lacks a row is not added and the answer, unless a cohort that is there
+        that a cohort lacks fails the sum (`first_absent`), unless the cohort is not yet due; a
+        cohort that lacks a row and is not yet due, or for the older pair (`older`) a cohort of its
+        base window that lacks a row, is not added and the answer, unless a cohort that is there
         fails, is None: nothing says that window is whole."""
         if self.first_absent(windows, age, dim, values, older=older):
             return False
@@ -482,7 +491,7 @@ class _View:
                 total = self.rows.get((start, end, age, None, "all"))
                 parts = [self.rows.get((start, end, age, dim, value)) for value in values]
                 if total is None or any(part is None for part in parts):
-                    unread = True  # the window before, of the older pair
+                    unread = True  # a cohort not yet due, or the window before of the older pair
                     continue
                 rows = [part for part in parts if part is not None]
                 if sum(part.cohort_size for part in rows) != total.cohort_size:

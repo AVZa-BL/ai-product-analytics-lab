@@ -1,0 +1,33 @@
+{
+ "key": "players",
+ "topic": "Existing question players: the reader refuses three things beyond the contract, not two",
+ "verdict": "extend_existing_question",
+ "merged_from": [
+  "players-question-wording (g2)",
+  "players-retention-reader-refusals-stale (g5, players half)"
+ ],
+ "priority": "should",
+ "why_now": "The question's Summary and options count two refusals; the code has three, the third (an empty player_id) was added by F11 and the fix-run notes flagged the question without changing it.",
+ "facts": "RAN (my copy of g5's try_players.py on pl_empty.csv, sandbox src): 'InputError pl_empty.csv: row 2, column player_id: (empty) is not a player id; a row names a player'. READ: readers/players.py:57 (g5); close-questions.md:231-247 key players: Summary 'refuse two things that the contract does not list', Why names the second first_seen and the tie-out's missing day, option 'Keep both refusals'; CONTRACT.md:1230 item 16(a) calls the second-first_seen refusal 'a fourth thing' and :1239 item 25(n) calls the empty player_id 'a fourth refusal beside the three the contract lists' (so one count is wrong; by the committed contract 2.7 list the empty id is the fifth, g2 and g5 agree, not re-counted by me). g2 ran whitespace-only and two-empty-ids variants (same message / '2 cell(s) cannot be read'; not re-run by me).",
+ "options": [
+  {
+   "label": "Keep all three refusals (as built)",
+   "change": "The contract's next revision lists the extra refusals and the missing-day rule."
+  },
+  {
+   "label": "Drop the refusal of a second `first_seen` and read the first date",
+   "change": "As the existing option: the flows depend on the order of the rows for a player with conflicting dates, silently."
+  },
+  {
+   "label": "Fail the tie-out on every missing day, also when the breakdown cell is zero",
+   "change": "As the existing option: an export that omits quiet days must add them."
+  }
+ ],
+ "built_option": "Keep all three refusals (as built)",
+ "recommended": "Keep all three refusals (as built)",
+ "affects": [
+  "T31",
+  "T32"
+ ],
+ "existing_to_extend": "Key players: Summary 'The reader and the tie-out refuse two things that the contract does not list.' -> 'three things'; add to Why 'Third, the players reader refuses a row whose `player_id` is empty or white space: `<file>: row <n>, column player_id: (empty) is not a player id; a row names a player`.'; option 'Keep both refusals (as built)' -> 'Keep all three refusals (as built)'; make the 'fourth' counts of CONTRACT.md 16(a) and 25(n) agree."
+}

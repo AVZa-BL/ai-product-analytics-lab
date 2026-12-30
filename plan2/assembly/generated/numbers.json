@@ -1484,14 +1484,14 @@
     "parts": [
       "61-mutation-table"
     ],
-    "value": 109
+    "value": 113
   },
   "mut_t33_tried": {
     "how": "entries of work/T33/mutations.json",
     "parts": [
       "61-mutation-table"
     ],
-    "value": 109
+    "value": 113
   },
   "mut_t34_not": {
     "how": "entries of work/T34/mutations.json with caught false",
@@ -1599,7 +1599,7 @@
       "40-how-to-review",
       "61-mutation-table"
     ],
-    "value": 3824
+    "value": 3828
   },
   "mutations_earlier_base": {
     "how": "entries of work/Tnn/mutations.json of the tasks that the build notes say were measured on the earlier base",
@@ -1631,7 +1631,7 @@
       "40-how-to-review",
       "61-mutation-table"
     ],
-    "value": 3914
+    "value": 3918
   },
   "origin_commit": {
     "how": "the commit named by the Origin headers of the adapted files",
@@ -1788,7 +1788,7 @@
       "12-for-the-owner",
       "90-owner-questions"
     ],
-    "value": 16
+    "value": 19
   },
   "questions_open": {
     "how": "entries of owner_questions.json with status open",
@@ -1797,7 +1797,7 @@
       "40-how-to-review",
       "90-owner-questions"
     ],
-    "value": 27
+    "value": 29
   },
   "questions_total": {
     "how": "entries of assembly/data/owner_questions.json that are not withdrawn",
@@ -1806,7 +1806,7 @@
       "40-how-to-review",
       "90-owner-questions"
     ],
-    "value": 38
+    "value": 40
   },
   "questions_withdrawn": {
     "how": "entries of owner_questions.json with status withdrawn",
@@ -1830,7 +1830,7 @@
       "22-executor",
       "40-how-to-review"
     ],
-    "value": 116500
+    "value": 116595
   },
   "quotes_superseded": {
     "how": "file blocks that a later file block of the same path replaces or a later Delete line removes",
@@ -1852,7 +1852,7 @@
     "parts": [
       "72-refinements"
     ],
-    "value": 25
+    "value": 26
   },
   "refinements_superseded": {
     "how": "entries of part 72 that no longer differ",
@@ -2128,7 +2128,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": 123489
+    "value": 123586
   },
   "sections_count": {
     "how": "rows of the table of contract 7.2",
@@ -2177,7 +2177,7 @@
       "60-evidence",
       "72-refinements"
     ],
-    "value": 16368
+    "value": 16377
   },
   "spec_refinements": {
     "how": "entries of 'spec_refinements' in final.json",
@@ -2185,7 +2185,7 @@
       "40-how-to-review",
       "72-refinements"
     ],
-    "value": 27
+    "value": 28
   },
   "steps_total": {
     "how": "distinct 'step' values of the tasks in final.json",
@@ -2339,7 +2339,7 @@
       "12-for-the-owner",
       "60-evidence"
     ],
-    "value": 29661
+    "value": 29747
   },
   "tests_changed_tasks": {
     "how": "tasks whose section quotes again, from an earlier section, a file under analyst-iv-diagnose/tests/",
@@ -2356,7 +2356,7 @@
       "30-index",
       "60-evidence"
     ],
-    "value": 4481
+    "value": 4486
   },
   "tests_final_fewer": {
     "how": "tasks whose own test files collect fewer cases in the finished tree than their record says",
@@ -2377,7 +2377,7 @@
     "parts": [
       "30-index"
     ],
-    "value": 4136
+    "value": 4139
   },
   "uncapped_minutes": {
     "how": "minutes after which a table of 5,000 segment values, read with the cap taken out, had not finished (a run stopped at 500 s)",

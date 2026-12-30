@@ -1,0 +1,1 @@
+{"format": 2, "fingerprint": "33ba29f1d0673031b53069c162a04f007860b2eb", "made": "2026-12-30 17:37:54", "python": "3.12.3", "items": [["tests/test_m.py::test_f", "tests/test_m.py::test_f", "test_m.test_f"]], "durations": {"tests/test_m.py::test_f": 0.0003310650063212961}, "seconds_coverage": 1.2, "seconds_plain": 0.5, "tests_ran_plain": 1}

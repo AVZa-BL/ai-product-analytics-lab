@@ -1,0 +1,13 @@
+period,platform,country,numerator,denominator
+2026-W47,iOS,US,10,20
+2026-W47,iOS,ROW,4,10
+2026-W47,Android,US,6,20
+2026-W47,Android,ROW,0,0
+2026-W47,Web,US,0,0
+2026-W47,Web,ROW,0,0
+2026-W48,iOS,US,6,10
+2026-W48,iOS,ROW,5,10
+2026-W48,Android,US,4,10
+2026-W48,Android,ROW,12,40
+2026-W48,Web,US,2,10
+2026-W48,Web,ROW,3,10

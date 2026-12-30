@@ -1,0 +1,53 @@
+{
+ "frames": {
+  "singling_out": {
+   "why": "D13 singling-out word",
+   "section": "reasons",
+   "kind": "hypothesis",
+   "segment": "platform=iOS",
+   "event": "ev5",
+   "cause_kind": "release_content",
+   "predicts": "segment_holds_movement",
+   "check": "read_source release_notes",
+   "cites": [
+    "event|ev=\"ev5\"|stat=\"description\"",
+    "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"in_window\"",
+    "coverage|stat=\"caveat\"",
+    "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+   ],
+   "metric": "Daily active players",
+   "windows": "W1"
+  },
+  "absence_forms": {
+   "why": "D13 absence form",
+   "section": "coincides",
+   "kind": "describes",
+   "segment": "platform=iOS",
+   "cites": [
+    "range|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|stat=\"onset\"",
+    "coverage|stat=\"caveat\"",
+    "coverage|stat=\"events_listed\""
+   ],
+   "metric": "Daily active players",
+   "windows": "W1"
+  }
+ },
+ "forms": [
+  {"class": "singling_out", "form": "only", "context": "The {form} release in the window, iOS 3.4, is one hypothesis for the iOS fall of -12.07%."},
+  {"class": "singling_out", "form": "sole", "context": "The {form} release in the window, iOS 3.4, is one hypothesis for the iOS fall of -12.07%."},
+  {"class": "singling_out", "form": "single", "context": "The {form} release in the window, iOS 3.4, is one hypothesis for the iOS fall of -12.07%."},
+  {"class": "singling_out", "form": "alone", "context": "The {form} release in the window, iOS 3.4, is one hypothesis for the iOS fall of -12.07%."},
+  {"class": "singling_out", "form": "no other", "context": "The {form} release in the window, iOS 3.4, is one hypothesis for the iOS fall of -12.07%."},
+  {"class": "singling_out", "form": "uniquely", "context": "The {form} release in the window, iOS 3.4, is one hypothesis for the iOS fall of -12.07%."},
+  {"class": "singling_out", "form": "unique", "context": "The {form} release in the window, iOS 3.4, is one hypothesis for the iOS fall of -12.07%."},
+  {"class": "singling_out", "form": "lone", "context": "The {form} release in the window, iOS 3.4, is one hypothesis for the iOS fall of -12.07%."},
+  {"class": "absence_forms", "form": "no listed event", "context": "{Form} is dated on 2026-11-23, the onset of iOS daily active players."},
+  {"class": "absence_forms", "form": "no listed events", "context": "{Form} is dated on 2026-11-23, the onset of iOS daily active players."},
+  {"class": "absence_forms", "form": "no event", "context": "{Form} is dated on 2026-11-23, the onset of iOS daily active players."},
+  {"class": "absence_forms", "form": "no events", "context": "{Form} is dated on 2026-11-23, the onset of iOS daily active players."},
+  {"class": "absence_forms", "form": "none of the listed", "context": "{Form} is dated on 2026-11-23, the onset of iOS daily active players."},
+  {"class": "absence_forms", "form": "nothing in the log", "context": "{Form} is dated on 2026-11-23, the onset of iOS daily active players."},
+  {"class": "absence_forms", "form": "the log has no", "context": "{Form} is dated on 2026-11-23, the onset of iOS daily active players."},
+  {"class": "absence_forms", "form": "no logged", "context": "{Form} is dated on 2026-11-23, the onset of iOS daily active players."}
+ ]
+}

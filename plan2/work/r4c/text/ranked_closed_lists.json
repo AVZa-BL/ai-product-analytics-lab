@@ -1,0 +1,25 @@
+{
+ "key": "closed_lists",
+ "topic": "Existing question closed_lists: its list of passing classes still says a hidden character inside `mix effect` passes",
+ "verdict": "extend_existing_question",
+ "merged_from": [
+  "g1 problems (stale Q6 clause)"
+ ],
+ "priority": "could",
+ "why_now": "F6 made a hidden character refused; the question's Why still lists it as a pass, so the owner judges a class the code already closes.",
+ "facts": "RAN (my copy of g1's probe_fold.py): 'It is just a mix' + U+200B + 'effect on iOS.' -> check 4 'D14 hidden character (U+200B) is refused' and check 3 reads it as 'mix effect' (D10 both effects, D10 marginal); 'mix-effect' and 'mix' + U+2011 + 'effect' still pass both checks; a Cyrillic x, doubled space, bold marks and capitals are read by check 3. READ: close-questions.md key closed_lists Why, '... and a hyphen or hidden character inside `mix effect`'; CONTRACT.md 25(h) and 24(h) already say 'a hyphen inside `mix-effect`' only.",
+ "options": [
+  {
+   "label": "Keep the lists closed and add the known classes to the contract's list of known passes (as built)",
+   "change": "Unchanged."
+  }
+ ],
+ "built_option": "Keep the lists closed and add the known classes to the contract's list of known passes (as built)",
+ "recommended": "Keep the other lists closed, write out the inflections of the listed causal words and let the multiword causal phrases take up to two filler words",
+ "affects": [
+  "T20",
+  "T36",
+  "T38"
+ ],
+ "existing_to_extend": "Key closed_lists, Why: 'and a hyphen or hidden character inside `mix effect`' -> 'and a hyphen inside `mix effect` (a hidden character is refused since the fix run: D14 hidden character)'."
+}

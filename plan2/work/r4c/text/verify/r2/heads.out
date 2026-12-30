@@ -1,0 +1,45 @@
+'break_location_by_age'                       seg=None                         -> investigation shape: write `Read the break location by age for the total: <observation>`
+'break_location_by_age'                       seg='platform=iOS'               -> investigation shape: write `Read the break location by age for iOS: <observation>`
+'break_location_by_age'                       seg='platform=iOS;country=US'    -> investigation shape: write `Read the break location by age for iOS US: <observation>`
+'instrumentation_audit sdk_changelog'         seg=None                         -> investigation shape: write `Read the sdk changelog for the total: <observation>`
+'instrumentation_audit sdk_changelog'         seg='platform=iOS'               -> investigation shape: write `Read the sdk changelog for iOS: <observation>`
+'instrumentation_audit sdk_changelog'         seg='platform=iOS;country=US'    -> investigation shape: write `Read the sdk changelog for iOS US: <observation>`
+'instrumentation_audit server_logs'           seg=None                         -> investigation shape: write `Read the server logs for the total: <observation>`
+'instrumentation_audit server_logs'           seg='platform=iOS'               -> investigation shape: write `Read the server logs for iOS: <observation>`
+'instrumentation_audit server_logs'           seg='platform=iOS;country=US'    -> investigation shape: write `Read the server logs for iOS US: <observation>`
+'instrumentation_audit tracking_plan'         seg=None                         -> investigation shape: write `Read the tracking plan for the total: <observation>`
+'instrumentation_audit tracking_plan'         seg='platform=iOS'               -> investigation shape: write `Read the tracking plan for iOS: <observation>`
+'instrumentation_audit tracking_plan'         seg='platform=iOS;country=US'    -> investigation shape: write `Read the tracking plan for iOS US: <observation>`
+'read_source acquisition_calendar'            seg=None                         -> investigation shape: write `Read the acquisition calendar for the total: <observation>`
+'read_source acquisition_calendar'            seg='platform=iOS'               -> investigation shape: write `Read the acquisition calendar for iOS: <observation>`
+'read_source acquisition_calendar'            seg='platform=iOS;country=US'    -> investigation shape: write `Read the acquisition calendar for iOS US: <observation>`
+'read_source experiment_readout'              seg=None                         -> investigation shape: write `Read the experiment readout for the total: <observation>`
+'read_source experiment_readout'              seg='platform=iOS'               -> investigation shape: write `Read the experiment readout for iOS: <observation>`
+'read_source experiment_readout'              seg='platform=iOS;country=US'    -> investigation shape: write `Read the experiment readout for iOS US: <observation>`
+'read_source holiday_calendar'                seg=None                         -> investigation shape: write `Read the holiday calendar for the total: <observation>`
+'read_source holiday_calendar'                seg='platform=iOS'               -> investigation shape: write `Read the holiday calendar for iOS: <observation>`
+'read_source holiday_calendar'                seg='platform=iOS;country=US'    -> investigation shape: write `Read the holiday calendar for iOS US: <observation>`
+'read_source incident_log'                    seg=None                         -> investigation shape: write `Read the incident log for the total: <observation>`
+'read_source incident_log'                    seg='platform=iOS'               -> investigation shape: write `Read the incident log for iOS: <observation>`
+'read_source incident_log'                    seg='platform=iOS;country=US'    -> investigation shape: write `Read the incident log for iOS US: <observation>`
+'read_source marketing_calendar'              seg=None                         -> investigation shape: write `Read the marketing calendar for the total: <observation>`
+'read_source marketing_calendar'              seg='platform=iOS'               -> investigation shape: write `Read the marketing calendar for iOS: <observation>`
+'read_source marketing_calendar'              seg='platform=iOS;country=US'    -> investigation shape: write `Read the marketing calendar for iOS US: <observation>`
+'read_source release_notes'                   seg=None                         -> investigation shape: write `Read the release notes for the total: <observation>`
+'read_source release_notes'                   seg='platform=iOS'               -> investigation shape: write `Read the release notes for iOS: <observation>`
+'read_source release_notes'                   seg='platform=iOS;country=US'    -> investigation shape: write `Read the release notes for iOS US: <observation>`
+'read_source sdk_changelog'                   seg=None                         -> investigation shape: write `Read the sdk changelog for the total: <observation>`
+'read_source sdk_changelog'                   seg='platform=iOS'               -> investigation shape: write `Read the sdk changelog for iOS: <observation>`
+'read_source sdk_changelog'                   seg='platform=iOS;country=US'    -> investigation shape: write `Read the sdk changelog for iOS US: <observation>`
+'read_source store_listing_history'           seg=None                         -> investigation shape: write `Read the store listing history for the total: <observation>`
+'read_source store_listing_history'           seg='platform=iOS'               -> investigation shape: write `Read the store listing history for iOS: <observation>`
+'read_source store_listing_history'           seg='platform=iOS;country=US'    -> investigation shape: write `Read the store listing history for iOS US: <observation>`
+'read_source tracking_plan'                   seg=None                         -> investigation shape: write `Read the tracking plan for the total: <observation>`
+'read_source tracking_plan'                   seg='platform=iOS'               -> investigation shape: write `Read the tracking plan for iOS: <observation>`
+'read_source tracking_plan'                   seg='platform=iOS;country=US'    -> investigation shape: write `Read the tracking plan for iOS US: <observation>`
+'split_by country'                            seg=None                         -> investigation shape: write `Split the change by country: <observation>`
+'split_by country'                            seg='platform=iOS'               -> investigation shape: write `Split the change by country: <observation>`
+'split_by country'                            seg='platform=iOS;country=US'    -> investigation shape: write `Split the change by country: <observation>`
+'split_by platform'                           seg=None                         -> investigation shape: write `Split the change by platform: <observation>`
+'split_by platform'                           seg='platform=iOS'               -> investigation shape: write `Split the change by platform: <observation>`
+'split_by platform'                           seg='platform=iOS;country=US'    -> investigation shape: write `Split the change by platform: <observation>`

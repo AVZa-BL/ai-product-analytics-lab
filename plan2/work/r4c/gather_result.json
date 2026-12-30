@@ -1,0 +1,1532 @@
+{
+ "synthesis": {
+  "ranked": [
+   {
+    "key": "casespell",
+    "topic": "A segment, column or log scope that two inputs spell in different letter case (retention `ios` against breakdown `iOS`; change log `platform=ios`): fail the run, note the cause, or fold the case?",
+    "verdict": "new_question",
+    "merged_from": [
+     "case-spelling",
+     "total-label-letter-case (the `All` half)"
+    ],
+    "priority": "must",
+    "why_now": "The fix run (F11, Amendment 25(n)) made a one-letter case slip in the retention file withhold every figure, the DAU headline included; the same slip in the hand-typed change log is not checked at all and silently changes the looks count. Nothing records the log half and no question asks either.",
+    "facts": "RAN (my copy of g2's run_b.py on the sandbox's case files, folder P2/work/r4c/synth/g2w, outputs in v/): retention.csv with iOS written ios: line 48 'missing or duplicate rows | failed | retention platform=ios and breakdown platform=iOS differ only in letter case'; every figure of 'What moved' reads 'withheld (check failed: missing or duplicate rows)' (line 85), the DAU row too. The same input with quality._other_letters patched to [] in my own process only: line 85 prints '5688.7 | 5234.4 | -454.3 | -7.99' (the DAU headline never reads the retention table); the retention-derived families then read 'rate_moves_with_movement cannot_say (the scope is not a segment column of the retention table)' and 'new_players_move_with_movement cannot_say (new players were not read)' (lines 218-219), which name a wrong cause. Change log edited to platform=ios: ev2 and ev5 read 'scope not checkable' (lines 190, 193), their gate 'closed at condition 3: the scope's share was not read' (209, 246), the headline's looks line reads '2 of 6 looks exceeded' (line 115) against '3 of 7 looks exceeded' on the unedited case (base.out line 117); nothing names letter case. READ: CONTRACT.md line 1239 item 25(n) records only the retention half ('the plan's choice: a failed check, not a note', 'a one-letter mismatch withholds every figure'); grep -i 'letter case' of close-questions.md hits only lines 39 and 44 (Q3, unrelated). Contract 6 and 2.6 are silent on case (read by g2, not re-read by me). Not run: a retention total written `All` (g2 ran it: refused by the reader as holding `all` in no row; I did not re-run).",
+    "options": [
+     {
+      "label": "Exact spelling; retention fails rows_complete, the log scope reads 'scope not checkable' with no cause (as built)",
+      "change": "No change. A case slip in retention.csv withholds the whole run; the same slip in the log silently drops events from the gate and the looks."
+     },
+     {
+      "label": "Exact spelling; name the letter case as the cause and fail nothing for it",
+      "change": "quality._other_letters stops failing rows_complete and instead puts the cause into the 'not read' reason of the retention-derived families (installs, contrast, rival fit); an event's 'scope not checkable' reason names a breakdown value that differs only in case; the T34 spelling rows and the log rows of T26 and T28 change; two printed reasons that now name the wrong cause are corrected."
+     },
+     {
+      "label": "Fold letter case in both joins",
+      "change": "The retention segment and the log scope are matched to the breakdown's spelling with case folded, printed in the breakdown's spelling with a note; a breakdown that holds two spellings of one value is refused; quality.py, events.py, cohorts.py and their tests change; the ledger names a segment by a spelling the file did not write."
+     }
+    ],
+    "built_option": "Exact spelling; retention fails rows_complete, the log scope reads 'scope not checkable' with no cause (as built)",
+    "recommended": "Exact spelling; name the letter case as the cause and fail nothing for it",
+    "affects": [
+     "T26",
+     "T28",
+     "T34"
+    ]
+   },
+   {
+    "key": "rdr_limits",
+    "topic": "Existing question reader_limits: what the Word reader refuses as hidden text (a Word table of contents is believed refused) and what it reads of a text box",
+    "verdict": "extend_existing_question",
+    "merged_from": [
+     "word-reader-refusals"
+    ],
+    "priority": "must",
+    "why_now": "The question states the limits but offers no option on what is refused as hidden; a brief with an automatic table of contents is believed to be refused outright, and the README that users read does not say so.",
+    "facts": "RAN (my copy of g3's docx_try.py, sandbox .venv, hand-built files): a TOC1 paragraph whose tab and page-number runs carry w:webHidden -> 'REFUSED: brief.docx: has hidden text; show or delete it and save again'; a run hidden by a character style -> read; white text -> read; w:sz 2 text -> read; a text box in the shape mc:AlternateContent with Choice and Fallback copies -> 'Before. Box figure 9%Box figure 9% After.' (read twice, no space between the copies); plain w:vanish -> REFUSED. READ: readers/docx.py:33 _HIDDEN = ('vanish','specVanish','webHidden'); README.md:214-216 names webHidden and never a table of contents; close-questions.md reader_limits Why states the refusal set and that style, white, tiny text and a text box 'may be read', without the table of contents, the double read or footnotes; 'table of contents' is in close-not-verified.md:29, T02.md:1970 and CONTRACT.md only (g3 grep). NOT RUN on a file Word wrote: that Word marks the tab and page-number runs of its table of contents with w:webHidden is from my memory of the format, and the text box shape is likewise from memory; only hand-built files were run. Footnotes and endnotes are not read (docx.py opens word/document.xml only) and are named nowhere. Contract 2.1 Brief row (line 39) says 'hidden text' without limit and 'text boxes ... are not read'.",
+    "options": [
+     {
+      "label": "Keep both limits and the refusal as built, and add the three facts to the Why and the README",
+      "change": "Why gains: a table of contents that Word writes is believed refused as hidden text; a text box inside a paragraph is read, twice in a file written as Word writes it; footnotes and endnotes are not read. README bullet gains the table of contents."
+     },
+     {
+      "label": "Stop refusing w:webHidden only",
+      "change": "Remove 'webHidden' from _HIDDEN (readers/docx.py:33), the refusal row 'hidden-web-hidden' (tests/test_reader_docx.py:102) and the three webHidden rows of the switched-off test (line 129); six statements (README, docstring, T02 Limits, Amendment 'word', the not-verified bullet, the reader_limits Why) change in step. A table of contents is then read as brief paragraphs; text hidden in web view only is read."
+     },
+     {
+      "label": "Do not read the text of a text box",
+      "change": "words() does not descend into w:txbxContent, so contract 2.1 'text boxes are not read' holds; one row each for a box in Choice and in Fallback."
+     },
+     {
+      "label": "Keep both limits as built (the question's existing option)",
+      "change": "No change; the report of a Word brief does not list the parts that were not read."
+     }
+    ],
+    "built_option": "Keep both limits as built (the question's existing option)",
+    "recommended": "Stop refusing w:webHidden only, once one brief that Word wrote with a contents table is run and refused; until then the plan builds as now",
+    "affects": [
+     "T02",
+     "T33"
+    ],
+    "existing_to_extend": "Key reader_limits, Why, second part: after 'Text hidden through a style, white or tiny text and the text of a text box inside a paragraph are not looked for and may be read.' add the three facts above (table of contents believed refused; text box read twice; footnotes and endnotes not read); add the options 'Stop refusing w:webHidden only' and 'Do not read the text of a text box'."
+   },
+   {
+    "key": "readings",
+    "topic": "Existing question readings (Q3, titled 'readings of D19 and D10'): add the stricter D5 readings and the W0/W1 cost the second fix run built",
+    "verdict": "extend_existing_question",
+    "merged_from": [
+     "d5-name-case",
+     "d5-complement-and-noun",
+     "w0-w1-as-ages"
+    ],
+    "priority": "should",
+    "why_now": "Q3 asks the owner to accept the readings of amendment 24; the second fix run built three stricter D5 readings (Amendment 25(h)) that no question carries, and one of them contradicts the contract's own D5 wording for capitalised ordinary-word values.",
+    "facts": "RAN (my scratch copies of g1's probe_a.py and probe_a3.py, sandbox .venv, check_binding on the case ledger with the closed segments extended by one value): values platform=Other, channel=Organic, tier=Free, tier=Paid, region=North, region=Web, platform=Web: all 7 sentences that use the everyday word in lower case ('the other platforms', 'organic growth', 'a free-to-play market', 'paid users', 'in the north', 'the web', 'not the web') refused 'D5 text names a segment that is not the declared one'; 'iOS fell 12.07%.' with platform=Other passes. A sentence declaring `all` ('Daily active players fell 7.99%, and no other change is read.') is refused with platform=Other and passes without it; 'Daily active players fell 7.99% on the free days of the week.' is refused with tier=Free. A lower-case value tier=free: 'among free players' passes, 'among `free` players' is refused. Complement: 'Non-iOS', 'The total excluding iOS', 'Everything but iOS', 'Everyone but iOS', 'not iOS-specific' and 'not iOS alone' refused 'D5 text negates the declared segment'; 'Players outside iOS', 'Players not on iOS', 'excluding the first day', 'without the new tutorial' pass. Enumeration noun with iOS and Android cited: 'platforms', 'one', 'operating system', 'country' refused 'write `platform`'; 'platform' and 'Platform' pass. READ: verify_binding.py:261-272 _name (a value equal to its lower case is a name only in back ticks; any other is found in any case at four letters or more or with a lower-case letter; short capitals as written); contract line 406 (D5): 'a value that is an ordinary word only inside backticks'; sections/T22.md:1196-1197 (g1: before the fix run a non-lower-case value was found as written only); tests/test_verify_binding.py:379-388 pin 'android', 'ANDROID', 'ios', 'emea'; draft.py:549 teaches 'windows: W1 (the current window), W0 (the base window) or none' and verify_binding.py:134 _AGE reads w1 and w0 as ages (g1 ran 'D1 retention ... in W1' -> 'D19 two ages'; not re-run by me). Q3 is titled 'readings of D19 and D10' (close-questions.md:32); one g1 line quoting it with D5 was wrong. Amendment 25(h) (CONTRACT.md:1239) records the three D5 readings and 'Amends 24 (h)'. Unmeasured until T38: how often a model writes 'other', 'free', 'web' beside such a value; final fate of a sentence after two repairs not run.",
+    "options": [
+     {
+      "label": "Accept all and revise the contract (as built)",
+      "change": "As the existing option, now including: any-case names of four letters or more, the complement refusal, the enumeration noun, and W0/W1 as ages."
+     },
+     {
+      "label": "Accept those the owner names and take the contract's wording for the rest",
+      "change": "As the existing option; each reading taken back is one rule edit in verify_binding.py with its rows."
+     },
+     {
+      "label": "Take the D5 case rule back to 'as written' for a Capitalised value, keep any case for a value with an inner capital or all capitals of four letters or more",
+      "change": "One edit in _name; 'Other', 'Web', 'Free', 'Paid', 'Android' are no longer read in lower case; 'iOS', 'macOS', 'EMEA' still are; 'android' then passes (a subject switch that the typed fields and the cites still bind); four rows of tests/test_verify_binding.py:379-388 change."
+     }
+    ],
+    "built_option": "Accept all and revise the contract (as built)",
+    "recommended": "Take the D5 case rule back to 'as written' for a Capitalised value, keep any case for a value with an inner capital or all capitals of four letters or more; accept the rest",
+    "affects": [
+     "T22",
+     "T34",
+     "T35",
+     "T36"
+    ],
+    "existing_to_extend": "Key readings: change the title and Summary from 'D19 and D10' to 'D5, D19 and D10'; after item 7 add item 8 (D5 names found in any case: a value such as `Other`, `Web`, `Free`, `Paid` refuses the everyday word in lower case in any sentence, whatever its segment, `all` included; contract says an ordinary-word value is read only in back ticks), item 9 (the declared segment written as its complement is refused) and item 10 (the noun of 'S is the only <noun> that fell' must be the dimension); in item 1 add 'the prompt teaches W0 and W1 as the typed window labels (draft.py:549)'; add the third option above; Affects line add T22."
+   },
+   {
+    "key": "event_names",
+    "topic": "May the name of an event that holds a word of another class (Major update, Big sale, Good Friday release, Boost weekend) be written in the sentence the D13 frame makes begin with it?",
+    "verdict": "new_question",
+    "merged_from": [
+     "event-name-words"
+    ],
+    "priority": "should",
+    "why_now": "The fix run (F6, Amendment 25(j)) narrowed the contract's 'words of the declared event's own text' to the closed-world (D12) words; 25(j) and the T36 Limits both say 'the owner has not decided' and no question exists.",
+    "facts": "RAN (my copy of g1's probe_b2.py, sandbox .venv): an event entry 'ev9 | 2026-11-19 | release | platform=iOS | <name>' declared as ev9, sentence '<name> is dated 2026-11-19.', kinds describes and coincides: of 30 names typed by g1, the same 6 refused in both kinds: 'Major update', 'Big sale', 'Big update', 'Major release 4.0', 'Good Friday release' (D6 quantifier major, big, good) and 'Boost weekend' (D14 causal 'boost'); 24 passed, among them 'Launch', 'Black Friday', 'Free weekend', 'Mega sale', 'Flash sale', 'Season 2 launch', 'Hotfix 3.4.1'. READ: contract line 424 ('Event nouns': the kind words 'and the words of the declared event's own text, allowed when that event's entry is cited'; no class named), line 441 (D12: 'a cited event's text or kind'), line 414 (D13: in describes and coincides the sentence 'begins with the event's name'); CONTRACT.md 25(j) and sections/T36.md:16598 record the closed-world-only reading; the refusal message asks for 'the figure of the cited entry', which a name cannot satisfy. g1 also reports (ran probe_b3, not re-run by me) that a coincides sentence that does not begin with the name is refused 'D13 frame', so the name cannot be left out. Not run: the fate of such a sentence after two repairs, and the apposition path (check 3 reads the event's own words of every class, check 4 does not).",
+    "options": [
+     {
+      "label": "Closed-world words only (as built)",
+      "change": "No change. An event whose name holds a listed word of another class is never named in a model sentence (it still appears in the code-printed tables); the owner renames the event in the log; the README and Limits say so; contract 8.4 'Event nouns' is amended to say closed-world only."
+     },
+     {
+      "label": "Exempt the name phrase of the declared event, written whole, in a sentence that cites its entry",
+      "change": "The name is taken out before the class scan like a registered phrase; description and kind stay closed-world only; one removal in verify_claims.py; the row at tests/test_verify_claims.py:413 ('Boost weekend started on 2026-11-20.' refused D14) is replaced by rows that allow the name and still refuse 'boosted' after it, plus rows for 'Big sale' and 'Major update'. A causal word that the log itself puts in a name then passes in the name."
+     },
+     {
+      "label": "Exempt the whole own text of the declared event (contract line 424 read literally)",
+      "change": "A log text that holds 'caused', 'due to' or 'after' lets the model write those words in a sentence about the event; reopens what F6 closed."
+     }
+    ],
+    "built_option": "Closed-world words only (as built)",
+    "recommended": "Exempt the name phrase of the declared event, written whole, in a sentence that cites its entry",
+    "affects": [
+     "T30",
+     "T36"
+    ]
+   },
+   {
+    "key": "players",
+    "topic": "Existing question players: the reader refuses three things beyond the contract, not two",
+    "verdict": "extend_existing_question",
+    "merged_from": [
+     "players-question-wording (g2)",
+     "players-retention-reader-refusals-stale (g5, players half)"
+    ],
+    "priority": "should",
+    "why_now": "The question's Summary and options count two refusals; the code has three, the third (an empty player_id) was added by F11 and the fix-run notes flagged the question without changing it.",
+    "facts": "RAN (my copy of g5's try_players.py on pl_empty.csv, sandbox src): 'InputError pl_empty.csv: row 2, column player_id: (empty) is not a player id; a row names a player'. READ: readers/players.py:57 (g5); close-questions.md:231-247 key players: Summary 'refuse two things that the contract does not list', Why names the second first_seen and the tie-out's missing day, option 'Keep both refusals'; CONTRACT.md:1230 item 16(a) calls the second-first_seen refusal 'a fourth thing' and :1239 item 25(n) calls the empty player_id 'a fourth refusal beside the three the contract lists' (so one count is wrong; by the committed contract 2.7 list the empty id is the fifth, g2 and g5 agree, not re-counted by me). g2 ran whitespace-only and two-empty-ids variants (same message / '2 cell(s) cannot be read'; not re-run by me).",
+    "options": [
+     {
+      "label": "Keep all three refusals (as built)",
+      "change": "The contract's next revision lists the extra refusals and the missing-day rule."
+     },
+     {
+      "label": "Drop the refusal of a second `first_seen` and read the first date",
+      "change": "As the existing option: the flows depend on the order of the rows for a player with conflicting dates, silently."
+     },
+     {
+      "label": "Fail the tie-out on every missing day, also when the breakdown cell is zero",
+      "change": "As the existing option: an export that omits quiet days must add them."
+     }
+    ],
+    "built_option": "Keep all three refusals (as built)",
+    "recommended": "Keep all three refusals (as built)",
+    "affects": [
+     "T31",
+     "T32"
+    ],
+    "existing_to_extend": "Key players: Summary 'The reader and the tie-out refuse two things that the contract does not list.' -> 'three things'; add to Why 'Third, the players reader refuses a row whose `player_id` is empty or white space: `<file>: row <n>, column player_id: (empty) is not a player id; a row names a player`.'; option 'Keep both refusals (as built)' -> 'Keep all three refusals (as built)'; make the 'fourth' counts of CONTRACT.md 16(a) and 25(n) agree."
+   },
+   {
+    "key": "ret_reader",
+    "topic": "Existing question retention_reader: it omits the refusal of a segment column that holds `all` in no row (and of totals written `All`)",
+    "verdict": "extend_existing_question",
+    "merged_from": [
+     "retention-reader-question-wording (g2)",
+     "players-retention-reader-refusals-stale (g5, retention half)"
+    ],
+    "priority": "should",
+    "why_now": "F11 added a refusal that stops a retention export with a percent, rate or note column, or with totals written `All`, at the door; the question that lists the retention reader's refusals beyond the contract does not name it.",
+    "facts": "RAN (my copy of g5's try_ret.py on ret_pct.csv, an extra column retention_pct and no `all` row): 'InputError ret_pct.csv: column retention_pct is not one of the fixed columns and holds `all` in no row; remove it if it is a percent, a rate or a note, and write `all` in the total rows if it is a segment'. READ: readers/retention.py:77-104 (g2, g5), refusal runs before the 60-value cap; CONTRACT.md 25(n); close-questions.md:267-282 key retention_reader names only `retained > cohort_size` and mixed day/week cohorts. g2 ran total rows written All, Total or blank (all refused with that message; not re-run by me) and 61 values with an `all` row (still the cap message). reader_limits is not made false by this (g2 ran the cap). If casespell is answered with folding, the `All` label follows it.",
+    "options": [
+     {
+      "label": "Accept all three and revise the contract (as built)",
+      "change": "The contract's sections on the retention table and the retention range change."
+     },
+     {
+      "label": "Return `cannot_be_judged` for fewer than two windows instead of raising",
+      "change": "As the existing option: one change in cohorts.py and its caller (T34)."
+     }
+    ],
+    "built_option": "Accept all three and revise the contract (as built)",
+    "recommended": "Return `cannot_be_judged` for fewer than two windows instead of raising",
+    "affects": [
+     "T33",
+     "T34"
+    ],
+    "existing_to_extend": "Key retention_reader (the key is 16 characters; shortened above): Summary 'The reader refuses a count above its cohort and mixed cohort grains;' add 'and a segment column that holds `all` in no row;'; Why First: add the refusal with its message and that totals written `All`, `Total` or blank count as no `all`; option 'Accept both and revise the contract (as built)' -> 'Accept all three ...'."
+   },
+   {
+    "key": "reserved",
+    "topic": "Existing question reserved: a total row written `(Total)` is not told from `(total)` and doubles the headline levels with status ok",
+    "verdict": "extend_existing_question",
+    "merged_from": [
+     "total-label-letter-case"
+    ],
+    "priority": "should",
+    "why_now": "Found by following the letter-case thread: the question covers only the three exact spellings and says the run 'says nothing'; a case variant of the total row also prints wrong levels.",
+    "facts": "RAN (my copy of g2's run_b.py, case total_case: every '(total),(total)' row of breakdown.csv written '(Total),(Total)'): status ok; 'Daily active players | current against base | 11377.4 | 10468.9 | -908.6 | -7.99' against 5688.7 | 5234.4 | -454.3 | -7.99 on the unedited case (levels doubled, percent unchanged); a segment '(Total)' appears in the split tables (lines 126, 135, 145); the only sign is 'parts sum to total | not_checkable | the breakdown has no (total) row' (line 49). Not run: `Total` without brackets and `(TOTAL)`. READ: close-questions.md:182-198 key reserved names only the literal spellings.",
+    "options": [
+     {
+      "label": "Leave it and say so under the limits (as built)",
+      "change": "No change; the case is unlikely and named."
+     },
+     {
+      "label": "Refuse such a name at the door, and any name that differs from them only in letter case",
+      "change": "One list of reserved names in the breakdown reader (T05), compared with case folded, and one refusal row; an analyst whose export uses one of these names renames the value before the run."
+     }
+    ],
+    "built_option": "Leave it and say so under the limits (as built)",
+    "recommended": "Refuse such a name at the door, and any name that differs from them only in letter case",
+    "affects": [
+     "T05",
+     "T12"
+    ],
+    "existing_to_extend": "Key reserved, Why: after 'the run says nothing: it ends with status `ok` and exit code `0`.' add the (Total) run (levels doubled 11377.4 and 10468.9 against 5688.7 and 5234.4, status ok); second option 'Refuse such a name at the door' -> add 'and a name that differs only in letter case'."
+   },
+   {
+    "key": "entry_cut",
+    "topic": "The cited line under each sentence of diagnosis.md is cut plainly at 300 characters; design 3 says the entry cuts are kept, and slice 1's figure-aware cut was not carried",
+    "verdict": "new_question",
+    "merged_from": [
+     "entry-cut"
+    ],
+    "priority": "could",
+    "why_now": "A departure from committed design 3 line 49 ('entry cuts' kept) recorded only as a T24 Limit; no Refinement and no question names it, and a long brief paragraph prints without the figure the sentence cites.",
+    "facts": "RAN (g4's probe_cut.py, sandbox src, my run): a 395-character brief entry with '7.99%' after character 300 prints 'E1 [parsed] Context sentence ... .' ending in '...', the figure absent. READ: report.py:78-79 ENTRY_TEXT_CHARS = 300, _CUT = '...'; _entry at report.py:214-224 cuts at 300; called at report.py:248 under each cited sentence; design line 49 'Core kept (escaping, entry cuts, provenance, ...)'; the report.py header (lines 1-14) says the 53 left-out definitions are 'mostly the readout of an A/B test'. REPORTED by g4, not re-run by me: slice 1's heavy report.py cuts to the sentences that hold the figures of the citing sentence (_passages, _around, _held; 45 definitions absent from slice 2's report.py and tables.py); on the synthetic case 360 entries, 3 longer than 300 characters (a 358-character brief paragraph and two 541-character gate entries) with no cited figure hidden; the D2 check reads the whole ledger entry and diagnosis.json keeps it whole, so only the Markdown display is cut.",
+    "options": [
+     {
+      "label": "Plain 300-character cut, recorded as a Refinement and a Limit (as built)",
+      "change": "Fix the report.py header sentence; add the departure from design 3 line 49 to the Refinements; list slice 1's three 'cut where the figure is' rows with the rows not carried."
+     },
+     {
+      "label": "Raise ENTRY_TEXT_CHARS (one constant)",
+      "change": "Not run: by g4's lengths a value of about 600 would print the three long entries of the case whole; a longer brief paragraph still cuts; T24 and everything after it is re-recorded."
+     },
+     {
+      "label": "Carry slice 1's figure-aware cut",
+      "change": "Thread the sentence's stated figures into _sentence and _entry, port _passages, _around, _held and the three test rows; T24 re-recorded and every later task replayed (cost not measured)."
+     },
+     {
+      "label": "Do not cut cited entries in the Markdown",
+      "change": "Delete ENTRY_TEXT_CHARS and _CUT; a long brief paragraph or a 541-character gate entry prints whole under the sentence."
+     }
+    ],
+    "built_option": "Plain 300-character cut, recorded as a Refinement and a Limit (as built)",
+    "recommended": "Plain 300-character cut, recorded as a Refinement and a Limit (as built)",
+    "affects": [
+     "T24"
+    ]
+   },
+   {
+    "key": "closed_lists",
+    "topic": "Existing question closed_lists: its list of passing classes still says a hidden character inside `mix effect` passes",
+    "verdict": "extend_existing_question",
+    "merged_from": [
+     "g1 problems (stale Q6 clause)"
+    ],
+    "priority": "could",
+    "why_now": "F6 made a hidden character refused; the question's Why still lists it as a pass, so the owner judges a class the code already closes.",
+    "facts": "RAN (my copy of g1's probe_fold.py): 'It is just a mix' + U+200B + 'effect on iOS.' -> check 4 'D14 hidden character (U+200B) is refused' and check 3 reads it as 'mix effect' (D10 both effects, D10 marginal); 'mix-effect' and 'mix' + U+2011 + 'effect' still pass both checks; a Cyrillic x, doubled space, bold marks and capitals are read by check 3. READ: close-questions.md key closed_lists Why, '... and a hyphen or hidden character inside `mix effect`'; CONTRACT.md 25(h) and 24(h) already say 'a hyphen inside `mix-effect`' only.",
+    "options": [
+     {
+      "label": "Keep the lists closed and add the known classes to the contract's list of known passes (as built)",
+      "change": "Unchanged."
+     }
+    ],
+    "built_option": "Keep the lists closed and add the known classes to the contract's list of known passes (as built)",
+    "recommended": "Keep the other lists closed, write out the inflections of the listed causal words and let the multiword causal phrases take up to two filler words",
+    "affects": [
+     "T20",
+     "T36",
+     "T38"
+    ],
+    "existing_to_extend": "Key closed_lists, Why: 'and a hyphen or hidden character inside `mix effect`' -> 'and a hyphen inside `mix effect` (a hidden character is refused since the fix run: D14 hidden character)'."
+   },
+   {
+    "key": "adv",
+    "topic": "Existing question adv: the Why example of a passing advice sentence in a split_by investigation is refused now",
+    "verdict": "extend_existing_question",
+    "merged_from": [
+     "adv-example-stale"
+    ],
+    "priority": "could",
+    "why_now": "The D16 frame (F3) refuses the bare example; only the framed form passes, so the owner would judge a case the tool already refuses.",
+    "facts": "RAN (my copy of g5's try_rows.py with base_split.json and tests_split.json, tests.rules_harness, TMPDIR in my scratch): 'Split the change by platform: iOS fell 12.07%.' PASS; 'Switch off the welcome screens for new iOS players.' REFUSED 'D16 investigation shape: write `Split the change by platform: <observation>`'; 'Split the change by platform: iOS fell 12.07%; switch off the welcome screens for new iOS players.' PASS; '...; revert the last app change.' PASS. READ: close-questions.md:506-523 Why: 'so does `switch off the welcome screens for new iOS players` in a `split_by` investigation'. The '39 of 66' count was re-measured by group FD per its notes; not re-run by me.",
+    "options": [
+     {
+      "label": "Accept as a known pass (as built)",
+      "change": "Unchanged."
+     }
+    ],
+    "built_option": "Accept as a known pass (as built)",
+    "recommended": "Refuse a closed list of advice words outside a free-text action",
+    "affects": [
+     "T23",
+     "T29"
+    ],
+    "existing_to_extend": "Key adv, Why: 'so does `switch off the welcome screens for new iOS players` in a `split_by` investigation' -> 'so does `Split the change by platform: iOS fell 12.07%; switch off the welcome screens for new iOS players.` in a `split_by` investigation (the bare advice without the frame is refused as `D16 investigation shape`)'."
+   },
+   {
+    "key": "design_stay",
+    "topic": "Existing question design_stay: design row 9 also moves the Decisions table to the README and the plan does not",
+    "verdict": "extend_existing_question",
+    "merged_from": [
+     "decisions-table-readme"
+    ],
+    "priority": "could",
+    "why_now": "Deleting the design takes the 12-row Decisions table out of the repository; the committed design said it moves to the README, F19 cut it from the README, and neither the question nor the refinement says so.",
+    "facts": "READ: design line 235 (row 9): 'this design and the contract are deleted ...; the Decisions table moves to the README'; grep -i decisions of sandbox2/analyst-iv-diagnose/README.md: no hit (ran); g4: the pre-F19 README held a 12-row '## Decisions' table (work/patches/fixd-F19/sections/T37.md:398); Refinement 'When the design and the contract are deleted' (parts_close.py) quotes only the first half of row 9; close-questions.md:380-397 design_stay never mentions the table; T38 Step 6 ends with git rm -r of docs/design and docs/plans (g4, T38.md:286, not re-read by me). Design line 182 (build step 8) lists no Decisions table for the README, so the design is itself uneven.",
+    "options": [
+     {
+      "label": "Keep until the live run is recorded, no Decisions table (git keeps it)",
+      "change": "Add the missing half of row 9 to the refinement text and one clause to the Why."
+     },
+     {
+      "label": "Put the 12-row table back in the README as row 9 says",
+      "change": "README grows by one section; T37 text changes; no test reads the table, so it can drift from the code."
+     }
+    ],
+    "built_option": "Keep until the live run is recorded, no Decisions table (git keeps it)",
+    "recommended": "Keep until the live run is recorded, no Decisions table (git keeps it)",
+    "affects": [
+     "T37",
+     "T38"
+    ],
+    "existing_to_extend": "Key design_stay, Why: append 'Design row 9 also moves its Decisions table to the README; the plan does not carry it (T37's README has none), so deleting the design leaves the twelve decisions in git history only.'; extend the refinement 'When the design and the contract are deleted' with the second half of row 9."
+   }
+  ],
+  "dropped": [
+   "d19-registered-phrases (g1): drop; Q2 looks, Q3 items 5 and 7 and Q6 already cover the phrases and the code agrees (g1 probe_c.py, 16 sentences; not re-run by me).",
+   "fold-of-binding-text (g1): drop; internal to the checker, no honest sentence refused; I re-ran probe_fold.py and the hyphen remainder is already a Limit (T36 Limits, Amendment 25(h)).",
+   "hidden-character-refusal (g1): drop; readers strip Cc and Cf cells from the file side, so only a model can write one, and the refusal names the character; the stale Q6 clause is carried by closed_lists.",
+   "negator-window-across-punctuation (g1): limit_only; a rare false reject at the edge of a three-word window, one repair round, already in T36 Limits (sections/T36.md:16589) and Amendment 25(k).",
+   "absent-not-due-cohort-withholds-dau (g2): drop as a question, a defect for the lead. I did not re-run it; g2 ran it (retention table with segment columns and the not-yet-due cohort 2026-11-29 absent, as_of 2026-11-30: parts_sum_to_total fails 'no row for 2026-11-29 D1 all', every figure withheld, rows_complete passes, action fix_tracking). Refinement 20 (parts_close.py 1381-1391) does say parts_sum_to_total names the missing row, so it is not false, but it does not say a not-due cohort withholds the whole DAU headline, and a total-only table passes. The plan's own rule (contract item 19(b), refinement 20, rows_complete) reads such a cell as not yet observable, so the lead should make segment_sum skip a not-due cohort or add the consequence to refinement 20; no choice for the owner.",
+   "partial-table-valued-on-days-held (g2): refinement_exists; Refinement 20 is true of the check as run and committed contract 4.1 line 161 ('a window is 7 days, one of each weekday') and design 10 line 143 already settle it.",
+   "onset-none-words (g2, g5): drop as a question, reword instead; the plan can settle it from the rule's own definition (see false_texts: gates.py _NO_ONSET and Refinement 19). One string plus the NO_ONSET constant of tests/test_gate_states.py.",
+   "frame-labels of the D16 frame (g3; the lead's list 'Open for the owner', fixd-lead-notes.md:70): limit_only; the contract names the frame and two of its shapes, the remaining labels (source with spaces, 'break location by age', values joined by a space, 'the total') are cosmetic and one line to change; record them in AM_PLAIN['fix2'] (parts_close.py:1466-1468), which names none of them. Ask only if the owner box has room.",
+   "AM_PLAIN['fix2'] (parts_close.py:1466-1476) names none of the F3 to F7 and F11 readings (D16 labels, D5 case and complement, D19 ages, D2 up/down and dotted dates, D14 hidden character, event nouns, case check, the two new reader refusals): R4c text work, not a question.",
+   "cap-500-coincides (g3): refinement_exists; Refinement 21 (parts_close.py:1392-1400) states the departure and the way back and is true of verify_evidence.py:110-124; no question needed (see false_texts for the 'owner's answer' attribution).",
+   "no-change-rates-and-header-values (g3): drop; contract 4.3 line 177 states the four rates and tables.py prints them; header_values is internal.",
+   "ratio-headline-test (g3): drop; a test of a committed statement (contract line 241), no user-visible change.",
+   "scripts-origin-tree (g4): refinement_exists; Refinement 22 records the departure, the origin tree is not in the repository, and the project rule (keep as little as possible) settles the third option.",
+   "later-guard-rows-rest (g4): limit_only; the 16 other rows guard code slice 2 does not have, one is an equivalent mutant; T18, T19, T20, T24, T25 Limits state it.",
+   "provider-sent-and-fallback (g4): limit_only; the fallback is slice 1's code (proposers.py:105-106, which this plan cannot change); README 'What is sent', Q27, Q29 and Q39 cover the choice to run live.",
+   "origin-header-line-numbers (g4): limit_only; one clause for close-not-verified.md:43 (line numbers checked once by work/check_origin_lines.py outside the gate; resolvable only on a branch whose history holds d9a6907).",
+   "contract line 435 time words (since, afterward), line 256 (14 days where 13 qualify) and line 168 (centre rates) (g4): limit_only; the plan builds the committed text and close-not-verified.md:56-62 already proposes the wording.",
+   "D5 name case, complement, enumeration noun and W0/W1 as ages (g1) are not dropped: merged into the extension of readings (Q3) rather than three new questions.",
+   "Frame of 'Launch' as a refused event name: not carried; 'Launch' passes (ran), see false_texts."
+  ],
+  "false_texts": [
+   "assembly/templates/close-questions.md key closed_lists, Why: 'a hyphen or hidden character inside `mix effect`' passes. True now: a hidden character is refused (D14 hidden character, check 4) and read as 'mix effect' by check 3; only a hyphen passes (ran probe_fold.py; CONTRACT.md 25(h) and 24(h) already say hyphen only).",
+   "assembly/templates/close-questions.md key players: Summary 'refuse two things' and option 'Keep both refusals'. True now: three (second first_seen, empty player_id, tie-out on a missing day); readers/players.py:57 refuses an empty id (ran).",
+   "assembly/templates/close-questions.md key retention_reader omits the refusal of a segment column that holds `all` in no row (readers/retention.py:77-104, ran); the question is incomplete, not false.",
+   "assembly/templates/close-questions.md key adv, Why: the bare advice 'switch off the welcome screens for new iOS players' in a split_by investigation does not pass; it is refused 'D16 investigation shape'; only the framed form passes (ran).",
+   "sandbox gates.py:259-262 _NO_ONSET, Refinement 19 (assembly/parts_close.py:1372-1380) and CONTRACT.md 25(l): the words 'no onset was found: the series does not move in the headline's direction on any day of the pair' are false for a series that dips and recovers (g5 ran find_onset on a 3-day fall then recovery and I re-ran it: onset='none', days_checked=14; g2 ran Android 803 on 2026-11-25 against about 1,570-1,610 before: the gate line prints those words). True: no day of the pair starts a run that stays beyond its weekday's baseline to the end of the current window.",
+   "P2/work/fixd_chunk3_notes.txt line 63 and CONTRACT.md 25(l): when a day of the 42 is missing the gate line 'then gives the same words'. find_onset does return onset='none' with days_checked=0 (I re-ran it), but through the pipeline a hole closes the event at condition 1 ('a data check failed') and a 5-week table at condition 2, so the line never prints (g2 ran, not re-run by me).",
+   "CONTRACT.md 25(n) 'a fourth refusal beside the three the contract lists' (empty player_id) against item 16(a) 'a fourth thing' (second first_seen): both cannot be the fourth; by the contract's 2.7 list the empty id is the fifth (g2, g5).",
+   "P2/work/fixd_chunk4_notes.txt line 152 and the F14 brief in triage2.md ('the owner's answer: the defaults stay') for the 500 characters: no owner answer covers it; grep '500' of close-questions.md has no hit and the question defaults covers the 15 defaults of its table, which holds neither the 500 nor coincides (table lines read by g3 in the installed plan, not re-read by me). Refinement 21 correctly says 'the plan's default'.",
+   "sandbox report.py header (lines 5-12): the 53 left-out definitions are 'mostly the readout of an A/B test'. g4's defs.py run (not re-run by me) shows the left-out slice 1 definitions include the figure-aware cut (_around, _held, _passages) and _digest, _hidden.",
+   "README.md of the sandbox (lines 214-216) and the reader_limits Why name webHidden but not that a Word-written table of contents is believed refused; footnotes and endnotes are named nowhere as unread; 'text boxes ... are not read' (contract line 39, design line 38) is narrowed in the plan to 'may be read' and the double read is stated nowhere.",
+   "assembly/templates/front-glossary.md:9 ('Plan tree'): commit d9a6907 'is in the history of this branch' against the Base paragraph (assembly/parts_front.py:410 and :634: branch from origin/main) and work/HANDOVER.md:168 (d9a6907 is an ancestor of main-88v6ax and NOT of origin/main); read, git not run: on a branch cut from origin/main the 22 Origin headers' line numbers cannot be opened with git show d9a6907. The branch shape is the lead's R5 question, but the three statements cannot all hold.",
+   "An instruction given to g1 and the lead's account of F6 that 'Launch' is a refused event name: not found in fixd_chunk2_notes.txt or fixd-lead-notes.md (grep -i launch: no hit); ran probe_b2.py: 'Launch' passes in both kinds because launch is a closed-world (D12) word. The refused names are those holding a word of another class (Major update, Big sale, Big update, Major release 4.0, Good Friday release, Boost weekend).",
+   "CONTRACT.md item 24(a) still says a lone 'd1' and 'W1' are refused as 'writes no age'; it carries the pointer to item 25(g), and the code follows 25(g) (g1 ran probe_age.py: 'd1 retention ...' passes). Stale with a pointer, not false."
+  ],
+  "advice": "Ask 3 new questions in all (Q40 casespell, Q41 event_names, Q42 entry_cut), which makes 42, and extend eight existing questions by text (readings, rdr_limits, players, ret_reader, reserved, closed_lists, adv, design_stay), which adds no number; readings and reader_limits carry the real new decisions (the D5 readings and the Word table of contents). If fewer, cut entry_cut first (record it as a Refinement and fix the report.py header sentence), then event_names (Amendment 25(j) already states the closed-world default and that the owner has not decided); casespell and the two extensions with a user-visible refusal (rdr_limits, readings) should stay, and the four text-only extensions (closed_lists, adv, design_stay, and the wording half of players and ret_reader) cost the owner nothing and should be made regardless."
+ },
+ "reports": [
+  {
+   "label": "g1-chunk2",
+   "read": [
+    "P2/work/fixd_chunk2_notes.txt lines 1-118 (F4 to F7, whole)",
+    "P2/work/fixd-lead-notes.md lines 44-72 (chunk 2 summary)",
+    "P2/assembly/templates/close-questions.md lines 1-130 (Q1 to Q7 whole), 249-266 (changelog), 506-662 (Q31 to Q39); grep '^### Q.' and '^Key:' (39 questions: Q2 looks, Q3 readings, Q4 words, Q6 closed_lists, Q34 pp)",
+    "P2/assembly/parts_close.py lines 1257-1425 (titles of R in refinements(): none concerns D2, D5, D12, D13 words, D14 or D19), 1444-1530 (AM_PLAIN and AM_CHANGES)",
+    "P2/contract/CONTRACT.md line 1236 (item 22), 1238 (item 24), 1239 (item 25 (a) to (u), read to its end)",
+    "P2/base2/analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-contract.md lines 377-384 (8.2 D2 rows), 385, 388, 406-408 (D5 rows), 411 (D10), 414 (D13), 420 (D19 binding), 424 (8.4 engine text and Event nouns), 434 (D8 range phrases), 441 (D12 row), 443 (D19 words row); design file: grep for event nouns, own text, declared event (only line 9 and 116 name events; no rule on name words)",
+    "P2/assembly/templates/close-not-verified.md lines 40 and 52; sections/T36.md lines 16589-16620 (Limits), sections/T22.md lines 1190-1205 (the pre-fix `_names`)",
+    "Sandbox (read through a copy in my scratch folder, line numbers equal the sandbox): src/analyst_iv_diagnose/verify_binding.py 90-215, 255-350, 470-545, 818-830; verify_claims.py 28-45, 100-125, 1155-1240, 1405-1457; verify_figures.py 140-160; readers/text.py 48-58; readers/changelog.py 55-60; repair.py 1-60; draft.py 549; tables.py 180-195; tests/test_verify_binding.py 1-150, 362-470; tests/test_verify_claims.py 340-430; tests/data/rules/retention_words.json (70 rows) and figures.json",
+    "Probe scripts and the copy: P2/work/r4c/g1-chunk2/ (probe_a.py, probe_a2.py, probe_a3.py, probe_age.py, probe_b.py, probe_b2.py, probe_b3.py, probe_c.py, probe_f5.py, probe_f5b.py, probe_fold.py; sbx/ is the copy of src and tests). Each was run with PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=<scratch>/sbx/src:<scratch>/sbx and P2/sandbox2/analyst-iv-diagnose/.venv/bin/python. `fixture('case')` builds the case files in a /tmp/case-* folder of its own; nothing under sandbox2 or the repository was written (find -newer over the sandbox listed no file)."
+   ],
+   "candidates": [
+    {
+     "id": "event-name-words",
+     "topic": "May an event whose name holds a listed word of another class (Major update, Big sale) be named in a sentence, given that a D13 sentence must begin with the event's name?",
+     "sources": [
+      "F6 / contract_changes bullet 2 and unverified bullet 1 (fixd_chunk2_notes.txt lines 70, 80)",
+      "CONTRACT.md item 25 (j) 'Event nouns (D12, D13)'",
+      "sections/T36.md line 16598 (Limits bullet that already says the owner may widen it)",
+      "fixd-lead-notes.md line 70"
+     ],
+     "committed": "contract 8.4 line 424 ('Event nouns': the kind words 'and the words of the declared event's own text, allowed when that event's entry is cited'; no class is named); contract 8.4 line 441 (D12 row: 'a cause word is allowed when a cited event's text or kind holds a form of its lemma'); contract 8.3 line 414 (D13: in describes and coincides the sentence 'begins with the event's name', then at most one apposition of the event's own words); design 1 line 9 and design 8 line 116 are silent on which words a name may hold.",
+     "built": "verify_claims.py:1163-1190 `_event_lemmas` returns only the closed-world (D12) lemmas of the declared event's kind and text, and `_causes` (1192-1215) uses nothing else; the docstring at 108-114 says 'no class but this one has any'. tests/test_verify_claims.py:404-424 pin six rows, among them line 413 'Boost weekend started on 2026-11-20.' refused D14 causal ('its own name'). Ran probe_b2.py (cd P2/work/r4c/g1-chunk2/sbx; PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=../sbx/src:../sbx <sandbox .venv python> ../probe_b2.py): an event entry 'ev9 | 2026-11-19 | release | platform=iOS | <name>' declared as ev9, sentence '<name> is dated 2026-11-19.', kinds describes and coincides. Of the 30 names I typed 6 were refused, the same 6 in both kinds: 'Major update' and 'Big sale' and 'Big update' (D6 quantifier 'major'/'big'), 'Major release 4.0' (D6 'major'), 'Good Friday release' (D6 'good'), 'Boost weekend' (D14 causal 'boost'); 24 passed, among them Launch, Spring sale, Black Friday, Flash sale, Winter sale, Hotfix 3.4.1, Season 2 launch. probe_b3.py: a coincides sentence that does not begin with the name ('The release is dated 2026-11-19.') is refused 'D13 frame: ... begins with its name', so the name cannot be left out. NOT as the lead's note says: 'Launch' is not refused (it is a closed-world word, so it is the event's own). The refusal of the D6 text asks 'write the figure of the cited entry, not a share or a size in words', which the model cannot satisfy for a name. Not run: the final fate of such a sentence after the repairs (repair.py DEFAULT_MAX_REPAIRS = 2, line 26) and the apposition path (verify_binding reads the event's own words of every class, so an apposition holding 'big' would pass check 3 and fail check 4).",
+     "visible_effect": "An analyst whose change log holds an event named 'Big sale' or 'Major update' never gets a model sentence about that event: every D13 sentence about it is refused D6 (or D14) on the name itself and cannot be repaired by rewording; the event still appears in the code-printed tables. Example: 'Big sale is dated 2026-11-19.' -> 'D6 quantifier (big) is refused'.",
+     "options": [
+      {
+       "label": "Closed-world words only (as built)",
+       "change": "Nothing changes. A name that holds a listed word of another class (6 of the 30 names I tried) cannot be written in a sentence; the owner renames the event in the log. The README and the Limits say so. Contract 8.4 'Event nouns' is amended to say closed-world only."
+      },
+      {
+       "label": "Exempt the name phrase of the declared event",
+       "change": "The declared event's name, written whole, is taken out before the class scan like a registered phrase, in a sentence that cites its entry; its description and kind stay closed-world only, so a description holding 'caused' or 'after' still allows nothing. One removal in verify_claims.py, the row at test_verify_claims.py:413 is replaced by one that allows the name and still refuses 'boosted' after it, plus rows for 'Big sale' and 'Major update'."
+      },
+      {
+       "label": "Exempt the whole own text of the declared event (contract line 424 read literally)",
+       "change": "Reopens what F6 closed: a log text holding 'caused', 'due to' or 'after' lets the model write those words in a sentence about the event."
+      }
+     ],
+     "built_option": "Closed-world words only (as built)",
+     "recommended": "Exempt the name phrase of the declared event: the frame forces the model to write the name, a name is the log's words and not the model's, and a verbatim run is as narrow as the quotations the contract already exempts; the description stays closed so no causal word comes in through it.",
+     "reproducer": "P2/work/r4c/g1-chunk2/probe_b.py, probe_b2.py, probe_b3.py: probe_b2 printed 'Major update', 'Big sale', 'Big update', 'Major release 4.0', 'Good Friday release' -> D6 quantifier refused, 'Boost weekend' -> D14 causal refused, 'Launch' and 22 other names -> PASS (both kinds); probe_b3 printed the D13 frame refusal for a sentence that does not begin with the name.",
+     "already_covered_by": "none (the question on how a name is cut at the colon, key changelog, is about the reader; amendment 25 (j) and the T36 Limits bullet record the behaviour and say the owner has not decided)",
+     "verdict": "new_question",
+     "verdict_reason": "Contract line 424 allows the declared event's own words in every class and the plan built closed-world only, so the plan departs from the committed text; the answer changes what is refused (an event cannot be named) and the plan can state a default. The amendment and the Limits bullet record it but put it to nobody.",
+     "covered_text_correct": false
+    },
+    {
+     "id": "d5-name-case",
+     "topic": "How is another segment's name found in a sentence: in any case (as built), or as written for a capitalised word such as Other, Web, Free, Paid?",
+     "sources": [
+      "F4 / contract_changes bullet 3 (fixd_chunk2_notes.txt line 8)",
+      "CONTRACT.md item 25 (h)",
+      "sections/T36.md line 16590 (Limits: the case rule is stated, its consequence for ordinary words is not)",
+      "fixd-lead-notes.md line 70 (D5 reading)"
+     ],
+     "committed": "contract 8.3 line 406 (D5): 'A segment value ... of the closed sets that the text writes must be the declared one (whole word; a value that is an ordinary word only inside backticks; event names are taken out first).' The contract does not say what an ordinary word is nor that case is folded.",
+     "built": "verify_binding.py:261-272 `_name`: a value that equals its lower case is a name only inside back ticks; any other value is found in any case when it has four letters or more or a lower-case letter, as written only when short and in capitals (US, ROW). Before the fix run (sections/T22.md:1196-1197, read) a non-lower-case value was found as written only (`ignore_case=False`). tests/test_verify_binding.py:379-388 pin 'android', 'ANDROID', 'ios', 'emea' as names. Ran probe_a.py/probe_a3.py (case fixture, closed segments extended by one value, check_binding only): value platform=Other with 'iOS fell 12.07% while the other platforms rose.' -> 'D5 text names a segment that is not the declared one: Other'; channel=Organic ('organic growth'), tier=Free ('a free-to-play market'), tier=Paid ('paid users'), region=North ('in the north'), region=Web ('the web is not read'), platform=Web ('not the web') -> all 6 refused; the same sentences without the extra value pass. With the sentence declaring 'all' and value platform=Other, 'Daily active players fell 7.99%, and no other change is read.' is refused 'names a segment ... Other; the sentence declares all' (a sentence about the total is refused for the word 'other'). A lower-case value tier=free is read only in back ticks: 'among free players' passes, 'among `free` players' is refused. The rule already exempts short capitals because 'us' and 'row' are words, and not the same words of four letters or more.",
+     "visible_effect": "On a breakdown whose segment column holds a common word as a value (Other, Web, Free, Paid, Organic, North), any sentence that uses that word in lower case in prose is refused D5, whatever segment it is about, including sentences about the total; one repair round each, and the model must learn not to write 'other' or 'free'. On a file with no such value nothing changes.",
+     "options": [
+      {
+       "label": "Any case for values of four letters or more or with a lower-case letter (as built)",
+       "change": "Nothing changes: 'android', 'ANDROID', 'ios' and 'emea' are caught; the ordinary-word false rejects above stay and are measured by the live run."
+      },
+      {
+       "label": "As written only for a capitalised value (as before the fix run)",
+       "change": "T22's reading returns: 'Android' must be written 'Android'; 'android', 'ANDROID' and 'ios' pass; 'other', 'web', 'free' are never read. Four rows of test_verify_binding.py:379-388 go."
+      },
+      {
+       "label": "As written or in capitals for a Capitalised word; any case for a value with an inner capital or all capitals of four letters or more",
+       "change": "'Other', 'Web', 'Free', 'Paid', 'Android' are never read in lower case; 'iOS', 'macOS' and 'EMEA' still are. 'android' passes, 'ios' and 'emea' are caught. One rule edit in `_name`, rows replaced."
+      }
+     ],
+     "built_option": "Any case for values of four letters or more or with a lower-case letter (as built)",
+     "recommended": "As written or in capitals for a Capitalised word; any case for a value with an inner capital or all capitals: a model copies names from the closed set and so rarely writes 'android', while 'other', 'web' and 'free' are everyday words; both rates are unmeasured until T38, and a false reject costs a repair round while a missed 'android' is a subject switch that the typed fields and the cites still bind.",
+     "reproducer": "P2/work/r4c/g1-chunk2/probe_a.py (section '--- capitalised ordinary-word values') and probe_a3.py, run from P2/work/r4c/g1-chunk2 with PYTHONPATH=sbx/src:sbx: printed D5 refusals for Other, Organic, Free, Paid, North, Web (6 of 6), PASS for the lower-case value 'free' in prose, a refusal for it in back ticks, and the refusal on a sentence declaring 'all'.",
+     "already_covered_by": "none",
+     "verdict": "new_question",
+     "verdict_reason": "The contract's 'ordinary word' is vague and the fix run changed the case rule from as-written to any-case; the answer changes which sentences are refused on real segment values, and the plan can state a default. Not in Q3, in no Limits bullet (T36 line 16590 states the rule, not the cost).",
+     "covered_text_correct": false
+    },
+    {
+     "id": "d5-complement-and-noun",
+     "topic": "Does the owner accept the two stricter D5 readings: the declared segment written as its complement is refused, and the noun of 'S is the only <noun> that fell' must be the dimension?",
+     "sources": [
+      "F4 / contract_changes bullet 3",
+      "CONTRACT.md item 25 (h)",
+      "fixd-lead-notes.md line 70 ('the D5 complement rule')"
+     ],
+     "committed": "contract 8.3 line 406 (D5) and line 408 (D5, enumerations: '<S> is the only <noun> that fell' cites every segment of one dimension; the example is 'platform'). Silent on a negated or complemented segment and on what the noun must be.",
+     "built": "verify_binding.py:275-284 `_NEGATOR`/`_complement` and 331-342: non-, not, except (for), excluding, minus, without, other than, apart from, and 'but' after all/any*/every* with at most one word between, refused 'D5 text negates the declared segment'; tests/test_verify_binding.py:403-424 pin 15 cases. Ran probe_a.py (section '--- complement', declared iOS): 'Non-iOS fell 12.07%.', 'The total excluding iOS fell 12.07%.', 'Everything but iOS fell 12.07%.', 'Everyone but iOS fell 12.07%.' refused; also the honest 'The fall is not iOS-specific: iOS fell 12.07%.' and 'iOS fell 12.07%, which is not iOS alone.' are refused ('not iOS'); 'Players outside iOS fell 12.07%.', 'Players not on iOS fell 12.07%.', 'iOS fell 12.07%, excluding the first day.' pass. Enumeration (verify_binding.py:470-495): with iOS and Android cited, 'iOS is the only platform that fell.' passes (and 'Platform'); 'platforms', 'one', 'operating system', 'country' are each refused 'D5 enumeration noun ... write `platform`'. Q3 (close-questions.md:34-57) lists seven readings, none of D5.",
+     "visible_effect": "A model that writes 'not iOS-specific' or 'everything but iOS' in a sentence about iOS is refused and repairs once; 'outside iOS' passes. A model that writes 'iOS is the only one that fell' is refused until it writes the column name.",
+     "options": [
+      {
+       "label": "Accept both and add them to Q3 as items 8 and 9 (as built)",
+       "change": "Nothing in code; the Q3 title says 'D5, D10 and D19', the contract's D5 row is revised to say what the code does."
+      },
+      {
+       "label": "Take the complement refusal back",
+       "change": "Delete `_NEGATOR` and `_complement` and their 15 cases; 'Non-iOS' passes again."
+      },
+      {
+       "label": "Read more forms of the complement",
+       "change": "Add 'outside', 'not on', 'besides' variants; more honest sentences are refused, at an unmeasured rate."
+      }
+     ],
+     "built_option": "Accept both and add them to Q3 as items 8 and 9 (as built)",
+     "recommended": "Accept both and add them to Q3: Q3 already asks the owner this for D10 and D19 and has the option 'accept those the owner names'; a closed negator list is the same kind of reading and not a new decision.",
+     "reproducer": "P2/work/r4c/g1-chunk2/probe_a.py (sections '--- complement' and '--- enumeration noun') printed the refusals and passes listed above.",
+     "already_covered_by": "none for the D5 readings; the mechanism and the options of Q3 (readings) fit",
+     "verdict": "extend_existing_question",
+     "verdict_reason": "Same kind as Q3: a stricter reading than the contract's text, built, tested, closed-list; extending Q3 costs the owner nothing new to read.",
+     "covered_text_correct": false
+    },
+    {
+     "id": "w0-w1-as-ages",
+     "topic": "W0 and W1 count as ages in a retention sentence, although the prompt teaches them as the window labels",
+     "sources": [
+      "F4 unverified bullet 2 (fixd_chunk2_notes.txt line 19: 'OPEN RISK')",
+      "fixd-lead-notes.md line 70-71",
+      "close-questions.md Q3 item 1 (line 39)"
+     ],
+     "committed": "contract 8.3 line 420 (D19: 'writes the age as D<n>', 'never compares ages'); contract line 385 (D2, age: 'A retention age is written D<n> or Wk<n>'); contract 1 line 7 defines W1 and W0 as the windows, not ages.",
+     "built": "verify_binding.py:134 `_AGE` = d|wk|w followed by digits, read in lower case; ISO week '2026-W47' is no age. Ran probe_age.py on the retention case row (declared D1): 'D1 retention of installs fell 2.08 pp in W1.' -> 'D19 two ages: the sentence writes D1, W1'; '... in W1 against W0.' -> two ages (W0, D1, W1); 'In W1, D1 retention ...' -> two ages; 'W1 retention of installs ...' -> 'the age written is W1; the sentence declares D1'; 'd1 retention ...' passes; '... 2026-W47 ...' passes. draft.py:549 teaches the model 'windows: W1 (the current window), W0 (the base window) or none' as a typed field. Q3 item 1 already says: '`W0` or `W1`, the labels of the two windows, are ages too' and Q3 option 2 lets the owner take a reading back.",
+     "visible_effect": "A model that echoes the window label in the prose of a retention sentence costs one repair round (the default is 2 repairs); the problem line names the two ages it found. No contract example uses a label in prose.",
+     "options": [
+      {
+       "label": "Keep W0 and W1 as ages (as built)",
+       "change": "Nothing; measure the rate at T38."
+      },
+      {
+       "label": "Exempt exactly W0 and W1",
+       "change": "One alternative in `_AGE` and one row; 'W2', 'Wk1' and 'w3' stay ages; 'W1 retention' alone is still 'writes no age'."
+      }
+     ],
+     "built_option": "Keep W0 and W1 as ages (as built)",
+     "recommended": "Keep as built and say in Q3 item 1 that the prompt teaches the two labels, so the owner sees the cost; the exemption is one line if T38 shows the retries.",
+     "reproducer": "P2/work/r4c/g1-chunk2/probe_age.py printed the five refusals and the passes above.",
+     "already_covered_by": "Q3 item 1 (close-questions.md:39)",
+     "verdict": "extend_existing_question",
+     "verdict_reason": "The decision is already put to the owner in Q3 item 1 and its second option; only the fact that makes the cost visible (the prompt teaches W0/W1) is missing from the text, so one sentence, no new question.",
+     "covered_text_correct": true
+    },
+    {
+     "id": "fold-of-binding-text",
+     "topic": "Which words of the binding check are read in the folded text and which raw (white space, hidden characters, emphasis, look-alikes, case, dashes)?",
+     "sources": [
+      "F4 contract_changes bullet 4 (fixd_chunk2_notes.txt line 9)",
+      "CONTRACT.md item 25 (h)"
+     ],
+     "committed": "contract 8.4 line 424: the engine 'reads each sentence as a person reads it (look-alike letters, hidden characters ...)'; section 8.3 says nothing on how the binding check reads.",
+     "built": "verify_binding.py:196-210 `_reads`/`_found`: every trigger word is searched in each reading of the folded text; segment names with case kept (`_names`, 287-342). Ran probe_fold.py: 'It is just a mix effect on iOS.' with a zero-width space, double space, Cyrillic 'x', bold marks or capitals in or between the words -> check 3 refuses D10 both effects and D10 marginal in all of them; 'mix-effect' and 'mix' + U+2011 + 'effect' (hyphen, non-breaking hyphen) pass check 3 and check 4. A Cyrillic 'A' or 'o' inside 'Android' passes D5 (probe_a2.py), as T36 Limits (line 16590) says.",
+     "visible_effect": "Only a typographic variant of a trigger word changes: a model does not write them, and a person reads no difference. No honest sentence is refused by the fold.",
+     "options": [
+      {
+       "label": "Fold as built",
+       "change": "Nothing."
+      },
+      {
+       "label": "Read the raw text",
+       "change": "The trigger words are found only as typed; hidden characters and capitals evade check 3 again."
+      }
+     ],
+     "built_option": "Fold as built",
+     "recommended": "Fold as built; not an owner decision.",
+     "reproducer": "P2/work/r4c/g1-chunk2/probe_fold.py and probe_a2.py (see 'built').",
+     "already_covered_by": "none needed; the hyphen remainder is in T36 Limits (sections/T36.md:16589) and Q6",
+     "verdict": "drop",
+     "verdict_reason": "Internal to the checker: nobody outside would notice, and nothing would be missed without a question. The one visible edge (a hyphen evades) is already a Limit and part of Q6.",
+     "covered_text_correct": true
+    },
+    {
+     "id": "d19-registered-phrases",
+     "topic": "The registered phrases of D19 ('distinguishable from sampling noise' and its denial) and of D8 ('K of M looks exceeded') and the range phrases on a retention series",
+     "sources": [
+      "F7 contract_changes items 25, 26, 27 (fixd_chunk2_notes.txt lines 96-98)",
+      "CONTRACT.md item 25 (k)"
+     ],
+     "committed": "contract 8.4 line 443 (D19 words row: the phrases 'allowed with the interval entries cited'), line 434 (D8 row, no loose form of the looks), line 219 (provisional cells: 'no distinguishable wording is allowed').",
+     "built": "Ran probe_c.py on the contract's D19 Pass row: the Pass sentence passes; 'is distinguishable from zero' refused (stem only inside the two phrases); \"isn't distinguishable\" refused against the interval -3.92 to -0.24 ('needs an interval that holds 0'); 'is never distinguishable from sampling noise' refused (negator window); 'all 7 looks exceeded', '3 of 7 looks did not exceed', 'looks distinguishable' and 'looks small' refused 'D8 range phrase form (looks)'; 'excludes zero', 'beyond sampling error', 'fails to be distinguishable', 'by no means distinguishable', 'is nowhere near distinguishable' PASS against an interval that excludes 0; 'is statistically significant' refused (D8 noise word). The retention range row (retention_words.json D8-range-retention Pass) prints the median as the fraction '0.004727' (Q34). All of this is what Q2 (lines 15-30), Q3 items 5 and 7 (lines 42-45) and Q6 (line 99) say.",
+     "visible_effect": "Nothing beyond what the three questions already tell the owner.",
+     "options": [
+      {
+       "label": "Leave Q2, Q3 and Q6 as they are",
+       "change": "Their texts are true of the code now, except the stale hidden-character clause of Q6 (see problems)."
+      }
+     ],
+     "built_option": "Leave Q2, Q3 and Q6 as they are",
+     "recommended": "Leave; correct the Q6 clause.",
+     "reproducer": "P2/work/r4c/g1-chunk2/probe_c.py (16 sentences, outputs as listed above).",
+     "already_covered_by": "Q2 (looks), Q3 items 5 and 7 (readings), Q6 (closed_lists), Q34 (pp, for the median clause)",
+     "verdict": "drop",
+     "verdict_reason": "Already put to the owner with its default; texts of Q2 and Q3 are true of the code, Q6 has one stale clause.",
+     "covered_text_correct": true
+    },
+    {
+     "id": "negator-window-across-punctuation",
+     "topic": "The three words before the registered phrase are counted across punctuation, so an affirming sentence with a clause that ends in 'not' is refused",
+     "sources": [
+      "F7 unverified bullet 2 (fixd_chunk2_notes.txt line 106)",
+      "sections/T36.md line 16589"
+     ],
+     "committed": "contract 8.4 line 443 names no negation rule.",
+     "built": "probe_c.py: 'The change of -2.08 pp in D1 retention of installs was not 0, is distinguishable from sampling noise (...)' -> refused 'D19 ... it needs a denial written `not distinguishable from sampling noise`'; the sentence 'The Newcombe interval does not hold zero, so the change ... is distinguishable ...' (negator more than three words before) passes.",
+     "visible_effect": "A rare honest sentence is refused and repaired once.",
+     "options": [
+      {
+       "label": "Keep the three-word window across punctuation (as built)",
+       "change": "Nothing; it is a Limit already."
+      },
+      {
+       "label": "Stop the window at a punctuation mark",
+       "change": "One edit in `_negated` and one row; 'not 0, is distinguishable' passes."
+      }
+     ],
+     "built_option": "Keep the window (as built)",
+     "recommended": "Keep; a Limit line suffices (already in T36 Limits).",
+     "reproducer": "P2/work/r4c/g1-chunk2/probe_c.py, line 'false reject: was not 0, is dist.'",
+     "already_covered_by": "T36 Limits (sections/T36.md:16589) and T36 unverified; not in Q3 item 5",
+     "verdict": "limit_only",
+     "verdict_reason": "A false reject at a boundary of a heuristic, one repair round, already recorded as a Limit; nobody would choose the window size on product grounds.",
+     "covered_text_correct": true
+    },
+    {
+     "id": "hidden-character-refusal",
+     "topic": "Should a sentence that holds a blank character be refused (D14 hidden character) when the contract says the engine reads hidden characters?",
+     "sources": [
+      "F6 contract_changes bullet 1 (fixd_chunk2_notes.txt line 69)",
+      "CONTRACT.md item 25 (j)"
+     ],
+     "committed": "contract 8.4 line 424: the engine reads hidden characters 'as a person reads' them; no refusal is stated.",
+     "built": "verify_claims.py:1413-1422 `_hidden` refuses any blank character (figures.is_blank) outside premise quotations. probe_fold.py: 'mix' + U+200B + 'effect' -> 'D14 hidden character (U+200B) is refused' by check 4 and read as 'mix effect' by check 3. readers/text.py:48-58 removes the categories Cc and Cf (zero-width and soft hyphen) from every cell the readers take in, so a segment value or event name from a file holds none; tables.py:186-190 prints any left as \\uXXXX. Fillers and the Braille blank (not Cf) are not removed by the reader (read, not run).",
+     "visible_effect": "Only a model that writes a hidden character is refused; a name cannot force one.",
+     "options": [
+      {
+       "label": "Refuse (as built)",
+       "change": "Nothing."
+      }
+     ],
+     "built_option": "Refuse (as built)",
+     "recommended": "Keep.",
+     "reproducer": "P2/work/r4c/g1-chunk2/probe_fold.py",
+     "already_covered_by": "CONTRACT.md item 25 (j); no question needed",
+     "verdict": "drop",
+     "verdict_reason": "Nothing would break without a question: the readers strip the characters from the file side, so only the model can write one, and the refusal has a clear message.",
+     "covered_text_correct": true
+    }
+   ],
+   "not_candidates": [
+    "D2 direction words up/down and dotted dates (F5): a fix of a false pass (Android 2.08% down over a rising entry) and of a false reject; no one would choose the old behaviour; recorded in CONTRACT.md item 25 (i), and the committed contract rows 8.2 lines 382-383 are only stale text.",
+    "D2's narrower verb list (declined 12.07%, decreased 12.07%, shrank, 'a drop of 12.07%' are refused for the figure; fell, dropped, lost are read): I ran probe_f5b.py (declined, decreased, saw a drop of, shrank, contracted by, decreased by: refused; lost, dropped, fell by, is down: pass). The list is the contract's own (contract 8.2 line 382 lists fell, dropped, lost, rose, gained, up, down, below, above), so the plan does not depart from it; recorded in close-not-verified.md line 52.",
+    "Markdown round a figure (iOS fell **12.07%** is refused D2; _12.07%_ and **-12.07%** pass; probe_f5.py): slice 1's scanner kept as written, recorded in close-not-verified.md line 52 with 'how often a model writes these is unmeasured'; the live run decides.",
+    "Look-alike letters inside a segment name (Cyrillic A in 'Android' passes D5, probe_a2.py), 'the United States' for US, 'outside iOS' and 'not on iOS': adversarial or accepted remainders already listed in T36 Limits (sections/T36.md:16590) and contract item 25 (h); no model writes them by accident.",
+    "The 'but' negator that needs all/any/every before it (F4 unverified bullet 3): a closed-list detail inside the complement reading; folded into candidate d5-complement-and-noun.",
+    "Range phrases on a retention series (F7, item 26): the lookup by declared age is a bug fix (the code read the range entry of another age); the median printed as the fraction 0.004727 is Q34 (pp) option 'accept and list the limit', whose text 'The median clause of a retention range stays as the entry prints it' is true (retention_words.json D8-range-retention Pass).",
+    "The word look/looks read only in a sentence that cites a looks entry (F7): Q2 says exactly this (close-questions.md:21); probe_c.py confirms.",
+    "Look-alike letters of lower-case b f m n t z, Greek zeta, small capitals unread (F6): accepted remainder in T36 Limits, adversarial only.",
+    "Counterfactual form slots <factor> and <metric> read by every class (F6): internal; no wording change.",
+    "T36.red.txt re-recording, check_deps 40th hit, CURATED hash, ruff format warning (F4 to F7 notes_for_later_tasks): plan mechanics for the lead, not decisions of the product's owner."
+   ],
+   "problems": [
+    "close-questions.md Q6 (Key closed_lists, line 99) says that a 'hyphen or hidden character inside `mix effect`' passes. Probed (probe_fold.py): a hidden character (U+200B) between 'mix' and 'effect' is refused by check 4 ('D14 hidden character (U+200B)') and read as 'mix effect' by check 3 (D10 both effects, D10 marginal); only the hyphen ('mix-effect', 'mix' + U+2011 + 'effect') still passes both checks. The hidden-character half is stale; T36 Limits (sections/T36.md:16589) and CONTRACT.md item 24 (h) already say it right.",
+    "The lead's note and the task text name 'Launch' as an event name that is refused when a sentence names it. Probed: 'Launch' passes in kinds describes and coincides (launch is a D12 closed-world word, so it is the event's own). The refused names I found are those that hold a word of a non-closed-world class: Major update, Big sale, Big update, Major release 4.0, Good Friday release, Boost weekend.",
+    "CONTRACT.md item 24 (a) (line 1238) still says a lone 'd1' and 'W1' are refused as 'writes no age'; it carries the pointer 'item 25 (g) reads more forms and changes this', and the code does what 25 (g) says (probe_age.py: 'd1 retention ...' passes, 'W1 retention ...' gives 'the age written is W1'). Stale text with a pointer, not false.",
+    "parts_close.py AM_PLAIN['fix2'] (lines 1474-1476) names the deleted definitions, schemas.py and the D16 frame only; it says nothing of the F4 to F7 rule changes (D5 complement and case, D19 ages, D2 up/down and dotted dates, D14 hidden character, event nouns, the D19 phrases). The lead lists it as R4c work (fixd-lead-notes.md line 231); noted here so the owner questions and the text agree.",
+    "Q3 (close-questions.md:34) is titled 'D19 and D10' and lists seven readings; if the D5 readings are added as items 8 and 9 the title and the 'Affects' line (T34, T35, T36) should say D5 and name T22's check as last quoted by T36."
+   ]
+  },
+  {
+   "label": "g2-chunk3",
+   "read": [
+    "P2 = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2. P2/work/fixd_chunk3_notes.txt lines 1-275 (F8 to F11, whole)",
+    "P2/work/fixd-lead-notes.md lines 70-115 (chunk 3), grep of 'F9|F10|F11'",
+    "P2/assembly/templates/close-questions.md: grep '^### Q\\.' and '^Key:' (all 39); full text of reader_limits (147-163), echo, reserved (182-197), players (231-247), changelog (249-265), retention_reader (267-282), lifecycle_words (77-92), gate_order and partial (398-448)",
+    "P2/assembly/parts_close.py lines 1246-1420 (refinements() list R, 22 entries; entries 19 'condition 4 for an onset that is none' at 1372, 20 'A window that the table does not reach' at 1381), 1480-1530 (AM_CHANGES t31, t33, t34, fix32), AM_PLAIN fix2",
+    "P2/contract/CONTRACT.md section 2.2 (161-203, players and retention refusal rows) and section 14 items 16, 19, 20, 24, 25 (lines 1230-1239; item 25 sub-items (l) onset none, (m) reach and cohort, (n) readers and spelling)",
+    "Committed contract (P2/base2/analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-contract.md) lines 59-72 (2.2, 2.3), 78-90 (2.5 to 2.7), 159-161 (4.1), 208-217 (4.6 cell states), 294-310 (6); committed design line 143 (10)",
+    "Sandbox src (P2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose): quality.py 125-160, 285-420; readers/retention.py 1-193; readers/players.py 1-76; rank.py 95-157; gates.py 255-265, 775-790; events.py 78-100; cohorts.py 195-245, 465-495; decompose.py 406-421",
+    "Sandbox tests read: tests/test_diagnose.py 1-80, 100-181; tests/test_retention_pipeline.py 600-720; tests/case_data.py 1-110"
+   ],
+   "candidates": [
+    {
+     "id": "case-spelling",
+     "topic": "Is a segment, column or log scope that two inputs spell in different letter case joined, noted, or refused?",
+     "sources": [
+      "F11 / RG-05 (fixd_chunk3_notes.txt line 216 'Only letter case is looked for ... not an owner question', line 275 finding RG-05; fixd-lead-notes.md lines 102-104)",
+      "contract item 25 (n) (P2/contract/CONTRACT.md line 1239)",
+      "my runs below (the note's claim 'not an owner question' is checked here)"
+     ],
+     "committed": "Silent. Committed contract 6 line 302 (rows_complete: 'no missing period between the first and the last, no duplicate row, every cell present in every period (history included)'), 2.5 line 80 (segment columns holding `all` for the total row), 2.6 line 84 (a scope DIMENSION that is not a breakdown column gives 'scope not checkable'; a scope VALUE that no row holds and spelling are not mentioned). No line on letter case.",
+     "built": "Two different behaviours for the same kind of mismatch. (1) quality.py 305 and 314-336 (_other_letters): with a breakdown and a retention table, a retention column or segment value that differs from the breakdown only in case fails rows_complete (reason 'retention platform=ios and breakdown platform=iOS differ only in letter case'). I ran it: case file set B (DAU headline, the retention.csv edited so iOS reads ios) printed 'withheld (check failed: missing or duplicate rows)' in every figure of 'What moved', 'Where' and the range; the same input with quality._other_letters patched to [] in my own process (sandbox untouched) printed the DAU movement unchanged (5688.7, 5234.4, -454.3, -7.99), the Installs and Retention tables with a row 'ios', 'rate_moves_with_movement cannot_say (the scope is not a segment column of the retention table)' (wrong: the column is there, the value is spelled differently), 'new_players_move_with_movement cannot_say (new players were not read)' and the blocker new_players_not_read 'Clears with: a retention table' (one was given). So the retention file feeds only the installs, contrast, retention and rival-fit families of a DAU run, yet the check withholds the DAU headline too. (2) events.py 86-100 matches a log scope by exact ==: a scope value that no row holds is 'scope not checkable' with no cause named, and no check fails. I ran it: changelog.csv with platform=iOS edited to platform=ios (ev2, ev5): ev2/ev5 read 'scope not checkable', their gate reads 'closed at condition 3: the scope's share was not read', the range row for platform=iOS disappears, and the headline's looks line changes from '3 of 7 looks exceeded' to '2 of 6 looks exceeded'. Nothing says the spelling is the cause. The hand-typed change log is where a case slip is likeliest and is the input the check does not cover.",
+     "visible_effect": "retention.csv writes `ios` and `android`, the breakdown writes `iOS` and `Android`. As built, the whole DAU report prints 'withheld (check failed: missing or duplicate rows)' for every figure with the reason 'retention platform=android and breakdown platform=Android differ only in letter case' until the analyst edits a file. A change log that writes `platform=ios` instead prints the report with the iOS events 'scope not checkable', one fewer look (2 of 6, not 3 of 7) and a gate reason that does not name the cause. Under the recommended option the first prints the DAU figures with a line saying the iOS retention and installs were not joined because of letter case, and the second names the same cause in its reason.",
+     "options": [
+      {
+       "label": "Exact spelling; the retention table fails rows_complete and the log scope reads 'scope not checkable' with no cause (as built)",
+       "change": "No change."
+      },
+      {
+       "label": "Exact spelling; name the letter case as the cause and fail nothing for it",
+       "change": "quality._other_letters returns a note on the retention-derived families (installs, contrast, rival fit, with the cause in their 'not read' reason) instead of a rows_complete fault; the 'scope not checkable' reason of an event names a breakdown value that differs only in case; the 4 T34 spelling rows and the log rows of T26/T28 change; the two printed reasons that name the wrong cause are corrected."
+      },
+      {
+       "label": "Fold letter case in both joins",
+       "change": "The retention segment and the log scope are matched to the breakdown's spelling with case folded and printed in the breakdown's spelling with a note; a breakdown that holds two spellings of one value is refused; quality.py, events.py, cohorts.py and their tests change, and the ledger names a segment by a spelling the file did not write."
+      }
+     ],
+     "built_option": "Exact spelling; the retention table fails rows_complete and the log scope reads 'scope not checkable' with no cause (as built)",
+     "recommended": "Exact spelling, cause named, no failed check (option 2): the DAU headline never reads the retention table, so a spelling difference is not a hole that makes a figure rest on a cell that is not there (the contract's reason to fail rows_complete on a retention hole), and one rule then covers the retention file and the log.",
+     "reproducer": "cd /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/r4c/g2-chunk3 && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/.venv/bin/python run_b.py $PWD lc_ret [nocheck] | lc_log  (outputs kept in v/b_lc_ret_check.out, v/b_lc_ret_nocheck.out, v/b_lc_log_check.out, v/b_base_check.out; case files made by the sandbox's tests/case/make_files.py and gen_retention.py into the folder case/). Printed: check run line 48 'failed | retention platform=ios and breakdown platform=iOS differ only in letter case', line 85 every cell withheld; nocheck line 85 '5688.7 | 5234.4 | -454.3 | -7.99'; lc_log line 115 '2 of 6 looks exceeded' against base line 117 '3 of 7 looks exceeded'.",
+     "already_covered_by": "none (question reserved covers only names that are literally (other), (total), (crossed); no Refinement or Amendment names letter case; contract item 25 (n) records the retention check as 'the plan's choice'; T34 unverified/Limits state the consequence)",
+     "verdict": "new_question",
+     "verdict_reason": "The fixer's 'not an owner question' does not hold by the lead's own test: the contract is silent, the answer changes whether a whole run is withheld or printed, and it turns on a fact the plan cannot check (how the owner's tools spell segments; the F11 note says no real export was seen). I cannot measure how often exports differ in case. What I can show is an asymmetry the fixer did not look at: the check covers the machine-made retention file and not the hand-typed log, where the same slip silently changes the looks count and closes the gate without naming the cause. One question should cover both joins, and the label `All` for a total row (readers/retention.py 'holds `all` in no row') follows the same answer."
+    },
+    {
+     "id": "absent-not-due-cohort-withholds-dau",
+     "topic": "A retention cohort that is not yet due and has no row: a failed parts_sum_to_total or a not-yet-observable cell?",
+     "sources": [
+      "F10 / SIGNAL-03 (fixd_chunk3_notes.txt lines 187 and 132: 'a table with segment columns and an absent not-yet-due cohort was not run through prepare')",
+      "refinement 20 (parts_close.py 1381-1391)",
+      "contract item 19 (b), item 25 (m)"
+     ],
+     "committed": "Committed contract 4.6 line 214 (`not_yet_observable`: the last day is after last_complete_day) and line 217 (`missing`: observable but blank or absent); contract 6 line 303 (parts_sum_to_total: 'retention: segment_sum'). Scratch contract item 19 (b): a cell the table lacks is blank, `missing` when due, `not_yet_observable` otherwise. Refinement 20 itself says a cohort with no row is 'not yet observable while the cohort is not due'.",
+     "built": "cohorts.py 477: `if self.first_absent(...): return False` in segment_sum, whatever the cohort's due date; rows_complete reads the same cohort as a cell not yet observable and passes. Ran: file set B, retention.csv with every row of cohort 2026-11-29 removed, header as_of 2026-11-30 (D1 of that cohort is 11-30, not yet observable), DAU headline: 'missing or duplicate rows | passed', 'parts sum to total | failed | no row for 2026-11-29 D1 all', and 'What moved' reads 'withheld (check failed: parts sum to total)' in every cell. With the cohort 2026-11-27 (due) removed both checks fail (3 rows). Not run: the same input on a total-only retention table (the F10 test of that case passes by the note).",
+     "visible_effect": "A retention export taken the morning after the window (as_of 2026-11-30) that leaves out the newest cohort, because its D1 cannot be known yet, makes the whole DAU report print 'withheld (check failed: parts sum to total)' with the action fix_tracking, although rows_complete passes on the same file and the contract calls the cell not yet observable. Before F10 the run printed with that cohort counted as 0 installs.",
+     "options": [
+      {
+       "label": "Fail parts_sum_to_total for any cohort with no row (as built)",
+       "change": "No change."
+      },
+      {
+       "label": "Read an absent row of a cohort that is not due as a not-yet-observable cell: segment_sum compares the rows that are there, the installs of that window read 'not read'",
+       "change": "cohorts._View.segment_sum and first_absent skip a cohort whose cell at the age is not yet observable; one row in test_cohorts.py and one in test_retention_pipeline.py; refinement 20 gains one clause."
+      }
+     ],
+     "built_option": "Fail parts_sum_to_total for any cohort with no row (as built)",
+     "recommended": "Read it as not yet observable: the plan's own rule (contract 4.6, item 19 (b), refinement 20) already says so and rows_complete already follows it.",
+     "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/r4c/g2-chunk3/run_b.py (arguments: that folder, then nocohort_notdue or nocohort_due; run with the sandbox .venv/bin/python and PYTHONPATH=the sandbox src); outputs v/b_nocohort_notdue.out lines 48-49 and 85, v/b_nocohort_due.out lines 48-49",
+     "already_covered_by": "none for the behaviour; refinement 20 names the partial_window half only",
+     "verdict": "drop",
+     "verdict_reason": "Not an owner question: the plan can settle it from its own rule, which two of its checks already apply and one does not. It is a defect for the lead to route to a fix, not a decision. Refinement 20 is not false but silent on this consequence, and the F10 note says it was never run through prepare."
+    },
+    {
+     "id": "partial-table-valued-on-days-held",
+     "topic": "Should a table that holds a window only in part (day grain, ending inside the current window or starting inside the base window) be valued on the days it holds, with a note?",
+     "sources": [
+      "F10 / SIGNAL-01 (fixd_chunk3_notes.txt lines 115, 128, 185; fixd-lead-notes.md lines 102-103)",
+      "refinement 20 (parts_close.py 1381-1391)"
+     ],
+     "committed": "Committed contract 4.1 line 161: 'A window is 7 days (one of each weekday) or 1 day'; a window's value is 'the sum or the mean of its daily values'. Committed design 10 line 143: a table with holes 'is not refused: rows_complete fails, the entries of every window pair are withheld, and the report says so, gives no behavioural explanation and offers fix_tracking'. Contract 6 line 301 (partial_window fails only from as_of and data_through).",
+     "built": "quality.py 398-430 (_holes, `wanted`): rows_complete fails a table that lacks a day of the current or the base window. Ran (case set A without the log, breakdown cut at 2026-11-27): 'missing or duplicate rows | failed | 2 missing or duplicate rows; first: no rows for 2026-11-28, which the current window 2026-11-23..2026-11-29 holds, after the last period 2026-11-27', every figure 'withheld (check failed: missing or duplicate rows)', 'partial window not_checkable' (no data_through), actions ('provide_data','fix_tracking'); with data_through 2026-11-27 23:00 both checks fail and the actions gain 'rerun_when_complete'; breakdown starting 2026-11-19: 'no rows for 2026-11-16, which the base window 2026-11-16..2026-11-22 holds, before the first period 2026-11-19'. decompose.py 420-421 still divides by window.days.",
+     "visible_effect": "A day-grain export that stops two days short of the current week prints no change at all (not '-7.99%' on 5 days and not the old -34.84%, which the F10 note says came from the missing days read as nobody; the old value is not run by me).",
+     "options": [
+      {
+       "label": "Refuse and name the earliest missing day and its side (as built)",
+       "change": "No change."
+      },
+      {
+       "label": "Value the window on the days it holds and print a note",
+       "change": "decompose divides by the days held; the weekday mix of a part-week differs from the full base week, which is what the 7-day window exists to cancel (contract 4.1); an additive `sum` aggregation cannot be compared at all; rows_complete, partial_window and the ledger keys change."
+      }
+     ],
+     "built_option": "Refuse and name the earliest missing day and its side (as built)",
+     "recommended": "Refuse (as built): contract 4.1 and design 10 already settle it, and the alternative contradicts the 7-day-window premise.",
+     "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/r4c/g2-chunk3/run_a.py (arguments: that folder, then end27, end27dt or start19; sandbox .venv/bin/python, PYTHONPATH=sandbox src); outputs v/end27.out lines 47-49, v/end27dt.out lines 47-48, v/start19.out line 47; actions.py prints the action tuples",
+     "already_covered_by": "refinement 'A window that the table does not reach, and a cohort with no row' (parts_close.py 1381)",
+     "covered_text_correct": true,
+     "verdict": "refinement_exists",
+     "verdict_reason": "The lead's alternative is answered by committed text the plan can read (4.1, design 10), so it is not the owner's. Refinement 20 is true of the check as run (earliest day, side, whatever data_through says, the window before the base not required); the cohort half of it has the gap in candidate absent-not-due-cohort-withholds-dau. One small point not in the text: with no data_through the report offers fix_tracking and not rerun_when_complete for an export that simply stops early; the contract's action table maps rows_complete to fix_tracking, so I treat it as internal."
+    },
+    {
+     "id": "onset-none-words",
+     "topic": "Should the owner be asked about the gate words for an onset that is `none` (refinement 19)?",
+     "sources": [
+      "F9 / SIGNAL-04, DEF-02 (fixd_chunk3_notes.txt lines 55, 62-63)",
+      "refinement 19 (parts_close.py 1372-1380)",
+      "contract item 25 (l)"
+     ],
+     "committed": "Committed contract 4.3 / 9.4 give the words 'the onset is not located' to `not_located` only; silent on `none` (F9 note line 55).",
+     "built": "gates.py 259-262 (_NO_ONSET) and 781-782: onset `none` reads 'no onset was found: the series does not move in the headline's direction on any day of the pair'. rank.py 129-154: `none` means no day d of the pair starts a run that stays strictly beyond its weekday's baseline to the current window's end; it is also returned (days_checked 0) when a day of the 42 needed is missing (rank.py 146-147). Ran a variant of the case where Android on Wednesday 2026-11-25 is 803 (half), against 1566, 1586 and 1612 on the three Wednesdays before: the Android events still read 'gate.state closed at condition 4: no onset was found: the series does not move in the headline's direction on any day of the pair' (v/c_dip.out lines 152, 156). The words are false there. For the missing-day branch: a table with a hole closes every event at condition 1 ('a data check failed', v/c_hole.out line 141) and a 5-week table at condition 2 ('the move is not outside the usual range with the history an action needs', v/c_from2026-10-26.out line 151); in neither does the 'no onset was found' line print. A 6-week table (the least that reaches condition 4) holds all 42 days.",
+     "visible_effect": "A series that dipped on one day and then recovered is told, in the gate line and gate.state, that it never moved in the headline's direction. The cause of the closure is right; the sentence beside it is not.",
+     "options": [
+      {
+       "label": "Keep the lead's words (as built)",
+       "change": "No change; refinement 19 and item 25 (l) already say they are looser than the rule."
+      },
+      {
+       "label": "Use the rule's own words",
+       "change": "One string in gates._NO_ONSET and the NO_ONSET constant in tests/test_gate_states.py, e.g. 'no onset was found: no day of the pair begins a run that stays below the baseline of its weekday to the end of the current window'; T35's quote of both files and refinement 19 change."
+      }
+     ],
+     "built_option": "Keep the lead's words (as built)",
+     "recommended": "Use the rule's own words; it is a one-string correction and not a decision.",
+     "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/r4c/g2-chunk3/run_c.py (arguments: that folder, then dip, hole, from2026-10-26, from2026-10-19); outputs v/c_dip.out, v/c_hole.out, v/c_from2026-10-26.out",
+     "already_covered_by": "refinement 19 (parts_close.py 1372) and contract item 25 (l), which disclose the looseness",
+     "covered_text_correct": false,
+     "verdict": "drop",
+     "verdict_reason": "Not the owner's: the plan can settle it by a fact it checks, the rule's own definition. The refinement records a default that states something false in a case I ran; the right action is to reword, not to ask. The note's remark that the missing-day cause 'then gives the same words' does not reach the printed gate line."
+    },
+    {
+     "id": "players-question-wording",
+     "topic": "Wording of the existing question `players`",
+     "sources": [
+      "F11 / RG-04 (fixd_chunk3_notes.txt lines 204, 221, 272-273)",
+      "close-questions.md lines 231-247"
+     ],
+     "committed": "Committed contract 2.7 line 88: columns player_id,date,first_seen (ISO dates, one row per player and active day), any other column refused. The scratch contract 2.2 table lists columns, ISO date, 'listed twice on the same date' and (as the T31 default) the second first_seen; it does not list an empty player_id.",
+     "built": "readers/players.py 8-76: refuses a missing or other column, an empty player_id, a non-ISO date, a player listed twice on a date, a player with two first_seen dates. Ran on typed tables (readers_try.py): empty id -> 'players.csv: row 2, column player_id: (empty) is not a player id; a row names a player'; two empty ids on one date -> '2 cell(s) cannot be read'; whitespace-only id -> the same empty message. Question `players`: Summary 'The reader and the tie-out refuse two things that the contract does not list', Why names the second first_seen and the tie-out's missing day, Options 'Keep both refusals'.",
+     "visible_effect": "The owner reading the question learns of two extra refusals and not the third (the empty id).",
+     "options": [
+      {
+       "label": "Say three: add the empty player_id to Why and Summary, and 'all three' to the options (edit only)",
+       "change": "close-questions.md key players: Summary 'three things', one sentence in Why with the message form, 'Keep all three refusals (as built)'."
+      }
+     ],
+     "built_option": "Edit only",
+     "recommended": "Edit the question; nothing to decide.",
+     "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/r4c/g2-chunk3/readers_try.py (sandbox .venv/bin/python, PYTHONPATH=sandbox src); printed the three messages above",
+     "already_covered_by": "question players (Key: players)",
+     "covered_text_correct": false,
+     "verdict": "extend_existing_question",
+     "verdict_reason": "The question text is now false in its count ('two things' is three) and incomplete (no empty id, 'both' in the option). A wording fix, not a new question. The empty-id refusal is the sort of malformed-cell refusal every reader has; I do not see a reason for the owner to choose against it."
+    },
+    {
+     "id": "retention-reader-question-wording",
+     "topic": "Wording of the existing questions `retention_reader` and `reader_limits`",
+     "sources": [
+      "F11 / RG-01 (fixd_chunk3_notes.txt lines 208-209, 221, 270-271)",
+      "close-questions.md lines 147-163 (reader_limits) and 267-282 (retention_reader)"
+     ],
+     "committed": "Committed contract 2.5 line 80: segment columns 'holding `all` for the total row'; refuses a row with two non-`all` segment columns and a percent-only export. Silent on a column that holds `all` in no row and on a total row written `All`.",
+     "built": "readers/retention.py 77-97 (_refuse_a_column_with_no_total, called at line 74 before the cap): one segment column that holds `all` in no row is refused ('column <name> is not one of the fixed columns and holds `all` in no row; remove it if it is a percent, a rate or a note, and write `all` in the total rows if it is a segment'). Ran (readers_try.py): a platform column holding iOS/Android only, total rows written All, Total or blank, and 61 distinct percents, all refused with that message; 61 segment values with an `all` row refused by the cap (60) message; a table with no segment column reads. retention_range still raises ValueError for fewer than two windows (cohorts.py 254), so the `retention_reader` text on that point is still true. `retention_reader` names two refusals (a count above its cohort, mixed grains) and omits this one; `reader_limits` is about the 60-value cap and the Word reader and stays true (the new refusal runs before the cap and bounds the thousands-of-values table the same way).",
+     "visible_effect": "An owner reading `retention_reader` is not told that a retention export whose totals are not the literal `all` is refused at the door.",
+     "options": [
+      {
+       "label": "Add the refusal to `retention_reader` (edit only); leave `reader_limits` as it is",
+       "change": "close-questions.md key retention_reader: Summary and Why name the column that holds `all` in no row (and that `All`, `Total` and blank totals count as none); Options text 'Accept both' becomes 'Accept all three'."
+      }
+     ],
+     "built_option": "Edit only",
+     "recommended": "Edit `retention_reader`; `reader_limits` needs no change.",
+     "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/r4c/g2-chunk3/readers_try.py (second half, after '---- cap vs no-all')",
+     "already_covered_by": "question retention_reader (incomplete); reader_limits (not affected)",
+     "covered_text_correct": false,
+     "verdict": "extend_existing_question",
+     "verdict_reason": "`retention_reader` is incomplete (no false sentence). `reader_limits` is not false and not incomplete for its subject: it states limits, and no limit changed. The literal `all` is the contract's own word; if the owner answers `case-spelling` with folding, the `All` label follows it."
+    },
+    {
+     "id": "total-label-letter-case",
+     "topic": "A breakdown total row written `(Total)` instead of `(total)`",
+     "sources": [
+      "found while checking case-spelling; question reserved (close-questions.md 182-197)"
+     ],
+     "committed": "Committed contract 2.3: 'an optional row whose dimension values are all `(total)` carries the total of a period'. Silent on other spellings.",
+     "built": "Ran: case set B with every '(total),(total)' row of breakdown.csv written '(Total),(Total)': the run is status ok; 'What moved' prints 'Daily active players | current against base | 11377.4 | 10468.9 | -908.6 | -7.99' (twice the true 5688.7 and 5234.4; the percent is unchanged), a segment '(Total)' appears in each split table with 'share of change % 50.0', and the only sign is 'parts sum to total | not_checkable | the breakdown has no (total) row'. Not run: `Total` without brackets, `(TOTAL)`.",
+     "visible_effect": "The headline levels print doubled with status ok, no failed check and no refusal.",
+     "options": [
+      {
+       "label": "Leave it and name it under the limits, as question `reserved` does for the exact names (as built)",
+       "change": "No change."
+      },
+      {
+       "label": "Refuse a name that differs from `(other)`, `(total)` or `(crossed)` only in letter case, in the same refusal row that `reserved` proposes",
+       "change": "The list of reserved names in the breakdown reader compares with case folded; one row."
+      }
+     ],
+     "built_option": "Leave it and name it under the limits",
+     "recommended": "Refuse it together with the exact names, as `reserved` recommends: a doubled level with status ok is worse than a lost row.",
+     "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/r4c/g2-chunk3/run_b.py (arguments: that folder, then total_case); output v/b_total_case.out lines 48-49 and 85",
+     "already_covered_by": "question reserved (open), which names only the literal spellings",
+     "covered_text_correct": true,
+     "verdict": "extend_existing_question",
+     "verdict_reason": "One more spelling of the same open decision; it does not need its own question. Outside F8 to F11, found by following the letter-case thread. The question's `Why` says the run 'says nothing'; here it also prints wrong levels, which is worth one clause."
+    }
+   ],
+   "not_candidates": [
+    "F8 (XT-01): moves the lifecycle block from T30's quote to T32's; plan structure only, no product behaviour (notes lines 1-42).",
+    "F10: the window before the base is not required by rows_complete (notes line 122); recorded in refinement 20 and consistent with contract 2.3 line 72 ('a table with too little history still runs').",
+    "F10: no raise in decompose, segment_sum kept as yes/no, ledger blocker wording kept; internal to the code.",
+    "F10/F9: the action offered when a table stops short is fix_tracking (provide_data, fix_tracking with no data_through; rerun_when_complete added only with data_through; ran, v/end27 and v/end27dt): follows the contract's action table (contract 6 line 302), so internal.",
+    "F11: the cut test rows ('total rows only plus a percent column', a segment spelled as the breakdown spells it) and the wording deviations of the new messages are test and text choices only.",
+    "F11: a retention total written `All`, `Total` or blank is refused (ran): the contract's word is the literal `all`, the message names the fix; revisit only if the owner folds case in case-spelling.",
+    "F9: blocker onset_not_located raised for not_located only; recorded in refinement 19 and tested; internal.",
+    "reader_limits: the 60-value cap, the Word reader limits and the example stay true after F11 (ran: 61 values with an `all` row still hit the cap message).",
+    "T35 Step 2 red run not covering test_gate_states.py (notes line 65) and the stale 'N passed' lines: replay matters, not the owner."
+   ],
+   "problems": [
+    "close-questions.md key players, Summary 'The reader and the tie-out refuse two things that the contract does not list' is false now (three: second first_seen, empty player_id, tie-out missing day) and its option 'Keep both refusals' says 'both'; Why omits the empty player_id (F11 note line 221 flags this and left it).",
+    "Contract item 25 (n) (CONTRACT.md line 1239) calls the empty player_id 'a fourth refusal beside the three the contract lists', while item 16 (a) (line 1230) already calls the second first_seen refusal 'a fourth thing'; the scratch contract 2.2 table lists three players refusals (columns, ISO date, listed twice) and the first_seen row as a T31 default, so the empty id is the fifth.",
+    "Refinement 19 (parts_close.py 1372-1380), contract item 25 (l) and the T35 text give the words 'no onset was found: the series does not move in the headline's direction on any day of the pair' for onset `none`; they are false for a series that moves in the headline's direction on some days (ran: Android on 2026-11-25 at 803 against 1566/1586/1612 still reads them, v/c_dip.out lines 152 and 156). The disclosure that they are 'looser than the rule' is true; shipping them is the problem.",
+    "F9 note line 63 and item 25 (l) say `none` is also returned when a day of the 42 is missing 'and the gate line then gives the same words'. rank.py 146-147 does return `none` then, but I could not make the gate line print it: a hole closes at condition 1 and a short history at condition 2 (ran, v/c_hole.out, v/c_from2026-10-26.out), and a table with n >= 4 earlier changes holds the 42 days.",
+    "F10 note line 132 says a retention table with segment columns and an absent not-yet-due cohort 'was not run through prepare'. Run: it fails parts_sum_to_total ('no row for 2026-11-29 D1 all', as_of 2026-11-30) and withholds the DAU headline while rows_complete passes (candidate absent-not-due-cohort-withholds-dau). Refinement 20 does not say this and reads as if the cohort is treated as not yet observable throughout.",
+    "Contract item 25 (n) and the F11 note describe the case-only check as 'the plan's choice: a failed check, not a note'; the change-log scope join has no matching check and no named cause (ran: v/b_lc_log_check.out), so the plan treats the same mismatch in two ways. Not stated in any Refinement, Amendment or question."
+   ]
+  },
+  {
+   "label": "g3-chunk4-and-f3",
+   "read": [
+    "P2/work/fixd_chunk4_notes.txt lines 1-259 (F12 to F15)",
+    "P2/work/fixd-lead-notes.md lines 1-47 (chunk 1: F1 to F3), 110-146 (chunk 4)",
+    "P2/work/fixd_chunk1_result.json group F3 (findings, contract_changes, unverified), no notes file exists for chunk 1",
+    "P2/work/critique2_result_inner.json findings GATE-01, GATE-02, GATE-04, GATE-05, RG-03, RG-02, SAFE-03, DER-07, COV-02 (coverage-contract), MIN-01, CIT-06, GAPS-07; P2/work/triage2.md lines 188-212",
+    "P2/assembly/templates/close-questions.md: all '### Q.' and 'Key:' lines (1-650); reader_limits lines 147-163; markers 215-229; adv 506-523; defaults 478-490",
+    "P2/assembly/parts_close.py: refinements() lines 1246-1400 (titles; entry 21 at 1392-1400), AM_PLAIN word 1457-1460 and fix2 1466-1468",
+    "P2/contract/CONTRACT.md: section 14 item 8 lines 1181-1190, item 25 (d) to (f) and (o); grep of numbered items",
+    "P2/assembly/templates/close-not-verified.md line 29; P2/assembly/generated/80-not-verified-tasks.md lines 380, 487, 488; P2/sections/T02.md line 1970",
+    "Committed contract (base2/.../2026-12-02-analyst-iv-diagnose-contract.md) lines 7, 24, 39, 177, 241, 260, 319, 414, 462-465, 542, 558, 603; committed design line 38",
+    "sandbox src/analyst_iv_diagnose/readers/docx.py lines 1-114; verify_reasons.py lines 1-200 and 491-543; verify_evidence.py _cap lines 110-124; tables.py lines 156-163, 282, 318, 507; draft.py lines 575-590; parameters.py line 272; report.py lines 55, 380; README.md lines 210-218",
+    "sandbox tests/test_reader_docx.py lines 95-135; tests/test_log_pipeline.py (ran the two F15 rows)"
+   ],
+   "candidates": [
+    {
+     "id": "word-reader-refusals",
+     "topic": "What the Word reader refuses as hidden text (a table of contents may be refused; style, white and tiny text are read) and what it reads of a text box: the existing question reader_limits states the facts but offers no option on them.",
+     "sources": [
+      "F12 / RG-02, SAFE-03, DER-07 (fixd_chunk4_notes.txt lines 8-11, 20-21, 29-30)",
+      "lead candidate (b); lead-notes lines 142-144"
+     ],
+     "committed": "Contract 2.1 Brief row, line 39: 'a Word file with tracked changes or hidden text is refused (its text would depend on how it is viewed), and text boxes, headers, footers, comments, equations and pictures are not read'; design 3 line 38 says the same. The contract is silent on text hidden through a style, white or tiny text, and on a table of contents. Item 8 of contract section 14 (lines 1181-1190) and Amendment 'word' (parts_close.py 1457-1460) already carry the narrowed words.",
+     "built": "readers/docx.py line 33 and lines 68-75: a file is refused when w:vanish, w:specVanish or w:webHidden occurs anywhere in document.xml with a value other than 0, false or off; message 'has hidden text; show or delete it and save again'. Line 53 opens word/document.xml only. words() (lines 82-88) reads every w:r under a paragraph, so a text box anchored in a paragraph is read into that paragraph. I ran P2/work/r4c/g3-chunk4-and-f3/docx_try.py with the sandbox .venv on hand-built files: a TOC1 paragraph whose tab and page-number runs carry w:webHidden printed 'REFUSED: brief.docx: has hidden text; show or delete it and save again'; a run with a character style that hides it printed [('paragraph 1','secret 12% shown')]; white text, [('paragraph 1','white 12%')]; w:sz 2 text, [('paragraph 1','tiny 12%')]; a text box written the way Word writes it (mc:AlternateContent with Choice and Fallback, both holding the text) printed 'Before. Box figure 9%Box figure 9% After.' (read twice, no space between the copies; the shape is from memory of the format, not a file written by Word); a plain w:vanish run printed REFUSED. The existing question reader_limits (close-questions.md Key at line 149, Why at 152) states the refusal set, 'text hidden through a style, white or tiny text and the text of a text box inside a paragraph ... may be read', and its options (keep both as built / change the cap / refuse a file that holds a part it does not read) do not touch what is refused as hidden. 'table of contents' occurs 0 times in close-questions.md, parts_close.py, T37.md and the sandbox README.md (lines 210-218); it occurs once each in close-not-verified.md line 29, T02.md line 1970 and CONTRACT.md. Footnotes and endnotes are named nowhere (grep of T02.md, close-not-verified.md, CONTRACT.md, README.md, docx.py: 0 hits) and are not read (only word/document.xml is opened).",
+     "visible_effect": "An analyst who gives a long Word brief with a table of contents is (believed, not run on a Word file) told 'has hidden text; show or delete it and save again' and nothing is read; w:webHidden is not something Word lets a user show, so the fix in the message does not fit, and the only way in is to delete the table. A brief that hides a figure by a style, white or tiny text is read and the figure is quotable. A figure kept only in a text box is read, twice, as part of the host paragraph although the contract says text boxes are not read. Example: a brief whose contents list reads 'Introduction 3' on its first page is refused; 'iOS fell 12%' typed in white is read as a premise paragraph.",
+     "options": [
+      {
+       "label": "Keep what is refused and read as built",
+       "change": "No code change. Add to the Why of reader_limits the three facts it lacks (a Word-written table of contents is believed refused as hidden text; a text box inside a paragraph is read, twice in a file written as Word writes it; footnotes and endnotes are not read), and to the README bullet the table of contents."
+      },
+      {
+       "label": "Stop refusing w:webHidden only",
+       "change": "Take 'webHidden' out of _HIDDEN in readers/docx.py (one tuple entry), the refusal row at tests/test_reader_docx.py line 102 and its id 'hidden-web-hidden', and the three webHidden rows of the switched-off test (line 129); the six statements (README, docstring, T02 Limits, Amendment 'word', not-verified bullet, reader_limits Why) change in step. A table of contents is then read as brief paragraphs; text hidden in web view only is read."
+      },
+      {
+       "label": "Refuse more kinds of hidden text",
+       "change": "Read styles.xml and refuse a used style that carries w:vanish, and look for white or tiny text; more code and rows, an unmeasured rate of false refusals of honest files, nothing run here."
+      },
+      {
+       "label": "Make the reader skip text-box text",
+       "change": "Do not descend into w:txbxContent in words(); the contract's 'text boxes are not read' then holds; one row each for a box in Choice and in Fallback."
+      }
+     ],
+     "built_option": "Keep what is refused and read as built",
+     "recommended": "Keep as built and extend reader_limits with these three facts and the options above. The refusal fails closed (nothing is read), the believed false refusal is one benign pattern, and one real Word brief with a table of contents (T38 or earlier) decides between the first two options; refusing more is not justified by any measured miss.",
+     "reproducer": "P2/work/r4c/g3-chunk4-and-f3/docx_try.py run as: cd P2/sandbox2/analyst-iv-diagnose; PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python P2/work/r4c/g3-chunk4-and-f3/docx_try.py (printed the six lines quoted above). The Word-written shapes (webHidden on a table of contents, text box twice) are not run on a file written by Word.",
+     "already_covered_by": "reader_limits (Q about the readers' limits, close-questions.md 147-163) states the refusal set and what may be read; the table-of-contents consequence is only in the not-verified bullet (close-not-verified.md line 29) and T02 Limits",
+     "covered_text_correct": true,
+     "verdict": "extend_existing_question",
+     "verdict_reason": "The decision is the owner's (contract line 39 says 'hidden text' without limit, the code refuses three marks and reads the rest) and it changes what a user sees (a brief with a table of contents refused), yet reader_limits offers no option on it and omits the consequence. Add to that question rather than write a new one; its Why is accurate but incomplete."
+    },
+    {
+     "id": "frame-labels",
+     "topic": "The words of the D16 frame where the contract gives only the iOS example: source label of an audit and of break_location_by_age, 'iOS US' for a crossed segment, 'the total' for all, and the strict head for every investigate sentence.",
+     "sources": [
+      "F3 / GATE-01, GATE-02 (fixd_chunk1_result.json group F3 contract_changes)",
+      "lead candidate (a); lead-notes lines 20-24; fixd_chunk2 lead note 'Open for the owner' line 70"
+     ],
+     "committed": "Contract D16 row (line 463): an investigate sentence 'reads `Read the <source> for <segment>: <observation>`' with examples 'Read the acquisition calendar for iOS: ...' and 'Read the marketing calendar for iOS: ...'; the D15 placement row (line 462) holds 'Split the change by platform: iOS fell 12.07%.' as an example (a Fail for another reason). Silent on the source of an audit or of break_location_by_age, on a crossed segment, on 'all'.",
+     "built": "verify_reasons.py lines 164-187: head = 'Split the change by <dimension>' for split_by, else 'Read the <check source with _ as space> for <label>', label = the values of the segment joined by a space, 'the total' for all; the sentence must start with head + ': '. I ran P2/work/r4c/g3-chunk4-and-f3/heads.py (calls _investigation on every registered check): it printed for example 'Read the break location by age for iOS: <observation>', 'Read the sdk changelog for iOS US: <observation>' (an audit check), 'Read the tracking plan for the total: <observation>', 'Split the change by country: <observation>' (the same for every segment). I ran tests/test_rules.py -k 'D16-investigate or D16-clauses or D16-installs or D16-name': 23 passed. The prompt (draft.py 580-583) tells the model 'the source of its own check, written with spaces', which names no source for break_location_by_age. The same readings are recorded in CONTRACT.md item 25 (d) and as unverified item 'F3: the label of the frame for a crossed segment ...' (80-not-verified-tasks.md line 487); the printed Amendment text AM_PLAIN['fix2'] (parts_close.py 1466-1468) says only that every investigate sentence reads the frame of D16.",
+     "visible_effect": "The report prints each investigation in these words; a model that writes another wording is refused with the exact head printed and repairs once. Example: 'Read the break location by age for the total: D1 retention fell 2.1 pp.' reads oddly to a person, and 'Read the sdk changelog' names an audit as a read.",
+     "options": [
+      {
+       "label": "Keep the plan's readings and name them in the printed Amendment",
+       "change": "No code change; AM_PLAIN['fix2'] states the labels (source with spaces, 'break location by age', values joined by a space, 'the total')."
+      },
+      {
+       "label": "Owner words other labels",
+       "change": "One line in _label or _investigation, the 23 rows of reasons.json, the prompt clause in draft.py and the T36 text change; no new check."
+      },
+      {
+       "label": "Allow a second shape for audits and age breaks",
+       "change": "A new frame per check kind, rows for each, and a longer prompt; more repairs for the model."
+      }
+     ],
+     "built_option": "Keep the plan's readings and name them in the printed Amendment",
+     "recommended": "Keep and name the labels in AM_PLAIN['fix2']; the default is already recorded in CONTRACT.md item 25 (d) and in the not-verified list, a different label is a one-line change, and whether a model writes the frame is shown only by the first live call.",
+     "reproducer": "P2/work/r4c/g3-chunk4-and-f3/heads.py (cd sandbox; PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python ...) printed the heads quoted above; pytest -p no:cacheprovider -q tests/test_rules.py -k 'D16-investigate or D16-clauses or D16-installs or D16-name' printed '23 passed, 241 deselected in 18.75s'",
+     "already_covered_by": "CONTRACT.md section 14 item 25 (d), (e), (f); not-verified per-task item 'F3: the label of the frame ...' (generated/80-not-verified-tasks.md line 487); no owner question",
+     "covered_text_correct": true,
+     "verdict": "limit_only",
+     "verdict_reason": "The contract names the frame and two of its three shapes (read_source and split_by examples); the remaining labels are cosmetic, are recorded with their default as an amendment and as an unverified item, cost one line to change, and the owner can object at the Amendment. The only gap is that the printed Amendment (AM_PLAIN['fix2']) does not list the labels yet: a text edit for R4c, not a question."
+    },
+    {
+     "id": "cap-500-coincides",
+     "topic": "The 500 characters go to every `coincides` sentence, the contract gives them to a `coincides` sentence with the frame F4.",
+     "sources": [
+      "F14 / COV-01, CIT-06 (fixd_chunk4_notes.txt lines 152-153, 163, 169-170)",
+      "lead candidate (d)"
+     ],
+     "committed": "Contract 7.1, line 319: 'at most 400 characters (500 for a `coincides` sentence with the frame F4, 650 for a product action ...)'. F4 is the frame that lists events ('is one of N listed events'); F3 and F6 are the lag frames (8.3).",
+     "built": "verify_evidence.py _cap lines 110-124 gives TEXT_CHARS_F4 (500, parameters.py line 272, comment 'every `coincides` sentence, whatever its frame') to any sentence of kind coincides and reads no frame. I ran P2/work/r4c/g3-chunk4-and-f3/cap.py: kind coincides at 401, 476 and 500 characters printed 'ok', at 501 'text over the cap ... at most 500'; kind describes at 401 and 476 printed 'text over the cap ... at most 400'. The prompt (draft.py 534) says '500 for a coincides sentence'. Refinement 21 'The 500-character cap of a `coincides` sentence' (parts_close.py 1392-1400; installed plan.build.md line 124349) states the contract's reading, the plan's default and how to restrict it. No question in close-questions.md mentions it (grep '500': 0 hits) and refinement 21 names no question, where other refinements end 'The owner decides: <question>'. The note's phrase 'the owner's answer: the defaults stay' refers to the answered question `defaults`, whose subject is the 15 defaults of the table 'Defaults taken where the contract is silent' (plan.build.md 124245-124348: no 500, no coincides in it); the contract is not silent here.",
+     "visible_effect": "Only sentences of 401 to 500 characters of the frames F1, F2, F3, F5 or F6 (no F4) pass where the contract's letter refuses them; such a sentence is short in practice. Example: a coincides sentence of 476 characters with no F4 clause passes the cap.",
+     "options": [
+      {
+       "label": "Every coincides sentence has 500 (as built)",
+       "change": "None."
+      },
+      {
+       "label": "500 for the frame F4 only (the contract's reading)",
+       "change": "_cap looks for the clause 'is one of N listed events'; CAPS in tests/test_verify_evidence.py gets one non-F4 row at 400 and one F4 row at 500; the prompt says 'a coincides sentence that lists events'; refinement 21, the T03 test row, the T18 Limits change in step."
+      }
+     ],
+     "built_option": "Every coincides sentence has 500 (as built)",
+     "recommended": "Keep as built: nothing breaks or is missed, the difference is at most 100 characters on sentences that are short in practice, and refinement 21 already lists the departure with the steps to restrict it.",
+     "reproducer": "P2/work/r4c/g3-chunk4-and-f3/cap.py printed the eleven lines summarised above",
+     "already_covered_by": "Refinement 21 'The 500-character cap of a `coincides` sentence' (parts_close.py 1392-1400)",
+     "covered_text_correct": true,
+     "verdict": "refinement_exists",
+     "verdict_reason": "It is a refinement with its default and its way back, not an owner question; the text of refinement 21 is true of the code now. Only the F14 note's attribution of the default to the owner's answer is unsupported (see problems)."
+    },
+    {
+     "id": "no-change-rates-and-header-values",
+     "topic": "F13: the four no-change rates in the usual-range table, and tables.header_values.",
+     "sources": [
+      "F13 / COV-02, MIN-01 (fixd_chunk4_notes.txt lines 95-96, 111-116)",
+      "lead candidate (c)"
+     ],
+     "committed": "Contract 4.3, line 177: 'for the headline ... in 38.7% and 62.1% (not located 0.00% and 0.16%, `onset_days` above 7 in 0.01% and 6.69%)' under 'Null rates, printed beside every onset'; no statement on how many functions build the header values.",
+     "built": "tables.py lines 158-162: _HEADLINE_RATE prints '38.7% and 62.1% (not located 0.00% and 0.16%, onset_days above 7 in 0.01% and 6.69%), more with more earlier changes (34% and 45% with 4, 41% and 72% with 25, 44% and 78% with 51)', the contract's own figures and words; header_values is defined once at tables.py 282 and called at tables.py 318 and report.py 380; report.py has no _header_values and no HEADER_KEYS (grep: 0 hits).",
+     "visible_effect": "The printed table now carries the four figures the contract states; the header_values merge changes no output.",
+     "options": [
+      {
+       "label": "Print the four figures (as built)",
+       "change": "None."
+      },
+      {
+       "label": "Print the pair only",
+       "change": "Drop the clause and the figures of ONSET_RATES in tests/test_rank.py; the contract states four."
+      }
+     ],
+     "built_option": "Print the four figures (as built)",
+     "recommended": "As built: the contract states them beside every onset, and the merge of the two header functions is internal.",
+     "reproducer": "Read tables.py 158-162 and contract line 177; grep -n header_values over tables.py and report.py (printed the three hits above). The four figures are the contract's and were not re-measured (fixer's unverified item, also in the printed T34 list: 'copied from the contract, not drawn again').",
+     "already_covered_by": "none needed; contract 4.3 line 177 fixes the figures; the not-verified part already says the null rates were not compared with another source (close-not-verified.md line 13, T34 unverified)",
+     "covered_text_correct": true,
+     "verdict": "drop",
+     "verdict_reason": "The code now follows the contract's text (no departure), and header_values is internal to the code; nobody outside would notice. No decision remains."
+    },
+    {
+     "id": "ratio-headline-test",
+     "topic": "F15: a ratio or funnel headline that is beyond_all, with a log, has no relation or candidates entry.",
+     "sources": [
+      "F15 / GAPS-07 (fixd_chunk4_notes.txt lines 219-259)",
+      "lead candidate (e)"
+     ],
+     "committed": "Contract line 241: 'for a ratio, funnel or retention headline ... the `relation` and `candidates` families hold no entry'; the ratio fixture at line 24 says the same for the retention headline.",
+     "built": "diagnose._with_log clause kind != 'additive'. tests/test_log_pipeline.py::test_a_rate_that_fell_beyond_all_its_earlier_changes_still_has_no_relation_or_candidates, rows a-ratio and a-funnel. I ran pytest -p no:cacheprovider -q tests/test_log_pipeline.py -k beyond_all_its_earlier_changes: '2 passed, 82 deselected in 0.17s'. The fixer's mutants (10 candidates entries on the ratio, 5 on the funnel; the funnel mutant survived the 4,428-test suite before the funnel row) are from its journal, not re-run here.",
+     "visible_effect": "None: a test only; the behaviour was already the contract's.",
+     "options": [
+      {
+       "label": "Keep the two-row test",
+       "change": "None."
+      }
+     ],
+     "built_option": "Keep the two-row test",
+     "recommended": "Keep; it guards a boundary named in the contract.",
+     "reproducer": "pytest line above printed '2 passed, 82 deselected'",
+     "already_covered_by": "none needed (a test of a committed statement)",
+     "covered_text_correct": true,
+     "verdict": "drop",
+     "verdict_reason": "The test guards committed behaviour and changes nothing a user sees; no owner decision."
+    }
+   ],
+   "not_candidates": [
+    "F3 condition 7 discharge (a sentence discharges only if it has the D16 frame): the contract's D16 row says the discharging sentence reads the frame and design 15 says condition 7 asks for a sentence recommending the reading; recorded in CONTRACT.md item 25 (d); no choice left to the owner.",
+    "F3 conditions 5 and 6 read in the clauses after the first: the contract's D16 free-text row makes the first clause the action and every other clause a frame or a statement; the first clause staying free is the contract's own (A1/C14 gap, item 25 (o)); the same structure as the contract.",
+    "F3 week-grain installs clause: the contract's own F4 text (D13 row, line 414, and 4.9 line 260) already lists 'the daily installs of the scope were not read' (7-day cohorts) and 'the installs of the scope were not read' (no retention table); F3 extends the same three forms to a product action, which would otherwise deadlock on the contract fixture weekcohorts (GATE-05); recorded as item 25 (e). The alternative (close the gate) is not offered by any text; not run: no model, no owner reading.",
+    "F3 event name with a marker (iOS 3.4 to improve onboarding): the contract's first-clause rule has the same hole, the name is the owner's own log text, every answer is the same (allow the name), recorded as item 25 (e). The Why of question `markers` (close-questions.md 215-229) says nothing of the exemption; one added sentence would do, no decision.",
+    "F3 duplicated installs-allowed rule (verify_binding.py and verify_reasons.py): internal to the code and already an unverified item (80-not-verified-tasks.md line 488).",
+    "F3 observation after the colon stays free (an investigate sentence 'Read the acquisition calendar for iOS: pause paid acquisition' passes): already question `adv` (Key adv, Q31).",
+    "F12 content controls, tab, line break, non-breaking hyphen read as the person sees them: internal to the reader, matches what a person reads; no choice.",
+    "F12 tests promoted from test_t02_guard.py, and F13 header_values return type dict[str, str]: internal.",
+    "Contract and design lines for the Word reader (contract line 39, design line 38) still say 'hidden text' unqualified: a record for the lead (item 8 of section 14 is narrowed in place, Amendment 'word' carries the words), not a decision."
+   ],
+   "problems": [
+    "fixd_chunk4_notes.txt line 39 says the README bullet, Amendment 8, the not-verified bullet and the Why of reader_limits 'say the same thing in the same words'. The table-of-contents consequence ('a table of contents that Word wrote may be refused as hidden text') is in close-not-verified.md line 29 and T02.md line 1970 only: grep -c 'table of contents' gave 0 for close-questions.md, parts_close.py, T37.md and the sandbox README.md, 1 each for close-not-verified.md, T02.md and CONTRACT.md. The README Limits bullet (README.md 212-218), which a user of the package reads, tells a user that webHidden is refused and never says a Word table of contents may trigger it.",
+    "The statements about the Word reader do not name footnotes and endnotes as unread (grep of T02.md, close-not-verified.md, CONTRACT.md, README.md and readers/docx.py: 0 hits for 'footnote'); readers/docx.py line 53 opens word/document.xml only, so a figure kept only in a footnote is not read and nothing says so.",
+    "The statement 'text boxes ... are not read' (contract line 39, design line 38, F12 contract_changes line 19) is narrowed in the plan to 'the text of a text box inside a paragraph ... may be read'; my hand-built file in the shape Word is believed to write (Choice and Fallback copies) was read twice with no space between the copies ('Box figure 9%Box figure 9%'). The 'twice' is not stated anywhere and was not run on a file written by Word.",
+    "fixd_chunk4_notes.txt line 152 and the F14 brief in triage2.md ('the owner's answer: the defaults stay') treat the 500 characters as the owner's default. The answered question `defaults` covers the 15 defaults of the table 'Defaults taken where the contract is silent' (plan.build.md 124245-124348); that table holds neither the 500 nor coincides, and contract line 319 speaks to the point. Refinement 21 correctly says 'the plan's default'; no owner answer exists for it.",
+    "The lead notes (fixd-lead-notes.md lines 20-24) and the F3 result file say the frame labels are 'the plan's own readings'; the Split shape is not wholly the plan's own: contract line 462 (D15 placement row) already shows 'Split the change by platform: iOS fell 12.07%.' as a typed sentence. Only the labels for an audit, break_location_by_age, a crossed segment and 'all' are the plan's.",
+    "AM_PLAIN['fix2'] (parts_close.py 1466-1468) names the D16 frame in one clause and none of the F3 readings; the readings are in CONTRACT.md item 25 (d) to (f) only, so the printed Amendment is thinner than the contract item (R4c text work, already on the lead's list)."
+   ]
+  },
+  {
+   "label": "g4-chunks5-7",
+   "read": [
+    "P2/work/fixd_chunk5_notes.txt (F16, F17, F18, whole)",
+    "P2/work/fixd_chunk6_notes.txt (F19 to F23 and FD, whole)",
+    "P2/work/fixd_chunk7_notes.txt (F24: first 3,500 characters of each line, and the file list only; the rest not read)",
+    "P2/work/fixd-lead-notes.md (whole)",
+    "P2/work/triage2.md lines 214-270; P2/work/HANDOVER.md lines 160-185",
+    "base2 design lines 13-60, 120-200, 235; base2 contract lines 168, 173, 256, 388, 435, 438-440, 455, 486-503",
+    "assembly/templates/close-questions.md (all Q headers and keys; Q23 lines 380-396; Q6 94-111; Q38-Q39 about lines 630-670; Q27, Q29 only their headings and statuses)",
+    "assembly/templates/close-not-verified.md lines 43, 45, 56-62",
+    "assembly/templates/front-glossary.md line 9; assembly/parts_close.py refinements() from line 1246 (refinement 22 about 1411-1428 and the design-deleted refinement); assembly/parts_front.py _base_paragraph about 600-668",
+    "assembly/installed/2026-12-03-analyst-iv-diagnose-replayable-plan.md (owner box about line 22, Base line 166, T38 lines 123705-123985, refinement text 124353)",
+    "sections/T24.md about 4188 (Limits), T20 about 3744, T29 line 5768, T37 (no 'decisions'), T38 lines 19, 258-300",
+    "sandbox2 analyst-iv-diagnose: README.md; src report.py 78-79, 214-224, 248, 456-498; events.py 137-170; diagnose.py:80; tests/test_events.py:172; tests/test_log_pipeline.py:54; tests/rules_harness.py (Fixture)",
+    "base2 analyst-iv src proposers.py lines 13-17, 105-106, 132-133",
+    "base/analyst-iv heavy src (line counts of 18 files); tools/gate.sh; tools/check_headers.py (length only)",
+    "critique2/signal/rank_null.py, indep.py (to find the simulation behind contract line 168)"
+   ],
+   "candidates": [
+    {
+     "id": "scripts-origin-tree",
+     "topic": "Design lines 37, 56 and 162 promise two scripts (an import lister, and check_headers.py run in the gate); the plan delivers the first as tests/test_independence.py and keeps the second plan-only, because slice 1's origin tree is not a folder of the repository. Reword the design, or commit the origin tree so the header script can ship?",
+     "sources": [
+      "F16",
+      "F18",
+      "fixd_chunk5_notes",
+      "refinement 22",
+      "design 3 lines 37/56/162/163"
+     ],
+     "committed": "design 3 line 37: 'a script lists every analyst_iv import of src/ and tests/ and refuses any name outside these 9'; line 56: 'a script run in the gate (check_headers.py) checks that every name listed as kept is a definition with the origin's text'; line 162: 'Origin headers. A script (not a test of the package, run in the gate)'. Line 163 calls independence 'One scan', not a script (so the design is itself uneven on script versus test). Contract: silent.",
+     "built": "Independence is tests/test_independence.py (38 tests after F16, ast.walk over every .py of src and tests, nine allowed names; per chunk5 note and the summary of my earlier reading, not re-run). check_headers.py is 153 lines, plan-only, run by tools/gate.sh over 19 pairs against the heavy tree P2/base/analyst-iv/src/analyst_iv; it ships nowhere. Refinement 22 'The two scripts of the independence rule' (assembly/parts_close.py about 1411-1428) quotes design 3 twice, says the first is delivered as a test and the second cannot be delivered, and says 'The design's two sentences are not edited here'. Q23's default deletes the design at the live-run record. Size of the alternative (ran: wc -l on the 18 distinct origin source files in P2/base/analyst-iv/src/analyst_iv): 6,319 source lines (tests not counted); slice 2 src is 16,368 lines. Git ancestry of d9a6907 read from HANDOVER.md:168 ('d9a6907 is an ancestor of main-88v6ax and NOT of origin/main'), not re-run (no history in base2; the real repository is off limits to me).",
+     "visible_effect": "No change to what the package builds, refuses or prints. It decides whether the delivered repository carries a header checker and a 6,319-line copy of slice 1's old tree (gate gains a step), or only the 22 'Origin:' comment headers, whose line numbers are then checkable only from a branch whose history holds d9a6907.",
+     "options": [
+      {
+       "label": "As built: plan-only tool, design sentences left (refinement 22)",
+       "change": "Nothing. The design (deleted under the Q23 default) keeps two sentences that the repository does not honour for the second script."
+      },
+      {
+       "label": "Reword the three design lines in the close step",
+       "change": "A three-line edit of a document that Q23 deletes anyway; no product effect."
+      },
+      {
+       "label": "Commit the origin tree and ship check_headers.py in the gate",
+       "change": "Adds a folder of about 6,319 source lines (plus the 3 test support files and the tests the headers name), the 153-line tool and a gate step. Against the project rule of keeping as little as possible; it would only guard the names and counts of the headers (the tool does not read the line numbers)."
+      }
+     ],
+     "built_option": "As built: plan-only tool, design sentences left (refinement 22)",
+     "recommended": "As built. Nothing would break without the shipped script: the headers are comments, the names are checked by the plan's own gate before the merge, and the design that makes the promise is deleted by the Q23 default. Add at most one sentence to refinement 22 naming the third option and its measured size.",
+     "reproducer": "wc -l over the 18 files named in the origin headers of P2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose (total 6,319 in P2/base/analyst-iv/src/analyst_iv): cli 172, draft 444, inputs 237, mapping 1320, readers/csv 257, report 1193, errors 17, vocab 22, fence 54, ledger 199, problems 59, readers/text 92, repair 144, verify_evidence 181, figures 694, verify_figures 347, verify_claims 800, verify 87. grep -rn check_origin_lines tools assembly assemble.sh printed nothing.",
+     "already_covered_by": "refinement 22 'The two scripts of the independence rule' (assembly/parts_close.py); Base paragraph (_base_paragraph in parts_front.py); glossary row 'Plan tree' (front-glossary.md:9)",
+     "covered_text_correct": true,
+     "verdict": "refinement_exists",
+     "verdict_reason": "A checkable fact (the origin tree is not in the repository) and the project rule settle it; no product behaviour depends on the answer and the existing refinement already records the departure and its default. The one real defect is the branch-shape contradiction listed under problems, which is the lead's R5 question and not an owner question about the product."
+    },
+    {
+     "id": "decisions-table-readme",
+     "topic": "Design row 9 (After the merge) says the Decisions table moves to the README; F19 cut it from the README. Unrecorded departure.",
+     "sources": [
+      "F19",
+      "fixd_chunk6_notes",
+      "design 3 line 235"
+     ],
+     "committed": "design 3 line 235 (Defaults row 9): 'this design and the contract are deleted (the case files already live in tests/); the Decisions table moves to the README'. Design 3 line 182 (build step 8: README = status, limits, imported names, named-not-computed list) lists no Decisions table, so the design is itself uneven. Design 2 (line 13 on) holds the 12-row Decisions table. Contract: silent.",
+     "built": "The README (sandbox2/analyst-iv-diagnose/README.md, 21,358 bytes) has no Decisions section; before F19 it had a 12-row '## Decisions' table copied from design 2 (seen at work/patches/fixd-F19/sections/T37.md line 398). Ran: grep for 'Decisions table' and 'moves to the README' over the installed plan, sections and templates: no hit; grep -i decisions on sections/T37.md: no hit. The refinement 'When the design and the contract are deleted' quotes only the first half of design row 9 and links q('design_stay'). Q23 (design_stay, default, close-questions.md lines 380-396) says the three documents go together at the live-run record and never mentions the Decisions table. T38 Step 6 ends with git rm -r of docs/design and docs/plans (T38.md line 286).",
+     "visible_effect": "After the owner records the live run and Step 6 deletes the design, the owner's 12 decisions exist only in git history; a reader of the repository finds no table of what was decided and why. If the table goes to the README the README grows by 12 rows.",
+     "options": [
+      {
+       "label": "As built: no Decisions table, git keeps it",
+       "change": "Add the missing half of design row 9 to the refinement text and one clause to Q23's Why. No code, no README change."
+      },
+      {
+       "label": "Put the 12-row table back in the README as design row 9 says",
+       "change": "README grows by one section (about 12 rows); T37 text and its README test, if any, change; the table can then drift from the code with no test reading it."
+      },
+      {
+       "label": "Keep the design file (Q23's other answer)",
+       "change": "The design stays, so the table stays where it is; the deletion step is dropped."
+      }
+     ],
+     "built_option": "As built: no Decisions table, git keeps it",
+     "recommended": "As built (project rule: plans and specs are scaffolding, git keeps them; a table in the README that no test reads goes stale). Record it by extending Q23 so the owner sees what the deletion takes with it.",
+     "reproducer": "grep -rn -i 'Decisions table\\|moves to the README' on assembly/templates, assembly/parts_*.py, sections/ and the installed plan: no output (ran). README.md: no '## Decisions' heading (ran). Pre-F19 table: work/patches/fixd-F19/sections/T37.md line 398.",
+     "already_covered_by": "Q23 design_stay (partly: it decides deletion but not this consequence); refinement 'When the design and the contract are deleted' (quotes only the first half of row 9)",
+     "covered_text_correct": false,
+     "verdict": "extend_existing_question",
+     "verdict_reason": "The decision that the 12 decisions leave the repository is the same decision as deleting the design (Q23), and the Q23 text never says it. Add one sentence to Q23 Why and the missing half-sentence to the refinement; no new question."
+    },
+    {
+     "id": "entry-cut",
+     "topic": "The cited line under each sentence of diagnosis.md plainly cuts an entry at 300 characters; slice 1's later guard rows (3 rows 'cut where the figure is') made the cut keep the figure the sentence cites, and those rows and their code were not carried.",
+     "sources": [
+      "F17",
+      "fixd_chunk5_notes",
+      "design 3 line 49",
+      "T24 Limits"
+     ],
+     "committed": "design 3 line 49 (table of owned and kept code): report.py (1,193) 'Core kept (escaping, entry cuts, provenance, attempts, atomic write, V8's final-text check)'. Contract: silent on the cut. The only committed statement is that entries are kept whole in the JSON (not read as a rule on the Markdown).",
+     "built": "report.py lines 78-79 ENTRY_TEXT_CHARS = 300, _CUT = '...'; _entry(ledger, cite) at lines 214-224 truncates at 300 characters; called only at report.py:248 under each cited sentence. Slice 1's heavy report.py has _entry(ledger, cite, stated) that cuts 'to the sentences that hold the figures of the citing sentence' through _passages, _around, _held (my defs.py run: 75 definitions in heavy report.py and tables.py, 45 of them not in slice 2's report.py or tables.py, among them _around, _held, _passages, _digest, _hidden). Slice 2's report.py header says its 53 left-out definitions are mostly 'the readout of an A/B test', which these are not. Ran probe_cut.py: a 395-character brief entry with '7.99%' after character 300 printed a line ending in '...', printed length 316, grep -c '7.99' = 0. Ran probe_long.py on the synthetic case: 360 entries, 3 longer than 300 characters (E2 brief paragraph 2, 358 characters; E350 and E359, computed gate entries of 541 characters). probe_e2.py: the hidden tail of E2 is 'wn. What moved, is it real, and what should we check next?' (no figure). probe_e350.py: the hidden tail of E350 holds no figure (only the 'ev5' label); E359 not inspected (not run). So on the case no cited figure is hidden. The D2 gate checks the figure against the whole ledger entry (contract 8 line 388), so only the display is cut; diagnosis.json keeps the whole entry (not re-run here). T24 Limits (sections/T24.md about line 4188) says: 'This report cuts a cited entry at ENTRY_TEXT_CHARS (300 characters) whatever it holds'.",
+     "visible_effect": "A brief paragraph of more than 300 characters whose figure the premise sentence cites (for instance 'The brief's 8% agrees ...' citing a paragraph whose '8%' stands after character 300) prints a cited line without that figure: a reader of diagnosis.md sees '...' where the number is. On the synthetic case nothing is hidden.",
+     "options": [
+      {
+       "label": "As built: plain 300-character cut, named as a limit",
+       "change": "Fix the report.py header sentence (the left-out definitions include the figure-aware cut); add the 3 slice 1 rows to T24's list of rows not carried; record the departure from design 3 line 49 in the refinements."
+      },
+      {
+       "label": "Carry slice 1's figure-aware cut",
+       "change": "Thread the sentence's stated figures into _sentence and _entry, port _passages, _around and _held, and carry the 3 test rows; T24 re-recorded and every task after it replayed (cost not measured, not run)."
+      },
+      {
+       "label": "Do not cut cited entries in the Markdown",
+       "change": "Delete ENTRY_TEXT_CHARS and _CUT; the cited line holds the whole entry, so a long brief paragraph or a 541-character gate entry is printed whole under the sentence."
+      }
+     ],
+     "built_option": "As built: plain 300-character cut, named as a limit",
+     "recommended": "As built, recorded. The check runs on the whole entry, the JSON keeps it, and the case hides nothing; the cost of carrying the cut is a code change late in a replayed plan. Ask the owner only because it departs from the design's 'entry cuts kept'; if the owner box has no room, demote to a Refinement plus the Limit sentence (still correcting the report.py header).",
+     "reproducer": "S=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose; W=.../plan2/work/r4c/g4-chunks5-7; cd $S && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$S:$S/src $S/.venv/bin/python $W/probe_cut.py (and probe_long.py, probe_e2.py, probe_e350.py, defs.py in the same folder)",
+     "already_covered_by": "none (T24 Limits states the fact; no refinement, no question, no not-verified line names the departure from design 3 line 49 or slice 1's 3 later rows)",
+     "verdict": "new_question",
+     "verdict_reason": "Committed design says the entry cuts are kept; the built cut is a different, weaker cut; the answer changes what a reader of diagnosis.md sees. Plan can state a default and no checkable fact settles which excerpt the owner wants. Kept sharp and cheap: default as built."
+    },
+    {
+     "id": "later-guard-rows-rest",
+     "topic": "Of the 20 later guard rows of slice 1 not carried (F17), the 17 other than the three entry-cut rows: Referee verdict and gate rows, counts rows, picture-read rows, one equivalent mutant.",
+     "sources": [
+      "F17",
+      "fixd_chunk5_notes",
+      "work/fixd-F17/ids_d9a6907_test_*.txt",
+      "ids_0f35ba6_test_*.txt"
+     ],
+     "committed": "design 3 line 56: 'not every case is kept' for adapted tests; contract: silent.",
+     "built": "Ran a diff of the collected test ids of slice 1 at d9a6907 and at 0f35ba6: test_report +8 (3 'cut where the figure is', 1 counts report pp, 2 'figure read from a picture' cut|whole, 2 verdict rows), test_gates +2 (significance_is_a_named_criterion zero-difference-is-no-fall|rise), test_counts +9 (8 attack-table rows, 1 allocation row), test_verify +2 (carried as 2 rows on _quoted), test_figures +1 (next-to-U+FFF9, an equivalent mutant per the note, not re-run). That is 8+2+9+1 = 20 not carried, of which 3 are the entry-cut rows (candidate entry-cut), 1 is the equivalent mutant and 16 test code that slice 2 does not have (Referee verdict and gates, counts, picture entries; per the note, not re-checked line by line). The Limits of T24 (read) already say the 8 test_report rows and 5 assertions are not carried; the Limits of T18, T19, T20 and T25 are cited by the note and not re-read by me.",
+     "visible_effect": "None for the owner: the guarded code is absent from the product.",
+     "options": [
+      {
+       "label": "As built: listed in the Limits",
+       "change": "Nothing."
+      }
+     ],
+     "built_option": "As built: listed in the Limits",
+     "recommended": "Leave as the Limits state them. Say 20 = 16 absent code + 1 equivalent mutant + 3 entry-cut where a count is quoted (the note's wording 17 plus 3 adds to 21 if the equivalent mutant is counted twice).",
+     "reproducer": "diff of the two id lists under P2/work/fixd-F17/ (ran): counts as above.",
+     "already_covered_by": "T18/T19/T20/T24/T25 Limits; Base paragraph",
+     "covered_text_correct": true,
+     "verdict": "limit_only",
+     "verdict_reason": "A checkable fact settles it (the code the rows guard does not exist in slice 2); nothing would break without asking."
+    },
+    {
+     "id": "provider-sent-and-fallback",
+     "topic": "What is sent to the provider (README 'What is sent') and the fallback model that the default setting allows.",
+     "sources": [
+      "F19",
+      "F20",
+      "fixd_chunk6_notes",
+      "README",
+      "T38"
+     ],
+     "committed": "Design and contract: silent (grep run over both for fallback and what is sent: no hit). Slice 1's proposers.py (read): line 13 DEFAULT_MODEL = 'claude-opus-5-5'; lines 16-17 comment 'On a safety decline the API re-runs the request on a fallback model it picks by category'; lines 105-106 'betas': [FALLBACK_BETA], 'fallbacks': 'default'; line 132-133 refusal ProposerError 'the model and its fallback declined the request (refusal)'.",
+     "built": "Slice 2 imports AnthropicProposer unchanged (design 3: slice 2 never assigns to an attribute of an analyst_iv module and slice 1 is not edited), so the fallback is slice 1's default and cannot be changed here. The README paragraph 'What is sent' lists brief paragraphs and header lines verbatim, change-log text verbatim, segment names with figures, base names of files, closed schemas, the repair's previous answer and problem lines; up to 400,000 characters (diagnose.py:80 LEDGER_CHARACTERS, about 70,000 on the synthetic case per the README), the fallback sentence, 'Do not use it on files you may not send there'; --no-model and --replay send nothing. T38 'What is sent', 'The bound' and Limits state the same and say the fallback option was never tried live.",
+     "visible_effect": "A README reader learns that a refused request may be re-run on another model chosen by the API; the owner's only lever is slice 1 (outside this plan) or not running live.",
+     "options": [
+      {
+       "label": "As built: README says it, Limits say the fallback is read from slice 1's comment, not tried",
+       "change": "One clause in close-not-verified.md line 45 (README figures no test reads)."
+      },
+      {
+       "label": "Change slice 1 so fallbacks is off",
+       "change": "A slice 1 edit outside this plan and slice 2's own contract; not in scope."
+      }
+     ],
+     "built_option": "As built: README says it, Limits say the fallback is read from slice 1's comment, not tried",
+     "recommended": "As built, with the one clause.",
+     "reproducer": "grep -n 'fallback' on proposers.py lines 13-17, 105-106, 132-133 (read); grep over the committed docs (ran): no hit.",
+     "already_covered_by": "Q27 adapt (answered), Q29 live_run (answered: synthetic data, owner's machine), Q39 raw; README 'What is sent'; T38 'What is sent' / 'The bound' / Limits; close-not-verified.md line 45",
+     "covered_text_correct": true,
+     "verdict": "limit_only",
+     "verdict_reason": "It is inherent in the design (the model writes from the ledger), the fallback is a fact of slice 1's code that this plan cannot change, and the answers already given (Q27, Q29) cover the choice to run live; no default the owner could change is left."
+    },
+    {
+     "id": "origin-header-line-numbers",
+     "topic": "The line numbers in the 22 'Origin:' headers are checked by no tool the repository or the gate runs.",
+     "sources": [
+      "F18",
+      "fixd_chunk5_notes",
+      "HANDOVER.md:168",
+      "close-not-verified.md:43"
+     ],
+     "committed": "design 3 line 56: origin 'named, not tracked'; a script checks that every kept name is a definition with the origin's text. Silent on line numbers.",
+     "built": "tools/check_headers.py reads names and counts, not the numbers (153 lines, read length only). work/check_origin_lines.py (one-off, run by the lead after each chunk, '22 of 22 ok' per HANDOVER, not re-run) is referenced by no tool or assembly file (ran grep -rn check_origin_lines tools assembly assemble.sh: nothing). The not-verified bullet 'What the gate and the suite do not enforce' (close-not-verified.md line 43) says nothing delivered checks origin headers and does not mention line numbers. The numbers point into a plan file at commit d9a6907 that is not on origin/main.",
+     "visible_effect": "None for the product. A reader who opens a header and runs git show finds the lines only on a branch whose history holds d9a6907.",
+     "options": [
+      {
+       "label": "As built: state it in the not-verified list",
+       "change": "One clause: line numbers checked once by a script outside the gate; resolvable only on a branch whose history holds d9a6907."
+      },
+      {
+       "label": "Put check_origin_lines.py in the gate",
+       "change": "A second plan-only tool tied to a commit the repository may not hold; fails on a branch from origin/main."
+      }
+     ],
+     "built_option": "As built, with the one clause added",
+     "recommended": "State it; do not add a check.",
+     "reproducer": "grep -rn check_origin_lines in tools/, assembly/, assemble.sh printed nothing (ran).",
+     "already_covered_by": "close-not-verified.md line 43 (partly: omits the line numbers)",
+     "covered_text_correct": false,
+     "verdict": "limit_only",
+     "verdict_reason": "Fixed by an immutable commit, checked once; a limit sentence settles it, nothing would break."
+    },
+    {
+     "id": "contract-line-435-time-words",
+     "topic": "Contract 8.4 line 435 (D6 time words) lets after, following, since, afterwards, subsequently pass whenever an ISO date stands anywhere in the sentence; afterward is not on the list.",
+     "sources": [
+      "F22",
+      "fixd_chunk6_notes",
+      "close-not-verified.md lines 56-62"
+     ],
+     "committed": "contract 8.4 line 435 allows the five words with an ISO date anywhere in the sentence; contract 8.8 Known passes (lines 486-503) does not list since-as-reason or afterward.",
+     "built": "Ran probe_d6.py and probe_d6c.py through tests.rules_harness.run (section where, kind describes, cites split|...|stat=own_change_pct and window|win=W1|stat=dates): 'Players churned after the update.' REFUSED (D6 needs an ISO date); '... fell 12.07% when the app was updated.' REFUSED (time word 'when'); 'iOS daily active players fell 12.07%, first on 2026-11-23, since fewer ads ran.' PASSES; the same with 'because' REFUSED (D14); '... fell 12.07% afterwards.' REFUSED; '... afterward.' PASSES; '... first on 2026-11-23, subsequently.' passes. These confirm the bullet's facts. T20 (about line 3744) lists the passing forms.",
+     "visible_effect": "A sentence that gives a reason with 'since' after a date passes the verifier; the plan builds exactly the committed text.",
+     "options": [
+      {
+       "label": "As built, wording proposal kept in the not-verified list",
+       "change": "Nothing."
+      },
+      {
+       "label": "Tighten the rule (words only directly before a held ISO date, since as a conjunction refused, afterward added)",
+       "change": "Change to the verifier rule, its tests and the contract; a design change, outside what this plan builds."
+      }
+     ],
+     "built_option": "As built, wording proposal kept in the not-verified list",
+     "recommended": "As built; add one pointer from Q6 (closed_lists) if the owner box has room, since Q6's list of leaking classes does not name this one.",
+     "reproducer": "P2/work/r4c/g4-chunks5-7/probe_d6.py, probe_d6c.py with S=sandbox2/analyst-iv-diagnose; PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$S:$S/src $S/.venv/bin/python (ran; outputs above).",
+     "already_covered_by": "close-not-verified.md lines 56-62 (bullet 1); T20 limits; Q6 closed_lists (not this class)",
+     "covered_text_correct": true,
+     "verdict": "limit_only",
+     "verdict_reason": "The plan builds the committed text: nothing is silent, ambiguous or departed from. The proposal is an improvement to a rule the owner of the design may take up later."
+    },
+    {
+     "id": "contract-line-256-chance-count",
+     "topic": "Contract 4.9 line 256: the chance count is over 'the days on which 4.3 can place an onset, the 14 days of the pair'; strictly 13 days can place one.",
+     "sources": [
+      "F22",
+      "fixd_chunk6_notes",
+      "close-not-verified.md lines 56-62"
+     ],
+     "committed": "contract 4.9 line 256: 'over the days on which 4.3 can place an onset, the 14 days of the pair of windows' ... '11 of 14 days on the case'; contract 4.3 line 173: an onset on the base window's first day is not_located. Design 15 quotes the count.",
+     "built": "events.py lines 137-170: days = DateRange(first=windows.base.first, last=windows.current.last).dates(); n_days_checked = len(days) (14); tests/test_events.py:172 asserts (11, 14); tests/test_log_pipeline.py:54 CHANCE = '11 of 14 days had 2 or more listed events in the 14 days up to them'. Ran probe_days.py on the synthetic case: per-day counts of listed events within L of each day 1,1,1,2,2,2,2,2,2,2,3,3,3,3; n_in_L = 2; 'at least n_in_L: 11 of 14; without the first day: 11 of 13' (matches the note).",
+     "visible_effect": "None: the printed sentence '11 of 14 days had 2 or more listed events in the 14 days up to them' is literally true, and the proposed wording keeps '11 of 14'.",
+     "options": [
+      {
+       "label": "As built (committed text)",
+       "change": "Nothing."
+      },
+      {
+       "label": "Reword the contract clause",
+       "change": "Edits a document that Q23's default deletes; printed text and code unchanged."
+      }
+     ],
+     "built_option": "As built (committed text)",
+     "recommended": "As built; the not-verified bullet is enough.",
+     "reproducer": "P2/work/r4c/g4-chunks5-7/probe_days.py (ran): 'at least n_in_L: 11 of 14 ; without the first day: 11 of 13'.",
+     "already_covered_by": "close-not-verified.md lines 56-62 (bullet 2)",
+     "covered_text_correct": true,
+     "verdict": "limit_only",
+     "verdict_reason": "Wording only; code, output and tests are the same under either wording; the document is deleted under the default of Q23."
+    },
+    {
+     "id": "contract-line-168-centre-rates",
+     "topic": "Contract 4.2 line 168 gives 29.0, 12.2, 9.1, 5.7 percent 'with a centre taken from the earlier n alone' without saying for which draws.",
+     "sources": [
+      "F22",
+      "fixd_chunk6_notes",
+      "close-not-verified.md lines 56-62"
+     ],
+     "committed": "contract 4.2 line 168: exchangeable exact 20.0, 10.0, 7.7, 5.0; simulated (100,000 draws per n) 17.4, 9.2, 7.4, 4.9 when the weekly levels are independent, and 29.0, 12.2, 9.1, 5.7 with a centre from the earlier n alone.",
+     "built": "The plan builds the committed beyond_all rule (centre includes the current change). Ran sim168.py (numpy 2.6.0 in critique2/signal/venv, 400,000 draws per n, seed 5) for n = 4, 9, 12, 19: independent levels, centre including current: 17.2, 9.1, 7.3, 4.8; independent levels, centre from earlier only: 26.2, 11.4, 8.7, 5.5; exchangeable normal changes, centre including current: 19.9, 10.0, 7.7, 5.0; exchangeable, earlier only: 29.0, 12.1, 9.1, 5.6. So the committed 29.0, 12.2, 9.1, 5.7 are the exchangeable earlier-only rates (within about 0.1 percentage point of simulation error); the independent-level rates are 26.2, 11.4, 8.7, 5.5 (the note says 8.6, the same within noise). The note's proposed wording is right.",
+     "visible_effect": "None: prose of a design document; no code, test or output reads these numbers.",
+     "options": [
+      {
+       "label": "As built (committed text)",
+       "change": "Nothing."
+      }
+     ],
+     "built_option": "As built (committed text)",
+     "recommended": "As built; the not-verified bullet says it.",
+     "reproducer": "P2/work/r4c/g4-chunks5-7/sim168.py with /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/signal/venv/bin/python (ran, 3 seconds).",
+     "already_covered_by": "close-not-verified.md lines 56-62 (bullet 3)",
+     "covered_text_correct": true,
+     "verdict": "limit_only",
+     "verdict_reason": "Pure prose of the contract; the plan's wording of the claim it supports is unchanged; not a decision."
+    }
+   ],
+   "not_candidates": [
+    "Q1 closure count (164 versus 165): a measured number handled by F21/F24, not a decision.",
+    "Q18 (pmin) is withdrawn: nothing to add.",
+    "F20 repr/ledger measurements: measured marks in plan text, settled by a run.",
+    "F22 refinements and F23 depends-on lint: internal to the plan's build, nothing a user sees.",
+    "FD questions Q31 to Q39 (adv, roles, kind, pp, zero, rev, closing, livefail, raw): already written, each with a default and Built option; not re-opened.",
+    "Q23's default (design, contract and plan deleted together at the live-run record) is an owner decision already; the departures from design row 9 are folded in as an extension, not a second question.",
+    "The count of 'Origin:' headers (22 of 22) and the 19 gate pairs: facts checked by a tool, not decisions.",
+    "Whether the cut should hide figures in diagnosis.json: the JSON keeps the whole entry (read at report.py 456-498; not re-run), so only the Markdown display is concerned.",
+    "The fallback model default: slice 1's code, which this plan cannot change; not a slice 2 decision.",
+    "The 20 not-carried slice 1 rows other than the three entry-cut rows: the code they guard is absent here."
+   ],
+   "problems": [
+    "Owner box (installed plan, about line 22) and the Base paragraph (parts_front.py _base_paragraph, about 600-668) say to branch from origin/main, but the glossary row 'Plan tree' (assembly/templates/front-glossary.md:9) says d9a6907 'is in the history of this branch', and HANDOVER.md:168 says d9a6907 is an ancestor of main-88v6ax and NOT of origin/main (read, not re-run). On a branch cut from origin/main the 22 headers' 'lines N to M of the plan' cannot be opened with git show d9a6907:... . Branch shape is the lead's R5 question, but these three statements cannot all hold.",
+    "Refinement 'When the design and the contract are deleted' quotes only the first half of design row 9; the half 'the Decisions table moves to the README' is nowhere in the plan, and the README no longer holds a Decisions section (F19 cut it).",
+    "slice 2's report.py header says the 53 definitions left out are mostly 'the readout of an A/B test'; my defs.py run shows that the left-out slice 1 definitions include the figure-aware cut (_around, _held, _passages) and _digest and _hidden. The header sentence is wrong for those.",
+    "close-not-verified.md line 43 ('What the gate and the suite do not enforce') says nothing delivered checks the origin headers but does not say that the line numbers are checked by nothing in the gate, and that a one-off script (work/check_origin_lines.py, not referenced by tools/ or assembly/) did it.",
+    "close-not-verified.md line 56 ff. proposals for the three contract lines are correct (checked: 11 of 14 and 11 of 13 by probe_days.py; 29.0 and 26.2 by sim168.py). One digit differs from my run in noise only: the note's 8.6 for independent levels at n = 12 (my run 8.7).",
+    "Design 3 is uneven about the independence rule: lines 37 and 162 say a script, line 163 says 'One scan'; refinement 22 quotes the first two and not the third. Minor.",
+    "The F17 note counts the 20 not carried rows as 17 plus 3; from the id lists the split is 3 entry-cut rows + 1 equivalent mutant + 16 rows of absent code (8+2+9+1 = 20 over the files). Fix any place that says 17 plus 3 plus the mutant.",
+    "Stale item from the chunk 5 note, not re-checked by me: status/T00.result.json unverified[4] says nine modules load while IMPORTED lists one.",
+    "Reading limit: fixd_chunk7_notes.txt was read only to the first 3,500 characters of each line plus the file list; findings of F24 beyond that are not covered by this report."
+   ]
+  },
+  {
+   "label": "g5-review",
+   "read": [
+    "P2/work/triage2.md lines 1-end (fix groups F1-F24, DEFERRED, REJECTED, OWNER QUESTIONS)",
+    "P2/work/critique2_result_inner.json (all 147 standing findings; 37 with needs_owner true; full text of selected findings; disposition map saved as P2/work/r4c/g5-review/disp.json)",
+    "P2/work/fixd-lead-notes.md (whole)",
+    "P2/work/fixd_chunk2..7_notes.txt (greps for 'owner' and every FINDING line; chunk2 lines 60-125, chunk3 lines 98, 216, 221, 275, chunk4 line 152, chunk5 line 41, chunk6 lines 146, 203-235)",
+    "P2/assembly/templates/close-questions.md lines 1-660 (Q1-Q39; players at 231-247, retention_reader at 267-, adv at 506-, kind at 542-)",
+    "P2/assembly/parts_close.py lines 1246-1445 (refinements list, 27 entries) and the start of AM_PLAIN",
+    "P2/contract/CONTRACT.md section 14 items 1-25 (item 16(a) at line 1230, item 25 (a)-(u) at line 1239) and lines 132-196 (reader messages table, players rows 189-192)",
+    "P2/assembly/templates/close-not-verified.md lines 56-62; close-not-verified-tasks.md and close-decisions.md line 15 (grep only)",
+    "base2 contract lines 34-46 (2.1), 78-90 (2.5-2.7), 177 (4.3), 256 (4.9), 435 (D6), 626; design line 158-161 (twelve generators, case files)",
+    "sandbox src/analyst_iv_diagnose/readers/players.py:57, readers/retention.py:93-104, decompose.py:585, header.py (40,140,178,277), tables.py (158,301,507), gates.py:255-264 and 770-790, rank.py:100-275, diagnose.py:370-395, events.py:29",
+    "base2/analyst-iv/src/analyst_iv/proposers.py lines 17, 105-106 (fallbacks default)",
+    "sandbox README 'What is sent' lines 72-81",
+    "assembly/parts_front.py::_base_paragraph (branch from origin/main)"
+   ],
+   "candidates": [
+    {
+     "id": "players-retention-reader-refusals-stale",
+     "topic": "The questions on the players file and on the retention reader list fewer refusals than the code now has: an empty player_id and a retention export with a column that holds `all` in no row are refused, and neither is named in the question text",
+     "sources": [
+      "RG-01 and RG-04 (critique2, fixed in group F11)",
+      "fixd_chunk3_notes.txt line 221 (the notes flagged both questions as 'could name the new refusals; I changed none of them')",
+      "CONTRACT.md section 14 item 25(n) and item 16(a)",
+      "close-questions.md lines 231-247 (key players) and 267- (key retention_reader)"
+     ],
+     "committed": "Contract 2.7 (base2 contract lines 78-90) lists only the column refusals for players (missing or other column, date not ISO, a player listed twice on one date) and no refusal of an empty player_id. Contract 2.5 lists a percent-only export refused and two or more non-`all` segment columns refused, and no refusal of a single column that holds `all` in no row. Silent on both.",
+     "built": "READ AND RUN. (1) readers/players.py:57 refuses an empty player_id. Run: read_players on a file whose second line has an empty first field gave `InputError pl_empty.csv: row 2, column player_id: (empty) is not a player id; a row names a player`. (2) readers/retention.py:93-104 refuses a single segment column that holds `all` in no row. Run: read_retention(table, None) on a table with an extra column retention_pct and no `all` rows gave `InputError ret_pct.csv: column retention_pct is not one of the fixed columns and holds `all` in no row; remove it if it is a percent, a rate or a note, and write `all` in the total rows if it is a segment`. The text of key players names two things beyond the contract (two first_seen dates for one player; the tie-out on a missing day) and key retention_reader names `retained > cohort_size` and mixed day/week cohorts. grep for 'empty .player_id' and for 'holds `all` in no row' in close-questions.md and close-not-verified*.md: 0 hits. The numbering of the other refusals is also inconsistent: item 16(a) calls the two-first_seen refusal 'a fourth thing', item 25(n) calls the empty player_id 'a fourth refusal beside the three the contract lists'.",
+     "visible_effect": "A players file with one blank player_id is refused with the row and column named, where a plain reading of the contract would count the row. A retention export with a percent, rate or note column, or with the total rows written `All` instead of `all`, is refused with the message above, where the contract would read it. Example: a retention export with a column retention_pct and no `all` row now stops the run with exit-2 style InputError; the owner reading the question today would not learn that.",
+     "options": [
+      {
+       "label": "Keep both refusals, name them in the two questions",
+       "change": "Add one sentence to key players ('an empty player_id is refused as well') and one to key retention_reader ('a segment column that holds `all` in no row is refused, with the message that names the column'); give the answer that the owner can reverse. No code change."
+      },
+      {
+       "label": "Drop the two refusals",
+       "change": "Remove the empty-id refusal (the row would then be counted as a player named empty) and the no-`all` refusal (the column would be read as a segment with no total); changes code and tests of F11."
+      }
+     ],
+     "built_option": "Keep both refusals, name them in the two questions (the code is built this way; only the question text is stale)",
+     "recommended": "Keep both refusals and extend the two questions by one sentence each; both are built defaults that prevent a silent mis-read, and the owner already decides the neighbouring refusals in the same questions. Also make the count of 'beyond the contract' refusals the same in item 16(a) and item 25(n).",
+     "reproducer": "P2/work/r4c/g5-review/try_players.py with pl_empty.csv and try_ret.py with ret_pct.csv (run with the sandbox .venv python, PYTHONDONTWRITEBYTECODE=1, PYTHONPATH=sandbox src); output quoted in 'built'",
+     "already_covered_by": "Q players (key players, Q14 by position, not verified) and Q retention_reader (key retention_reader, Q16 by position, not verified) cover the neighbouring refusals; Amendment 25(n) and the F11 notes record the two new refusals, but no question text states them",
+     "verdict": "extend_existing_question",
+     "verdict_reason": "The decision (refuse versus read) is the owner's because the contract is silent, and the code now does something the existing question text does not say, so the covered text is not true of the code. It is a text extension of two existing questions, not a new question.",
+     "covered_text_correct": false
+    },
+    {
+     "id": "adv-example-stale",
+     "topic": "Q31 (key adv, advice outside a free-text action): the Why example `switch off the welcome screens for new iOS players` in a `split_by` investigation is no longer an example of a passing sentence",
+     "sources": [
+      "GATE-03 and VERB2-07 (covered by Q31)",
+      "F3 (D16 investigation frame, Amendment 25(d))",
+      "close-questions.md line 506- (key adv)"
+     ],
+     "committed": "Contract 8.6 D16 row (investigation shape) and the contract's D15 free-text action rows; silent on advice outside a free-text action, which is why Q31 exists.",
+     "built": "RUN with the rules harness (tests/rules_harness.py run(row), fixture tiny/case, TMPDIR set into scratch). `Split the change by platform: iOS fell 12.07%.` PASS. `Switch off the welcome screens for new iOS players.` (split_by investigation, bare) REFUSED: `D16 investigation shape: write `Split the change by platform: <observation>``. `Split the change by platform: iOS fell 12.07%; switch off the welcome screens for new iOS players.` PASS. `...; revert the last app change.` PASS. what_moved fixture: `Daily active players fell 7.99%; revert the last app change.` PASS; `... from 5,688.7 to 5,234.4; we recommend reverting the last app change.` PASS; `...; the last app change should be rolled back.` PASS. The counts (39 of 66 passing advice sentences) were re-measured by group FD per its notes; not rerun by me (not run).",
+     "visible_effect": "The owner reading Q31 is told the bare sentence passes in a split_by investigation. It is refused now; only the form with the frame (advice after the colon) passes. The question itself (should advice be refused outside a free-text action) is unchanged, and so is its answer's effect.",
+     "options": [
+      {
+       "label": "Correct the example to the frame form",
+       "change": "Rewrite the Why example as `Split the change by platform: iOS fell 12.07%; switch off the welcome screens for new iOS players.` (passes) and keep the rest of Q31."
+      },
+      {
+       "label": "Leave Q31 as it is",
+       "change": "No change; the example misdescribes the investigation case."
+      }
+     ],
+     "built_option": "Correct the example to the frame form (text only; the code is as run above)",
+     "recommended": "Correct the example; it is one sentence and it keeps the owner from judging a case the tool already refuses.",
+     "reproducer": "P2/work/r4c/g5-review/try_rows.py with base_split.json and tests_split.json (and base_wm.json, tests_wm.json); outputs quoted in 'built'",
+     "already_covered_by": "Q31 (key adv)",
+     "verdict": "extend_existing_question",
+     "verdict_reason": "The decision is already asked; the existing text is partly stale about what the code does now, so the text must be corrected, no new question.",
+     "covered_text_correct": false
+    },
+    {
+     "id": "d6-time-words-since-afterward",
+     "topic": "D6 time words in a sentence that holds an ISO date: `since` passes as a reason and `afterward` is not in the contract's list; recorded only in the not-verified subsection, not in a numbered question or in the class list of Q6",
+     "sources": [
+      "VERB2-08 (critique2)",
+      "close-not-verified.md lines 56-62 (subsection 'Wording of the committed contract that the plan leaves as it is')"
+     ],
+     "committed": "Contract line 435 (D6): `after`, `following`, `since`, `afterwards`, `subsequently` are allowed when an ISO date is in the sentence. Explicit, not silent.",
+     "built": "READ, not run by me: the code builds the committed list as written; the critique's reproducer (`since fewer ads ran`, with a date, passes; `afterward` is outside the list) is quoted in the finding. Recorded in the Limits subsection named above.",
+     "visible_effect": "A sentence such as `Installs fell after 2026-11-24, since fewer ads ran` passes D6 although `since` there gives a reason; `afterward` is read as a causal word of no class. The printed report is affected only for sentences a model writes in these two forms.",
+     "options": [
+      {
+       "label": "Leave it a limit",
+       "change": "Keep the committed wording; the Limits subsection names it."
+      },
+      {
+       "label": "Add it to the class list of Q6 (closed lists)",
+       "change": "Name `since` as a reason and `afterward` in the Q6 text so that the owner decides the list with the others."
+      }
+     ],
+     "built_option": "Leave it a limit (the committed list is built as written)",
+     "recommended": "Leave it a limit; the contract states the list, and Q6 already asks the owner about the closed lists as a whole, so nothing is missed without a separate question.",
+     "reproducer": "not run (the finding's own reproducer is in critique2_result_inner.json, id VERB2-08)",
+     "already_covered_by": "close-not-verified.md subsection 'Wording of the committed contract that the plan leaves as it is'; Q6 closed_lists for the class lists",
+     "verdict": "limit_only",
+     "verdict_reason": "The contract is explicit, so it is not an owner decision the plan can default; a recorded limit is enough.",
+     "covered_text_correct": true
+    }
+   ],
+   "not_candidates": [
+    "VER1-02, VER1-03, GATE-06 (roles): covered by Q32 (key roles); the text matches the code.",
+    "VERB2-07, GATE-03 (advice outside a free-text action): covered by Q31 (key adv); only the Why example is stale (see candidate adv-example-stale).",
+    "SIGNAL-02 (header key retention.kind): covered by Q33 (key kind). Premise confirmed by grep: retention.kind is read only in header.py (lines 40, 140, 178, 277: validation and assignment) and tables.py:301 (echo).",
+    "STAT1-01 (pp scale of the retention median): covered by Q34 (key pp).",
+    "DEF-01 (day with no denominator): covered by Q35 (key zero) and the Refinement 'A day with no denominator in a rate series'.",
+    "DEF-03 (reversal of a ratio split): covered by Q36 (key rev) and the Refinement 'The reversal of a ratio split'. Premise confirmed: decompose.py:585 `reversal=len(both) >= 2 and all(row.rate_change_pp * change < 0 for row in both)`.",
+    "minimalism-b/MIN-03 (closing of the output test): covered by Q37 (key closing).",
+    "SAFE-04 (what a failed live run leaves): covered by Q38 (key livefail).",
+    "DER-06 (raw table in the output): covered by Q39 (key raw).",
+    "VER1-05, VER1-11, GAPS-11, VERB2-01 (closed-list holes: one-sided rise-as-fall, basis and calendar words, contradiction of a printed figure, inflected and hedged forms): covered by Q6 (key closed_lists) with the counts written there.",
+    "VER1-13, VERB2-10 (words of the D-classes): covered by Q4 (key words).",
+    "NEWCOMER3-06 (design stays or is deleted at merge): covered by Q23 (design_stay), third option added in T38 Step 6.",
+    "VER1-07, VERB2-06 (words of the looks and of the lifecycle stem): fixed in F7; Q2, Q3 and Q6 texts updated by the fix run (chunk 2 notes, notes_for_later_tasks).",
+    "GAPS-03, GAPS-06, GAPS-09: premises of Q5, Q12 and Q11 corrected in F21; no new decision.",
+    "DEF-02, SIGNAL-04 (words of condition 4 for an onset that is `none`): covered by Refinement 'The words of condition 4 for an onset that is none' (chunk 3 notes line 98: the critic's needs_owner answered as a recorded default). Code: gates.py:259-262 (_NO_ONSET) and 770-790 (_onset_read). Run: find_onset on a series that falls on 3 days and recovers returns onset='none' (days_checked=14); a series that falls and stays returns the first day with onset_days=6; one missing day of the 42 gives onset='none' with days_checked=0 (P2/work/r4c/g5-review/onset_try.py).",
+    "COV-02 (twelve generators of planted causes): covered by Refinement 'twelve generators' (design line 158).",
+    "coverage-contract/COV-02 (the four no-change rates): contract 4.3 line 177 and contract 10 line 626 ask for them; the code prints them since F13. The contract is not silent, so no question.",
+    "NEWC1-09 (families and numbers that no section names): recorded as four new Refinement entries and one extended entry in F22; no owner decision.",
+    "minimalism-b/MIN-04, NEW2-09, MIN-10 (dead code): F1; the deletion of KIND_RULES is recorded in Amendment 25(a), which says an owner question would bring it back; no behaviour change.",
+    "MIN-03 (case_numbers.py kept or deleted): rejected by decisions.txt A1 and design line 161 (the file is deleted at step 7 once the real modules reproduce its figures); the plan settles it by comparison; not the owner's.",
+    "DER-01 (branch shape of the commit): the Base paragraph (parts_front.py::_base_paragraph) now says branch from origin/main with add/add recovery; the branch shape is asked in phase R5, not a product decision.",
+    "XT-04 (scratch side effect): internal to the plan's tooling; nothing printed or refused changes.",
+    "SAFE-01, SAFE-02 (what is sent, fence wording): fixed in F19 (README 'What is sent', lines 72-81, discloses that main's AnthropicProposer hard-codes `\"fallbacks\": \"default\"`, base2/analyst-iv/src/analyst_iv/proposers.py:105-106, imported by Amendment 5); tied to the answered question adapt; not a new question.",
+    "GAPS-08, GAPS-10, RG-10, MIN-06, VERB2-11: limits only; no decision for the owner (recorded in the not-verified files).",
+    "SIGNAL-05 (contract 4.9 line 256 says 14 days where 13 qualify; printed `11 of 14` stays) and SIGNAL-06 (contract line 168): wording of the committed contract recorded in close-not-verified.md lines 56-62; no change in what the product prints, nothing is missed without a question.",
+    "VER1-12 (D2 verb list narrower than D6): recorded in Amendment 25(i) as an accepted remainder. Run: `Daily active players declined 7.99% from 5,688.7 to 5,234.4.` and `decreased`, `shrank`, `saw a 7.99% decline` are REFUSED with `D2 figure: 7.99% is not -7.99 (E64) ...` (the message reads the percent as unsigned); `fell` passes, `rose` is refused as `D2 direction`. Covered by Amendment 25(i); the message text of the refusal is plan-internal.",
+    "F5 dotted dates (`30.11.2026` read as a date, two-digit-year dotted dates pass as versions): covered by Amendment 25(i) with its default; contract 8.2 lists ISO only.",
+    "F7 quirk (`was not 0, is distinguishable from sampling noise` refused although it affirms): covered by Amendment 25(k).",
+    "VERB2-04 (event's own words, event nouns): covered by another reader.",
+    "COV-01, DER-03, DER-04, CIT (the design's sentences about scripts; Refinement 22; whether to commit slice 1's origin tree): covered by another reader.",
+    "coverage-contract/COV-01, CIT-06 (the 500 characters of coincides): covered by another reader.",
+    "F3 findings (frame labels of the D16 investigation shape, Amendment 25(d)): covered by another reader.",
+    "F4 findings (D5 complement, fold, enumeration noun; `W0`, `W1`, `W<n>`, `Wk<n>` as ages, Amendment 25(g) and (h)): covered by another reader.",
+    "SIGNAL-01, SIGNAL-03 (window the table does not reach, cohort with no row; Refinement 20, Amendment 25(m)): covered by another reader (partial windows).",
+    "RG-05 (case-only spelling check, Amendment 25(n)): covered by another reader.",
+    "RG-02, SAFE-03, DER-07 (hidden text in Word, Amendment 25(o)): covered by another reader.",
+    "After-the-merge Decisions table of the lead notes (design line 235): covered by another reader.",
+    "The nine new questions Q31-Q39 themselves: each premise was checked (kind by grep, rev by grep, adv by run); only the adv example is stale."
+   ],
+   "problems": [
+    "Q31 (key adv) Why example is partly false on the current tree: `switch off the welcome screens for new iOS players` as a bare sentence in a split_by investigation is REFUSED (`D16 investigation shape: write `Split the change by platform: <observation>``, run). The frame form with the advice after the colon passes. (The 39-of-66 count was re-measured by group FD per its notes; I did not rerun it: not run.)",
+    "Q players (key players) says the code refuses two things beyond the contract; the code refuses three (empty player_id, players.py:57, run). Q retention_reader omits the refusal of a segment column that holds `all` in no row (retention.py:93-104, run). The fix-run notes (chunk 3, line 221) flagged this and changed neither question.",
+    "The count of refusals 'beyond the contract' is inconsistent in the scratch contract: item 16(a) calls the two-first_seen refusal 'a fourth thing that 2.2 does not list', item 25(n) calls the empty player_id 'a fourth refusal beside the three the contract lists'. The contract's own list (2.7) holds three players refusals, so one of the two counts is wrong.",
+    "Process disclosure: the rules harness writes a case folder /tmp/case-XXXX outside my scratch folder. After my runs I deleted my own folder and then ran `rm -rf /tmp/case-*` with a glob, which could have removed the temporary case folder of another reader that was running the harness at the same time. If another reader's harness run failed with a missing /tmp/case-... folder, it should be rerun. Later runs used TMPDIR set into my scratch folder. I changed nothing under the sandbox, P2 outside P2/work/r4c/g5-review/, or the repository."
+   ]
+  }
+ ],
+ "failed": []
+}

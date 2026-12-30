@@ -1,0 +1,5 @@
+[project]
+name = "tp"
+version = "0"
+[tool.pytest.ini_options]
+testpaths = ["tests"]

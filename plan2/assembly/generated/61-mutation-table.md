@@ -2,7 +2,7 @@
 
 While each task was built, small changes were made by hand to its finished code (a comparison flipped, a clause dropped, a constant moved), the task's tests were run against each change on a copy of the tree, and the change was undone. This is a [mutation check](#glossary-and-labels). A change that makes a test fail is *refused* (the glossary says *caught*). A change that passes every test is *not refused*: either no input can tell it from the original (an equivalent change), or a behaviour has no test. The changes were chosen by hand for each task and are not exhaustive; the table says what was tried, not that nothing else could slip through. The counts are the ones that Step 5 of each task states, read from the same records. [Q37](#q37-are-the-closing-lists-of-the-limits-of-each-task-and-of-the-mutation-evidence-kept) asks whether the per-task lists of this part are kept.
 
-Over 38 tasks, 3,914 changes were tried: 3,824 refused and 90 not refused. Of the 90, 16 are called equivalent by their own note; the other not-refused changes are listed below with the reason that the task's own note gives. 21 tasks have at least one change that no test refuses.
+Over 38 tasks, 3,918 changes were tried: 3,828 refused and 90 not refused. Of the 90, 16 are called equivalent by their own note; the other not-refused changes are listed below with the reason that the task's own note gives. 21 tasks have at least one change that no test refuses.
 
 | Task | Title | Changes tried | Refused | Not refused | Tried on |
 | --- | --- | --- | --- | --- | --- |
@@ -39,12 +39,12 @@ Over 38 tasks, 3,914 changes were tried: 3,824 refused and 90 not refused. Of th
 | [T30](#task-t30--event-frames-d13-slots-singling-out-and-the-absence-form) | Event frames (D13): slots, singling-out and the absence form | 117 | 117 | 0 | its own build |
 | [T31](#task-t31--players-reader-and-lifecycle-flows) | Players reader and lifecycle flows | 54 | 53 | 1 | its own build |
 | [T32](#task-t32--lifecycle-in-the-pipeline-players-tie-out-and-the-day-pair) | Lifecycle in the pipeline: players tie-out and the day pair | 69 | 69 | 0 | its own build |
-| [T33](#task-t33--retention-reader-and-cohorts-cell-states-intervals-range-contrast-and-installs) | Retention reader and cohorts: cell states, intervals, range, contrast and installs | 109 | 109 | 0 | its own build |
+| [T33](#task-t33--retention-reader-and-cohorts-cell-states-intervals-range-contrast-and-installs) | Retention reader and cohorts: cell states, intervals, range, contrast and installs | 113 | 113 | 0 | its own build |
 | [T34](#task-t34--retention-in-the-pipeline-families-the-headline-mode-and-the-installs-timing) | Retention in the pipeline: families, the headline mode and the installs timing | 86 | 81 | 5 | its own build |
 | [T35](#task-t35--contrast-fits-the-premises-retention-reading-and-the-gate-states-on-file-sets-b-and-c) | Contrast fits, the premise's retention reading and the gate states on file sets B and C | 43 | 43 | 0 | its own build |
 | [T36](#task-t36--retention-words-and-binding-the-retention-replay-and-the-last-cleanup) | Retention words and binding, the retention replay and the last cleanup | 184 | 183 | 1 | its own build |
 | [T37](#task-t37--readme-the-root-readme-row-and-three-shell-checks) | README, the root README row and three shell checks | 23 | 21 | 2 | its own build |
-|  | **All tasks** | **3,914** | **3,824** | **90** |  |
+|  | **All tasks** | **3,918** | **3,828** | **90** |  |
 
 The changes of [T00](#task-t00--scaffold-package-ci-job-independence-guard) to [T17](#task-t17--the-premise-task-quote-check-schema-and-entries) were tried on a larger base that the plan was first written against, before it was moved onto slice 1 as it stands on main. On the final tree only some of them were tried a second time (the tasks [T00](#task-t00--scaffold-package-ci-job-independence-guard), [T09](#task-t09--report-markdown-and-json-writer-with-the-fence-and-the-repair-loop-it-reads), [T10](#task-t10--the-pipeline-without-the-model-and-the-first-command), [T16](#task-t16--the-typed-sentence-closed-sets-and-the-draft-schema), [T17](#task-t17--the-premise-task-quote-check-schema-and-entries)); the counts of the others are those of the earlier base, and nothing in this document says that the same changes would be refused by the tests of the final tree. A mutation run over the final tree, made by a tool and not by hand, would replace them; it is listed under what is not verified.
 

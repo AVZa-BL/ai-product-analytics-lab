@@ -34,6 +34,7 @@ from tests.case_data import file_set
 
 HEAD = "cohort_start,cohort_end,age,age_unit,cohort_size,retained,platform\n"
 AS_OF = date(2026, 12, 1)
+NOT_DUE = date(2026, 11, 30)  # the 30th is not complete: the D1 cell of the 29th is not due
 D16 = date(2026, 11, 16)
 
 
@@ -345,7 +346,7 @@ def test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected(
 
 
 @pytest.mark.parametrize(
-    ("change", "sums", "absent"),
+    ("change", "sums", "absent", "as_of"),
     [
         pytest.param(
             lambda row: (
@@ -355,18 +356,21 @@ def test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected(
             ),
             [False, False],
             None,
+            AS_OF,
             id="a-segment-row-one-high",
         ),
         pytest.param(
             lambda row: None if is_row(row, "2026-11-25", "Android") else row,
             [False, False],
             "2026-11-25 D1 platform=Android",
+            AS_OF,
             id="a-segment-row-absent",
         ),
         pytest.param(
             lambda row: None if is_row(row, "2026-11-29", "all") else row,
             [False, False],
             "2026-11-29 D1 all",
+            AS_OF,
             id="the-all-row-absent",
         ),
         pytest.param(
@@ -377,18 +381,41 @@ def test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected(
             ),
             [False, False],
             None,
+            AS_OF,
             id="a-segment-size-one-high",
         ),
         pytest.param(
             blank("2026-11-25", "iOS"),
             [True, True],
             None,
+            AS_OF,
             id="a-blank-is-not-compared-sizes-decide",
+        ),
+        pytest.param(
+            lambda row: None if row["cohort_start"] == "2026-11-29" else row,
+            [None, None],
+            None,
+            NOT_DUE,
+            id="a-cohort-not-yet-due-with-no-row-is-not-an-absent-row",
+        ),
+        pytest.param(
+            lambda row: None if is_row(row, "2026-11-29", "Android") else row,
+            [None, None],
+            None,
+            NOT_DUE,
+            id="a-segment-row-of-a-cohort-not-yet-due-is-not-an-absent-row",
+        ),
+        pytest.param(
+            lambda row: None if row["cohort_start"] in ("2026-11-28", "2026-11-29") else row,
+            [False, False],
+            "2026-11-28 D1 all",
+            NOT_DUE,
+            id="a-due-cohort-with-no-row-beside-one-not-yet-due-is-named",
         ),
     ],
 )
-def test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row(change, sums, absent):
-    header = case_header()
+def test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row(change, sums, absent, as_of):
+    header = dataclasses.replace(case_header(), as_of=as_of)
     cells = retention_cells(case_table("B", change), header, windows_of(header))
     assert [c.segment_sum for c in cells if c.seg != "all"] == sums
     assert {c.absent_row for c in cells if c.seg != "all"} == {absent}  # a row that is not there

@@ -1,0 +1,87 @@
+[w1] copy made or repaired (155 files)
+baseline: reusing /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/review/r2/wd/baseline/meta.json (made 2026-12-30 12:57:25; sources and tests unchanged)
+baseline: reusing the alone-runs of all 726 test functions (/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/review/r2/wd/baseline/alone.jsonl)
+baseline: 4481 tests in 726 test functions; coverage pass 394.9 s, plain pass 177.0 s, fixed cost of one pytest run 0.31 s (the quickest alone-run)
+baseline: 448 test functions pay a one-time cost of 5 s or more when run alone (largest 31.9 s); the timeouts and the estimate count it
+baseline: 0 test functions fail when run alone on the unmutated code: they are left out of the mutant runs and a mutant they might notice is 'unjudged'
+baseline: 43 test functions execute no src line in process: only the name rule (tests of files named like the module) and --confirm can reach them
+80 mutants generated, 5 dropped by the caps (dropped.jsonl), 0 stillborn, 0 uncovered (not run), 0 already in results.jsonl (skipped), 75 to run (61 by line coverage, 14 by file-wide selection), 3 workers
+[w2] copy made or repaired (155 files)
+[w3] copy made or repaired (155 files)
+[1/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:32:19:elem:delete-1  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-deletion]
+[2/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:32:12:elem:delete-0  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-insertion]
+[3/75] survived    16.2s  analyst_iv_diagnose/readers/docx.py:29:11:int:20000000->20000001
+[4/75] killed       0.9s  analyst_iv_diagnose/readers/docx.py:33:11:elem:delete-0  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text]
+[5/75] survived    17.0s  analyst_iv_diagnose/readers/docx.py:32:26:elem:delete-2
+[6/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:33:21:elem:delete-1  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-spec-vanish]
+[7/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:33:33:elem:delete-2  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-web-hidden]
+[8/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:35:40:elem:delete-0  <- tests/test_reader_docx.py::test_what_a_paragraph_reads_as_is_what_a_person_sees[tab]
+[9/75] survived    18.1s  analyst_iv_diagnose/readers/docx.py:32:36:elem:delete-3
+[10/75] killed       0.9s  analyst_iv_diagnose/readers/docx.py:35:47:elem:delete-1  <- tests/test_reader_docx.py::test_what_a_paragraph_reads_as_is_what_a_person_sees[positional-tab]
+[11/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:35:55:elem:delete-2  <- tests/test_reader_docx.py::test_what_a_paragraph_reads_as_is_what_a_person_sees[line-break]
+[12/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:35:59:elem:delete-3  <- tests/test_reader_docx.py::test_what_a_paragraph_reads_as_is_what_a_person_sees[carriage-return]
+[13/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:46:7:cond:if-False  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[not-a-zip]
+[14/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:46:7:cond:if-True  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[15/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:46:7:not:remove-not  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[16/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:54:41:arith:Add->Sub  <- tests/test_reader_docx.py::test_a_text_part_that_unzips_past_the_cap_is_refused_unread
+[17/75] killed       0.8s  analyst_iv_diagnose/readers/docx.py:54:43:int:1->0  <- tests/test_reader_docx.py::test_a_text_part_that_unzips_past_the_cap_is_refused_unread
+[18/75] killed       1.0s  analyst_iv_diagnose/readers/docx.py:55:11:cond:if-False  <- tests/test_reader_docx.py::test_a_text_part_that_unzips_past_the_cap_is_refused_unread
+[19/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:55:11:cond:if-True  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[20/75] survived    16.2s  analyst_iv_diagnose/readers/docx.py:38:32:bool:True->False
+[21/75] killed       0.6s  analyst_iv_diagnose/readers/docx.py:59:8:elem:delete-0  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[cut-off]
+[22/75] survived    17.0s  analyst_iv_diagnose/readers/docx.py:38:18:bool:True->False
+[23/75] killed       0.4s  analyst_iv_diagnose/readers/docx.py:60:8:elem:delete-1  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[damaged-stream]
+[24/75] killed       0.4s  analyst_iv_diagnose/readers/docx.py:61:8:elem:delete-2  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[no-document]
+[25/75] survived     0.4s  analyst_iv_diagnose/readers/docx.py:62:8:elem:delete-3  (eta 1 min)
+[26/75] survived     0.4s  analyst_iv_diagnose/readers/docx.py:63:8:elem:delete-4
+[27/75] killed       0.4s  analyst_iv_diagnose/readers/docx.py:64:8:elem:delete-5  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[broken-xml]
+[28/75] killed       0.4s  analyst_iv_diagnose/readers/docx.py:64:34:elem:delete-6  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[entity-expansion]
+[29/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:68:7:cond:if-False  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-insertion]
+[30/75] killed       0.6s  analyst_iv_diagnose/readers/docx.py:68:7:cond:if-True  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[31/75] killed       0.8s  analyst_iv_diagnose/readers/docx.py:68:29:arith:Add->Sub  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[32/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:68:43:cmp:IsNot->Is  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[33/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:70:7:cond:if-False  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text]
+[34/75] killed       0.6s  analyst_iv_diagnose/readers/docx.py:70:7:cond:if-True  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[35/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:71:20:arith:Add->Sub  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text]
+[36/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:71:29:cmp:NotIn->In  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text]
+[37/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:71:37:elem:delete-0  <- tests/test_reader_docx.py::test_a_hidden_text_mark_that_is_switched_off_is_not_hidden_text[vanish-0]
+[38/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:71:55:str:append-X  <- tests/test_reader_docx.py::test_a_hidden_text_mark_that_is_switched_off_is_not_hidden_text[vanish-off]
+[39/75] survived    16.5s  analyst_iv_diagnose/readers/docx.py:55:20:cmp:Gt->GtE
+[40/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:79:11:cond:if-False  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[41/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:73:33:arith:Add->Sub  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[42/75] killed       0.9s  analyst_iv_diagnose/readers/docx.py:79:11:cond:if-True  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[43/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:80:12:call:pass  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[44/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:84:15:return:return-None  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[45/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:85:23:boolop:Or->And  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[46/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:85:33:cond:ifexp-False  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[47/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:85:33:cond:ifexp-True  <- tests/test_reader_docx.py::test_what_a_paragraph_reads_as_is_what_a_person_sees[tab]
+[48/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:85:42:cmp:Eq->NotEq  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[49/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:91:26:int:0->1  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[50/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:92:47:cond:ifexp-False  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted  (eta 0 min)
+[51/75] killed       0.6s  analyst_iv_diagnose/readers/docx.py:92:47:cond:ifexp-True  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[no-body]
+[52/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:92:52:cmp:IsNot->Is  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[53/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:93:11:cond:if-False  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[54/75] killed       0.6s  analyst_iv_diagnose/readers/docx.py:93:11:cond:if-True  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[55/75] killed       0.6s  analyst_iv_diagnose/readers/docx.py:93:21:cmp:Eq->NotEq  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[56/75] killed       0.6s  analyst_iv_diagnose/readers/docx.py:94:23:arith:Add->Sub  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[57/75] killed       0.6s  analyst_iv_diagnose/readers/docx.py:94:26:int:1->0  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[58/75] killed       0.4s  analyst_iv_diagnose/readers/docx.py:97:19:arith:Add->Sub  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[59/75] killed       0.4s  analyst_iv_diagnose/readers/docx.py:97:22:int:1->0  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[60/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:95:12:call:pass  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[61/75] killed       0.4s  analyst_iv_diagnose/readers/docx.py:98:70:int:1->0  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[62/75] killed       0.4s  analyst_iv_diagnose/readers/docx.py:101:20:call:pass  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[63/75] killed       0.4s  analyst_iv_diagnose/readers/docx.py:99:73:int:1->0  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[64/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:102:7:cond:if-False  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[empty]
+[65/75] killed       0.6s  analyst_iv_diagnose/readers/docx.py:102:7:not:remove-not  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[66/75] killed       0.6s  analyst_iv_diagnose/readers/docx.py:102:7:cond:if-True  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[67/75] killed       0.6s  analyst_iv_diagnose/readers/docx.py:104:11:return:return-None  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[68/75] killed       0.6s  analyst_iv_diagnose/readers/docx.py:104:53:int:1->0  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[69/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:111:11:cond:if-False  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[70/75] killed       0.4s  analyst_iv_diagnose/readers/docx.py:113:13:cond:if-False  <- tests/test_reader_docx.py::test_the_body_is_read_through_content_controls_and_a_cell_keeps_its_paragraphs[a-content-control-of-the-body]
+[71/75] killed       0.6s  analyst_iv_diagnose/readers/docx.py:111:11:cond:if-True  <- tests/test_reader_docx.py::test_the_body_is_read_through_content_controls_and_a_cell_keeps_its_paragraphs[a-content-control-of-the-body]
+[72/75] killed       0.7s  analyst_iv_diagnose/readers/docx.py:111:38:cmp:In->NotIn  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+[73/75] killed       0.4s  analyst_iv_diagnose/readers/docx.py:113:13:cond:if-True  <- tests/test_reader_docx.py::test_the_body_is_read_through_content_controls_and_a_cell_keeps_its_paragraphs[a-content-control-of-the-body]
+[74/75] killed       0.4s  analyst_iv_diagnose/readers/docx.py:113:37:boolop:And->Or  <- tests/test_reader_docx.py::test_the_body_is_read_through_content_controls_and_a_cell_keeps_its_paragraphs[a-content-control-of-the-body]
+[75/75] killed       0.4s  analyst_iv_diagnose/readers/docx.py:113:84:cmp:IsNot->Is  <- tests/test_reader_docx.py::test_the_body_is_read_through_content_controls_and_a_cell_keeps_its_paragraphs[a-content-control-of-the-body]  (eta 0 min)
+results: 75 mutants recorded: killed 67, survived 8, timeout 0, error 0, stillborn 0, uncovered 0; score 0.893
+  analyst_iv_diagnose/readers/docx.py              mutants    75 killed    67 survived    8 timeout   0 error   0 stillborn   0 uncovered    0 score 0.893

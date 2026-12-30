@@ -1,0 +1,17 @@
+[w1] copy made or repaired (4 files)
+baseline: reusing /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/review/r2/toyD_work/baseline/meta.json (made 2026-12-30 17:12:48; sources and tests unchanged)
+baseline: reusing the alone-runs of all 1 test functions (/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/review/r2/toyD_work/baseline/alone.jsonl)
+baseline: 1 tests in 1 test functions; coverage pass 4.6 s, plain pass 4.3 s, fixed cost of one pytest run 4.33 s (the quickest alone-run)
+baseline: 0 test functions pay a one-time cost of 5 s or more when run alone (largest 0.0 s); the timeouts and the estimate count it
+baseline: 0 test functions fail when run alone on the unmutated code: they are left out of the mutant runs and a mutant they might notice is 'unjudged'
+baseline: 0 test functions execute no src line in process: only the name rule (tests of files named like the module) and --confirm can reach them
+7 mutants generated, 0 dropped by the caps (dropped.jsonl), 0 stillborn, 0 uncovered (not run), 0 already in results.jsonl (skipped), 7 to run (7 by line coverage, 0 by file-wide selection), 1 workers
+[1/7] killed       0.4s  tp/spin.py:2:10:cond:while-False  <- tests/test_spin.py::test_spin
+[2/7] timeout     24.4s  tp/spin.py:2:10:cond:while-True
+[3/7] killed       0.4s  tp/spin.py:2:12:cmp:Gt->GtE  <- tests/test_spin.py::test_spin
+[4/7] killed       0.3s  tp/spin.py:2:14:int:0->1  <- tests/test_spin.py::test_spin
+[5/7] timeout     24.4s  tp/spin.py:3:10:arith:Sub->Add
+[6/7] timeout     24.3s  tp/spin.py:3:13:int:1->0
+[7/7] killed       0.4s  tp/spin.py:4:11:return:return-None  <- tests/test_spin.py::test_spin
+results: 7 mutants recorded: killed 4, survived 0, timeout 3, error 0, stillborn 0, uncovered 0; score 1.000
+  tp/spin.py                                       mutants     7 killed     4 survived    0 timeout   3 error   0 stillborn   0 uncovered    0 score 1.000

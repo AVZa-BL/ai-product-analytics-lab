@@ -2267,7 +2267,7 @@
   {
    "spec_text": "Contract 6, `rows_complete`: no missing period between the first and the last, no duplicate row, every cell present in every period.",
    "issue": "The contract says nothing of a window that the table does not reach (a table that stops inside the current window or starts inside the base window has no period missing between its first and its last), nor of a retention cohort that has no row at all, so the plan's first reading valued such a window on the days that the table holds, with the days it lacks read as nobody (a fall of 34.84% where the whole table gives 7.99%, and 6,438 to 3,810 installs where the whole table gives 4,411).",
-   "plan_wording": "A window is valued only when the table holds all its days: `rows_complete` fails a table that lacks a day (for a table of weeks, the week) of the current or the base window, names the earliest one with the side it lies on, and does so whatever `data_through` says; a window before the base is not required. A cohort with no row is a size that is not known, never 0 installs: the installs of its row and the size of its window are not said, `parts_sum_to_total` names the row that is not there, and a retention headline's `partial_window` reads a cohort with no row as a blank cell (not yet observable while the cohort is not due)."
+   "plan_wording": "A window is valued only when the table holds all its days: `rows_complete` fails a table that lacks a day (for a table of weeks, the week) of the current or the base window, names the earliest one with the side it lies on, and does so whatever `data_through` says; a window before the base is not required. A cohort with no row is a size that is not known, never 0 installs: the installs of its row and the size of its window are not said, `parts_sum_to_total` names the row that is not there unless the cohort is not yet due, which is then left out of the sum, and a retention headline's `partial_window` reads a cohort with no row as a blank cell (not yet observable while the cohort is not due)."
   },
   {
    "spec_text": "Contract 7.1: a text is at most 400 characters, with 500 for a `coincides` sentence with the frame F4 and 650 for a product action.",
@@ -2303,6 +2303,11 @@
    "spec_text": "Design section 11: the planted causes are twelve generators, with entries and gate states asserted.",
    "issue": "A mix shift with no rate change and a retention drop from cohort quality are not planted cases of their own: the test of the Das Gupta formula still refuses a broken mix effect, and a cohort step and a period step give the same entries. A twelfth generator would guard nothing that the listed cases do not.",
    "plan_wording": "The plan builds the cases that its tasks list, not twelve generators. No test asserts that a retention drop offers only hypotheses with `predicts` `none` and `break_location_by_age`, beyond the test of the rows of the cause table."
+  },
+  {
+   "spec_text": "Design 3: `report.py` keeps the core of slice 1's report: escaping, entry cuts, provenance, attempts, atomic write and the check of the final text.",
+   "issue": "Slice 1's cut of a long cited entry keeps the sentences that hold the figures of the citing sentence (`_passages`, `_around`, `_held`); this package's `_entry` takes no figures, so a long entry cannot be cut around them.",
+   "plan_wording": "The line under a sentence of `diagnosis.md` is cut plainly at `ENTRY_TEXT_CHARS` (`300` characters) with `...`, as the Limits of T24 say; the D2 check reads the whole entry and `diagnosis.json` keeps it whole."
   }
  ],
  "user_decisions": [

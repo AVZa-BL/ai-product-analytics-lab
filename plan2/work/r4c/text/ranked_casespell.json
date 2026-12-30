@@ -1,0 +1,33 @@
+{
+ "key": "casespell",
+ "topic": "A segment, column or log scope that two inputs spell in different letter case (retention `ios` against breakdown `iOS`; change log `platform=ios`): fail the run, note the cause, or fold the case?",
+ "verdict": "new_question",
+ "merged_from": [
+  "case-spelling",
+  "total-label-letter-case (the `All` half)"
+ ],
+ "priority": "must",
+ "why_now": "The fix run (F11, Amendment 25(n)) made a one-letter case slip in the retention file withhold every figure, the DAU headline included; the same slip in the hand-typed change log is not checked at all and silently changes the looks count. Nothing records the log half and no question asks either.",
+ "facts": "RAN (my copy of g2's run_b.py on the sandbox's case files, folder P2/work/r4c/synth/g2w, outputs in v/): retention.csv with iOS written ios: line 48 'missing or duplicate rows | failed | retention platform=ios and breakdown platform=iOS differ only in letter case'; every figure of 'What moved' reads 'withheld (check failed: missing or duplicate rows)' (line 85), the DAU row too. The same input with quality._other_letters patched to [] in my own process only: line 85 prints '5688.7 | 5234.4 | -454.3 | -7.99' (the DAU headline never reads the retention table); the retention-derived families then read 'rate_moves_with_movement cannot_say (the scope is not a segment column of the retention table)' and 'new_players_move_with_movement cannot_say (new players were not read)' (lines 218-219), which name a wrong cause. Change log edited to platform=ios: ev2 and ev5 read 'scope not checkable' (lines 190, 193), their gate 'closed at condition 3: the scope's share was not read' (209, 246), the headline's looks line reads '2 of 6 looks exceeded' (line 115) against '3 of 7 looks exceeded' on the unedited case (base.out line 117); nothing names letter case. READ: CONTRACT.md line 1239 item 25(n) records only the retention half ('the plan's choice: a failed check, not a note', 'a one-letter mismatch withholds every figure'); grep -i 'letter case' of close-questions.md hits only lines 39 and 44 (Q3, unrelated). Contract 6 and 2.6 are silent on case (read by g2, not re-read by me). Not run: a retention total written `All` (g2 ran it: refused by the reader as holding `all` in no row; I did not re-run).",
+ "options": [
+  {
+   "label": "Exact spelling; retention fails rows_complete, the log scope reads 'scope not checkable' with no cause (as built)",
+   "change": "No change. A case slip in retention.csv withholds the whole run; the same slip in the log silently drops events from the gate and the looks."
+  },
+  {
+   "label": "Exact spelling; name the letter case as the cause and fail nothing for it",
+   "change": "quality._other_letters stops failing rows_complete and instead puts the cause into the 'not read' reason of the retention-derived families (installs, contrast, rival fit); an event's 'scope not checkable' reason names a breakdown value that differs only in case; the T34 spelling rows and the log rows of T26 and T28 change; two printed reasons that now name the wrong cause are corrected."
+  },
+  {
+   "label": "Fold letter case in both joins",
+   "change": "The retention segment and the log scope are matched to the breakdown's spelling with case folded, printed in the breakdown's spelling with a note; a breakdown that holds two spellings of one value is refused; quality.py, events.py, cohorts.py and their tests change; the ledger names a segment by a spelling the file did not write."
+  }
+ ],
+ "built_option": "Exact spelling; retention fails rows_complete, the log scope reads 'scope not checkable' with no cause (as built)",
+ "recommended": "Exact spelling; name the letter case as the cause and fail nothing for it",
+ "affects": [
+  "T26",
+  "T28",
+  "T34"
+ ]
+}

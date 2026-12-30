@@ -1,0 +1,28 @@
+{
+ "key": "design_stay",
+ "topic": "Existing question design_stay: design row 9 also moves the Decisions table to the README and the plan does not",
+ "verdict": "extend_existing_question",
+ "merged_from": [
+  "decisions-table-readme"
+ ],
+ "priority": "could",
+ "why_now": "Deleting the design takes the 12-row Decisions table out of the repository; the committed design said it moves to the README, F19 cut it from the README, and neither the question nor the refinement says so.",
+ "facts": "READ: design line 235 (row 9): 'this design and the contract are deleted ...; the Decisions table moves to the README'; grep -i decisions of sandbox2/analyst-iv-diagnose/README.md: no hit (ran); g4: the pre-F19 README held a 12-row '## Decisions' table (work/patches/fixd-F19/sections/T37.md:398); Refinement 'When the design and the contract are deleted' (parts_close.py) quotes only the first half of row 9; close-questions.md:380-397 design_stay never mentions the table; T38 Step 6 ends with git rm -r of docs/design and docs/plans (g4, T38.md:286, not re-read by me). Design line 182 (build step 8) lists no Decisions table for the README, so the design is itself uneven.",
+ "options": [
+  {
+   "label": "Keep until the live run is recorded, no Decisions table (git keeps it)",
+   "change": "Add the missing half of row 9 to the refinement text and one clause to the Why."
+  },
+  {
+   "label": "Put the 12-row table back in the README as row 9 says",
+   "change": "README grows by one section; T37 text changes; no test reads the table, so it can drift from the code."
+  }
+ ],
+ "built_option": "Keep until the live run is recorded, no Decisions table (git keeps it)",
+ "recommended": "Keep until the live run is recorded, no Decisions table (git keeps it)",
+ "affects": [
+  "T37",
+  "T38"
+ ],
+ "existing_to_extend": "Key design_stay, Why: append 'Design row 9 also moves its Decisions table to the README; the plan does not carry it (T37's README has none), so deleting the design leaves the twelve decisions in git history only.'; extend the refinement 'When the design and the contract are deleted' with the second half of row 9."
+}

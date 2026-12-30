@@ -1,6 +1,6 @@
 ## For the owner
 
-Words you do not know are in the [glossary](#glossary-and-labels). "The design" and "the contract" are the two documents this plan builds from (linked under the title); a number after either is one of its sections.
+Words you do not know are in the [glossary](#glossary-and-labels). "The design" and "the contract" are the two documents this plan builds from; a number after either is one of its sections.
 
 **What is built.** {{built_text}}
 

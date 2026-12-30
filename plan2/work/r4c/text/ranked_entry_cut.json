@@ -1,0 +1,34 @@
+{
+ "key": "entry_cut",
+ "topic": "The cited line under each sentence of diagnosis.md is cut plainly at 300 characters; design 3 says the entry cuts are kept, and slice 1's figure-aware cut was not carried",
+ "verdict": "new_question",
+ "merged_from": [
+  "entry-cut"
+ ],
+ "priority": "could",
+ "why_now": "A departure from committed design 3 line 49 ('entry cuts' kept) recorded only as a T24 Limit; no Refinement and no question names it, and a long brief paragraph prints without the figure the sentence cites.",
+ "facts": "RAN (g4's probe_cut.py, sandbox src, my run): a 395-character brief entry with '7.99%' after character 300 prints 'E1 [parsed] Context sentence ... .' ending in '...', the figure absent. READ: report.py:78-79 ENTRY_TEXT_CHARS = 300, _CUT = '...'; _entry at report.py:214-224 cuts at 300; called at report.py:248 under each cited sentence; design line 49 'Core kept (escaping, entry cuts, provenance, ...)'; the report.py header (lines 1-14) says the 53 left-out definitions are 'mostly the readout of an A/B test'. REPORTED by g4, not re-run by me: slice 1's heavy report.py cuts to the sentences that hold the figures of the citing sentence (_passages, _around, _held; 45 definitions absent from slice 2's report.py and tables.py); on the synthetic case 360 entries, 3 longer than 300 characters (a 358-character brief paragraph and two 541-character gate entries) with no cited figure hidden; the D2 check reads the whole ledger entry and diagnosis.json keeps it whole, so only the Markdown display is cut.",
+ "options": [
+  {
+   "label": "Plain 300-character cut, recorded as a Refinement and a Limit (as built)",
+   "change": "Fix the report.py header sentence; add the departure from design 3 line 49 to the Refinements; list slice 1's three 'cut where the figure is' rows with the rows not carried."
+  },
+  {
+   "label": "Raise ENTRY_TEXT_CHARS (one constant)",
+   "change": "Not run: by g4's lengths a value of about 600 would print the three long entries of the case whole; a longer brief paragraph still cuts; T24 and everything after it is re-recorded."
+  },
+  {
+   "label": "Carry slice 1's figure-aware cut",
+   "change": "Thread the sentence's stated figures into _sentence and _entry, port _passages, _around, _held and the three test rows; T24 re-recorded and every later task replayed (cost not measured)."
+  },
+  {
+   "label": "Do not cut cited entries in the Markdown",
+   "change": "Delete ENTRY_TEXT_CHARS and _CUT; a long brief paragraph or a 541-character gate entry prints whole under the sentence."
+  }
+ ],
+ "built_option": "Plain 300-character cut, recorded as a Refinement and a Limit (as built)",
+ "recommended": "Plain 300-character cut, recorded as a Refinement and a Limit (as built)",
+ "affects": [
+  "T24"
+ ]
+}

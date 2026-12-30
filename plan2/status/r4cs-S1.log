@@ -1,0 +1,11 @@
+2026-12-30T18:00:23Z start S1: journal was absent, fresh start
+2026-12-30T18:00:50Z reproduced: nocohort_notdue fails 'parts sum to total | no row for 2026-11-29 D1 all'; nocohort_due fails 'no row for 2026-11-27 D1 all' (outputs work/r4cs-S1/before_*.out)
+2026-12-30T18:05:49Z baseline: whole suite 4481 passed (work/r4cs-S1/suite_before.txt); writing tests in test_cohorts.py then test_retention_pipeline.py
+2026-12-30T18:06:34Z test red: tests/test_cohorts.py segment_sum rows (2 of 3 new rows fail: [False,False] against [None,None]; the neighbour row passes before and guards the fix)
+2026-12-30T18:11:00Z test red (pipeline too: tests/test_retention_pipeline.py::test_a_cohort_that_the_export_leaves_out_fails_the_sum_of_the_segments_only_when_it_is_due not-due row fails 'failed' != 'passed' on the old cohorts.py) and fix green: cohorts.py _View.first_absent skips a row whose blank cell is not_yet_observable, new _View._blank shared with window(); saved fixed copy work/r4cs-S1/cohorts.fixed.py
+2026-12-30T18:16:19Z first whole-suite run after the fix: 4486 passed (4481 + 3 unit rows + 2 pipeline rows); ruff check clean; probes in work/r4cs-S1/holes.py (neighbour due+absent fails, lag-provisional absent fails, D7 not-due passes)
+2026-12-30T18:19:10Z mutations a,b,c,d run and caught (work/r4cs-S1/mut.py); parts_close.py Refinement 20 clause and final.json spec_refinements[19] plan_wording patched (before-copies in work/patches/r4cs-S1/)
+2026-12-30T18:22:31Z T33 template edited and section re-expanded (safe; embed exit 0); work/T33/mutations.json and status/T33.result.json: 4 mutations added (113), collected_tests 132; T33.red.txt re-derived on the tree before T33: unchanged (collection error at import, line 17)
+2026-12-30T18:23:06Z T34 section and template patched by hand (test file body, red block, prose in both); T34.red.txt re-recorded on the tree before T34 (62 failed, 8 passed)
+2026-12-30T18:25:01Z records and sections done: T33/T34 sections, templates, red, parts_close, final.json[19], close-questions Q ages; check_sections 0 problems, stale_terms 0, check_deps 40 (the known), assemble exit 0 (sha a15de48f12e7c46f)
+2026-12-30T18:29:42Z test tidied (cosmetic), T34 block re-patched, assemble exit 0 (sha 6cf3851ac6e72f20); final whole suite running

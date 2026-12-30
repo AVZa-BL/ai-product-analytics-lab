@@ -1,0 +1,28 @@
+{
+ "key": "reserved",
+ "topic": "Existing question reserved: a total row written `(Total)` is not told from `(total)` and doubles the headline levels with status ok",
+ "verdict": "extend_existing_question",
+ "merged_from": [
+  "total-label-letter-case"
+ ],
+ "priority": "should",
+ "why_now": "Found by following the letter-case thread: the question covers only the three exact spellings and says the run 'says nothing'; a case variant of the total row also prints wrong levels.",
+ "facts": "RAN (my copy of g2's run_b.py, case total_case: every '(total),(total)' row of breakdown.csv written '(Total),(Total)'): status ok; 'Daily active players | current against base | 11377.4 | 10468.9 | -908.6 | -7.99' against 5688.7 | 5234.4 | -454.3 | -7.99 on the unedited case (levels doubled, percent unchanged); a segment '(Total)' appears in the split tables (lines 126, 135, 145); the only sign is 'parts sum to total | not_checkable | the breakdown has no (total) row' (line 49). Not run: `Total` without brackets and `(TOTAL)`. READ: close-questions.md:182-198 key reserved names only the literal spellings.",
+ "options": [
+  {
+   "label": "Leave it and say so under the limits (as built)",
+   "change": "No change; the case is unlikely and named."
+  },
+  {
+   "label": "Refuse such a name at the door, and any name that differs from them only in letter case",
+   "change": "One list of reserved names in the breakdown reader (T05), compared with case folded, and one refusal row; an analyst whose export uses one of these names renames the value before the run."
+  }
+ ],
+ "built_option": "Leave it and say so under the limits (as built)",
+ "recommended": "Refuse such a name at the door, and any name that differs from them only in letter case",
+ "affects": [
+  "T05",
+  "T12"
+ ],
+ "existing_to_extend": "Key reserved, Why: after 'the run says nothing: it ends with status `ok` and exit code `0`.' add the (Total) run (levels doubled 11377.4 and 10468.9 against 5688.7 and 5234.4, status ok); second option 'Refuse such a name at the door' -> add 'and a name that differs only in letter case'."
+}

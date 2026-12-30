@@ -892,7 +892,7 @@ def _gate_text(ctx: common.Ctx) -> str:
         f"slice 1 (the plan may import {names} names), its header tool found {head_problems} problems in {headers} files "
         f"derived from slice 1's plan tree, and {copies} copy markers stand in the sections. {same}\n\n"
         "Two limits of this evidence. The header tool, `check_headers.py`, belongs to the plan and is not delivered with the repository (the "
-        "tree it compares with is not a folder of the repository: only the plan that quotes its files is, in the history of the branch); the import tool is delivered as a test: `tests/test_independence.py` refuses "
+        "tree it compares with is not a folder of the repository: only the plan that quotes its files is, on the branch `main-88v6ax`, not on main); the import tool is delivered as a test: `tests/test_independence.py` refuses "
         "any name of slice 1 beyond the nine, in `src` and `tests`, as an import statement. And the gate runs `ruff check` only: "
         "`ruff format --check` is not part of it, and two test files, "
         "`tests/test_parameters.py` and `tests/test_reasons_step5.py`, were found not to be format-clean."
@@ -1386,8 +1386,8 @@ def refinements(ctx: common.Ctx) -> list[str]:
          "`rows_complete` fails a table that lacks a day (for a table of weeks, the week) of the current or the base window, names the earliest "
          "one and the side it lies on, and does so whatever `data_through` says; a window before the base is not required. A cohort with no row "
          "is a size that is not known and never 0 installs: the installs of its row and the size of its window are not said, `parts_sum_to_total` "
-         "names the row that is not there, and a retention headline's `partial_window` reads a cohort with no row as a blank cell, which is not yet "
-         "observable while the cohort is not due.",
+         "names the row that is not there unless the cohort is not yet due, which is then left out of the sum, and a retention headline's "
+         "`partial_window` reads a cohort with no row as a blank cell, which is not yet observable while the cohort is not due.",
          [mod("quality.py"), mod("cohorts.py"), "T34"], None),
         ("The 500-character cap of a `coincides` sentence",
          [quote("contract", "500 for a `coincides` sentence with the frame F4")],
@@ -1414,11 +1414,25 @@ def refinements(ctx: common.Ctx) -> list[str]:
          "reads every `.py` file of `src` and `tests`, collects the names imported from `analyst_iv` (`from analyst_iv… import x`, a lazy import, a star "
          "import, `import analyst_iv.x`) and refuses any that is not one of the nine; it runs with the suite, so in the gate too. The second cannot "
          "be delivered: `check_headers.py` compares each name that a header lists as kept with the origin's text, and the origin, slice 1's plan tree at "
-         "the commit the headers name, is not a folder of the repository (only the plan that quotes its files is, in the history of the branch). The headers are checked against it by a tool of the plan while the plan is built, and by "
+         "the commit the headers name, is not a folder of the repository (only the plan that quotes its files is, on the branch `main-88v6ax`, not on main). The headers are checked against it by a tool of the plan while the plan is built, and by "
          "nothing once the plan is applied (the test headers by no tool at all), so the lists of what is kept as written can no longer be told from the "
          "origin by a delivered check. Both scans read import statements and text, not imports made at run time, and `import anthropic` is checked only "
          "by the load test. The design's two sentences are not edited here: the first now describes a test, the second a script that the repository does not hold.",
          ["T00", "T37"], None),
+        ("The cited line under a sentence of `diagnosis.md`",
+         [quote("design", "Core kept (escaping, entry cuts, provenance, attempts, atomic write, V8's final-text check)")],
+         "Under each sentence the report prints one line for each entry that the sentence cites, and cuts the text of the entry at "
+         "`ENTRY_TEXT_CHARS` (`300` characters) with `...`, whatever the text holds. The design keeps the entry cuts of slice 1's report. "
+         "Slice 1's cut, as its plan tree wrote it, keeps the sentences that hold the figures of the citing sentence (the three definitions "
+         "`_passages`, `_around` and `_held`, with `_entry` taking the figures that the sentence states) and ends with a longer note; those "
+         "definitions are not carried, `_entry` takes no figures and `_CUT` is the three dots. So a figure that a sentence cites can lie past "
+         "the cut and not be on the page: a brief paragraph of `395` characters that holds `7.99%` only at its end prints without it (run on "
+         "the built code). Only the Markdown is cut: the check of figures (D2) reads the whole text of the ledger entry, and `diagnosis.json` "
+         "writes every entry whole. On the case's input three entries are longer than the cut, a brief paragraph and two gate entries; whether "
+         "a model's sentence cites a figure that lies past the cut is not known before the live run. To go back, raise the constant (believed to "
+         "change the test of the cut in T24 and the pages recorded after it; not run) or carry slice 1's cut: the three definitions, the figures "
+         "passed to `_entry` and the test rows that slice 1's plan holds for them.",
+         ["T24"], None),
     ]
     n = ctx.n("spec_refinements").value
     if len(R) + len(superseded(ctx)) != n:
@@ -1464,8 +1478,11 @@ AM_PLAIN = {  # key -> (what it states, built by (file or task))
             "floor is an entry with no text, and the events table prints `withheld`.", ["T27"]),
     "t37": ("No contract change: the README prints no count of tests, rule rows or forms, and three shell checks guard what it lists.", ["T37"]),
     "fix2": ("The second fix run, for the critique of the whole plan, deleted definitions that nothing read, did not keep `tests/schemas.py`, and made "
-             "every sentence of action `investigate`, in any section, read the frame of D16; where it changed a rule, the built file wins.",
-             ["T16", "T36"]),
+             "every sentence of action `investigate`, in any section, read the frame of D16. It also changed rules that a reader meets: the readings of "
+             "D5 and D19 (the names of segments, their complements and the age of a retention sentence), the event nouns, the refusal of a hidden "
+             "character, what the Word reader reads and refuses as hidden, the refusals of the players and retention readers and the check of the "
+             "letter case of a retention segment against the breakdown; where it changed a rule, the built file wins.",
+             ["T02", "T16", "T31", "T33", "T34", "T36"]),
 }
 
 AM_CHANGES: dict[str, tuple[str, list[str], list[str], str, list[str], list[str]]] = {

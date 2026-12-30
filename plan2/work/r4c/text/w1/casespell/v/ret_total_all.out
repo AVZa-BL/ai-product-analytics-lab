@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/r4c/text/w1/casespell/run_b.py", line 36, in <module>
+    r = run_diagnosis(req)
+        ^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py", line 267, in run_diagnosis
+    prepared = prepare(request)
+               ^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py", line 172, in prepare
+    table = read_retention(inputs.tables["retention"], header)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/retention.py", line 70, in read_retention
+    _refuse_a_column_with_no_total(table, segment_columns)
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/retention.py", line 103, in _refuse_a_column_with_no_total
+    raise InputError(
+analyst_iv_diagnose.errors.InputError: retention.csv: column platform is not one of the fixed columns and holds `all` in no row; remove it if it is a percent, a rate or a note, and write `all` in the total rows if it is a segment

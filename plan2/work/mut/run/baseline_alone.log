@@ -1,0 +1,23 @@
+baseline: reusing /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/run/baseline/meta.json (made 2026-12-30 12:57:25; sources and tests unchanged)
+baseline: 726 of 726 test functions still to run alone, one fresh pytest process each, 4 at a time (this is what makes the timeouts and the estimate right; it is saved per function and made once)
+[w3] copy made or repaired (155 files)
+[w4] copy made or repaired (155 files)
+baseline: alone-runs 50/726 (2.1 min, about 28 min to go)
+baseline: alone-runs 100/726 (5.1 min, about 32 min to go)
+baseline: alone-runs 150/726 (7.2 min, about 28 min to go)
+baseline: alone-runs 200/726 (9.9 min, about 26 min to go)
+baseline: alone-runs 250/726 (11.6 min, about 22 min to go)
+baseline: alone-runs 300/726 (14.7 min, about 21 min to go)
+baseline: alone-runs 350/726 (15.1 min, about 16 min to go)
+baseline: alone-runs 400/726 (17.4 min, about 14 min to go)
+baseline: alone-runs 450/726 (18.5 min, about 11 min to go)
+baseline: alone-runs 500/726 (19.9 min, about 9 min to go)
+baseline: alone-runs 550/726 (22.8 min, about 7 min to go)
+baseline: alone-runs 600/726 (27.4 min, about 6 min to go)
+baseline: alone-runs 650/726 (31.3 min, about 4 min to go)
+baseline: alone-runs 700/726 (34.5 min, about 1 min to go)
+baseline: alone-runs 726/726 (36.3 min, about 0 min to go)
+baseline: 4481 tests in 726 test functions; coverage pass 394.9 s, plain pass 177.0 s, fixed cost of one pytest run 0.31 s (the quickest alone-run)
+baseline: 448 test functions pay a one-time cost of 5 s or more when run alone (largest 31.9 s); the timeouts and the estimate count it
+baseline: 0 test functions fail when run alone on the unmutated code: they are left out of the mutant runs and a mutant they might notice is 'unjudged'
+baseline: 43 test functions execute no src line in process: only the name rule (tests of files named like the module) and --confirm can reach them

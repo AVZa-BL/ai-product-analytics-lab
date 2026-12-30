@@ -1,5 +1,5 @@
 {
-  "fingerprint": "b9a5edafd2cac3edf1506d4eb6f74050c91ea779a910b1700a085ce371ab4d48",
+  "fingerprint": "5f28beb44bb101bb726963abfadaa363595b134bc88fcd0873dd4d9120c36e7c",
   "forms": 487,
   "forms_files": 7,
   "how": "pytest --collect-only -q in the built project (Python 3.12.3, pytest 8.4.2); files and lines counted on src/ and tests/; rows and forms counted in tests/data; the ledger of a draft call (the case, and the six-week input) rendered by the package's own prepare() in a temporary folder, with the premise of the saved clean replay",
@@ -39,7 +39,7 @@
     },
     {
       "doc": "Retention cells and intervals, the same-age comparison, the retention range, the event contrast\nand the installs timing. Standard library only; intervals are the one place a float is used.",
-      "lines": 493,
+      "lines": 502,
       "module": "analyst_iv_diagnose.cohorts",
       "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/cohorts.py",
       "summary": "Retention cells and intervals, the same-age comparison, the retention range, the event contrast"
@@ -367,17 +367,17 @@
     "analyst_iv.proposers.text_block"
   ],
   "source_files": 45,
-  "source_lines": 16368,
+  "source_lines": 16377,
   "test_data_files": 23,
   "test_py_files": 77,
-  "test_py_lines": 29661,
+  "test_py_lines": 29747,
   "tests_by_file": {
     "tests/test_breakdown.py": 38,
     "tests/test_case_files.py": 9,
     "tests/test_changelog.py": 43,
     "tests/test_claims_b.py": 155,
     "tests/test_cli.py": 30,
-    "tests/test_cohorts.py": 94,
+    "tests/test_cohorts.py": 97,
     "tests/test_completeness.py": 1,
     "tests/test_computed_table.py": 69,
     "tests/test_decompose.py": 39,
@@ -424,7 +424,7 @@
     "tests/test_repair.py": 11,
     "tests/test_report.py": 64,
     "tests/test_report_sections.py": 47,
-    "tests/test_retention_pipeline.py": 61,
+    "tests/test_retention_pipeline.py": 63,
     "tests/test_retention_reader.py": 30,
     "tests/test_retention_replay.py": 2,
     "tests/test_retention_words.py": 79,
@@ -440,5 +440,5 @@
     "tests/test_verify_gates.py": 53,
     "tests/test_verify_reasons.py": 63
   },
-  "tests_collected": 4481
+  "tests_collected": 4486
 }

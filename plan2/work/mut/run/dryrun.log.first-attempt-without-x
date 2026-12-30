@@ -1,0 +1,23 @@
+baseline: reusing /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/run/baseline/meta.json (made 2026-12-30 12:57:25; sources and tests unchanged)
+86 mutants generated, 18 dropped by the caps (dropped.jsonl), 0 stillborn, 0 uncovered (not run), 0 already in results.jsonl (skipped), 68 to run (14 by line coverage, 54 by file-wide selection), 2 workers
+[w2] copy made or repaired (155 files)
+[1/68] error        2.0s  analyst_iv_diagnose/periods.py:18:38:str:append-X
+[2/68] error        3.3s  analyst_iv_diagnose/periods.py:17:13:int:7->8
+[3/68] error        2.3s  analyst_iv_diagnose/periods.py:18:41:int:7->8
+[4/68] error        1.9s  analyst_iv_diagnose/periods.py:18:64:str:append-X
+[5/68] error        3.0s  analyst_iv_diagnose/periods.py:18:67:int:1->0
+[6/68] survived   134.6s  analyst_iv_diagnose/periods.py:25:18:bool:True->False
+[7/68] error        2.6s  analyst_iv_diagnose/periods.py:35:15:return:return-None
+[8/68] error        2.0s  analyst_iv_diagnose/periods.py:35:26:arith:Sub->Add
+[9/68] survived   139.5s  analyst_iv_diagnose/periods.py:25:32:bool:True->False
+[10/68] error        2.3s  analyst_iv_diagnose/periods.py:35:45:arith:Add->Sub
+[11/68] error        1.9s  analyst_iv_diagnose/periods.py:41:19:return:return-None
+[12/68] error        2.7s  analyst_iv_diagnose/periods.py:35:47:int:1->0
+[13/68] error        1.9s  analyst_iv_diagnose/periods.py:41:46:arith:Add->Sub
+[14/68] error        1.9s  analyst_iv_diagnose/periods.py:41:70:arith:Add->Sub
+[15/68] killed     137.2s  analyst_iv_diagnose/periods.py:47:32:arith:Add->Sub  <- tests/test_periods.py::test_dates_lists_every_day_in_order
+[16/68] killed     129.6s  analyst_iv_diagnose/periods.py:51:11:cond:if-False  <- tests/test_periods.py::test_a_range_counts_prints_and_names_itself[2026-11-22-2026-11-22-1-2026-11-22-None]
+signal 15: stopping, killing running tests, restoring files ...
+results: 16 mutants recorded: killed 2, survived 2, timeout 0, error 12, stillborn 0, uncovered 0; score 0.500
+  analyst_iv_diagnose/periods.py                   mutants    16 killed     2 survived    2 timeout   0 error  12 stillborn   0 uncovered    0 score 0.500
+stopped early; 50 mutants not run; use --resume to continue

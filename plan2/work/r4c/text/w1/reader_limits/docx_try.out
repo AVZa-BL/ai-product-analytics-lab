@@ -1,0 +1,6 @@
+toc-with-webHidden -> REFUSED: brief.docx: has hidden text; show or delete it and save again
+style-hidden-run -> [('paragraph 1', 'secret 12% shown')]
+white-text -> [('paragraph 1', 'white 12%')]
+tiny-text -> [('paragraph 1', 'tiny 12%')]
+text-box-twice -> [('paragraph 1', 'Before. Box figure 9%Box figure 9% After.')]
+vanish-plain -> REFUSED: brief.docx: has hidden text; show or delete it and save again

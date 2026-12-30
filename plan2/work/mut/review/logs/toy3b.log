@@ -1,0 +1,5 @@
+baseline: reusing /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/review/toy3work/baseline/meta.json (made 2026-12-30 14:24:56; sources and tests unchanged)
+10 mutants generated, 1 dropped by the caps (dropped.jsonl), 0 stillborn, 0 uncovered (not run), 0 already in results.jsonl (skipped), 9 to run (5 by line coverage, 4 by file-wide selection), 1 workers
+signal 15: stopping, killing running tests, restoring files ...
+results: 0 mutants recorded, no score yet
+stopped early; 8 mutants not run; use --resume to continue

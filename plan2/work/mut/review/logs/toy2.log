@@ -1,0 +1,32 @@
+[w1] copy made or repaired (5 files)
+baseline: the whole suite under 'coverage run' (dynamic_context = test_function) ...
+baseline: passed under coverage in 1.1 s (7 tests collected)
+baseline: the whole suite once more, plain, to time every test function ...
+baseline: passed plain in 0.4 s
+27 mutants generated, 1 dropped by the caps (dropped.jsonl), 0 stillborn, 3 uncovered (not run), 0 already in results.jsonl (skipped), 23 to run (13 by line coverage, 10 by file-wide selection), 2 workers
+[w2] copy made or repaired (5 files)
+[1/23] killed       0.4s  tp/calc.py:2:11:str:append-X  <- tests/test_calc.py::TestRates::test_rate[a-1]
+[2/23] killed       0.6s  tp/calc.py:2:14:int:1->0  <- tests/test_calc.py::TestRates::test_rate[a-1]
+[3/23] killed       0.4s  tp/calc.py:2:19:str:append-X  <- tests/test_calc.py::TestRates::test_rate[b-2]
+[4/23] killed       0.7s  tp/calc.py:2:22:int:2->3  <- tests/test_calc.py::TestRates::test_rate[b-2]
+[5/23] survived     0.7s  tp/calc.py:3:8:int:10->11
+[6/23] error        0.7s  tp/calc.py:4:10:bool:True->False
+[7/23] survived     0.4s  tp/calc.py:12:11:return:return-None
+[8/23] killed       0.7s  tp/calc.py:8:11:return:return-None  <- tests/test_calc.py::TestRates::test_rate[a-1]
+[9/23] survived     0.5s  tp/calc.py:12:17:arith:Mult->Div
+[10/23] survived     0.6s  tp/calc.py:12:21:arith:Add->Sub
+[11/23] survived     0.4s  tp/calc.py:12:23:int:1->0
+[12/23] killed       0.5s  tp/calc.py:16:10:cond:while-False  <- tests/test_calc.py::test_spin
+[13/23] killed       0.3s  tp/calc.py:16:12:cmp:Gt->GtE  <- tests/test_calc.py::test_spin
+[14/23] killed       0.4s  tp/calc.py:16:14:int:0->1  <- tests/test_calc.py::test_spin
+[15/23] timeout      5.0s  tp/calc.py:16:10:cond:while-True
+[16/23] timeout      5.0s  tp/calc.py:17:10:arith:Sub->Add
+[17/23] killed       0.4s  tp/calc.py:18:11:return:return-None  <- tests/test_calc.py::test_spin
+[18/23] killed       0.4s  tp/calc.py:22:7:cond:if-False  <- tests/test_calc.py::test_check_weak
+[19/23] survived     0.5s  tp/calc.py:22:7:cond:if-True
+[20/23] survived     0.3s  tp/calc.py:22:9:cmp:Gt->GtE
+[21/23] survived     0.3s  tp/calc.py:22:11:int:3->4
+[22/23] killed       0.4s  tp/calc.py:23:15:return:return-None  <- tests/test_calc.py::test_check_weak
+[23/23] timeout      5.0s  tp/calc.py:17:13:int:1->0
+results: 26 mutants recorded: killed 11, survived 8, timeout 3, error 1, stillborn 0, uncovered 3; score 0.579
+  tp/calc.py                                       mutants    26 killed    11 survived    8 timeout   3 error   1 stillborn   0 uncovered    3 score 0.579

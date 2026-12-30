@@ -1,0 +1,36 @@
+{
+ "key": "readings",
+ "topic": "Existing question readings (Q3, titled 'readings of D19 and D10'): add the stricter D5 readings and the W0/W1 cost the second fix run built",
+ "verdict": "extend_existing_question",
+ "merged_from": [
+  "d5-name-case",
+  "d5-complement-and-noun",
+  "w0-w1-as-ages"
+ ],
+ "priority": "should",
+ "why_now": "Q3 asks the owner to accept the readings of amendment 24; the second fix run built three stricter D5 readings (Amendment 25(h)) that no question carries, and one of them contradicts the contract's own D5 wording for capitalised ordinary-word values.",
+ "facts": "RAN (my scratch copies of g1's probe_a.py and probe_a3.py, sandbox .venv, check_binding on the case ledger with the closed segments extended by one value): values platform=Other, channel=Organic, tier=Free, tier=Paid, region=North, region=Web, platform=Web: all 7 sentences that use the everyday word in lower case ('the other platforms', 'organic growth', 'a free-to-play market', 'paid users', 'in the north', 'the web', 'not the web') refused 'D5 text names a segment that is not the declared one'; 'iOS fell 12.07%.' with platform=Other passes. A sentence declaring `all` ('Daily active players fell 7.99%, and no other change is read.') is refused with platform=Other and passes without it; 'Daily active players fell 7.99% on the free days of the week.' is refused with tier=Free. A lower-case value tier=free: 'among free players' passes, 'among `free` players' is refused. Complement: 'Non-iOS', 'The total excluding iOS', 'Everything but iOS', 'Everyone but iOS', 'not iOS-specific' and 'not iOS alone' refused 'D5 text negates the declared segment'; 'Players outside iOS', 'Players not on iOS', 'excluding the first day', 'without the new tutorial' pass. Enumeration noun with iOS and Android cited: 'platforms', 'one', 'operating system', 'country' refused 'write `platform`'; 'platform' and 'Platform' pass. READ: verify_binding.py:261-272 _name (a value equal to its lower case is a name only in back ticks; any other is found in any case at four letters or more or with a lower-case letter; short capitals as written); contract line 406 (D5): 'a value that is an ordinary word only inside backticks'; sections/T22.md:1196-1197 (g1: before the fix run a non-lower-case value was found as written only); tests/test_verify_binding.py:379-388 pin 'android', 'ANDROID', 'ios', 'emea'; draft.py:549 teaches 'windows: W1 (the current window), W0 (the base window) or none' and verify_binding.py:134 _AGE reads w1 and w0 as ages (g1 ran 'D1 retention ... in W1' -> 'D19 two ages'; not re-run by me). Q3 is titled 'readings of D19 and D10' (close-questions.md:32); one g1 line quoting it with D5 was wrong. Amendment 25(h) (CONTRACT.md:1239) records the three D5 readings and 'Amends 24 (h)'. Unmeasured until T38: how often a model writes 'other', 'free', 'web' beside such a value; final fate of a sentence after two repairs not run.",
+ "options": [
+  {
+   "label": "Accept all and revise the contract (as built)",
+   "change": "As the existing option, now including: any-case names of four letters or more, the complement refusal, the enumeration noun, and W0/W1 as ages."
+  },
+  {
+   "label": "Accept those the owner names and take the contract's wording for the rest",
+   "change": "As the existing option; each reading taken back is one rule edit in verify_binding.py with its rows."
+  },
+  {
+   "label": "Take the D5 case rule back to 'as written' for a Capitalised value, keep any case for a value with an inner capital or all capitals of four letters or more",
+   "change": "One edit in _name; 'Other', 'Web', 'Free', 'Paid', 'Android' are no longer read in lower case; 'iOS', 'macOS', 'EMEA' still are; 'android' then passes (a subject switch that the typed fields and the cites still bind); four rows of tests/test_verify_binding.py:379-388 change."
+  }
+ ],
+ "built_option": "Accept all and revise the contract (as built)",
+ "recommended": "Take the D5 case rule back to 'as written' for a Capitalised value, keep any case for a value with an inner capital or all capitals of four letters or more; accept the rest",
+ "affects": [
+  "T22",
+  "T34",
+  "T35",
+  "T36"
+ ],
+ "existing_to_extend": "Key readings: change the title and Summary from 'D19 and D10' to 'D5, D19 and D10'; after item 7 add item 8 (D5 names found in any case: a value such as `Other`, `Web`, `Free`, `Paid` refuses the everyday word in lower case in any sentence, whatever its segment, `all` included; contract says an ordinary-word value is read only in back ticks), item 9 (the declared segment written as its complement is refused) and item 10 (the noun of 'S is the only <noun> that fell' must be the dimension); in item 1 add 'the prompt teaches W0 and W1 as the typed window labels (draft.py:549)'; add the third option above; Affects line add T22."
+}

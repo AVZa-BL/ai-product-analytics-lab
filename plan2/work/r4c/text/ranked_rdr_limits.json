@@ -1,0 +1,36 @@
+{
+ "key": "rdr_limits",
+ "topic": "Existing question reader_limits: what the Word reader refuses as hidden text (a Word table of contents is believed refused) and what it reads of a text box",
+ "verdict": "extend_existing_question",
+ "merged_from": [
+  "word-reader-refusals"
+ ],
+ "priority": "must",
+ "why_now": "The question states the limits but offers no option on what is refused as hidden; a brief with an automatic table of contents is believed to be refused outright, and the README that users read does not say so.",
+ "facts": "RAN (my copy of g3's docx_try.py, sandbox .venv, hand-built files): a TOC1 paragraph whose tab and page-number runs carry w:webHidden -> 'REFUSED: brief.docx: has hidden text; show or delete it and save again'; a run hidden by a character style -> read; white text -> read; w:sz 2 text -> read; a text box in the shape mc:AlternateContent with Choice and Fallback copies -> 'Before. Box figure 9%Box figure 9% After.' (read twice, no space between the copies); plain w:vanish -> REFUSED. READ: readers/docx.py:33 _HIDDEN = ('vanish','specVanish','webHidden'); README.md:214-216 names webHidden and never a table of contents; close-questions.md reader_limits Why states the refusal set and that style, white, tiny text and a text box 'may be read', without the table of contents, the double read or footnotes; 'table of contents' is in close-not-verified.md:29, T02.md:1970 and CONTRACT.md only (g3 grep). NOT RUN on a file Word wrote: that Word marks the tab and page-number runs of its table of contents with w:webHidden is from my memory of the format, and the text box shape is likewise from memory; only hand-built files were run. Footnotes and endnotes are not read (docx.py opens word/document.xml only) and are named nowhere. Contract 2.1 Brief row (line 39) says 'hidden text' without limit and 'text boxes ... are not read'.",
+ "options": [
+  {
+   "label": "Keep both limits and the refusal as built, and add the three facts to the Why and the README",
+   "change": "Why gains: a table of contents that Word writes is believed refused as hidden text; a text box inside a paragraph is read, twice in a file written as Word writes it; footnotes and endnotes are not read. README bullet gains the table of contents."
+  },
+  {
+   "label": "Stop refusing w:webHidden only",
+   "change": "Remove 'webHidden' from _HIDDEN (readers/docx.py:33), the refusal row 'hidden-web-hidden' (tests/test_reader_docx.py:102) and the three webHidden rows of the switched-off test (line 129); six statements (README, docstring, T02 Limits, Amendment 'word', the not-verified bullet, the reader_limits Why) change in step. A table of contents is then read as brief paragraphs; text hidden in web view only is read."
+  },
+  {
+   "label": "Do not read the text of a text box",
+   "change": "words() does not descend into w:txbxContent, so contract 2.1 'text boxes are not read' holds; one row each for a box in Choice and in Fallback."
+  },
+  {
+   "label": "Keep both limits as built (the question's existing option)",
+   "change": "No change; the report of a Word brief does not list the parts that were not read."
+  }
+ ],
+ "built_option": "Keep both limits as built (the question's existing option)",
+ "recommended": "Stop refusing w:webHidden only, once one brief that Word wrote with a contents table is run and refused; until then the plan builds as now",
+ "affects": [
+  "T02",
+  "T33"
+ ],
+ "existing_to_extend": "Key reader_limits, Why, second part: after 'Text hidden through a style, white or tiny text and the text of a text box inside a paragraph are not looked for and may be read.' add the three facts above (table of contents believed refused; text box read twice; footnotes and endnotes not read); add the options 'Stop refusing w:webHidden only' and 'Do not read the text of a text box'."
+}

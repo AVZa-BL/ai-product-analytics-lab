@@ -1,4 +1,4 @@
-FFFFFFFFFFFFFF.FFFFFFFFFFFFF.FFFFFFFFFFFFFF.F...FFF.FFFFFFFFFFFFFFFF                         [100%]
+FFFFFFFFFFFFFF.FFFFFFFFFFFFF.FFFFFF.FFFFFFFFF.F...FFF.FFFFFFFFFFFFFFFF                       [100%]
 ===================================== short test summary info ======================================
 FAILED tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age
 FAILED tests/test_retention_pipeline.py::test_the_case_gives_the_installs_of_each_row_with_their_days_below_the_base_week
@@ -33,6 +33,7 @@ FAILED tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spell
 FAILED tests/test_retention_pipeline.py::test_a_cell_that_cannot_be_observed_yet_is_not_a_hole_and_age_7_is_not_read
 FAILED tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total
 FAILED tests/test_retention_pipeline.py::test_a_row_that_a_cohort_lacks_fails_parts_sum_to_total_as_a_row_that_is_not_there
+FAILED tests/test_retention_pipeline.py::test_a_cohort_that_the_export_leaves_out_fails_the_sum_of_the_segments_only_when_it_is_due[a-cohort-that-is-due-is]
 FAILED tests/test_retention_pipeline.py::test_a_table_that_starts_inside_the_window_before_the_base_has_no_older_cells_to_count
 FAILED tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[every-cell-observable]
 FAILED tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[a-day-not-yet-complete]
@@ -61,4 +62,4 @@ FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_figures:5:D2-counts-fail]
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_figures:6:D16-fail]
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_figures:7:D7-fail]
-61 failed, 7 passed, 137 deselected in 44.70s
+62 failed, 8 passed, 130 deselected in 53.01s

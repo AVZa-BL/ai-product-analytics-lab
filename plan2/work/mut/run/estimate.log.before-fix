@@ -1,0 +1,46 @@
+fixed cost of one pytest run (baseline probe): 0.53 s
+share of the selected tests' time that really runs, fitted on 68 finished mutants: 0.125
+module                                             runnable  sel. time s  est. h (1 worker)
+analyst_iv_diagnose/gates.py                            746        74219               2.69
+analyst_iv_diagnose/computed_table.py                   633        57756               2.10
+analyst_iv_diagnose/verify_claims.py                   1317        47442               1.84
+analyst_iv_diagnose/locations.py                        321        38843               1.40
+analyst_iv_diagnose/quality.py                          527        37427               1.38
+analyst_iv_diagnose/hypotheses.py                       465        33425               1.23
+analyst_iv_diagnose/cohorts.py                          379        29435               1.08
+analyst_iv_diagnose/diagnose.py                         364        28373               1.04
+analyst_iv_diagnose/tables.py                           781        24482               0.97
+analyst_iv_diagnose/decompose.py                        359        25968               0.95
+analyst_iv_diagnose/verify_binding.py                  1126        20846               0.89
+analyst_iv_diagnose/figures.py                          368        20494               0.77
+analyst_iv_diagnose/draft.py                            394        15429               0.59
+analyst_iv_diagnose/verify_reasons.py                   557        14553               0.59
+analyst_iv_diagnose/header.py                           170        15413               0.56
+analyst_iv_diagnose/verify_figures.py                   399        11804               0.47
+analyst_iv_diagnose/rank.py                             134        12879               0.47
+analyst_iv_diagnose/events.py                           116        11694               0.42
+analyst_iv_diagnose/readers/retention.py                135        10635               0.39
+analyst_iv_diagnose/readers/changelog.py                124        10127               0.37
+analyst_iv_diagnose/report.py                           394         8861               0.37
+analyst_iv_diagnose/readers/breakdown.py                135         9333               0.34
+analyst_iv_diagnose/inputs.py                            89         8505               0.31
+analyst_iv_diagnose/premise.py                          137         7869               0.29
+analyst_iv_diagnose/ledger.py                            59         6668               0.24
+analyst_iv_diagnose/periods.py                           68         6398               0.23
+analyst_iv_diagnose/readers/table.py                     75         5652               0.21
+analyst_iv_diagnose/readers/players.py                   62         4633               0.17
+analyst_iv_diagnose/lifecycle.py                         41         4543               0.16
+analyst_iv_diagnose/verify_gates.py                     161         3516               0.15
+analyst_iv_diagnose/verify_evidence.py                   82         2354               0.09
+analyst_iv_diagnose/readers/text.py                      19         2133               0.08
+analyst_iv_diagnose/quotes.py                            26         1516               0.06
+analyst_iv_diagnose/cli.py                               86          608               0.03
+analyst_iv_diagnose/parameters.py                       108            8               0.02
+analyst_iv_diagnose/repair.py                            43          244               0.01
+analyst_iv_diagnose/readers/docx.py                      75           15               0.01
+analyst_iv_diagnose/verify.py                            26          123               0.01
+analyst_iv_diagnose/problems.py                           7           20               0.00
+analyst_iv_diagnose/fence.py                              2            7               0.00
+analyst_iv_diagnose/errors.py                             1            2               0.00
+runnable mutants 11111; sum of their selected tests' time 614252 s
+estimate 5.7 h with 4 workers (lower bound 0.4 h if the tests cost nothing; upper bound 43.1 h if every mutant ran all its tests)

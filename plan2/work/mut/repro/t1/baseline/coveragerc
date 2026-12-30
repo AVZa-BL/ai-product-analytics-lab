@@ -1,0 +1,5 @@
+[run]
+data_file = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/repro/t1/baseline/coverage.data
+dynamic_context = test_function
+source = /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/repro/t1/workers/w1/src
+branch = False

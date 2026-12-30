@@ -11,7 +11,7 @@
   "analyst-iv-diagnose/tests/test_cohorts.py",
   "analyst-iv-diagnose/tests/test_reader_cap.py"
  ],
- "collected_tests": 129,
+ "collected_tests": 132,
  "examples_passing": 98,
  "red_confirmed": true,
  "green": true,
@@ -561,6 +561,26 @@
   {
    "change": "retention reader: only the first row is asked for `all`",
    "caught_by": "tests/test_retention_reader.py::test_the_case_tables_are_read_row_for_row[two-weeks]",
+   "caught": true
+  },
+  {
+   "change": "first_absent: a row that a cohort not yet due lacks is named as an absent row again (the cell state is not read)",
+   "caught_by": "tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-cohort-not-yet-due-with-no-row-is-not-an-absent-row]",
+   "caught": true
+  },
+  {
+   "change": "first_absent: no absent cohort is named, whether it is due or not",
+   "caught_by": "tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[the-all-row-absent]",
+   "caught": true
+  },
+  {
+   "change": "first_absent: a blank cell inside the lag (provisional) is let off as a cell not yet due",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_row_that_a_cohort_lacks_fails_parts_sum_to_total_as_a_row_that_is_not_there",
+   "caught": true
+  },
+  {
+   "change": "first_absent: only the `all` row of a cohort not yet due is let off, a segment row of it is named",
+   "caught_by": "tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-row-of-a-cohort-not-yet-due-is-not-an-absent-row]",
    "caught": true
   }
  ],

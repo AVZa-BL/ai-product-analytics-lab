@@ -734,6 +734,65 @@ def test_a_row_that_a_cohort_lacks_fails_parts_sum_to_total_as_a_row_that_is_not
         "failed",
         "no row for 2026-11-29 D1 all",
     )
+    in_the_lag = replace(header, retention=replace(header.retention, lag_days=2))
+    assert checked("parts_sum_to_total", in_the_lag, windows, no_young_cohort) == (
+        "failed",  # a cell inside the lag is provisional: its day is complete, so its row is due
+        "no row for 2026-11-29 D1 all",
+    )
+
+
+def without_cohort(day: str):
+    """An edit of the retention file that leaves out every row of the cohort of `day`."""
+
+    def edit(text: str) -> str:
+        rows, out = list(csv.reader(io.StringIO(text))), io.StringIO()
+        csv.writer(out, lineterminator="\n").writerows(
+            [rows[0], *(row for row in rows[1:] if row[0] != day)]
+        )
+        return out.getvalue()
+
+    return edit
+
+
+def read_alone(diagnosis: Diagnosis) -> dict[str, str]:
+    """The entries that do not read the cohort that is left out: not the installs, which a cohort
+    with no row leaves unsaid, nor the gates that read them, nor in a retention cell the size of
+    the current week and the sum of the segments, which it leaves unsaid."""
+    unsaid = ("cohort_size_current", "segment_sum")
+    return {
+        e.location: e.text
+        for e in diagnosis.ledger
+        if family_of(e.location) not in ("installs", "gate")
+        and not (family_of(e.location) == "retention" and parse(e.location).keys["stat"] in unsaid)
+    }
+
+
+@pytest.mark.parametrize(
+    ("as_of", "gone", "state", "reason", "unchanged"),
+    [
+        pytest.param(
+            "2026-11-30", "2026-11-29", "passed", "", True,
+            id="a-cohort-not-yet-due-is-no-row-for-the-sum-to-lack",
+        ),
+        pytest.param(
+            "2026-12-01", "2026-11-27", "failed", "no row for 2026-11-27 D1 all", False,
+            id="a-cohort-that-is-due-is",
+        ),
+    ],
+)  # fmt: skip
+def test_a_cohort_that_the_export_leaves_out_fails_the_sum_of_the_segments_only_when_it_is_due(
+    as_of, gone, state, reason, unchanged
+):
+    files = edited(file_set("B"), "header", lambda t: t.replace("2026-12-01", as_of), scratch())
+    held = run_diagnosis(ask(files)).diagnosis
+    left_out = run_diagnosis(
+        ask(edited(files, "retention", without_cohort(gone), scratch()))
+    ).diagnosis
+
+    check = next(c for c in left_out.computed.checks if c.name == "parts_sum_to_total")
+
+    assert (check.state, check.reason) == (state, reason)
+    assert (read_alone(left_out) == read_alone(held)) is unchanged
 
 
 def from_cohort(first: str):

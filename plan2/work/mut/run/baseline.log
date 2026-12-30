@@ -1,0 +1,6 @@
+[w1] copy made or repaired (155 files)
+baseline: the whole suite under 'coverage run' (dynamic_context = test_function) ...
+baseline: passed under coverage in 394.9 s (4481 tests collected)
+baseline: the whole suite once more, plain, to time every test function ...
+baseline: passed plain in 177.0 s
+baseline: 4481 tests in 726 test functions; coverage pass 394.9 s, plain pass 177.0 s, fixed cost of one pytest run 0.53 s (tests/test_computed_table.py::test_the_label_lists_the_parts_of_the_location_in_order)

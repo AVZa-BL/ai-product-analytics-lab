@@ -1,0 +1,31 @@
+{
+ "key": "event_names",
+ "topic": "May the name of an event that holds a word of another class (Major update, Big sale, Good Friday release, Boost weekend) be written in the sentence the D13 frame makes begin with it?",
+ "verdict": "new_question",
+ "merged_from": [
+  "event-name-words"
+ ],
+ "priority": "should",
+ "why_now": "The fix run (F6, Amendment 25(j)) narrowed the contract's 'words of the declared event's own text' to the closed-world (D12) words; 25(j) and the T36 Limits both say 'the owner has not decided' and no question exists.",
+ "facts": "RAN (my copy of g1's probe_b2.py, sandbox .venv): an event entry 'ev9 | 2026-11-19 | release | platform=iOS | <name>' declared as ev9, sentence '<name> is dated 2026-11-19.', kinds describes and coincides: of 30 names typed by g1, the same 6 refused in both kinds: 'Major update', 'Big sale', 'Big update', 'Major release 4.0', 'Good Friday release' (D6 quantifier major, big, good) and 'Boost weekend' (D14 causal 'boost'); 24 passed, among them 'Launch', 'Black Friday', 'Free weekend', 'Mega sale', 'Flash sale', 'Season 2 launch', 'Hotfix 3.4.1'. READ: contract line 424 ('Event nouns': the kind words 'and the words of the declared event's own text, allowed when that event's entry is cited'; no class named), line 441 (D12: 'a cited event's text or kind'), line 414 (D13: in describes and coincides the sentence 'begins with the event's name'); CONTRACT.md 25(j) and sections/T36.md:16598 record the closed-world-only reading; the refusal message asks for 'the figure of the cited entry', which a name cannot satisfy. g1 also reports (ran probe_b3, not re-run by me) that a coincides sentence that does not begin with the name is refused 'D13 frame', so the name cannot be left out. Not run: the fate of such a sentence after two repairs, and the apposition path (check 3 reads the event's own words of every class, check 4 does not).",
+ "options": [
+  {
+   "label": "Closed-world words only (as built)",
+   "change": "No change. An event whose name holds a listed word of another class is never named in a model sentence (it still appears in the code-printed tables); the owner renames the event in the log; the README and Limits say so; contract 8.4 'Event nouns' is amended to say closed-world only."
+  },
+  {
+   "label": "Exempt the name phrase of the declared event, written whole, in a sentence that cites its entry",
+   "change": "The name is taken out before the class scan like a registered phrase; description and kind stay closed-world only; one removal in verify_claims.py; the row at tests/test_verify_claims.py:413 ('Boost weekend started on 2026-11-20.' refused D14) is replaced by rows that allow the name and still refuse 'boosted' after it, plus rows for 'Big sale' and 'Major update'. A causal word that the log itself puts in a name then passes in the name."
+  },
+  {
+   "label": "Exempt the whole own text of the declared event (contract line 424 read literally)",
+   "change": "A log text that holds 'caused', 'due to' or 'after' lets the model write those words in a sentence about the event; reopens what F6 closed."
+  }
+ ],
+ "built_option": "Closed-world words only (as built)",
+ "recommended": "Exempt the name phrase of the declared event, written whole, in a sentence that cites its entry",
+ "affects": [
+  "T30",
+  "T36"
+ ]
+}

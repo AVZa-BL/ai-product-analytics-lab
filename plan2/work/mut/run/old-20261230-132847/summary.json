@@ -1,0 +1,142 @@
+{
+  "project": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose",
+  "python": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/.venv/bin/python",
+  "seed": 0,
+  "per_line": 4,
+  "max_per_module": null,
+  "modules_filter": "analyst_iv_diagnose/periods.py",
+  "workers": 2,
+  "timeout_factor": 5.0,
+  "timeout_min": 20.0,
+  "generated": 86,
+  "dropped": 18,
+  "dropped_file": "dropped.jsonl",
+  "not_run_because_stopped": 0,
+  "faults": [],
+  "wall_seconds": 330.2,
+  "baseline": {
+    "seconds_coverage": 394.9,
+    "seconds_plain": 177.0,
+    "overhead_seconds": 0.53,
+    "made": "2026-12-30 12:57:25",
+    "tests_collected": 4481,
+    "test_functions": 726
+  },
+  "unmapped_contexts": 0,
+  "total": {
+    "mutants": 68,
+    "killed": 30,
+    "survived": 4,
+    "timeout": 0,
+    "error": 34,
+    "stillborn": 0,
+    "uncovered": 0,
+    "score": 0.8823529411764706
+  },
+  "killed_outside_the_call_phase": 0,
+  "tests_failing_alone_unmutated": [],
+  "per_module": {
+    "analyst_iv_diagnose/periods.py": {
+      "mutants": 68,
+      "killed": 30,
+      "survived": 4,
+      "timeout": 0,
+      "error": 34,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.8823529411764706
+    }
+  },
+  "per_operator": {
+    "arith": {
+      "mutants": 6,
+      "killed": 2,
+      "survived": 0,
+      "timeout": 0,
+      "error": 4,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 1.0
+    },
+    "bool": {
+      "mutants": 4,
+      "killed": 0,
+      "survived": 4,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.0
+    },
+    "boolop": {
+      "mutants": 4,
+      "killed": 4,
+      "survived": 0,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 1.0
+    },
+    "cmp": {
+      "mutants": 5,
+      "killed": 3,
+      "survived": 0,
+      "timeout": 0,
+      "error": 2,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 1.0
+    },
+    "cond": {
+      "mutants": 16,
+      "killed": 9,
+      "survived": 0,
+      "timeout": 0,
+      "error": 7,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 1.0
+    },
+    "elem": {
+      "mutants": 5,
+      "killed": 3,
+      "survived": 0,
+      "timeout": 0,
+      "error": 2,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 1.0
+    },
+    "int": {
+      "mutants": 15,
+      "killed": 4,
+      "survived": 0,
+      "timeout": 0,
+      "error": 11,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 1.0
+    },
+    "return": {
+      "mutants": 11,
+      "killed": 5,
+      "survived": 0,
+      "timeout": 0,
+      "error": 6,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 1.0
+    },
+    "str": {
+      "mutants": 2,
+      "killed": 0,
+      "survived": 0,
+      "timeout": 0,
+      "error": 2,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": null
+    }
+  }
+}

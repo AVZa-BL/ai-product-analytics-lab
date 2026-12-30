@@ -1,0 +1,50 @@
+fixed cost of one pytest run 0.31 s; 448 of 726 test functions pay a one-time cost of 5 s or more when they are the first of a process (largest 31.9 s), which the suite seconds do not show
+module                                             runnable  all survive h  all killed first h   (one worker)
+analyst_iv_diagnose/gates.py                            746          26.68                0.79
+analyst_iv_diagnose/verify_claims.py                   1317          24.38                4.02
+analyst_iv_diagnose/computed_table.py                   633          20.72                0.67
+analyst_iv_diagnose/quality.py                          527          14.04                1.14
+analyst_iv_diagnose/verify_binding.py                  1126          13.98                6.03
+analyst_iv_diagnose/locations.py                        321          13.66                0.03
+analyst_iv_diagnose/hypotheses.py                       465          12.65                0.28
+analyst_iv_diagnose/tables.py                           781          12.50                1.11
+analyst_iv_diagnose/cohorts.py                          379          10.99                1.35
+analyst_iv_diagnose/diagnose.py                         364          10.50                1.65
+analyst_iv_diagnose/decompose.py                        359           9.40                0.09
+analyst_iv_diagnose/figures.py                          368           8.48                0.04
+analyst_iv_diagnose/verify_reasons.py                   557           8.07                3.01
+analyst_iv_diagnose/draft.py                            394           7.26                0.12
+analyst_iv_diagnose/verify_figures.py                   399           6.01                0.08
+analyst_iv_diagnose/header.py                           170           5.50                0.02
+analyst_iv_diagnose/report.py                           394           5.27                0.97
+analyst_iv_diagnose/rank.py                             134           4.50                0.02
+analyst_iv_diagnose/events.py                           116           4.12                0.02
+analyst_iv_diagnose/readers/retention.py                135           3.94                0.62
+analyst_iv_diagnose/readers/changelog.py                124           3.57                0.02
+analyst_iv_diagnose/readers/breakdown.py                135           3.43                0.01
+analyst_iv_diagnose/premise.py                          137           3.14                0.02
+analyst_iv_diagnose/inputs.py                            89           2.98                0.01
+analyst_iv_diagnose/ledger.py                            59           2.37                0.01
+analyst_iv_diagnose/periods.py                           68           2.26                0.01
+analyst_iv_diagnose/verify_gates.py                     161           2.26                1.05
+analyst_iv_diagnose/readers/table.py                     75           1.99                0.01
+analyst_iv_diagnose/readers/players.py                   62           1.69                0.01
+analyst_iv_diagnose/lifecycle.py                         41           1.57                0.00
+analyst_iv_diagnose/verify_evidence.py                   82           1.18                0.01
+analyst_iv_diagnose/readers/text.py                      19           0.74                0.00
+analyst_iv_diagnose/cli.py                               86           0.70                0.13
+analyst_iv_diagnose/quotes.py                            26           0.60                0.00
+analyst_iv_diagnose/repair.py                            43           0.33                0.00
+analyst_iv_diagnose/readers/docx.py                      75           0.25                0.01
+analyst_iv_diagnose/verify.py                            26           0.20                0.12
+analyst_iv_diagnose/problems.py                           7           0.04                0.00
+analyst_iv_diagnose/fence.py                              2           0.01                0.00
+analyst_iv_diagnose/parameters.py                       108           0.01                0.01
+analyst_iv_diagnose/errors.py                             1           0.01                0.00
+runnable mutants 11111 in 41 modules; with 4 workers:
+  upper bound 63.0 h  (every mutant survives: it runs all its tests)
+  lower bound 5.9 h  (every mutant is killed by the first test it runs)
+finished mutants to learn from: 299 in 41 modules killed 278, survived 18, timeout 1, error 2
+  central 15.8 h, about 95% range 13.4 to 18.1 h  (seconds of a mutant, mean of the finished ones of each module times the module's runnable count; 3 modules finished whole, the others sampled; kills cost the one-time cost of their first test and survivors all of full(S), so the mean is not proportional to full(S))
+confirm stage (optional, --confirm): about 564 mutants to confirm (95% range 85 to 1043) x 160 s (measured confirm runs) / 4 workers = 6.2 h (0.9 to 11.6 h)
+  the upper bound counts no timeout (a mutant that loops costs its limit, 5 x full(S) or 20 s, plus a control run); the central estimate includes those the sample had

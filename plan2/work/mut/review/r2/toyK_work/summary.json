@@ -1,0 +1,73 @@
+{
+  "project": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/review/r2/toyS",
+  "python": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/.venv/bin/python",
+  "seed": 0,
+  "per_line": 4,
+  "max_per_module": null,
+  "modules_filter": null,
+  "workers": 1,
+  "timeout_factor": 2.0,
+  "timeout_min": 20.0,
+  "to_run": 7,
+  "recorded_by_this_run": 1,
+  "not_run_because_stopped": 6,
+  "faults": [],
+  "wall_seconds": 1.0,
+  "baseline": {
+    "seconds_coverage": 4.6,
+    "seconds_plain": 4.3,
+    "made": "2026-12-30 17:12:48",
+    "overhead_seconds": 4.33,
+    "tests_collected": 1,
+    "test_functions": 1,
+    "fail_alone": 0,
+    "run_no_src_line": 0
+  },
+  "tests_failing_alone_unmutated": [],
+  "unmapped_contexts": 0,
+  "mode": "run",
+  "generated": 7,
+  "dropped": 0,
+  "dropped_file": "dropped.jsonl",
+  "total": {
+    "mutants": 1,
+    "killed": 1,
+    "survived": 0,
+    "timeout": 0,
+    "error": 0,
+    "stillborn": 0,
+    "uncovered": 0,
+    "score": 1.0
+  },
+  "killed_outside_the_call_phase": 0,
+  "confirm": {
+    "survivors_confirmed_by_the_whole_suite": 0,
+    "survivors_not_confirmed": 0,
+    "killed_by_the_whole_suite_only": 0,
+    "unjudged_not_confirmed": 0
+  },
+  "per_module": {
+    "tp/spin.py": {
+      "mutants": 1,
+      "killed": 1,
+      "survived": 0,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 1.0
+    }
+  },
+  "per_operator": {
+    "cond": {
+      "mutants": 1,
+      "killed": 1,
+      "survived": 0,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 1.0
+    }
+  }
+}

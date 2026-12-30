@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Back up the scratch workspace (plan2/) to the orphan branch slice2-build-backup-2 of the public repository.
 # Usage: bash backup.sh "<label>"        (label: what was just finished, e.g. "layer 17 T21 T22")
-# Never copied: virtual environments, caches, replay trees, any file over 2 MB, the session transcript.
+# Never copied: virtual environments, caches, replay trees, any file over 2 MB, the session transcript,
+# the mutation tool's private worker copies of the sandbox (workers, copies, stcopy, _runs), its pip target pylib and .uvcache.
 # The sandbox's own .git is copied as sandbox/analyst-iv-diagnose/_git (git cannot hold a nested .git).
 # The restore steps are in RESTORE.md (written into the backup by this script).
 set -euo pipefail
@@ -22,7 +23,8 @@ cd "$B"
 rm -rf "$B/plan2"; mkdir -p "$B/plan2"
 ( cd "$P2" && find . \( -name .venv -o -name 'venv*' -o -name __pycache__ -o -name .pytest_cache -o -name .ruff_cache \
     -o -name .mypy_cache -o -name '*.egg-info' -o -name .git -o -name out -o -name 'partial-*' -o -name 'replay-*' \
-    -o -name 'revise-*' -o -name venvtest -o -name mut-logs -o -name 'probe*' -o -name backup-repo \) -prune -o \
+    -o -name 'revise-*' -o -name venvtest -o -name mut-logs -o -name 'probe*' -o -name backup-repo \
+    -o -name workers -o -name copies -o -name stcopy -o -name pylib -o -name .uvcache -o -name _runs \) -prune -o \
     -type f -size -2049k ! -name '*.pyc' ! -name '*.jsonl' -print0 ) | tar -C "$P2" --null -T - -cf - | tar -C "$B/plan2" -xf -
 # the sandbox history, kept as plain files
 if [ -d "$P2/sandbox/.git" ]; then

@@ -1,0 +1,29 @@
+{
+ "key": "ret_reader",
+ "topic": "Existing question retention_reader: it omits the refusal of a segment column that holds `all` in no row (and of totals written `All`)",
+ "verdict": "extend_existing_question",
+ "merged_from": [
+  "retention-reader-question-wording (g2)",
+  "players-retention-reader-refusals-stale (g5, retention half)"
+ ],
+ "priority": "should",
+ "why_now": "F11 added a refusal that stops a retention export with a percent, rate or note column, or with totals written `All`, at the door; the question that lists the retention reader's refusals beyond the contract does not name it.",
+ "facts": "RAN (my copy of g5's try_ret.py on ret_pct.csv, an extra column retention_pct and no `all` row): 'InputError ret_pct.csv: column retention_pct is not one of the fixed columns and holds `all` in no row; remove it if it is a percent, a rate or a note, and write `all` in the total rows if it is a segment'. READ: readers/retention.py:77-104 (g2, g5), refusal runs before the 60-value cap; CONTRACT.md 25(n); close-questions.md:267-282 key retention_reader names only `retained > cohort_size` and mixed day/week cohorts. g2 ran total rows written All, Total or blank (all refused with that message; not re-run by me) and 61 values with an `all` row (still the cap message). reader_limits is not made false by this (g2 ran the cap). If casespell is answered with folding, the `All` label follows it.",
+ "options": [
+  {
+   "label": "Accept all three and revise the contract (as built)",
+   "change": "The contract's sections on the retention table and the retention range change."
+  },
+  {
+   "label": "Return `cannot_be_judged` for fewer than two windows instead of raising",
+   "change": "As the existing option: one change in cohorts.py and its caller (T34)."
+  }
+ ],
+ "built_option": "Accept all three and revise the contract (as built)",
+ "recommended": "Return `cannot_be_judged` for fewer than two windows instead of raising",
+ "affects": [
+  "T33",
+  "T34"
+ ],
+ "existing_to_extend": "Key retention_reader (the key is 16 characters; shortened above): Summary 'The reader refuses a count above its cohort and mixed cohort grains;' add 'and a segment column that holds `all` in no row;'; Why First: add the refusal with its message and that totals written `All`, `Total` or blank count as no `all`; option 'Accept both and revise the contract (as built)' -> 'Accept all three ...'."
+}

@@ -1,0 +1,9 @@
+period,step,value
+2026-W47,Visit,1000
+2026-W47,Signup,600
+2026-W47,Checkout,300
+2026-W47,Purchase,150
+2026-W48,Visit,1000
+2026-W48,Signup,500
+2026-W48,Checkout,300
+2026-W48,Purchase,400

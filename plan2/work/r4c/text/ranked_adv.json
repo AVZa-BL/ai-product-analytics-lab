@@ -1,0 +1,24 @@
+{
+ "key": "adv",
+ "topic": "Existing question adv: the Why example of a passing advice sentence in a split_by investigation is refused now",
+ "verdict": "extend_existing_question",
+ "merged_from": [
+  "adv-example-stale"
+ ],
+ "priority": "could",
+ "why_now": "The D16 frame (F3) refuses the bare example; only the framed form passes, so the owner would judge a case the tool already refuses.",
+ "facts": "RAN (my copy of g5's try_rows.py with base_split.json and tests_split.json, tests.rules_harness, TMPDIR in my scratch): 'Split the change by platform: iOS fell 12.07%.' PASS; 'Switch off the welcome screens for new iOS players.' REFUSED 'D16 investigation shape: write `Split the change by platform: <observation>`'; 'Split the change by platform: iOS fell 12.07%; switch off the welcome screens for new iOS players.' PASS; '...; revert the last app change.' PASS. READ: close-questions.md:506-523 Why: 'so does `switch off the welcome screens for new iOS players` in a `split_by` investigation'. The '39 of 66' count was re-measured by group FD per its notes; not re-run by me.",
+ "options": [
+  {
+   "label": "Accept as a known pass (as built)",
+   "change": "Unchanged."
+  }
+ ],
+ "built_option": "Accept as a known pass (as built)",
+ "recommended": "Refuse a closed list of advice words outside a free-text action",
+ "affects": [
+  "T23",
+  "T29"
+ ],
+ "existing_to_extend": "Key adv, Why: 'so does `switch off the welcome screens for new iOS players` in a `split_by` investigation' -> 'so does `Split the change by platform: iOS fell 12.07%; switch off the welcome screens for new iOS players.` in a `split_by` investigation (the bare advice without the frame is refused as `D16 investigation shape`)'."
+}

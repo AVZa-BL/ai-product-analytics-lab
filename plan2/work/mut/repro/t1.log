@@ -1,0 +1,53 @@
+[w1] copy made or repaired (11 files)
+baseline: the whole suite under 'coverage run' (dynamic_context = test_function) ...
+baseline: passed under coverage in 0.7 s (15 tests collected)
+baseline: the whole suite once more, plain, to time every test function ...
+baseline: passed plain in 0.4 s
+baseline: 15 of 15 test functions still to run alone, one fresh pytest process each, 2 at a time (this is what makes the timeouts and the estimate right; it is saved per function and made once)
+[w2] copy made or repaired (11 files)
+baseline: alone-runs 15/15 (0.0 min, about 0 min to go)
+baseline: 15 tests in 15 test functions; coverage pass 0.7 s, plain pass 0.4 s, fixed cost of one pytest run 0.3 s (tests/test_toy.py::test_remember)
+baseline: 0 test functions pay a one-time cost of 5 s or more when run alone (largest 0.2 s); the timeouts and the estimate count it
+baseline: 2 test functions fail when run alone on the unmutated code: they are left out of the mutant runs and a mutant they might notice is 'unjudged' (tests/test_state.py::test_b_top_needs_test_a_first, tests/test_toy.py::test_recall)
+baseline: 2 test functions execute no src line in process: only the name rule (tests of files named like the module) and --confirm can reach them
+38 mutants generated, 0 dropped by the caps (dropped.jsonl), 0 stillborn, 3 uncovered (not run), 0 already in results.jsonl (skipped), 35 to run (20 by line coverage, 15 by file-wide selection), 2 workers
+[1/35] killed       0.3s  toypkg/boot.py:1:8:int:1->0  <- tests/test_toy.py::test_banner_length
+[2/35] error        0.4s  toypkg/boot.py:1:11:arith:Mult->Div
+[3/35] killed       0.3s  toypkg/boot.py:1:13:int:3->4  <- tests/test_toy.py::test_banner_length
+[4/35] killed       0.3s  toypkg/boot.py:5:11:return:return-None  <- tests/test_toy.py::test_banner_length
+[5/35] killed       0.3s  toypkg/boot.py:5:16:arith:Mult->Div  <- tests/test_toy.py::test_banner_length
+[6/35] killed       1.0s  toypkg/calc.py:5:11:return:return-None  <- tests/test_toy.py::test_add
+[7/35] killed       1.0s  toypkg/calc.py:5:13:arith:Add->Sub  <- tests/test_toy.py::test_add
+[8/35] killed       0.3s  toypkg/calc.py:9:11:return:return-None  <- tests/test_toy.py::test_is_adult
+[9/35] survived     0.3s  toypkg/calc.py:9:15:cmp:GtE->Gt
+[10/35] survived     0.4s  toypkg/calc.py:9:18:int:18->19
+[11/35] killed       0.3s  toypkg/calc.py:13:11:return:return-None  <- tests/test_toy.py::test_scale
+[12/35] survived     0.3s  toypkg/calc.py:13:13:arith:Mult->Div
+[13/35] killed       0.3s  toypkg/calc.py:13:15:int:1->0  <- tests/test_toy.py::test_scale
+[14/35] error        0.0s  toypkg/calc.py:21:11:return:return-None
+[15/35] error        0.0s  toypkg/calc.py:21:17:int:1->0
+[16/35] killed       0.3s  toypkg/calc.py:17:4:call:pass  <- tests/test_toy.py::test_remember
+[17/35] killed       0.3s  toypkg/calc.py:29:4:elem:delete-0  <- tests/test_toy.py::test_limits
+[18/35] killed       0.3s  toypkg/calc.py:29:4:int:10->11  <- tests/test_toy.py::test_limits
+[19/35] error        1.1s  toypkg/calc.py:25:11:return:return-None
+[20/35] killed       0.4s  toypkg/calc.py:29:6:elem:delete-1  <- tests/test_toy.py::test_limits
+[21/35] killed       0.3s  toypkg/calc.py:35:11:return:return-None  <- tests/test_toy.py::test_limits
+[22/35] killed       0.5s  toypkg/calc.py:30:4:int:20->21  <- tests/test_toy.py::test_limits
+[23/35] killed       0.3s  toypkg/spin.py:2:10:cond:while-False  <- tests/test_toy.py::test_countdown
+[24/35] killed       0.3s  toypkg/spin.py:2:12:cmp:Gt->GtE  <- tests/test_toy.py::test_countdown
+[25/35] killed       0.3s  toypkg/spin.py:2:14:int:0->1  <- tests/test_toy.py::test_countdown  (eta 0 min)
+[26/35] killed       0.3s  toypkg/spin.py:4:11:return:return-None  <- tests/test_toy.py::test_countdown
+[27/35] survived     0.3s  toypkg/spin.py:8:11:int:30->31
+[28/35] survived     0.3s  toypkg/spin.py:8:11:return:return-None
+[29/35] survived     0.3s  toypkg/spin.py:8:14:arith:Add->Sub
+[30/35] survived     0.3s  toypkg/spin.py:8:16:int:1->0
+[31/35] error        0.3s  toypkg/state.py:1:7:int:5->6
+[32/35] survived     0.3s  toypkg/state.py:6:4:call:pass
+[33/35] error        0.0s  toypkg/state.py:10:11:return:return-None
+[34/35] error        0.0s  toypkg/state.py:10:18:int:1->0
+[35/35] timeout      3.3s  toypkg/spin.py:2:10:cond:while-True
+results: 38 mutants recorded: killed 19, survived 8, timeout 1, error 7, stillborn 0, uncovered 3; score 0.704
+  toypkg/boot.py                                   mutants     8 killed     4 survived    0 timeout   0 error   1 stillborn   0 uncovered    3 score 1.000
+  toypkg/calc.py                                   mutants    17 killed    11 survived    3 timeout   0 error   3 stillborn   0 uncovered    0 score 0.786
+  toypkg/spin.py                                   mutants     9 killed     4 survived    4 timeout   1 error   0 stillborn   0 uncovered    0 score 0.500
+  toypkg/state.py                                  mutants     4 killed     0 survived    1 timeout   0 error   3 stillborn   0 uncovered    0 score 0.000

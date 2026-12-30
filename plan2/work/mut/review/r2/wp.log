@@ -1,0 +1,291 @@
+[w1] copy made or repaired (155 files)
+baseline: reusing /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/review/r2/wp/baseline/meta.json (made 2026-12-30 12:57:25; sources and tests unchanged)
+baseline: reusing the alone-runs of all 726 test functions (/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/review/r2/wp/baseline/alone.jsonl)
+baseline: 4481 tests in 726 test functions; coverage pass 394.9 s, plain pass 177.0 s, fixed cost of one pytest run 0.31 s (the quickest alone-run)
+baseline: 448 test functions pay a one-time cost of 5 s or more when run alone (largest 31.9 s); the timeouts and the estimate count it
+baseline: 0 test functions fail when run alone on the unmutated code: they are left out of the mutant runs and a mutant they might notice is 'unjudged'
+baseline: 43 test functions execute no src line in process: only the name rule (tests of files named like the module) and --confirm can reach them
+12374 mutants generated, 12131 dropped by the caps (dropped.jsonl), 0 stillborn, 6 uncovered (not run), 0 already in results.jsonl (skipped), 237 to run (97 by line coverage, 140 by file-wide selection), 4 workers
+[w2] copy made or repaired (155 files)
+[w4] copy made or repaired (155 files)
+[w3] copy made or repaired (155 files)
+[1/237] killed       0.8s  analyst_iv_diagnose/cli.py:116:4:call:pass  <- tests/test_cli.py::test_every_flag_reaches_the_request[every-flag]
+[2/237] killed       1.0s  analyst_iv_diagnose/cli.py:54:28:int:3->4  <- tests/test_cli.py::test_the_version_and_the_help_go_to_stdout
+[3/237] killed       1.0s  analyst_iv_diagnose/cli.py:56:33:int:5->6  <- tests/test_cli.py::test_the_version_and_the_help_go_to_stdout
+[4/237] killed       1.1s  analyst_iv_diagnose/cohorts.py:153:11:return:return-None  <- tests/test_cohorts.py::test_a_segment_level_is_95_percent_shared_by_the_comparisons_made[2-0.975]
+[5/237] killed      16.4s  analyst_iv_diagnose/cli.py:221:15:return:return-None  <- tests/test_cli.py::test_exit_statuses[unreadable_replay]
+[6/237] killed      16.8s  analyst_iv_diagnose/cli.py:194:11:cond:if-False  <- tests/test_cli.py::test_results_are_not_overwritten_without_force[markdown]
+[7/237] killed      15.9s  analyst_iv_diagnose/cohorts.py:249:11:cond:if-True  <- tests/test_cohorts.py::test_the_range_ranks_the_current_week_among_the_earlier_ones_on_the_six_week_table
+[8/237] killed      20.2s  analyst_iv_diagnose/cli.py:69:14:str:append-X  <- tests/test_retention_replay.py::test_the_six_week_table_closes_the_holdout_of_ev5_and_its_gate_line_says_so
+[9/237] killed      20.4s  analyst_iv_diagnose/cohorts.py:467:66:cmp:Is->IsNot  <- tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-row-absent]
+[10/237] killed      21.0s  analyst_iv_diagnose/cohorts.py:406:36:elem:delete-1  <- tests/test_cohorts.py::test_a_segment_with_no_installs_in_the_base_week_has_no_change_to_report
+[11/237] killed      22.0s  analyst_iv_diagnose/cohorts.py:428:34:elem:delete-2  <- tests/test_cohorts.py::test_the_rates_and_interval_of_a_contrast_over_two_weeks_each_side
+[12/237] killed       1.9s  analyst_iv_diagnose/computed_table.py:87:7:str:append-X  <- tests/test_computed_table.py::test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-difference]
+[13/237] killed      20.9s  analyst_iv_diagnose/cohorts.py:484:19:cond:if-False  <- tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]
+[14/237] killed      21.4s  analyst_iv_diagnose/computed_table.py:292:11:cond:if-False  <- tests/test_computed_table.py::test_the_case_entries_hold_the_figures_of_the_case[movement-base]
+[15/237] killed      21.8s  analyst_iv_diagnose/computed_table.py:310:11:cond:if-False  <- tests/test_computed_table.py::test_the_case_entries_hold_the_figures_of_the_case[movement-base]
+[16/237] killed      22.0s  analyst_iv_diagnose/computed_table.py:445:37:cond:ifexp-False  <- tests/test_computed_table.py::test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]
+[17/237] killed      21.4s  analyst_iv_diagnose/computed_table.py:617:23:str:append-X  <- tests/test_rank.py::test_the_range_of_a_rate_is_in_points
+[18/237] killed       2.0s  analyst_iv_diagnose/decompose.py:293:17:cmp:Eq->NotEq  <- tests/test_decompose_ratio.py::test_day_one_retention_of_the_case_falls_although_each_platform_rises
+[19/237] killed       1.5s  analyst_iv_diagnose/decompose.py:439:23:elem:delete-1  <- tests/test_decompose_ratio.py::test_day_one_retention_of_the_case_falls_although_each_platform_rises
+[20/237] killed       1.4s  analyst_iv_diagnose/decompose.py:556:20:arith:Add->Sub  <- tests/test_decompose_ratio.py::test_day_one_retention_of_the_case_falls_although_each_platform_rises
+[21/237] killed       1.2s  analyst_iv_diagnose/decompose.py:596:49:int:0->1  <- tests/test_decompose_ratio.py::test_day_one_retention_of_the_case_falls_although_each_platform_rises
+[22/237] killed       2.4s  analyst_iv_diagnose/decompose.py:617:15:not:remove-not  <- tests/test_decompose_ratio.py::test_a_window_is_the_ratio_of_its_sums_and_a_day_without_a_denominator_has_no_rate
+[23/237] killed      22.7s  analyst_iv_diagnose/decompose.py:154:93:int:0->1  <- tests/test_decompose.py::test_the_case_splits_by_platform_by_country_and_by_cell[platform]
+[24/237] killed      26.8s  analyst_iv_diagnose/computed_table.py:741:24:not:remove-not  <- tests/test_lifecycle_pipeline.py::test_a_player_first_seen_after_being_active_fails_an_identity_that_a_corrected_file_clears
+[25/237] killed      25.1s  analyst_iv_diagnose/diagnose.py:222:11:cond:if-False  <- tests/test_retention_pipeline.py::test_the_rate_counts_each_row_once_and_leaves_out_a_cell_that_cannot_be_observed_yet[the-cell-of-the-last-day-is-not-yet-observable]  (eta 13 min)
+[26/237] killed      21.9s  analyst_iv_diagnose/diagnose.py:393:11:cond:comp-True  <- tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age
+[27/237] killed      19.3s  analyst_iv_diagnose/diagnose.py:437:11:return:return-None  <- tests/test_harness.py::test_a_ledger_recipe_can_name_the_headline_that_the_gates_read_it_under
+[28/237] killed      20.4s  analyst_iv_diagnose/diagnose.py:572:7:cond:if-True  <- tests/test_diagnose.py::test_what_a_word_brief_shows_as_a_picture_is_a_note_of_the_run
+[29/237] killed      17.7s  analyst_iv_diagnose/draft.py:231:71:cond:comp-False  <- tests/test_draft.py::test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences
+[30/237] killed      23.4s  analyst_iv_diagnose/diagnose.py:612:29:boolop:And->Or  <- tests/test_retention_pipeline.py::test_a_ledger_over_its_limit_names_the_retention_table_when_that_is_the_largest_family[a-long-brief]
+[31/237] killed       0.7s  analyst_iv_diagnose/draft.py:393:15:return:return-None  <- tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[expect-not-an-object]
+[32/237] killed      17.4s  analyst_iv_diagnose/draft.py:366:11:return:return-None  <- tests/test_draft.py::test_every_section_may_hold_its_cap_and_the_other_caps_are_not_this_checks
+[33/237] killed      17.6s  analyst_iv_diagnose/draft.py:372:10:str:append-X  <- tests/test_draft.py::test_every_section_may_hold_its_cap_and_the_other_caps_are_not_this_checks
+[34/237] killed      18.8s  analyst_iv_diagnose/draft.py:504:18:cmp:LtE->Lt  <- tests/test_draft.py::test_a_rule_says_twenty_lines_of_one_sentence_and_then_counts_the_rest[as-many-as-allowed]
+[35/237] killed      18.5s  analyst_iv_diagnose/draft.py:620:34:str:append-X  <- tests/test_draft.py::test_no_text_that_a_file_wrote_stands_outside_a_fence_but_the_schema_may_name_it
+[36/237] survived    20.2s  analyst_iv_diagnose/errors.py:20:8:call:pass
+[37/237] killed      20.0s  analyst_iv_diagnose/events.py:92:14:elem:delete-0  <- tests/test_events.py::test_the_coverage_of_the_case_and_its_caveat
+[38/237] killed      21.6s  analyst_iv_diagnose/events.py:106:11:cond:if-True  <- tests/test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved
+[39/237] killed      18.7s  analyst_iv_diagnose/events.py:109:38:arith:Div->Mult  <- tests/test_events.py::test_the_floors_of_the_share_of_a_scope[-91--9-None-no]
+[40/237] survived   126.8s  analyst_iv_diagnose/diagnose.py:115:32:bool:True->False
+[41/237] killed      20.3s  analyst_iv_diagnose/events.py:109:46:cmp:GtE->Gt  <- tests/test_events.py::test_the_floors_of_the_share_of_a_scope[-90--10-share0-yes]
+[42/237] killed      18.8s  analyst_iv_diagnose/events.py:198:35:arith:Sub->Add  <- tests/test_events.py::test_the_edges_of_the_candidate_window_and_of_the_overlap_window
+[43/237] killed      21.5s  analyst_iv_diagnose/fence.py:44:11:return:return-None  <- tests/test_fence.py::test_nothing_a_sender_wrote_leaves_its_block[plain]
+[44/237] killed      21.9s  analyst_iv_diagnose/fence.py:51:8:return:return-None  <- tests/test_fence.py::test_the_repair_block_fences_the_answer_and_the_problem_lines
+[45/237] survived    23.5s  analyst_iv_diagnose/figures.py:304:37:int:7->8
+[46/237] killed      24.7s  analyst_iv_diagnose/figures.py:367:51:int:0->1  <- tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[a-number-in-underscores-is-a-number-and-an-underscore-joins-no-digits]
+[47/237] killed      25.9s  analyst_iv_diagnose/figures.py:433:30:boolop:Or->And  <- tests/test_figures.py::test_an_entry_is_quoted_as_its_value_or_as_the_figures_of_its_text[0.354-0.354-fraction-expected0]
+[48/237] killed      22.0s  analyst_iv_diagnose/figures.py:613:9:elem:delete-1  <- tests/test_figures.py::test_a_sentence_figure_matches_an_entry_only_at_the_rounding_it_states[1.01-1.005-1.005-None-True]
+[49/237] killed      21.1s  analyst_iv_diagnose/figures.py:616:5:elem:delete-0  <- tests/test_figures.py::test_a_sentence_figure_matches_an_entry_only_at_the_rounding_it_states[1/2-0.5-0.5-fraction-True]
+[50/237] killed      23.6s  analyst_iv_diagnose/figures.py:634:27:arith:Sub->Add  <- tests/test_figures.py::test_a_sentence_figure_matches_an_entry_only_at_the_rounding_it_states[6.73e-10-6.72961e-10-6.72961e-10-None-True]  (eta 17 min)
+[51/237] killed      25.3s  analyst_iv_diagnose/gates.py:396:20:elem:delete-0  <- tests/test_gate_actions.py::test_the_open_events_are_offered_and_open_the_two_actions_that_need_one[the-open-events-are-offered-in-the-order-of-the-log]
+[52/237] killed      24.9s  analyst_iv_diagnose/gates.py:402:55:cond:comp-False  <- tests/test_gate_actions.py::test_the_open_events_are_offered_and_open_the_two_actions_that_need_one[the-open-events-are-offered-in-the-order-of-the-log]
+[53/237] survived   144.8s  analyst_iv_diagnose/events.py:52:32:bool:True->False
+[54/237] killed      21.8s  analyst_iv_diagnose/gates.py:592:41:elem:delete-1  <- tests/test_rank.py::test_the_four_blockers_of_the_range[an-unusual-base-window]
+[55/237] killed       2.1s  analyst_iv_diagnose/header.py:165:13:str:append-X  <- tests/test_header.py::test_a_retention_set_without_a_lag_or_ages_takes_the_defaults
+[56/237] killed       1.9s  analyst_iv_diagnose/header.py:224:15:cmp:In->NotIn  <- tests/test_header.py::test_a_retention_set_without_a_lag_or_ages_takes_the_defaults
+[57/237] killed      20.0s  analyst_iv_diagnose/gates.py:772:7:cond:if-True  <- tests/test_gate_states.py::test_the_first_condition_that_fails_closes_the_event_with_its_reason[the-scope-did-not-move]
+[58/237] killed       1.9s  analyst_iv_diagnose/header.py:239:31:boolop:And->Or  <- tests/test_header.py::test_a_retention_set_without_a_lag_or_ages_takes_the_defaults
+[59/237] killed       1.7s  analyst_iv_diagnose/header.py:252:13:cond:if-False  <- tests/test_header.py::test_a_key_with_no_value_is_a_missing_key_and_no_fact
+[60/237] killed       2.0s  analyst_iv_diagnose/header.py:252:28:boolop:And->Or  <- tests/test_header.py::test_a_retention_set_without_a_lag_or_ages_takes_the_defaults
+[61/237] killed       1.8s  analyst_iv_diagnose/header.py:274:7:cond:if-True  <- tests/test_header.py::test_the_keys_a_run_needs_are_enough
+[62/237] killed       1.6s  analyst_iv_diagnose/hypotheses.py:43:4:elem:delete-2  <- tests/test_hypotheses.py::test_the_closed_lists_hold_their_words_in_their_order[cause-kinds]
+[63/237] killed       1.8s  analyst_iv_diagnose/hypotheses.py:122:21:elem:delete-0  <- tests/test_hypotheses.py::test_each_cause_kind_declares_and_tests_what_the_table_says[release_content]
+[64/237] killed       1.8s  analyst_iv_diagnose/hypotheses.py:239:11:return:return-None  <- tests/test_gate_states.py::test_the_distinguishing_predictions_are_the_kinds_own_but_the_share_and_none[release_content]
+[65/237] killed       1.5s  analyst_iv_diagnose/hypotheses.py:405:20:cond:ifexp-False  <- tests/test_hypotheses.py::test_a_crossed_cell_that_moved_against_the_net_change_does_not_fit_without_a_base_share
+[66/237] killed       1.5s  analyst_iv_diagnose/hypotheses.py:449:11:cond:if-False  <- tests/test_gate_states_retention.py::test_the_installs_are_worded_briefly_and_in_full_for_the_gate_line[a-fall]
+[67/237] killed       1.6s  analyst_iv_diagnose/inputs.py:77:13:int:20000000->20000001  <- tests/test_inputs.py::test_a_bad_input_refuses_the_whole_run[a-text-file-one-byte-over]
+[68/237] killed       1.0s  analyst_iv_diagnose/inputs.py:121:15:cond:if-True  <- tests/test_inputs.py::test_only_the_roles_that_are_given_are_in_the_result
+[69/237] killed      23.3s  analyst_iv_diagnose/gates.py:813:11:return:return-None  <- tests/test_gate_states.py::test_a_rival_that_still_fits_is_said_so_in_the_final_line
+[70/237] killed       1.5s  analyst_iv_diagnose/inputs.py:125:20:cmp:Eq->NotEq  <- tests/test_inputs.py::test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown]
+[71/237] killed       0.4s  analyst_iv_diagnose/inputs.py:178:87:cmp:In->NotIn  <- tests/test_inputs.py::test_a_bad_input_refuses_the_whole_run[no-extension]
+[72/237] killed       1.5s  analyst_iv_diagnose/inputs.py:149:67:cmp:Gt->GtE  <- tests/test_inputs.py::test_only_the_roles_that_are_given_are_in_the_result
+[73/237] killed       1.5s  analyst_iv_diagnose/inputs.py:189:11:cond:if-True  <- tests/test_inputs.py::test_only_the_roles_that_are_given_are_in_the_result
+[74/237] killed      24.1s  analyst_iv_diagnose/hypotheses.py:437:5:elem:delete-0  <- tests/test_lifecycle_pipeline.py::test_a_headline_that_did_not_move_has_no_new_players_moving_with_it
+[75/237] killed      20.7s  analyst_iv_diagnose/ledger.py:77:21:bool:False->True  <- tests/test_ledger.py::test_json_and_render  (eta 12 min)
+[76/237] killed      68.9s  analyst_iv_diagnose/gates.py:561:26:cmp:Eq->NotEq  <- tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-platform-that-does-not-add-up]
+[77/237] killed      27.7s  analyst_iv_diagnose/ledger.py:59:38:not:remove-not  <- tests/test_ledger.py::test_json_and_render
+[78/237] killed      25.9s  analyst_iv_diagnose/ledger.py:98:15:cond:if-True  <- tests/test_ledger.py::test_ids_are_stable
+[79/237] killed       1.5s  analyst_iv_diagnose/lifecycle.py:19:4:elem:delete-0  <- tests/test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[day_vs_week_earlier-sum-additive]
+[80/237] killed      22.7s  analyst_iv_diagnose/ledger.py:134:65:str:append-X  <- tests/test_ledger.py::test_json_and_render
+[81/237] killed       1.5s  analyst_iv_diagnose/lifecycle.py:54:11:return:return-None  <- tests/test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[day-pair-a-first-seen-on-the-day-is-new-and-the-day-before-is-resurrected]
+[82/237] killed      20.0s  analyst_iv_diagnose/ledger.py:136:36:bool:True->False  <- tests/test_ledger.py::test_json_and_render
+[83/237] killed       1.7s  analyst_iv_diagnose/lifecycle.py:77:22:int:1->0  <- tests/test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[day-pair-a-first-seen-on-the-day-is-new-and-the-day-before-is-resurrected]
+[84/237] killed       1.8s  analyst_iv_diagnose/lifecycle.py:79:11:return:return-None  <- tests/test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[day-pair-a-first-seen-on-the-day-is-new-and-the-day-before-is-resurrected]
+[85/237] killed       2.2s  analyst_iv_diagnose/lifecycle.py:87:37:arith:Add->Sub  <- tests/test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[day-pair-a-first-seen-on-the-day-is-new-and-the-day-before-is-resurrected]
+[86/237] killed      22.1s  analyst_iv_diagnose/ledger.py:170:47:arith:Add->Sub  <- tests/test_ledger.py::test_json_and_render
+[87/237] killed      21.3s  analyst_iv_diagnose/locations.py:159:41:elem:delete-3  <- tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[funnel]
+[88/237] killed      24.0s  analyst_iv_diagnose/locations.py:35:4:elem:delete-3  <- tests/test_locations.py::test_the_keys_and_the_families_come_in_the_fixed_orders
+[89/237] killed      26.4s  analyst_iv_diagnose/locations.py:220:25:elem:delete-1  <- tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[candidates]
+[90/237] killed      30.8s  analyst_iv_diagnose/locations.py:320:15:return:return-None  <- tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[backslash]
+[91/237] killed       0.3s  analyst_iv_diagnose/parameters.py:181:4:elem:delete-13  <- tests/test_parameters.py::test_the_twenty_entries_come_in_the_order_of_the_family
+[92/237] killed       0.4s  analyst_iv_diagnose/parameters.py:262:15:int:5->6  <- tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[max_sentences]
+[93/237] killed       0.4s  analyst_iv_diagnose/parameters.py:267:12:str:append-X  <- tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[max_sentences]
+[94/237] killed       0.4s  analyst_iv_diagnose/parameters.py:269:20:str:append-X  <- tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[max_sentences]
+[95/237] killed       0.4s  analyst_iv_diagnose/parameters.py:287:44:int:10->11  <- tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[share_percent]
+[96/237] killed       0.4s  analyst_iv_diagnose/parameters.py:289:42:elem:delete-1  <- tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[within_days]
+[97/237] killed       4.6s  analyst_iv_diagnose/periods.py:18:67:int:1->0  <- tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-over-windows-of-one-day]
+[98/237] killed       4.1s  analyst_iv_diagnose/periods.py:41:70:arith:Add->Sub  <- tests/test_periods.py::test_seven_days_that_are_not_an_iso_week_still_make_windows
+[99/237] killed      65.3s  analyst_iv_diagnose/locations.py:202:13:str:append-X  <- tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[backslash]
+[100/237] killed      18.2s  analyst_iv_diagnose/locations.py:403:7:cond:if-False  <- tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[parameters.list]  (eta 10 min)
+[101/237] killed       2.1s  analyst_iv_diagnose/periods.py:53:15:return:return-None  <- tests/test_periods.py::test_a_range_counts_prints_and_names_itself[2026-11-23-2026-11-29-7-2026-11-23..2026-11-29-2026-W48]
+[102/237] killed       0.9s  analyst_iv_diagnose/periods.py:107:19:return:return-None  <- tests/test_periods.py::test_an_instant_is_a_day_and_the_seconds_since_midnight[2026-11-29 14:00-50400]
+[103/237] killed       2.1s  analyst_iv_diagnose/periods.py:86:7:cond:if-False  <- tests/test_periods.py::test_text_outside_the_grammar_is_not_a_period[2026-11-29..2026-11-23]
+[104/237] killed       1.3s  analyst_iv_diagnose/premise.py:173:11:return:return-None  <- tests/test_premise.py::test_a_quote_is_kept_only_when_eight_characters_of_one_paragraph_hold_it[eight-characters-stripped]
+[105/237] killed       1.3s  analyst_iv_diagnose/premise.py:249:39:cmp:Gt->GtE  <- tests/test_premise.py::test_the_size_is_the_first_figure_of_the_quote_against_the_change[fell 7.99% overall-figures1-7.99%-yes: the brief's 7.99% and the computed -7.99% agree at the brief's rounding]
+[106/237] killed       5.7s  analyst_iv_diagnose/periods.py:75:7:cond:if-True  <- tests/test_periods.py::test_a_period_is_a_date_a_range_or_an_iso_week[2026-11-23-2026-11-23-2026-11-23]
+[107/237] killed       0.8s  analyst_iv_diagnose/premise.py:250:28:elem:delete-1  <- tests/test_premise.py::test_the_size_is_the_first_figure_of_the_quote_against_the_change[fell 7.994% overall-figures7-7.994%-not_computable]
+[108/237] killed       1.2s  analyst_iv_diagnose/premise.py:269:60:cmp:Lt->LtE  <- tests/test_premise.py::test_the_direction_word_is_read_against_the_sign_of_the_change[fell 8% overall-figures4-no: the brief says fell; the computed change is zero]
+[109/237] killed       1.0s  analyst_iv_diagnose/premise.py:285:11:cmp:Is->IsNot  <- tests/test_premise.py::test_the_case_brief_read_against_the_case_figures
+[110/237] survived    20.4s  analyst_iv_diagnose/problems.py:23:32:bool:True->False
+[111/237] survived    20.6s  analyst_iv_diagnose/problems.py:23:18:bool:True->False
+[112/237] killed      16.5s  analyst_iv_diagnose/problems.py:30:23:bool:True->False  <- tests/test_repair.py::test_a_long_list_of_problems_goes_back_cut_at_forty_lines
+[113/237] survived    20.0s  analyst_iv_diagnose/problems.py:42:18:bool:True->False
+[114/237] killed       0.4s  analyst_iv_diagnose/problems.py:52:15:return:return-None  <- tests/test_repair.py::test_what_a_sender_wrote_cannot_add_a_line_to_a_problem_or_a_question[question]
+[115/237] survived   129.5s  analyst_iv_diagnose/lifecycle.py:25:32:bool:True->False
+[116/237] survived    20.6s  analyst_iv_diagnose/problems.py:42:32:bool:True->False
+[117/237] killed      17.1s  analyst_iv_diagnose/quality.py:124:20:str:append-X  <- tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]
+[118/237] killed      18.0s  analyst_iv_diagnose/quality.py:219:26:cmp:Eq->NotEq  <- tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]
+[119/237] killed      18.2s  analyst_iv_diagnose/quality.py:275:27:int:0->1  <- tests/test_retention_pipeline.py::test_the_rate_counts_each_row_once_and_leaves_out_a_cell_that_cannot_be_observed_yet[the-cell-of-the-last-day-is-not-yet-observable]
+[120/237] killed      18.5s  analyst_iv_diagnose/quality.py:469:11:cond:comp-False  <- tests/test_decompose_ratio.py::test_a_numerator_over_no_denominator_fails_rows_complete
+[121/237] survived    89.5s  analyst_iv_diagnose/premise.py:46:8:elem:delete-0
+[122/237] killed      21.0s  analyst_iv_diagnose/quality.py:484:7:cond:if-False  <- tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[no-data-through-ends-inside-the-current-window]
+[123/237] killed      19.4s  analyst_iv_diagnose/quality.py:618:15:return:return-None  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[no-table]
+[124/237] killed       1.3s  analyst_iv_diagnose/quotes.py:57:11:return:return-None  <- tests/test_quotes.py::test_a_quote_is_a_verbatim_snippet_after_normalising[case-space-and-emphasis]
+[125/237] killed       1.3s  analyst_iv_diagnose/quotes.py:66:7:not:remove-not  <- tests/test_quotes.py::test_a_quote_is_a_verbatim_snippet_after_normalising[case-space-and-emphasis]  (eta 8 min)
+[126/237] killed       1.3s  analyst_iv_diagnose/quotes.py:70:11:return:return-None  <- tests/test_quotes.py::test_a_quote_is_a_verbatim_snippet_after_normalising[case-space-and-emphasis]
+[127/237] killed       1.6s  analyst_iv_diagnose/rank.py:71:49:str:append-X  <- tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]
+[128/237] killed       1.5s  analyst_iv_diagnose/rank.py:96:30:int:1->0  <- tests/test_rank.py::test_the_smallest_p_is_one_over_the_changes_counted[2]
+[129/237] killed       1.4s  analyst_iv_diagnose/rank.py:120:11:cond:if-False  <- tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]
+[130/237] killed       1.7s  analyst_iv_diagnose/rank.py:124:11:cond:if-True  <- tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]
+[131/237] killed       1.8s  analyst_iv_diagnose/rank.py:146:7:cond:if-False  <- tests/test_rank.py::test_the_history_of_a_series_stops_at_a_window_with_a_day_missing
+[132/237] killed       2.1s  analyst_iv_diagnose/rank.py:221:32:int:0->1  <- tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]
+[133/237] killed       2.0s  analyst_iv_diagnose/readers/breakdown.py:68:30:elem:delete-1  <- tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[no-day]
+[134/237] killed       1.7s  analyst_iv_diagnose/readers/breakdown.py:83:15:cond:if-False  <- tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-week-among-days]
+[135/237] killed       0.4s  analyst_iv_diagnose/readers/breakdown.py:87:33:elem:delete-0  <- tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-week-among-days]
+[136/237] killed       0.7s  analyst_iv_diagnose/readers/breakdown.py:101:39:boolop:Or->And  <- tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[no-day]
+[137/237] killed       1.6s  analyst_iv_diagnose/readers/breakdown.py:129:7:cond:if-False  <- tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[no-period]
+[138/237] killed       1.6s  analyst_iv_diagnose/readers/breakdown.py:151:11:return:return-None  <- tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[no-day]
+[139/237] killed       1.6s  analyst_iv_diagnose/readers/changelog.py:37:15:return:return-None  <- tests/test_changelog.py::test_two_scopes_intersect_unless_they_hold_different_values_of_one_dimension[all-platform=iOS-True]
+[140/237] killed       1.6s  analyst_iv_diagnose/readers/changelog.py:67:11:cond:if-True  <- tests/test_changelog.py::test_the_optional_columns_may_be_missing_and_the_columns_may_come_in_any_order
+[141/237] killed       1.6s  analyst_iv_diagnose/readers/changelog.py:86:33:cmp:Lt->LtE  <- tests/test_changelog.py::test_a_rollout_share_is_kept_as_written_and_an_end_is_kept_when_given
+[142/237] killed       1.3s  analyst_iv_diagnose/readers/changelog.py:108:46:cmp:IsNot->Is  <- tests/test_changelog.py::test_the_optional_columns_may_be_missing_and_the_columns_may_come_in_any_order
+[143/237] killed       1.5s  analyst_iv_diagnose/readers/changelog.py:113:28:boolop:Or->And  <- tests/test_changelog.py::test_the_optional_columns_may_be_missing_and_the_columns_may_come_in_any_order
+[144/237] killed       1.5s  analyst_iv_diagnose/readers/changelog.py:139:11:return:return-None  <- tests/test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-in-the-text]
+[145/237] survived    16.3s  analyst_iv_diagnose/readers/docx.py:32:26:elem:delete-2
+[146/237] killed       0.7s  analyst_iv_diagnose/readers/docx.py:54:41:arith:Add->Sub  <- tests/test_reader_docx.py::test_a_text_part_that_unzips_past_the_cap_is_refused_unread
+[147/237] survived    16.6s  analyst_iv_diagnose/readers/docx.py:55:20:cmp:Gt->GtE
+[148/237] killed       0.4s  analyst_iv_diagnose/readers/docx.py:59:8:elem:delete-0  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[cut-off]
+[149/237] killed       0.4s  analyst_iv_diagnose/readers/docx.py:64:8:elem:delete-5  <- tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[broken-xml]
+[150/237] killed       0.6s  analyst_iv_diagnose/readers/docx.py:79:11:cond:if-True  <- tests/test_reader_docx.py::test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted  (eta 6 min)
+[151/237] killed       1.1s  analyst_iv_diagnose/readers/players.py:24:30:elem:delete-1  <- tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[no-player_id-is-named-before-the-other-missing-columns]
+[152/237] killed       1.1s  analyst_iv_diagnose/readers/players.py:26:11:cond:if-False  <- tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[no-player_id-is-named-before-the-other-missing-columns]
+[153/237] killed       1.1s  analyst_iv_diagnose/readers/players.py:62:22:boolop:Or->And  <- tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[an-empty-player_id-is-no-player-and-is-not-listed-twice]
+[154/237] killed       1.2s  analyst_iv_diagnose/readers/players.py:62:46:cmp:Is->IsNot  <- tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-player-twice-on-one-date]
+[155/237] survived    90.4s  analyst_iv_diagnose/quotes.py:29:19:str:append-X
+[156/237] killed       1.1s  analyst_iv_diagnose/readers/players.py:72:7:cond:if-True  <- tests/test_players.py::test_columns_may_come_in_any_order_and_a_player_is_in_the_set_of_each_active_day
+[157/237] killed       1.3s  analyst_iv_diagnose/readers/players.py:76:65:elem:delete-1  <- tests/test_players.py::test_columns_may_come_in_any_order_and_a_player_is_in_the_set_of_each_active_day
+[158/237] survived    91.1s  analyst_iv_diagnose/quotes.py:31:32:bool:False->True
+[159/237] survived    87.7s  analyst_iv_diagnose/quotes.py:35:36:str:append-X
+[160/237] killed      18.8s  analyst_iv_diagnose/readers/retention.py:23:79:elem:delete-5  <- tests/test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the reversal entry reads no]
+[161/237] killed      20.3s  analyst_iv_diagnose/readers/retention.py:74:12:int:0->1  <- tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age
+[162/237] killed      21.0s  analyst_iv_diagnose/readers/retention.py:100:15:str:append-X  <- tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age
+[163/237] killed       2.8s  analyst_iv_diagnose/readers/table.py:58:11:return:return-None  <- tests/test_reader_table.py::test_a_normal_export_is_kept_whole_whatever_its_wrapping[byte-order-mark-crlf-quoted-thousands]
+[164/237] killed       2.4s  analyst_iv_diagnose/readers/table.py:74:16:call:pass  <- tests/test_reader_table.py::test_a_file_that_cannot_be_read_exactly_is_refused[header-only]
+[165/237] killed       2.4s  analyst_iv_diagnose/readers/table.py:83:7:cond:if-False  <- tests/test_reader_table.py::test_a_file_that_cannot_be_read_exactly_is_refused[semicolon]
+[166/237] killed      19.1s  analyst_iv_diagnose/readers/retention.py:173:8:call:pass  <- tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[retained-above-its-cohort_size]
+[167/237] killed       2.5s  analyst_iv_diagnose/readers/table.py:99:12:int:0->1  <- tests/test_reader_table.py::test_a_normal_export_is_kept_whole_whatever_its_wrapping[byte-order-mark-crlf-quoted-thousands]
+[168/237] killed      51.2s  analyst_iv_diagnose/readers/retention.py:22:22:int:60->61  <- tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-one-values-in-a-column]
+[169/237] killed       0.5s  analyst_iv_diagnose/readers/table.py:119:10:cond:while-False  <- tests/test_reader_table.py::test_a_file_that_cannot_be_read_exactly_is_refused[unnamed-column]
+[170/237] killed       0.5s  analyst_iv_diagnose/readers/table.py:120:35:arith:Sub->Add  <- tests/test_reader_table.py::test_a_file_that_cannot_be_read_exactly_is_refused[unnamed-column]
+[171/237] killed       2.4s  analyst_iv_diagnose/readers/text.py:44:11:return:return-None  <- tests/test_reader_text.py::test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]
+[172/237] killed       2.4s  analyst_iv_diagnose/readers/text.py:42:7:cond:if-True  <- tests/test_reader_text.py::test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]
+[173/237] killed       3.1s  analyst_iv_diagnose/readers/text.py:56:33:cond:comp-True  <- tests/test_reader_text.py::test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary
+[174/237] killed       2.4s  analyst_iv_diagnose/readers/text.py:74:7:not:remove-not  <- tests/test_reader_text.py::test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]
+[175/237] killed       3.0s  analyst_iv_diagnose/readers/text.py:76:11:return:return-None  <- tests/test_reader_text.py::test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]  (eta 4 min)
+[176/237] killed       5.0s  analyst_iv_diagnose/readers/text.py:57:11:return:return-None  <- tests/test_reader_text.py::test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]
+[177/237] killed      24.0s  analyst_iv_diagnose/repair.py:68:11:return:return-None  <- tests/test_repair.py::test_a_long_list_of_problems_goes_back_cut_at_forty_lines
+[178/237] killed      24.4s  analyst_iv_diagnose/repair.py:93:31:arith:Add->Sub  <- tests/test_repair.py::test_the_loop_asks_again_only_while_a_repair_is_left_and_something_can_be_fixed[no-repair-allowed]
+[179/237] killed      24.4s  analyst_iv_diagnose/repair.py:122:11:cond:if-True  <- tests/test_repair.py::test_the_loop_asks_again_only_while_a_repair_is_left_and_something_can_be_fixed[no-repair-allowed]
+[180/237] killed       0.5s  analyst_iv_diagnose/repair.py:141:26:arith:Sub->Add  <- tests/test_repair.py::test_a_long_list_of_problems_goes_back_cut_at_forty_lines
+[181/237] killed      16.6s  analyst_iv_diagnose/repair.py:128:11:cond:if-False  <- tests/test_repair.py::test_a_malformed_answer_goes_back_with_every_violation_and_one_that_stays_so_is_an_error
+[182/237] killed      19.7s  analyst_iv_diagnose/repair.py:125:11:cond:if-True  <- tests/test_repair.py::test_the_loop_asks_again_only_while_a_repair_is_left_and_something_can_be_fixed[no-repair-allowed]
+[183/237] killed      20.2s  analyst_iv_diagnose/report.py:281:24:cond:ifexp-False  <- tests/test_report.py::test_the_headline_says_the_status_and_the_kind_of_run[two-sentences-dropped]
+[184/237] killed      19.0s  analyst_iv_diagnose/report.py:288:7:cond:if-True  <- tests/test_report.py::test_a_report_that_cannot_be_made_or_written_leaves_no_temporary_file_behind[second-rename-new-folder]
+[185/237] killed      18.6s  analyst_iv_diagnose/report.py:301:7:cond:if-False  <- tests/test_report.py::test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes
+[186/237] killed      19.8s  analyst_iv_diagnose/report.py:314:11:return:return-None  <- tests/test_report.py::test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes
+[187/237] killed      17.1s  analyst_iv_diagnose/report.py:361:8:elem:delete-0  <- tests/test_report.py::test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json
+[188/237] killed      16.6s  analyst_iv_diagnose/report.py:449:48:str:append-X  <- tests/test_report_sections.py::test_the_json_holds_the_kept_sentences_as_written_and_the_dropped_by_rule_and_place
+[189/237] survived   127.4s  analyst_iv_diagnose/readers/retention.py:33:18:bool:True->False
+[190/237] killed      17.4s  analyst_iv_diagnose/tables.py:89:52:elem:delete-1  <- tests/test_tables.py::test_the_crossed_cells_beyond_the_top_come_from_computed_with_the_reason_only_it_knows
+[191/237] killed      15.1s  analyst_iv_diagnose/tables.py:347:19:elem:delete-1  <- tests/test_reasons_step5.py::test_a_run_check_of_an_open_event_is_followed_by_support_data_needs_and_gate_lines
+[192/237] killed      16.6s  analyst_iv_diagnose/tables.py:348:9:elem:delete-0  <- tests/test_reasons_step5.py::test_a_run_check_of_an_open_event_is_followed_by_support_data_needs_and_gate_lines
+[193/237] killed      17.7s  analyst_iv_diagnose/tables.py:503:66:cond:ifexp-False  <- tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make
+[194/237] killed      21.1s  analyst_iv_diagnose/tables.py:826:47:elem:delete-2  <- tests/test_retention_pipeline.py::test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger
+[195/237] killed      17.0s  analyst_iv_diagnose/tables.py:914:15:return:return-None  <- tests/test_log_pipeline.py::test_the_events_table_has_a_row_for_each_event_with_its_level_and_the_chance_count
+[196/237] killed      16.9s  analyst_iv_diagnose/verify.py:66:8:elem:delete-4  <- tests/test_verify.py::test_the_checks_run_in_the_contract_order_each_with_the_objects_it_names
+[197/237] killed      16.7s  analyst_iv_diagnose/verify.py:79:76:cmp:Eq->NotEq  <- tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[a-conclusion-that-rests-on-a-dropped-sentence-goes-with-it]
+[198/237] killed      17.1s  analyst_iv_diagnose/verify.py:81:11:return:return-None  <- tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[a-conclusion-that-rests-on-a-dropped-sentence-goes-with-it]
+[199/237] killed      16.2s  analyst_iv_diagnose/verify.py:105:10:cond:while-True  <- tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[mended-by-the-second-answer]
+[200/237] killed      17.0s  analyst_iv_diagnose/verify.py:107:11:cond:if-True  <- tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[a-conclusion-that-rests-on-a-dropped-sentence-goes-with-it]  (eta 2 min)
+[201/237] killed      18.0s  analyst_iv_diagnose/verify.py:107:11:not:remove-not  <- tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[a-conclusion-that-rests-on-a-dropped-sentence-goes-with-it]
+[202/237] killed      19.7s  analyst_iv_diagnose/verify_binding.py:452:42:str:append-X  <- tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis
+[203/237] killed      20.6s  analyst_iv_diagnose/verify_binding.py:595:7:cond:if-True  <- tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[accounts for a share of the net change's sign]
+[204/237] killed      18.4s  analyst_iv_diagnose/verify_binding.py:1001:15:return:return-None  <- tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the scope of the event carries the segment]
+[205/237] killed      28.5s  analyst_iv_diagnose/verify_binding.py:775:65:cond:comp-False  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:7:D10-reversal-pass]
+[206/237] killed      18.2s  analyst_iv_diagnose/verify_binding.py:1149:8:call:pass  <- tests/test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the series]
+[207/237] killed      17.9s  analyst_iv_diagnose/verify_binding.py:1205:22:str:append-X  <- tests/test_event_frames.py::test_the_lag_clause_of_an_action_at_a_lag_of_0_is_the_onset_day_form
+[208/237] killed      17.6s  analyst_iv_diagnose/verify_claims.py:262:12:elem:delete-43  <- tests/test_verify_claims.py::test_the_nine_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other
+[209/237] killed      19.5s  analyst_iv_diagnose/verify_claims.py:776:25:elem:delete-3  <- tests/test_verify_claims.py::test_the_counterfactual_form_is_registered_only_with_an_effect_cited[Holding the marginal platform mix at its two-period average, D1 retention of installs would have risen by 0.91 pp.-denominator_effect_pp-False]
+[210/237] killed      17.6s  analyst_iv_diagnose/verify_claims.py:1149:16:not:remove-not  <- tests/test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is never]
+[211/237] killed      16.9s  analyst_iv_diagnose/verify_claims.py:1308:8:boolop:Or->And  <- tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis
+[212/237] killed      17.5s  analyst_iv_diagnose/verify_claims.py:1332:48:elem:delete-2  <- tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis
+[213/237] killed      17.2s  analyst_iv_diagnose/verify_evidence.py:47:39:elem:delete-3  <- tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[coincides]
+[214/237] killed      17.0s  analyst_iv_diagnose/verify_evidence.py:63:42:cond:ifexp-False  <- tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[the-id-written-with-an-arabic-indic-digit-is-read-as-the-id]
+[215/237] killed      15.6s  analyst_iv_diagnose/verify_evidence.py:107:11:return:return-None  <- tests/test_verify_evidence.py::test_every_fault_is_said_and_the_problems_come_in_sentence_order
+[216/237] killed      16.6s  analyst_iv_diagnose/verify_evidence.py:113:7:cond:if-True  <- tests/test_verify_evidence.py::test_every_fault_is_said_and_the_problems_come_in_sentence_order
+[217/237] killed      16.7s  analyst_iv_diagnose/verify_evidence.py:132:48:int:1->0  <- tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]
+[218/237] survived    77.2s  analyst_iv_diagnose/verify_claims.py:235:26:str:append-X
+[219/237] killed      17.6s  analyst_iv_diagnose/verify_evidence.py:151:12:elem:delete-1  <- tests/test_verify_evidence.py::test_every_fault_is_said_and_the_problems_come_in_sentence_order
+[220/237] killed      17.1s  analyst_iv_diagnose/verify_figures.py:146:12:str:append-X  <- tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[dropped-over-a-fall]
+[221/237] killed      16.7s  analyst_iv_diagnose/verify_figures.py:203:32:cmp:In->NotIn  <- tests/test_verify_figures.py::test_D2_a_sentence_of_what_moved_range_and_where_writes_a_figure_or_date_a_cited_entry_holds[a-figure-of-the-wrong-hedge-is-held-all-the-same]
+[222/237] killed      16.8s  analyst_iv_diagnose/verify_figures.py:237:15:return:return-None  <- tests/test_verify_figures.py::test_D3_parsed_entries_may_be_cited_by_a_premise_sentence_only
+[223/237] killed      17.0s  analyst_iv_diagnose/verify_figures.py:307:37:cmp:Is->IsNot  <- tests/test_verify_figures.py::test_D3_parsed_entries_may_be_cited_by_a_premise_sentence_only
+[224/237] killed      17.1s  analyst_iv_diagnose/verify_figures.py:335:11:return:return-None  <- tests/test_verify_figures.py::test_D3_parsed_entries_may_be_cited_by_a_premise_sentence_only
+[225/237] killed      16.6s  analyst_iv_diagnose/verify_figures.py:444:11:cond:if-True  <- tests/test_verify_figures.py::test_D2_the_unit_written_once_after_the_second_end_of_an_interval_is_the_unit_of_both[the-unit-written-once-is-the-unit-of-both]  (eta 1 min)
+[226/237] killed      18.2s  analyst_iv_diagnose/verify_gates.py:31:48:elem:delete-1  <- tests/test_verify_gates.py::test_the_action_after_a_failed_check_cites_the_check_that_failed[the-fix-cites-a-check-that-passed]
+[227/237] killed      19.0s  analyst_iv_diagnose/verify_gates.py:75:17:boolop:And->Or  <- tests/test_verify_gates.py::test_the_action_after_a_failed_check_cites_the_check_that_failed[the-rerun-cites-the-partial-window]
+[228/237] killed      18.4s  analyst_iv_diagnose/verify_gates.py:89:7:cond:if-True  <- tests/test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[a-coincidence-within]
+[229/237] killed      18.3s  analyst_iv_diagnose/verify_gates.py:112:58:cmp:Eq->NotEq  <- tests/test_verify_gates.py::test_provide_data_needs_a_short_history_a_smallest_p_above_5_percent_or_a_cited_unread_check[a-cited-check-that-could-not-run]
+[230/237] killed      19.7s  analyst_iv_diagnose/verify_gates.py:118:20:elem:delete-0  <- tests/test_verify_gates.py::test_provide_data_needs_a_short_history_a_smallest_p_above_5_percent_or_a_cited_unread_check[a-smallest-p-of-5-percent-asks-for-nothing]
+[231/237] killed      20.7s  analyst_iv_diagnose/verify_gates.py:136:61:cmp:NotEq->Eq  <- tests/test_verify_gates.py::test_a_premise_sentence_reads_the_entries_of_its_own_metric_and_only_a_read_brief[size]
+[232/237] killed      19.5s  analyst_iv_diagnose/verify_reasons.py:137:25:cmp:IsNot->Is  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-with-an-sdk-admits-an-instrumentation-hypothesis]
+[233/237] killed      18.1s  analyst_iv_diagnose/verify_reasons.py:178:24:str:append-X  <- tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-is-a-description]
+[234/237] killed      21.3s  analyst_iv_diagnose/verify_reasons.py:447:22:elem:delete-0  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:13:D16-free-fail]
+[235/237] killed      17.4s  analyst_iv_diagnose/verify_reasons.py:460:14:elem:delete-1  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[the-first-unread-phrase-left-out]
+[236/237] killed      20.2s  analyst_iv_diagnose/verify_reasons.py:462:11:cond:comp-False  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[the-first-unread-phrase-left-out]
+[237/237] killed      18.4s  analyst_iv_diagnose/verify_reasons.py:562:74:elem:delete-0  <- tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[no-full-stop]
+results: 243 mutants recorded: killed 220, survived 17, timeout 0, error 0, stillborn 0, uncovered 6; score 0.928
+  analyst_iv_diagnose/cli.py                       mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/cohorts.py                   mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/computed_table.py            mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/decompose.py                 mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/diagnose.py                  mutants     6 killed     5 survived    1 timeout   0 error   0 stillborn   0 uncovered    0 score 0.833
+  analyst_iv_diagnose/draft.py                     mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/errors.py                    mutants     1 killed     0 survived    1 timeout   0 error   0 stillborn   0 uncovered    0 score 0.000
+  analyst_iv_diagnose/events.py                    mutants     6 killed     5 survived    1 timeout   0 error   0 stillborn   0 uncovered    0 score 0.833
+  analyst_iv_diagnose/fence.py                     mutants     2 killed     2 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/figures.py                   mutants     6 killed     5 survived    1 timeout   0 error   0 stillborn   0 uncovered    0 score 0.833
+  analyst_iv_diagnose/gates.py                     mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/header.py                    mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/hypotheses.py                mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/inputs.py                    mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/ledger.py                    mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/lifecycle.py                 mutants     6 killed     5 survived    1 timeout   0 error   0 stillborn   0 uncovered    0 score 0.833
+  analyst_iv_diagnose/locations.py                 mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/parameters.py                mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/periods.py                   mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/premise.py                   mutants     6 killed     5 survived    1 timeout   0 error   0 stillborn   0 uncovered    0 score 0.833
+  analyst_iv_diagnose/problems.py                  mutants     6 killed     2 survived    4 timeout   0 error   0 stillborn   0 uncovered    0 score 0.333
+  analyst_iv_diagnose/quality.py                   mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/quotes.py                    mutants     6 killed     3 survived    3 timeout   0 error   0 stillborn   0 uncovered    0 score 0.500
+  analyst_iv_diagnose/rank.py                      mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/readers/breakdown.py         mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/readers/changelog.py         mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/readers/docx.py              mutants     6 killed     4 survived    2 timeout   0 error   0 stillborn   0 uncovered    0 score 0.667
+  analyst_iv_diagnose/readers/players.py           mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/readers/retention.py         mutants     6 killed     5 survived    1 timeout   0 error   0 stillborn   0 uncovered    0 score 0.833
+  analyst_iv_diagnose/readers/table.py             mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/readers/text.py              mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/repair.py                    mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/report.py                    mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/tables.py                    mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/verify.py                    mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/verify_binding.py            mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/verify_claims.py             mutants     6 killed     5 survived    1 timeout   0 error   0 stillborn   0 uncovered    0 score 0.833
+  analyst_iv_diagnose/verify_evidence.py           mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/verify_figures.py            mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/verify_gates.py              mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/verify_reasons.py            mutants     6 killed     6 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/vocab.py                     mutants     6 killed     0 survived    0 timeout   0 error   0 stillborn   0 uncovered    6 score -

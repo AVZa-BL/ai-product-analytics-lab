@@ -1,0 +1,1 @@
+{"format": 2, "fingerprint": "23d3880ad342ee393fe0e37a7ee5c913c3d52eda", "made": "2026-12-30 17:12:48", "python": "3.12.3", "items": [["tests/test_spin.py::test_spin", "tests/test_spin.py::test_spin", "test_spin.test_spin"]], "durations": {"tests/test_spin.py::test_spin": 4.000761810981203}, "seconds_coverage": 4.6, "seconds_plain": 4.3, "tests_ran_plain": 1}

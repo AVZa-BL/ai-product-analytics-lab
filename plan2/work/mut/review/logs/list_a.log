@@ -1,0 +1,21 @@
+generated 2328 mutants; kept 240 after the caps (2088 dropped: see dropped.jsonl); 0 stillborn
+module                                                mutants  stillborn    dropped  uncovered
+analyst_iv_diagnose/cohorts.py                             60          0        403          0
+analyst_iv_diagnose/gates.py                               60          0        774          0
+analyst_iv_diagnose/tables.py                              60          0        791          0
+analyst_iv_diagnose/verify_gates.py                        60          0        120          0
+
+operator                                              mutants  stillborn  uncovered
+arith                                                      10          0          0
+bool                                                        4          0          0
+boolop                                                      9          0          0
+call                                                        9          0          0
+cmp                                                        39          0          0
+cond                                                       37          0          0
+elem                                                       68          0          0
+int                                                        13          0          0
+not                                                         7          0          0
+return                                                     18          0          0
+str                                                        26          0          0
+
+(no baseline yet, so no 'uncovered' counts: they appear once a run has made one)

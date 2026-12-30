@@ -39,28 +39,33 @@
   },
   {
     "id": "Q3",
-    "heading": "Q3. Does the owner accept the readings of D19 and D10 that the fix run added?",
-    "summary": "The [fix run](#glossary-and-labels) made the retention and mix-and-rate rules stricter than the contract's text; each stricter reading is built and tested, and the options below name them.",
+    "heading": "Q3. Does the owner accept the readings of D5, D19 and D10 that the fix runs added?",
+    "summary": "The [fix run](#glossary-and-labels) made the segment-name, retention and mix-and-rate rules stricter than the contract's text; each stricter reading is built and tested, and the options below name them.",
     "status": "open",
     "answer": null,
-    "recommended": "Accept all and revise the contract (as built)",
+    "recommended": "Take the D5 case rule back to as written for a Capitalised value, and accept the rest",
     "built": "Accept all and revise the contract (as built)",
     "options": [
       {
         "label": "Accept all and revise the contract (as built)",
-        "effect": "The contract's D19 and D10 rows, its word-list section and one example sentence are revised to say what the code does. Nothing in the plan changes."
+        "effect": "The contract's D5, D19 and D10 rows, its word-list section and one example sentence are revised to say what the code does. Nothing in the plan changes."
       },
       {
         "label": "Accept those the owner names and take the contract's wording for the rest",
-        "effect": "Each reading that is taken back is one rule edit in `verify_binding.py` or `verify_claims.py` of T36, with its rows and mutations; the count of example sentences may move."
+        "effect": "Each reading that is taken back is one rule edit in `verify_binding.py` (T22 for item 8 and item 9) or `verify_claims.py` of T36, with its rows and mutations; the count of example sentences may move."
+      },
+      {
+        "label": "Take the D5 case rule back to as written for a Capitalised value, and accept the rest",
+        "effect": "One edit in `_name` of `verify_binding.py` (T22): a value with a capital first letter and no other capital (`Other`, `Web`, `Free`, `Paid`, `Android`) is found as written only, and a value with an inner capital or all capitals of four letters or more (`iOS`, `macOS`, `EMEA`) in any case. Tried in a copy of the code, not built: `the other platforms`, `organic growth`, `a free-to-play market`, `in the north` and `the web` then pass beside the values `Other`, `Organic`, `Free`, `North` and `Web`, and so do `android` and `ANDROID` beside `Android`, a change of subject that the typed fields and the cites still bind (believed). The rows of the test of segment names in `tests/test_verify_binding.py` that write `android` and `ANDROID` change."
       }
     ],
     "affects": [
+      "T22",
       "T34",
       "T35",
       "T36"
     ],
-    "source": "build contract amendment on the fix run for T33 to T37, items a to i; build notes, owner questions of that fix run."
+    "source": "build contract amendment on the fix run for T33 to T37, items a to i; build contract amendment on the second fix run, items g and h; build notes, owner questions of those fix runs; the owner-question gather for this text, candidates on the D5 readings and the labels of the windows."
   },
   {
     "id": "Q4",
@@ -215,13 +220,21 @@
       {
         "label": "Make the Word reader refuse a file that holds a part it does not read",
         "effect": "One more check in `readers/docx.py` and its rows; a brief with a header or a logo is then refused too."
+      },
+      {
+        "label": "Stop refusing `w:webHidden` only",
+        "effect": "`webHidden` is taken out of the marks that `readers/docx.py` refuses (one entry), and its refusal row and the `webHidden` rows of the test of the switched-off marks go. These statements change in step: the README, the docstring of `readers/docx.py`, the limits of T02, the amendment on the Word reader, the not-verified item on the Word reader and the Why of this question. A table of contents is then read as brief paragraphs (believed), and text hidden in web view only is read."
+      },
+      {
+        "label": "Do not read the text of a text box",
+        "effect": "The function that gathers the words of a paragraph in `readers/docx.py` stops at a text box, so that the contract's `text boxes are not read` holds, with one row each for a box in the `Choice` copy and in the `Fallback` copy; the statements above that name the text box change with it. A figure kept only in a text box is then not read, and no line says so (believed)."
       }
     ],
     "affects": [
       "T02",
       "T33"
     ],
-    "source": "build contract amendments on the Word reader and on the fix run for T33 to T37 (item l)."
+    "source": "build contract amendments on the Word reader and on the fix run for T33 to T37 (item l); the owner-question gather for this text, candidate on the refusals of the Word reader."
   },
   {
     "id": "Q10",
@@ -250,10 +263,10 @@
   {
     "id": "Q11",
     "heading": "Q11. Should a column or a value named `(other)`, `(total)` or `(crossed)` be refused?",
-    "summary": "A segment column or value with one of these names is read as the report's own label.",
+    "summary": "A segment column or value with one of these names, or the total row written `(Total)`, is read as the report's own label.",
     "status": "open",
     "answer": null,
-    "recommended": "Refuse such a name at the door",
+    "recommended": "Refuse such a name at the door, also when it differs only in letter case",
     "built": "Leave it and say so under the limits (as built)",
     "options": [
       {
@@ -261,15 +274,15 @@
         "effect": "No change; the case is unlikely and named."
       },
       {
-        "label": "Refuse such a name at the door",
-        "effect": "One list of reserved names in the breakdown reader (T05) and one refusal row; an analyst whose export uses one of these names renames the value before the run."
+        "label": "Refuse such a name at the door, also when it differs only in letter case",
+        "effect": "One list of reserved names in the breakdown reader (T05), compared with letter case folded, and one refusal row; an analyst whose export uses one of these names, or `(Total)`, renames the value before the run."
       }
     ],
     "affects": [
       "T05",
       "T12"
     ],
-    "source": "build notes, T12 revision outcome and review of T33 to T37; build contract amendment on the fix run for T33 to T37 (item p)."
+    "source": "build notes, T12 revision outcome and review of T33 to T37; build contract amendment on the fix run for T33 to T37 (item p); the owner-question gather for this text, candidate on the total row."
   },
   {
     "id": "Q12",
@@ -321,15 +334,15 @@
   {
     "id": "Q14",
     "heading": "Q14. Which refusals does the players file get?",
-    "summary": "The reader and the tie-out refuse two things that the contract does not list.",
+    "summary": "The reader refuses a second `first_seen` and an empty `player_id`, and the tie-out fails on a missing day; the contract lists none of the three.",
     "status": "open",
     "answer": null,
-    "recommended": "Keep both refusals (as built)",
-    "built": "Keep both refusals (as built)",
+    "recommended": "Keep all three refusals (as built)",
+    "built": "Keep all three refusals (as built)",
     "options": [
       {
-        "label": "Keep both refusals (as built)",
-        "effect": "The contract's next revision lists the extra refusal and the missing-day rule."
+        "label": "Keep all three refusals (as built)",
+        "effect": "The contract's next revision lists the second `first_seen`, the empty id and the missing-day rule."
       },
       {
         "label": "Drop the refusal of a second `first_seen` and read the first date",
@@ -344,7 +357,7 @@
       "T31",
       "T32"
     ],
-    "source": "build contract amendments on T31 (item a) and on the fix run for T26 to T32 (item j); build notes, owner questions of that fix run."
+    "source": "build contract amendments on T31 (item a), on the fix run for T26 to T32 (item j) and on the second fix run (item n); build notes, owner questions of that fix run."
   },
   {
     "id": "Q15",
@@ -377,14 +390,14 @@
   {
     "id": "Q16",
     "heading": "Q16. How should the retention reader and the retention range treat what the contract does not list?",
-    "summary": "The reader refuses a count above its cohort and mixed cohort grains; too short a history raises an error that T34 turns into a blocker.",
+    "summary": "The reader refuses a count above its cohort, mixed cohort grains and a segment column with no `all` row; too short a history raises an error that T34 catches.",
     "status": "open",
     "answer": null,
     "recommended": "Return `cannot_be_judged` for fewer than two windows instead of raising",
-    "built": "Accept both and revise the contract (as built)",
+    "built": "Accept the refusals and the error and revise the contract (as built)",
     "options": [
       {
-        "label": "Accept both and revise the contract (as built)",
+        "label": "Accept the refusals and the error and revise the contract (as built)",
         "effect": "The contract's sections on the retention table and the retention range change."
       },
       {
@@ -396,7 +409,7 @@
       "T33",
       "T34"
     ],
-    "source": "build contract amendment on T33 (items a and c); build notes, owner questions of layer T33."
+    "source": "build contract amendments on T33 (items a and c) and on the second fix run (item n); build notes, owner questions of layer T33."
   },
   {
     "id": "Q17",
@@ -926,5 +939,66 @@
       "T09"
     ],
     "source": "build notes, review of the whole plan (finding `DER-06`, recorded as a question)."
+  },
+  {
+    "id": "Q40",
+    "heading": "Q40. How should a run treat a segment, a column or a log scope that two inputs spell in different letter case?",
+    "summary": "A retention file that writes `ios` where the breakdown writes `iOS` withholds every figure of the run; a change log that writes `platform=ios` is not checked and names no cause.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Exact spelling; name the letter case as the cause and fail nothing for it",
+    "built": "Exact spelling; the retention file fails `rows_complete`, the log scope reads `scope not checkable` with no cause (as built)",
+    "options": [
+      {
+        "label": "Exact spelling; the retention file fails `rows_complete`, the log scope reads `scope not checkable` with no cause (as built)",
+        "effect": "No change. A letter-case slip in the retention file withholds every figure of the run; the same slip in the log closes the event's gate and drops a look, and no line names the cause."
+      },
+      {
+        "label": "Exact spelling; name the letter case as the cause and fail nothing for it",
+        "effect": "In T34 `_other_letters` of `quality.py` no longer fails `rows_complete`; the retention-derived lines (installs, contrast, rival fit) say in their reason that the segment was not joined because the two files spell it in different letters, with both spellings, and its spelling rows change. For the log, `relations` of `events.py` (T26) would have to tell an event whose scope differs from a breakdown value only in letter case from one that matches nothing, and the reason `scope not checkable` (made in `_evidence_level` of `tables.py`, built in T27) and the reason of the gate (made in `_scope_read` of `gates.py`, built in T28) would name that value; the T26 row of `platform=ios` for `iOS` changes with them. This reach is read from where those strings are made and not tried (believed): the later tasks that quote the two functions again (T28, T29, T32 and T34 for the first, T32, T34 and T35 for the second) would carry the same edit. The two reasons that now name a wrong cause are corrected, and the figures of daily active players print."
+      },
+      {
+        "label": "Fold letter case in both joins",
+        "effect": "The retention segment and the log scope are matched to the breakdown's spelling with case folded and printed in the breakdown's spelling with a note; a breakdown that holds two spellings of one value is refused. Believed to touch `quality.py`, `events.py`, the retention join and their tests (T26, T34); not tried. The ledger then names a segment by a spelling that the file did not write."
+      }
+    ],
+    "affects": [
+      "T26",
+      "T27",
+      "T28",
+      "T29",
+      "T32",
+      "T34",
+      "T35"
+    ],
+    "source": "build contract amendment on the second fix run (item n, the check on letter case); the owner-question gather for this text, candidates on spelling and on the total row."
+  },
+  {
+    "id": "Q41",
+    "heading": "Q41. May the name of an event that holds a word of another class be written in the sentence that must begin with it?",
+    "summary": "A sentence about an event begins with its name, and a name that holds a listed word of another class, such as `Big sale` or `Major update`, is refused on that word.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Exempt the name phrase of the declared event, written whole, in a sentence that cites its entry",
+    "built": "Closed-world words only (as built)",
+    "options": [
+      {
+        "label": "Closed-world words only (as built)",
+        "effect": "No change. A name that holds a listed word of another class is never written in a model sentence; the owner renames the event in the change log. The T36 limits say so, and the contract's `Event nouns` row is revised to say closed-world only."
+      },
+      {
+        "label": "Exempt the name phrase of the declared event, written whole, in a sentence that cites its entry",
+        "effect": "The name is taken out before the class scan, like a registered phrase; the description and the kind stay closed-world only, so a description that holds `caused` or `after` still allows nothing. One removal in `verify_claims.py`; the row that refuses `Boost weekend started on 2026-11-20.` as D14 causal because of its own name is replaced by rows that allow the name and still refuse `boosted` after it, with rows for `Big sale` and `Major update`. A causal word that the log itself puts in a name then passes in the name."
+      },
+      {
+        "label": "Exempt the whole own text of the declared event, as the contract's wording reads literally",
+        "effect": "A log text that holds `caused`, `due to` or `after` lets the model write those words in a sentence about the event; this reopens what the fix run closed."
+      }
+    ],
+    "affects": [
+      "T30",
+      "T36"
+    ],
+    "source": "build contract amendment on the second fix run (item j, event nouns); the owner-question gather for this text, candidate on event-name words."
   }
 ]

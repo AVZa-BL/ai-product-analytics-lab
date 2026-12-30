@@ -1,0 +1,77 @@
+--fresh: previous results moved to /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/run/old-20261230-132125
+baseline: reusing /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/run/baseline/meta.json (made 2026-12-30 12:57:25; sources and tests unchanged)
+86 mutants generated, 18 dropped by the caps (dropped.jsonl), 0 stillborn, 0 uncovered (not run), 0 already in results.jsonl (skipped), 68 to run (14 by line coverage, 54 by file-wide selection), 2 workers
+[1/68] error        1.1s  analyst_iv_diagnose/periods.py:18:38:str:append-X
+[2/68] error        3.1s  analyst_iv_diagnose/periods.py:17:13:int:7->8
+[3/68] error        3.0s  analyst_iv_diagnose/periods.py:18:41:int:7->8
+[4/68] error        1.8s  analyst_iv_diagnose/periods.py:18:64:str:append-X
+[5/68] error        3.0s  analyst_iv_diagnose/periods.py:18:67:int:1->0
+[6/68] survived   126.7s  analyst_iv_diagnose/periods.py:25:18:bool:True->False
+[7/68] survived   126.6s  analyst_iv_diagnose/periods.py:25:32:bool:True->False
+[8/68] error        3.2s  analyst_iv_diagnose/periods.py:35:15:return:return-None
+[9/68] error        1.2s  analyst_iv_diagnose/periods.py:35:26:arith:Sub->Add
+[10/68] error        3.0s  analyst_iv_diagnose/periods.py:35:45:arith:Add->Sub
+[11/68] error        3.2s  analyst_iv_diagnose/periods.py:35:47:int:1->0
+[12/68] error        3.0s  analyst_iv_diagnose/periods.py:41:19:return:return-None
+[13/68] error        3.0s  analyst_iv_diagnose/periods.py:41:46:arith:Add->Sub
+[14/68] killed       2.1s  analyst_iv_diagnose/periods.py:47:15:return:return-None  <- tests/test_periods.py::test_dates_lists_every_day_in_order
+[15/68] error        3.0s  analyst_iv_diagnose/periods.py:41:70:arith:Add->Sub
+[16/68] killed       2.0s  analyst_iv_diagnose/periods.py:47:32:arith:Add->Sub  <- tests/test_periods.py::test_dates_lists_every_day_in_order
+[17/68] killed       2.0s  analyst_iv_diagnose/periods.py:51:11:cond:if-False  <- tests/test_periods.py::test_a_range_counts_prints_and_names_itself[2026-11-22-2026-11-22-1-2026-11-22-None]
+[18/68] killed       2.0s  analyst_iv_diagnose/periods.py:51:11:cond:if-True  <- tests/test_periods.py::test_a_range_counts_prints_and_names_itself[2026-11-23-2026-11-29-7-2026-11-23..2026-11-29-2026-W48]
+[19/68] killed       2.0s  analyst_iv_diagnose/periods.py:51:22:cmp:Eq->NotEq  <- tests/test_periods.py::test_a_range_counts_prints_and_names_itself[2026-11-23-2026-11-29-7-2026-11-23..2026-11-29-2026-W48]
+[20/68] killed       2.0s  analyst_iv_diagnose/periods.py:52:19:return:return-None  <- tests/test_periods.py::test_a_range_counts_prints_and_names_itself[2026-11-22-2026-11-22-1-2026-11-22-None]
+[21/68] killed       2.1s  analyst_iv_diagnose/periods.py:53:15:return:return-None  <- tests/test_periods.py::test_a_range_counts_prints_and_names_itself[2026-11-23-2026-11-29-7-2026-11-23..2026-11-29-2026-W48]
+[22/68] killed       2.1s  analyst_iv_diagnose/periods.py:57:21:cmp:NotEq->Eq  <- tests/test_periods.py::test_a_range_counts_prints_and_names_itself[2026-11-23-2026-11-29-7-2026-11-23..2026-11-29-2026-W48]
+[23/68] killed       2.3s  analyst_iv_diagnose/periods.py:57:11:cond:if-False  <- tests/test_periods.py::test_a_range_counts_prints_and_names_itself[2026-11-22-2026-11-22-1-2026-11-22-None]
+[24/68] killed       2.9s  analyst_iv_diagnose/periods.py:57:62:int:0->1  <- tests/test_periods.py::test_a_range_counts_prints_and_names_itself[2026-11-23-2026-11-29-7-2026-11-23..2026-11-29-2026-W48]
+[25/68] killed       2.9s  analyst_iv_diagnose/periods.py:57:35:boolop:Or->And  <- tests/test_periods.py::test_a_range_counts_prints_and_names_itself[2026-11-23-2026-11-23-1-2026-11-23-None]  (eta 4 min)
+[26/68] killed       2.2s  analyst_iv_diagnose/periods.py:60:15:return:return-None  <- tests/test_periods.py::test_a_range_counts_prints_and_names_itself[2026-11-23-2026-11-29-7-2026-11-23..2026-11-29-2026-W48]
+[27/68] survived   134.8s  analyst_iv_diagnose/periods.py:63:18:bool:True->False
+[28/68] error        2.9s  analyst_iv_diagnose/periods.py:75:7:cond:if-False
+[29/68] survived   137.2s  analyst_iv_diagnose/periods.py:63:32:bool:True->False
+[30/68] error        1.2s  analyst_iv_diagnose/periods.py:75:7:cond:if-True
+[31/68] error        2.6s  analyst_iv_diagnose/periods.py:76:23:elem:delete-0
+[32/68] error        3.0s  analyst_iv_diagnose/periods.py:76:32:int:1->0
+[33/68] error        3.0s  analyst_iv_diagnose/periods.py:76:35:elem:delete-1
+[34/68] error        2.8s  analyst_iv_diagnose/periods.py:76:46:int:2->3
+[35/68] error        3.2s  analyst_iv_diagnose/periods.py:78:55:int:1->0
+[36/68] error        3.2s  analyst_iv_diagnose/periods.py:79:54:int:7->8
+[37/68] killed       1.9s  analyst_iv_diagnose/periods.py:85:29:cond:ifexp-False  <- tests/test_periods.py::test_a_period_is_a_date_a_range_or_an_iso_week[2026-11-23..2026-11-29-2026-11-23-2026-11-29]
+[38/68] error        2.8s  analyst_iv_diagnose/periods.py:82:15:return:return-None
+[39/68] killed       2.0s  analyst_iv_diagnose/periods.py:86:7:cond:if-False  <- tests/test_periods.py::test_text_outside_the_grammar_is_not_a_period[2026-11-29..2026-11-23]
+[40/68] error        2.9s  analyst_iv_diagnose/periods.py:85:29:cond:ifexp-True
+[41/68] error        1.1s  analyst_iv_diagnose/periods.py:86:7:cond:if-True
+[42/68] error        1.3s  analyst_iv_diagnose/periods.py:88:11:return:return-None
+[43/68] error        3.1s  analyst_iv_diagnose/periods.py:86:12:cmp:Lt->LtE
+[44/68] error        1.0s  analyst_iv_diagnose/periods.py:93:7:cond:if-False
+[45/68] error        1.2s  analyst_iv_diagnose/periods.py:93:7:cond:if-True
+[46/68] error        1.1s  analyst_iv_diagnose/periods.py:95:19:return:return-None
+[47/68] error        1.2s  analyst_iv_diagnose/periods.py:95:34:int:1->0
+[48/68] error        1.1s  analyst_iv_diagnose/periods.py:95:49:int:2->3
+[49/68] error        1.1s  analyst_iv_diagnose/periods.py:95:64:int:3->4
+[50/68] killed       0.9s  analyst_iv_diagnose/periods.py:104:7:cond:if-False  <- tests/test_periods.py::test_an_instant_is_a_day_and_the_seconds_since_midnight[2026-11-29 14:00-50400]  (eta 2 min)
+[51/68] killed       0.9s  analyst_iv_diagnose/periods.py:105:34:elem:delete-0  <- tests/test_periods.py::test_an_instant_is_a_day_and_the_seconds_since_midnight[2026-11-29 14:00-50400]
+[52/68] killed       0.9s  analyst_iv_diagnose/periods.py:104:7:cond:if-True  <- tests/test_periods.py::test_text_outside_the_grammar_is_not_an_instant[2026-11-29]
+[53/68] killed       0.8s  analyst_iv_diagnose/periods.py:105:44:int:2->3  <- tests/test_periods.py::test_an_instant_is_a_day_and_the_seconds_since_midnight[2026-11-29 14:00-50400]
+[54/68] killed       0.9s  analyst_iv_diagnose/periods.py:105:49:elem:delete-1  <- tests/test_periods.py::test_an_instant_is_a_day_and_the_seconds_since_midnight[2026-11-29 14:00-50400]
+[55/68] killed       0.8s  analyst_iv_diagnose/periods.py:105:77:boolop:Or->And  <- tests/test_periods.py::test_an_instant_is_a_day_and_the_seconds_since_midnight[2026-11-29 14:00-50400]
+[56/68] killed       0.9s  analyst_iv_diagnose/periods.py:106:11:cond:if-True  <- tests/test_periods.py::test_text_outside_the_grammar_is_not_an_instant[2026-11-29 24:00]
+[57/68] killed       0.9s  analyst_iv_diagnose/periods.py:106:17:cmp:Lt->LtE  <- tests/test_periods.py::test_text_outside_the_grammar_is_not_an_instant[2026-11-29 24:00]
+[58/68] killed       0.9s  analyst_iv_diagnose/periods.py:106:22:boolop:And->Or  <- tests/test_periods.py::test_text_outside_the_grammar_is_not_an_instant[2026-11-29 24:00]
+[59/68] killed       0.8s  analyst_iv_diagnose/periods.py:106:36:int:60->61  <- tests/test_periods.py::test_text_outside_the_grammar_is_not_an_instant[2026-11-29 14:60]
+[60/68] killed       0.9s  analyst_iv_diagnose/periods.py:107:19:return:return-None  <- tests/test_periods.py::test_an_instant_is_a_day_and_the_seconds_since_midnight[2026-11-29 14:00-50400]
+[61/68] killed       0.9s  analyst_iv_diagnose/periods.py:107:38:elem:delete-1  <- tests/test_periods.py::test_an_instant_is_a_day_and_the_seconds_since_midnight[2026-11-29 14:00-50400]
+[62/68] killed       0.8s  analyst_iv_diagnose/periods.py:107:46:arith:Mult->Div  <- tests/test_periods.py::test_an_instant_is_a_day_and_the_seconds_since_midnight[2026-11-29 14:00-50400]
+[63/68] killed       0.9s  analyst_iv_diagnose/periods.py:107:65:int:60->61  <- tests/test_periods.py::test_an_instant_is_a_day_and_the_seconds_since_midnight[2026-11-29 23:59:59-86399]
+[64/68] killed       2.0s  analyst_iv_diagnose/periods.py:118:7:cond:if-False  <- tests/test_periods.py::test_windows_that_do_not_fit_the_basis_are_not_built[current0-base0-week_over_week]
+[65/68] error        2.8s  analyst_iv_diagnose/periods.py:118:7:cond:if-True
+[66/68] killed       2.0s  analyst_iv_diagnose/periods.py:118:43:boolop:Or->And  <- tests/test_periods.py::test_windows_that_do_not_fit_the_basis_are_not_built[current0-base0-week_over_week]
+[67/68] error        2.8s  analyst_iv_diagnose/periods.py:118:51:cmp:NotEq->Eq
+[68/68] error        2.9s  analyst_iv_diagnose/periods.py:120:11:return:return-None
+results: 68 mutants recorded: killed 30, survived 4, timeout 0, error 34, stillborn 0, uncovered 0; score 0.882
+  analyst_iv_diagnose/periods.py                   mutants    68 killed    30 survived    4 timeout   0 error  34 stillborn   0 uncovered    0 score 0.882
+
+real	5m30.732s
+user	10m43.737s
+sys	0m11.465s

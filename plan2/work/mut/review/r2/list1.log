@@ -1,0 +1,57 @@
+generated 12374 mutants; kept 11130 after the caps (1244 dropped; a run lists them in dropped.jsonl, --show-dropped here); 0 stillborn
+module                                                mutants  stillborn    dropped  uncovered
+analyst_iv_diagnose/cli.py                                 86          0          1          0
+analyst_iv_diagnose/cohorts.py                            384          0         79          5
+analyst_iv_diagnose/computed_table.py                     633          0         67          0
+analyst_iv_diagnose/decompose.py                          359          0         32          0
+analyst_iv_diagnose/diagnose.py                           364          0         52          0
+analyst_iv_diagnose/draft.py                              394          0         14          0
+analyst_iv_diagnose/errors.py                               1          0          0          0
+analyst_iv_diagnose/events.py                             116          0         11          0
+analyst_iv_diagnose/fence.py                                2          0          0          0
+analyst_iv_diagnose/figures.py                            368          0         30          0
+analyst_iv_diagnose/gates.py                              746          0         88          0
+analyst_iv_diagnose/header.py                             170          0          9          0
+analyst_iv_diagnose/hypotheses.py                         465          0         51          0
+analyst_iv_diagnose/inputs.py                              89          0          5          0
+analyst_iv_diagnose/ledger.py                              59          0          3          0
+analyst_iv_diagnose/lifecycle.py                           41          0          4          0
+analyst_iv_diagnose/locations.py                          321          0         11          0
+analyst_iv_diagnose/parameters.py                         108          0          6          0
+analyst_iv_diagnose/periods.py                             68          0         18          0
+analyst_iv_diagnose/premise.py                            137          0         20          0
+analyst_iv_diagnose/problems.py                             7          0          0          0
+analyst_iv_diagnose/quality.py                            530          0         59          3
+analyst_iv_diagnose/quotes.py                              26          0          0          0
+analyst_iv_diagnose/rank.py                               134          0         22          0
+analyst_iv_diagnose/readers/breakdown.py                  135          0         10          0
+analyst_iv_diagnose/readers/changelog.py                  124          0          2          0
+analyst_iv_diagnose/readers/docx.py                        75          0          5          0
+analyst_iv_diagnose/readers/players.py                     62          0          2          0
+analyst_iv_diagnose/readers/retention.py                  135          0         12          0
+analyst_iv_diagnose/readers/table.py                       75          0          5          0
+analyst_iv_diagnose/readers/text.py                        19          0          6          0
+analyst_iv_diagnose/repair.py                              43          0          0          0
+analyst_iv_diagnose/report.py                             396          0         25          2
+analyst_iv_diagnose/tables.py                             781          0         70          0
+analyst_iv_diagnose/verify.py                              26          0          1          0
+analyst_iv_diagnose/verify_binding.py                    1128          0        156          2
+analyst_iv_diagnose/verify_claims.py                     1317          0        243          0
+analyst_iv_diagnose/verify_evidence.py                     82          0          7          0
+analyst_iv_diagnose/verify_figures.py                     399          0         53          0
+analyst_iv_diagnose/verify_gates.py                       161          0         19          0
+analyst_iv_diagnose/verify_reasons.py                     557          0         46          0
+analyst_iv_diagnose/vocab.py                                7          0          0          7
+
+operator                                              mutants  stillborn  uncovered
+arith                                                     458          0          0
+bool                                                      256          0          2
+boolop                                                    466          0          0
+call                                                      350          0          2
+cmp                                                      1259          0          0
+cond                                                     2628          0          0
+elem                                                     2659          0         11
+int                                                       681          0          0
+not                                                       163          0          0
+return                                                    836          0          4
+str                                                      1374          0          0

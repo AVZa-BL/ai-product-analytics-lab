@@ -185,3 +185,31 @@ LAYER 31 (T37): run wf_b3e15941-15b, task wkfgkp5t2 (args {layers:[31]}). Resume
 - Checks: check_sections 150/115/0, check_final --contract 0/0, check_coverage 0/0, stale_terms 0, check_deps 40, check_modifies 0 problems, section_state: no latest-quote block differs. assemble twice: exit 0, lint PASS (809 links), same sha256 bc311cc32b0e95e5 (6,276,596 bytes, 125,667 lines).
 - Records: CONTRACT.md item 25 (u) (work/add_item25_chunk7.py); fixd-lead-notes.md Chunk 7. Stale outputs for the final replay: T02 Step 4 (72 vs 96), T09 Step 4 (58 and 17 vs 75), T00 (27 vs 38), T04 (184 vs 179), T15 (57 vs 56).
 - Next: R4c (questions Q40 and later, AM_PLAIN fix2 text, mutation run), then R4d.
+2026-12-30T12:31Z backup 76fe644 (R4b closed). R4c started: read-only gather workflow wf_3e2b8767-140 (task w0dyqh4xe; owner-question candidates; no sandbox write) and mutation-tool workflow wf_6423c6e0-5d9 (task wji5tmbsq; writes only work/mut/). Resume: Workflow({scriptPath: P2/wf-r4c-gather.js, resumeFromRunId: 'wf_3e2b8767-140'}) and Workflow({scriptPath: P2/wf-mut-tool.js, resumeFromRunId: 'wf_6423c6e0-5d9'}). Do not edit sandbox, sections, assembly, final.json while they run (they read them).
+
+## R4c gather done, text workflow started (2026-12-30 13:2xZ)
+- Gather wf_3e2b8767-140 (task w0dyqh4xe) done; saved as work/r4c/gather_result.json, split into work/r4c/text/ranked_<key>.json. Synthesis: new questions casespell (Q40) and event_names (Q41); extend readings, reader_limits, players, retention_reader, reserved, closed_lists, adv, design_stay; entry_cut becomes Refinement 28 (not a question); AM_PLAIN fix2 to extend; glossary/Base paragraph disagree about d9a6907.
+- Sandbox defects found (I reproduced nocohort_notdue myself): (1) a retention table without the not-yet-due cohort fails parts_sum_to_total and withholds every figure although rows_complete passes; (2) the gate sentence 'no onset was found: the series does not move in the headline's direction on any day of the pair' is false for a series that dips and recovers (gates.py _NO_ONSET, tests/test_gate_states.py NO_ONSET, Refinement 19, contract 25(l)); (3) report.py header comment 'mostly the readout of an A/B test' is false. Task #106 (R4c-S): one fixer AFTER the mutation tool's workflow ends.
+- Contract record fixes still to write by me (sub-item (v)): 25(l) 'then gives the same words' for a missing day never prints; 25(n) 'fourth refusal' vs 16(a); 24(a) stale pointer; the new questions.
+- Running: text workflow wf_e50e09ba-778 (task wif20t739; assembly/templates, parts_close.py, parts_front.py, final.json spec_refinements only; before-copies in work/patches/r4c-text/; marker work/marker-r4c-text-start) and mutation tool wf_6423c6e0-5d9 (task wji5tmbsq). Resume: Workflow({scriptPath: P2/wf-r4c-text.js, resumeFromRunId: 'wf_e50e09ba-778'}).
+
+## R4c text run done (2026-12-30 ~14:30Z)
+- Text workflow wf_e50e09ba-778 finished and verified (see work/fixd-lead-notes.md, section R4c text run). Installed document sha256 prefix f1ef7565a1de2a26 (6,306,872 bytes, 125,725 lines), idempotent.
+- CONTRACT.md: sub-item 25 (v) added (next letter is (w)); 24(a), 25(l), 25(n), 25(s) corrected.
+- Running: mutation tool wf_6423c6e0-5d9 (task wji5tmbsq; reviewer-1 in the Review phase at 14:20Z). Resume: Workflow({scriptPath: P2/wf-mut-tool.js, resumeFromRunId: 'wf_6423c6e0-5d9'}).
+- Next: R4c-S (task #106) after the mutation tool's build ends: not-due cohort (cohorts.py segment_sum/first_absent), _NO_ONSET words (gates.py, tests/test_gate_states.py, Refinement 19, contract 25(l)), report.py header. Then gate L41 (bash tools/gate.sh ... > work/gate-L41.out, background), counts, section_state, assemble x2, backup (exclude work/mut/pylib, workers, .uvcache).
+
+## Mutation tool built and reviewed; R4c-S launched (2026-12-30 ~18:05Z)
+- Mutation tool workflow wf_6423c6e0-5d9 (task wji5tmbsq) COMPLETED: writer, reviewer-1 (P1-P8, fixed by writer-2), reviewer-2.
+  Final verdict "problems": R2-1..R2-9 (result in tasks/wji5tmbsq.output, key result.final_review). The script runs ONE repair round only.
+  * R2-1 (wrong_numbers): --resume / --confirm reuse rows made for another version of src/tests with no fingerprint. RULE: run the final mutation run in a NEW work folder (e.g. work/mut/run-final) with --fresh; never reuse work/mut/run (pilot rows).
+  * R2-2: --estimate honours --max-per-module (do not pass it). R2-3/R2-5/R2-6: wording (bounds, limit sentence, score direction).
+  * R2-4: after kill -9 an orphan pytest keeps spinning: stop the tool only with SIGINT/SIGTERM; check `ps` for stray pytest afterwards.
+  * R2-7: 19 uncovered mutants (vocab.py 7, others) are NOT judged by --confirm; hand-checked 2 are killed by the whole suite. Judge them by hand or report as uncovered.
+  * R2-8: survivors are unjudged until --confirm (about 18-19% of pilot survivors were killed only by the whole suite).
+  * Dry run on periods.py (68 mutants, 64 killed, 4 survived); estimate 15.1-15.8 h with 4 workers (range 12.8-18.1 h), bounds 5.9-63.0 h.
+- Sandbox snapshot taken for the S verifier: work/r4cs-before (read-only, sha list 3a929b25...), marker work/marker-r4cs-start.
+- R4c-S workflow wf_34b92635-479 (task w53x547cw) running: Fix S1 (not-due cohort), S2 (_NO_ONSET words), S3 (report.py header), Verify, Repair.
+  Resume: Workflow({scriptPath: P2/wf-r4c-s.js, resumeFromRunId: 'wf_34b92635-479'}).
+  After it: gate L41 (background), per-file counts, section_state, check_sections, assemble x2, CONTRACT 25 (l) wording + sub-item (w), notes, backup.
+  Then: optional small tool repair (R2-1 fingerprint, R2-4 parent-death, R2-7 confirm uncovered, wording), then the final mutation run in a fresh folder.

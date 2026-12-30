@@ -1,0 +1,8 @@
+start,end,kind,scope,rollout_share,text
+2026-09-17,,release,platform=Android,,Android 3.1: new character skins
+2026-10-08,,release,platform=iOS,,iOS 3.2: performance fixes
+2026-10-22,2026-11-02,campaign,all,,Halloween event
+2026-11-17,,release,platform=Android,,Android 3.5: seasonal event and store listing refresh
+2026-11-19,,release,platform=iOS,,iOS 3.4: new tutorial and SDK update
+2026-11-26,,holiday,all,,US Thanksgiving
+2026-09-01,,experiment_ramp,platform=iOS,,iOS ramp: staged rollout
