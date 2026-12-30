@@ -10,7 +10,7 @@
   "analyst-iv-diagnose/tests/test_players.py",
   "analyst-iv-diagnose/tests/test_lifecycle.py"
  ],
- "collected_tests": 49,
+ "collected_tests": 50,
  "examples_passing": 94,
  "red_confirmed": true,
  "green": true,
@@ -276,6 +276,16 @@
    "change": "players: the columns are taken by position",
    "caught_by": "test_players.py::test_columns_may_come_in_any_order_and_a_player_is_in_the_set_of_each_active_day",
    "caught": true
+  },
+  {
+   "change": "players: an empty player_id is not refused",
+   "caught_by": "tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[an-empty-player_id-is-no-player-and-is-not-listed-twice]",
+   "caught": true
+  },
+  {
+   "change": "players: an empty player_id goes on to the check of a player twice on one date",
+   "caught_by": "tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[an-empty-player_id-is-no-player-and-is-not-listed-twice]",
+   "caught": true
   }
  ],
  "cuts": [
@@ -287,6 +297,12 @@
    "was": "the contract lists three refusals for the players file: a missing or another column, a date or first_seen that is not ISO, and a player twice on one date",
    "now": "also refuses a player_id with two different first_seen dates: '<file>: row <n>, column first_seen: <value> is not <first>, the first_seen of <player_id> in an earlier row' (the row of the later one)",
    "why": "the flows read one first_seen per player; a reader that kept the last would make new, resurrected and the identities depend on the order of the rows (the reader must not guess). The case has none (checked: 65,207 players, 0 conflicts). Added as a row of the players refusals in CONTRACT.md 2.2; no stub signature changes."
+  },
+  {
+   "name": "readers.players.read_players: an empty player_id",
+   "was": "the contract lists three refusals for the players file (a missing or another column, a date or first_seen that is not ISO, a player twice on one date); a row with no player_id was read as a player named '' (several of them on one date were refused as a player listed twice)",
+   "now": "also refuses an empty player_id: '<file>: row <n>, column player_id: (empty) is not a player id; a row names a player', counted with the other unreadable cells; the row is not checked as a player for a repeat",
+   "why": "a row that names no player is a fault of the export, and read as one player it would pass the tie-out of the daily counts in place of a real row, with one new player too many. No stub signature changes."
   }
  ],
  "deviations_from_task": [
@@ -309,7 +325,7 @@
  ],
  "unverified": [
   "A players file near the door's limit of 20,000,000 bytes (about six times the case's 3.5 MB) was not timed; the 20 s bound of the test only catches a reader that is quadratic in the rows.",
-  "An empty player_id is read as a player with an empty name (not refused), and a first_seen after a day on which the player is active is not refused by the reader: the second shows as a failed identity, the first only as a mismatch against the breakdown's daily totals, which T32's tie-out compares and nothing here tests.",
+  "A first_seen after a day on which the player is active is not refused by the reader: it shows as a failed identity of the transition that reads it, and no test here pairs such a file with the tie-out of T32. The point of the reader that no test guarded was the empty player_id, which was read as a player with an empty name and is now refused by a row of its own; the refusal of a player with two first_seen dates was not the unguarded point (it has its own row, and two changes to it are refused by that row).",
   "A day of a window with no row in the file counts as a day with no players; whether a window is covered by the file is not asked here.",
   "Nothing calls read_players, transitions or lifecycle_offered from the pipeline yet, so the lifecycle entries, the tie-out, the blockers identities_failed and lifecycle_basis and the sentences about the flows are not shown to work from a run.",
   "The figures 0.86, 1.00 and -37.72 were checked as rounded values of exact fractions in the test; the printed texts of the entries (ratio2 and pct2) do not exist yet and were not compared.",

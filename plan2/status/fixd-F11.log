@@ -1,0 +1,21 @@
+2026-12-30T05:27:05Z start: journal empty, read lead notes and F11.json
+2026-12-30T05:29:17Z reproduced: RG-01 (62 values / 56 cells / read ok x3), RG-04 (empty id read ok, 'listed twice'), RG-05 ios lower: pipeline runs with 'scope is not a segment column' (repro /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixd-F11/repro.py)
+2026-12-30T05:32:26Z before-copies of src and tests saved in work/fixd-F11 (before, tests.before)
+2026-12-30T05:33:52Z test red: test_retention_reader 3 rows (2 DID NOT RAISE, 1 old 'two or more segment columns'), test_players 1 row ('listed twice'); spelling test next
+2026-12-30T05:34:51Z test red (cont): test_retention_pipeline spelling test 3 rows red, 2 pass rows pass; implementing now
+2026-12-30T05:37:09Z fix green (targeted: 106 passed in 3 files; repro now refuses/fails with named reasons); whole suite running -> work/fixd-F11/suite1.out
+2026-12-30T05:42:23Z after/before copies in work/patches/fixd-F11; mutate.py written (work/fixd-F11/mutate.py)
+2026-12-30T05:54:06Z mutation check done: T33 7 mutants all caught (rows: percent-61-values, All-labelled, two-dimensions, case tables); T31 2 caught; T34 7 caught; cuts: refusal row 'total-rows-only-and-a-percent-column' (no sole catch among 7 mutants) and spelling row 'exact spelling' (20 case-pipeline tests catch the same mutant); work/fixd-F11/mutations{1,2,3}.out
+2026-12-30T05:57:25Z before-copies of sections T31/T33/T34 (md, tpl, red), records and close-questions.md in work/patches/fixd-F11/sections; now editing T31.tpl.md
+2026-12-30T05:58:09Z records: mutations appended (T31 54, T33 109, T34 79) in work/Tnn/mutations.json and status/Tnn.result.json
+2026-12-30T05:58:34Z T31.tpl.md edited (rows 13/11, table row, Step 3, Limits, Step 5 prose); embedding next
+2026-12-30T05:59:02Z T31.md re-expanded (embed exit 0, diff = my changes only, 50 passed); checking T31 red run against era-30 tree
+2026-12-30T05:59:23Z T31 done: T31.md installed, red output unchanged vs era-30 tree; starting T33.tpl.md
+2026-12-30T05:59:48Z T33.tpl.md edited; embedding next
+2026-12-30T06:00:27Z T33.md re-expanded (embed exit 0; 129 passed); T33 red check next
+2026-12-30T06:00:40Z T33 done (red unchanged vs era-32 tree); starting T34
+2026-12-30T06:02:18Z T34.red.txt re-recorded from era-33 tree: 61 failed, 7 passed, 137 deselected
+2026-12-30T06:03:28Z T34.md and T34.tpl.md patched by hand (2 blocks requoted, prose, counts, red block, new table row); checks next
+2026-12-30T06:06:09Z records2: collected_tests (50/129/68), cuts, unverified, contract_changes updated in status/T31,T33,T34.result.json
+2026-12-30T06:08:45Z whole suite 4402 passed, ruff check src tests clean
+2026-12-30T06:09:47Z records and sections done; scratch trees removed; suite 4402 passed, ruff clean, check_sections 0, stale_terms 0, check_deps 40, assemble exit 0

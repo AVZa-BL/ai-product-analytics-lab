@@ -478,5 +478,70 @@
   "change": "retention reader: no limit on the segment values",
   "caught_by": "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-one-values-in-a-column]",
   "caught": true
+ },
+ {
+  "change": "installs: a cohort with no row in a window is read as nobody, and the row is said from the cohorts that are there",
+  "caught_by": "tests/test_cohorts.py::test_a_cohort_the_table_lacks_is_not_0_installs_and_leaves_its_row_unsaid[a-day-of-the-base-week]",
+  "caught": true
+ },
+ {
+  "change": "cells: the size of a window with a cohort that has no row is the sum of the cohorts that have one",
+  "caught_by": "tests/test_cohorts.py::test_the_size_of_a_window_is_said_only_when_every_cohort_of_it_has_a_row[a-cohort-with-no-row-has-no-size]",
+  "caught": true
+ },
+ {
+  "change": "cells: a cell with no row at its age has the size 0 though its cohort has a row at another age",
+  "caught_by": "tests/test_cohorts.py::test_the_size_of_a_window_is_said_only_when_every_cohort_of_it_has_a_row[a-cohort-has-its-size-from-a-row-of-another-age]",
+  "caught": true
+ },
+ {
+  "change": "segment_sum: the all row of a window is not looked for when a row is absent",
+  "caught_by": "tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[the-all-row-absent]",
+  "caught": true
+ },
+ {
+  "change": "sizes: a size is said only from a row at the headline age",
+  "caught_by": "tests/test_cohorts.py::test_the_size_of_a_window_is_said_only_when_every_cohort_of_it_has_a_row[a-cohort-has-its-size-from-a-row-of-another-age]",
+  "caught": true
+ },
+ {
+  "change": "absent row: the window before the base is looked for in the older pair",
+  "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]",
+  "caught": true
+ },
+ {
+  "change": "retention reader: the column that no row calls `all` is not looked for",
+  "caught_by": "tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-percent-column-on-every-row-is-no-segment-however-many-values]",
+  "caught": true
+ },
+ {
+  "change": "retention reader: two columns that no row calls `all` are refused as one",
+  "caught_by": "tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-row-split-by-two-dimensions]",
+  "caught": true
+ },
+ {
+  "change": "retention reader: `All` is read as the total label",
+  "caught_by": "tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[total-rows-written-All-and-not-all]",
+  "caught": true
+ },
+ {
+  "change": "retention reader: the column that no row calls `all` is looked for after the limit on the segment values",
+  "caught_by": "tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-percent-column-on-every-row-is-no-segment-however-many-values]",
+  "caught": true
+ },
+ {
+  "change": "retention reader: a column that no row calls `all` is refused only when the table has more than one segment column",
+  "caught_by": "tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[total-rows-written-All-and-not-all]",
+  "caught": true
+ },
+ {
+  "change": "retention reader: a column that no row calls `all` is refused only when another column splits a row",
+  "caught_by": "tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[total-rows-written-All-and-not-all]",
+  "caught": true
+ },
+ {
+  "change": "retention reader: only the first row is asked for `all`",
+  "caught_by": "tests/test_retention_reader.py::test_the_case_tables_are_read_row_for_row[two-weeks]",
+  "caught": true
  }
 ]

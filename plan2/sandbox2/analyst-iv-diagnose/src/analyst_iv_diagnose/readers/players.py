@@ -19,8 +19,8 @@ _BAD_DATE = "is not an ISO date (2026-11-23)"
 
 def read_players(table: Table) -> tuple[Players, dict[str, date]]:
     """Read the active set per day and each player's first_seen; raises InputError for a missing
-    or another column, a date that is not ISO, a player twice on one date, or a player with two
-    first_seen dates."""
+    or another column, an empty player_id, a date that is not ISO, a player twice on one date, or
+    a player with two first_seen dates."""
     file, columns = table.file, table.header
     for name in _COLUMNS:
         if name not in columns:
@@ -53,11 +53,13 @@ def read_players(table: Table) -> tuple[Players, dict[str, date]]:
     for line, cells in enumerate(table.rows, start=2):
         player = cells[id_at]
         when, seen = day(cells[date_at]), day(cells[seen_at])
+        if not player:
+            note(line, "player_id", player, "is not a player id; a row names a player")
         if when is None:
             note(line, "date", cells[date_at], _BAD_DATE)
         if seen is None:
             note(line, "first_seen", cells[seen_at], _BAD_DATE)
-        if when is None or seen is None:
+        if not player or when is None or seen is None:
             continue
         known = first_seen.setdefault(player, seen)
         ids = active.setdefault(when, set())

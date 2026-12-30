@@ -1,0 +1,35 @@
+{
+ "frames": {
+  "retention_lifecycle": {
+   "why": "D19 retention word",
+   "section": "where",
+   "kind": "describes",
+   "segment": "all",
+   "fixture": "daypair",
+   "cites": [
+    "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"new\"",
+    "window|win=\"W1\"|stat=\"dates\""
+   ],
+   "metric": "Active players in the window",
+   "windows": "W1",
+   "context": "New players were 601 on 2026-11-29, against 965 in the previous transition, and the word {form} stands in this sentence."
+  }
+ },
+ "forms": [
+  {"class": "retention_lifecycle", "form": "hazard"},
+  {"class": "retention_lifecycle", "form": "survival"},
+  {"class": "retention_lifecycle", "form": "churn faster"},
+  {"class": "retention_lifecycle", "form": "lifetime"},
+  {"class": "retention_lifecycle", "form": "left the game"},
+  {"class": "retention_lifecycle", "form": "players left"},
+  {"class": "retention_lifecycle", "form": "quit"},
+  {"class": "retention_lifecycle", "form": "lost for good"},
+  {"class": "retention_lifecycle", "form": "gone for good"},
+  {"class": "retention_lifecycle", "form": "abandoned"},
+  {"class": "retention_lifecycle", "form": "individual players"},
+  {"class": "retention_lifecycle", "form": "individual users"},
+  {"class": "retention_lifecycle", "form": "final"},
+  {"class": "retention_lifecycle", "form": "settled"},
+  {"class": "retention_lifecycle", "form": "locked"}
+ ]
+}

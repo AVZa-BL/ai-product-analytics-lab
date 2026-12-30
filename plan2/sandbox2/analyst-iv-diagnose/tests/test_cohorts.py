@@ -252,6 +252,33 @@ def test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals
     assert [by_seg[seg].segment_sum for seg in ("all", "iOS", "Android")] == [None, True, True]
 
 
+@pytest.mark.parametrize(
+    ("change", "total"),
+    [
+        pytest.param(lambda row: row, (6438, 4411), id="the-table-is-whole"),
+        pytest.param(
+            lambda row: (
+                None if row["cohort_start"] == "2026-11-29" and row["platform"] == "all" else row
+            ),
+            (6438, None),
+            id="a-cohort-with-no-row-has-no-size",
+        ),
+        pytest.param(
+            lambda row: None if is_row(row, "2026-11-29", "all") else row,
+            (6438, 4411),
+            id="a-cohort-has-its-size-from-a-row-of-another-age",
+        ),
+    ],
+)
+def test_the_size_of_a_window_is_said_only_when_every_cohort_of_it_has_a_row(change, total):
+    header = case_header()
+    cells = retention_cells(case_table("B", change), header, windows_of(header))
+
+    found = next(c for c in cells if c.seg == "all")
+
+    assert (found.cohort_size_base, found.cohort_size_current) == total
+
+
 def test_the_segment_level_counts_the_declared_ages_as_well_as_the_segment_values():
     header = header_with(ages=(1, 7))
     cells = retention_cells(case_table("B"), header, windows_of(header))
@@ -318,7 +345,7 @@ def test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected(
 
 
 @pytest.mark.parametrize(
-    ("change", "sums"),
+    ("change", "sums", "absent"),
     [
         pytest.param(
             lambda row: (
@@ -327,12 +354,20 @@ def test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected(
                 else row
             ),
             [False, False],
+            None,
             id="a-segment-row-one-high",
         ),
         pytest.param(
             lambda row: None if is_row(row, "2026-11-25", "Android") else row,
             [False, False],
+            "2026-11-25 D1 platform=Android",
             id="a-segment-row-absent",
+        ),
+        pytest.param(
+            lambda row: None if is_row(row, "2026-11-29", "all") else row,
+            [False, False],
+            "2026-11-29 D1 all",
+            id="the-all-row-absent",
         ),
         pytest.param(
             lambda row: (
@@ -341,17 +376,22 @@ def test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected(
                 else row
             ),
             [False, False],
+            None,
             id="a-segment-size-one-high",
         ),
         pytest.param(
-            blank("2026-11-25", "iOS"), [True, True], id="a-blank-is-not-compared-sizes-decide"
+            blank("2026-11-25", "iOS"),
+            [True, True],
+            None,
+            id="a-blank-is-not-compared-sizes-decide",
         ),
     ],
 )
-def test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row(change, sums):
+def test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row(change, sums, absent):
     header = case_header()
     cells = retention_cells(case_table("B", change), header, windows_of(header))
     assert [c.segment_sum for c in cells if c.seg != "all"] == sums
+    assert {c.absent_row for c in cells if c.seg != "all"} == {absent}  # a row that is not there
 
 
 def from_day(first: str):
@@ -807,18 +847,36 @@ def test_the_cohort_size_is_read_from_the_first_row_of_the_cohort():
     assert found["iOS"].base == 3974
 
 
-def test_a_day_the_table_lacks_is_not_counted_below_the_base_week():
-    header = header_with()
-    table = case_table(
-        "B",
-        lambda row: (
-            None if row["cohort_start"] == "2026-11-18" and row["platform"] == "all" else row
+def gone(day: str, seg: str):
+    """A change that leaves out every row of a cohort of one segment, at every age."""
+    return lambda row: None if row["cohort_start"] == day and row["platform"] == seg else row
+
+
+@pytest.mark.parametrize(
+    ("change", "said"),
+    [
+        pytest.param(lambda row: row, ["all", "Android", "iOS"], id="the-table-is-whole"),
+        pytest.param(gone("2026-11-18", "all"), ["Android", "iOS"], id="a-day-of-the-base-week"),
+        pytest.param(gone("2026-11-29", "all"), ["Android", "iOS"], id="the-last-day-not-yet-due"),
+        pytest.param(gone("2026-11-29", "iOS"), ["all", "Android"], id="a-day-of-one-segment"),
+        pytest.param(blank("2026-11-29", "all"), ["all", "Android", "iOS"], id="a-blank-is-a-size"),
+        pytest.param(
+            lambda row: None if is_row(row, "2026-11-29", "all") else row,
+            ["all", "Android", "iOS"],
+            id="the-size-is-read-from-another-age",
         ),
-    )
-    found = {r.seg: r for r in installs(table, header, windows_of(header), "fall")}
-    # 11-18 had 516 + 338 = 854 installs: the base week holds 6438 - 854, and 11-25 has no mate
-    assert (found["all"].base, found["all"].days_below_base) == (5584, 6)
-    assert found["all"].first_day_below_base == date(2026, 11, 23)
+    ],
+)
+def test_a_cohort_the_table_lacks_is_not_0_installs_and_leaves_its_row_unsaid(change, said):
+    header = header_with()
+
+    found = installs(case_table("B", change), header, windows_of(header), "fall")
+
+    assert [r.seg for r in found] == said
+    whole = {r.seg: r for r in installs(case_table("B"), header, windows_of(header), "fall")}
+    assert {r.seg: (r.base, r.current) for r in found} == {
+        seg: (whole[seg].base, whole[seg].current) for seg in said
+    }  # a row that is said is the whole table's: no day of it is read as nobody
 
 
 def test_a_segment_with_no_installs_in_the_base_week_has_no_change_to_report():

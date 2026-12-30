@@ -256,6 +256,10 @@ _REASONS: Final[Mapping[int, str]] = {
     3: "the scope did not move with the net change",
 }
 _NOT_LOCATED: Final = "the onset is not located"
+_NO_ONSET: Final = (
+    "no onset was found: the series does not move in the headline's direction on any day of "
+    "the pair"
+)
 _NOT_BEFORE: Final = f"the event does not precede the onset within {L_DAYS} days"
 _RIVAL_NOT_COMPUTED: Final = "acquisition: not computed"
 _RIVAL_NOT_READ: Final = "acquisition: not read"
@@ -774,7 +778,9 @@ def _onset_read(related: Mapping[str, Entry]) -> tuple[bool, str, str | None]:
     onset = related.get("onset")
     if onset is None:  # no relation, so no onset was read
         return False, _NOT_LOCATED, None
-    if not onset.text[:1].isdigit():  # `none` and `not_located` are no dates
+    if onset.text == "none":  # no day of the pair qualifies; `not_located` is the other non-date
+        return False, _NO_ONSET, _NO_ONSET
+    if not onset.text[:1].isdigit():  # `not_located`: the move began on the first day
         return False, _NOT_LOCATED, _NOT_LOCATED
     if related["in_window"].text != "yes":
         return False, _NOT_BEFORE, _NOT_BEFORE

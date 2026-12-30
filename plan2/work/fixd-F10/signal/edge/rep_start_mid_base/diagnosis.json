@@ -1,0 +1,1579 @@
+{
+  "report_version": 1,
+  "analyst_iv_diagnose_version": "0.1.0",
+  "analyst_iv_version": "0.1.0",
+  "status": "ok",
+  "replay_origin": null,
+  "inputs": [
+    {
+      "file": "header.md",
+      "kind": "text",
+      "bytes": 656,
+      "sha256": "47c6f315eb9be02f48f7b9d360bf47105204e80207c564ccb4e98783aeb16856"
+    },
+    {
+      "file": "start_mid_base.csv",
+      "kind": "csv",
+      "bytes": 1493,
+      "sha256": "4ae9ea574226de9182753e42ff1a9db981d05cb4c26bdba673f2c636414f2b8a"
+    }
+  ],
+  "mapping": {
+    "header": {
+      "metric": "Daily active players",
+      "headline": "breakdown",
+      "definition": "distinct players with at least one session on a UTC calendar day, per day; weekly figure is the mean of the seven daily values",
+      "current": "2026-11-23..2026-11-29",
+      "base": "2026-11-16..2026-11-22",
+      "basis": "week_over_week",
+      "aggregation": "mean",
+      "as_of": "2026-12-01",
+      "time_zone": "UTC",
+      "retention.metric": "D1 retention of installs",
+      "retention.kind": "on",
+      "retention.return_event": "any session",
+      "retention.anchor_event": "install",
+      "retention.denominator": "all_installs",
+      "retention.window_model": "calendar",
+      "retention.lag_days": "0",
+      "retention.ages": "1",
+      "players.active": "at least one session on the UTC calendar day",
+      "players.first_seen": "the UTC date of the first session"
+    },
+    "source": "header.md",
+    "windows": {
+      "current": "2026-11-23..2026-11-29",
+      "base": "2026-11-16..2026-11-22",
+      "before": "2026-11-09..2026-11-15"
+    },
+    "basis": "week_over_week",
+    "premise_state": "no brief",
+    "closed_sets": null
+  },
+  "questions": [],
+  "parameters": [
+    {
+      "name": "n_min",
+      "stat": "value",
+      "text": "4",
+      "used_by": "the usual range",
+      "note": "the rank is refused below it"
+    },
+    {
+      "name": "p_min_act",
+      "stat": "value",
+      "text": "0.1",
+      "used_by": "the word `unusual`; condition 2 of the product-action gate",
+      "note": "what acts must have at least the history that a word needs (so n is at least 9)"
+    },
+    {
+      "name": "p_reference",
+      "stat": "value",
+      "text": "5.0",
+      "used_by": "the 5% line (`five_percent_unreachable`, `provide_data`)",
+      "note": "`five_percent_n` (19) is derived from it, not a parameter"
+    },
+    {
+      "name": "k_weeks",
+      "stat": "value",
+      "text": "4",
+      "used_by": "the onset",
+      "note": "onset baseline: the weeks before the candidate day; needs 42 days"
+    },
+    {
+      "name": "L",
+      "stat": "value",
+      "text": "14",
+      "used_by": "relations, candidates, the chance count",
+      "note": "the candidate window and the overlap window, in days"
+    },
+    {
+      "name": "share_floor",
+      "stat": "value",
+      "text": "10.0",
+      "used_by": "shares, relations, the share words",
+      "note": "a share under it, of the absolute net change, is withheld"
+    },
+    {
+      "name": "gross_floor",
+      "stat": "value",
+      "text": "10.0",
+      "used_by": "shares",
+      "note": "10% of the sum of the absolute segment changes: the shares of a whole dimension are withheld when the net change is small against the gross movements"
+    },
+    {
+      "name": "move_floor",
+      "stat": "value",
+      "text": "10.0",
+      "used_by": "the fit of `new_players_move_with_movement`",
+      "note": "installs must have moved by at least this much, in the movement's direction"
+    },
+    {
+      "name": "top_segments",
+      "stat": "value",
+      "text": "10",
+      "used_by": "the entries of a split",
+      "note": "entries per dimension; the printed table holds every row"
+    },
+    {
+      "name": "contrast_min_days",
+      "stat": "value",
+      "text": "7",
+      "used_by": "the event contrast",
+      "note": "cohort days a side, in whole weeks; below it there is no contrast"
+    },
+    {
+      "name": "max_cites",
+      "stat": "value",
+      "text": "16",
+      "used_by": "the evidence check",
+      "note": "the most ledger ids one sentence may cite"
+    },
+    {
+      "name": "max_sentences",
+      "stat": "list",
+      "text": "premise 5, what_moved 4, range 4, where 16, coincides 6, reasons 6, conclusions 4, recommendations 6 (51 in all)",
+      "used_by": "the draft",
+      "note": "one cap per section so that the last sections are not the ones cut"
+    },
+    {
+      "name": "funnel_steps_max",
+      "stat": "value",
+      "text": "6",
+      "used_by": "the funnel",
+      "note": "at most 5 step rates, 32 evaluations"
+    },
+    {
+      "name": "change_log_max",
+      "stat": "value",
+      "text": "30",
+      "used_by": "the change log",
+      "note": "derived from the ledger limit"
+    },
+    {
+      "name": "read_source",
+      "stat": "list",
+      "text": "acquisition_calendar, marketing_calendar, holiday_calendar, release_notes, sdk_changelog, store_listing_history, incident_log, tracking_plan, experiment_readout",
+      "used_by": "`investigate` sentences",
+      "note": "the sources a reading may name"
+    },
+    {
+      "name": "instrumentation_audit",
+      "stat": "list",
+      "text": "sdk_changelog, server_logs, tracking_plan",
+      "used_by": "`investigate` sentences of the cause kind instrumentation",
+      "note": "the sources an audit may name"
+    },
+    {
+      "name": "share_percent",
+      "stat": "list",
+      "text": "5%, 10%, 20%",
+      "used_by": "the `expect` of a run_check",
+      "note": "the shares of the scope a holdout, ramp or experiment may hold out"
+    },
+    {
+      "name": "duration_weeks",
+      "stat": "list",
+      "text": "1, 2, 4",
+      "used_by": "the `expect` of a run_check",
+      "note": "the weeks a holdout, ramp or experiment may run"
+    },
+    {
+      "name": "within_days",
+      "stat": "list",
+      "text": "7, 14, 28",
+      "used_by": "the `expect` of a run_check",
+      "note": "the days a rollback or pause may be read within"
+    },
+    {
+      "name": "event_kinds",
+      "stat": "list",
+      "text": "release, campaign, incident, holiday, experiment_ramp, definition_change, tracking_change",
+      "used_by": "the change log",
+      "note": "the closed list of event kinds"
+    }
+  ],
+  "gates": {
+    "checks": [
+      {
+        "name": "window_shape",
+        "state": "passed",
+        "reason": "",
+        "needs": ""
+      },
+      {
+        "name": "partial_window",
+        "state": "not_checkable",
+        "reason": "data_through is not given: date arithmetic alone cannot show that the last day is complete",
+        "needs": "data_through in the header"
+      },
+      {
+        "name": "rows_complete",
+        "state": "failed",
+        "reason": "3 missing or duplicate rows; first: no rows for 2026-11-16, which the base window 2026-11-16..2026-11-22 holds, before the first period 2026-11-19",
+        "needs": "the tables"
+      },
+      {
+        "name": "parts_sum_to_total",
+        "state": "passed",
+        "reason": "",
+        "needs": ""
+      },
+      {
+        "name": "late_arriving_data",
+        "state": "not_checkable",
+        "reason": "no input of version 1 carries ingestion times",
+        "needs": "ingestion times or an earlier export"
+      },
+      {
+        "name": "definition_or_tracking_change",
+        "state": "not_checkable",
+        "reason": "no change log was given",
+        "needs": "a definition_change or tracking_change row in the change log"
+      },
+      {
+        "name": "players_tie_out",
+        "state": "not_checkable",
+        "reason": "no players file was given",
+        "needs": "a players file and a matching breakdown"
+      }
+    ],
+    "range": {
+      "position": "cannot_be_judged",
+      "n": 0,
+      "p_min": null,
+      "base_position": "cannot_be_judged",
+      "base_window_unusual": false
+    },
+    "blockers": [
+      {
+        "code": "check_failed",
+        "text": "the check missing or duplicate rows failed: 3 missing or duplicate rows; first: no rows for 2026-11-16, which the base window 2026-11-16..2026-11-22 holds, before the first period 2026-11-19",
+        "clears": "the corrected input",
+        "where": "rows_complete"
+      },
+      {
+        "code": "check_not_checkable",
+        "text": "the check partial window could not be run: data_through is not given: date arithmetic alone cannot show that the last day is complete",
+        "clears": "data_through in the header",
+        "where": "partial_window"
+      },
+      {
+        "code": "check_not_checkable",
+        "text": "the check late-arriving data could not be run: no input of version 1 carries ingestion times",
+        "clears": "ingestion times or an earlier export",
+        "where": "late_arriving_data"
+      },
+      {
+        "code": "check_not_checkable",
+        "text": "the check definition or tracking change could not be run: no change log was given",
+        "clears": "a definition_change or tracking_change row in the change log",
+        "where": "definition_or_tracking_change"
+      },
+      {
+        "code": "check_not_checkable",
+        "text": "the check players tie-out could not be run: no players file was given",
+        "clears": "a players file and a matching breakdown",
+        "where": "players_tie_out"
+      },
+      {
+        "code": "time_of_year",
+        "text": "time of year was not assessed",
+        "clears": "not assessed: no annual seasonality or holiday model",
+        "where": ""
+      }
+    ],
+    "premise_state": "no brief",
+    "actions": [
+      "provide_data",
+      "fix_tracking"
+    ],
+    "events": []
+  },
+  "ledger": [
+    {
+      "id": "E1",
+      "label": "metric",
+      "text": "Daily active players",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 1",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E2",
+      "label": "definition",
+      "text": "distinct players with at least one session on a UTC calendar day, per day; weekly figure is the mean of the seven daily values",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 2",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E3",
+      "label": "current",
+      "text": "2026-11-23..2026-11-29",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 3",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E4",
+      "label": "base",
+      "text": "2026-11-16..2026-11-22",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 4",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E5",
+      "label": "basis",
+      "text": "week_over_week",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 5",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E6",
+      "label": "aggregation",
+      "text": "mean",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 6",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E7",
+      "label": "as_of",
+      "text": "2026-12-01",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 7",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E8",
+      "label": "time_zone",
+      "text": "UTC",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 8",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E9",
+      "label": "retention.metric",
+      "text": "D1 retention of installs",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 9",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E10",
+      "label": "retention.kind",
+      "text": "on",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 10",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E11",
+      "label": "retention.return_event",
+      "text": "any session",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 11",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E12",
+      "label": "retention.anchor_event",
+      "text": "install",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 12",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E13",
+      "label": "retention.denominator",
+      "text": "all_installs",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 13",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E14",
+      "label": "retention.window_model",
+      "text": "calendar",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 14",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E15",
+      "label": "retention.lag_days",
+      "text": "0",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 15",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E16",
+      "label": "retention.ages",
+      "text": "1",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 16",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E17",
+      "label": "players.active",
+      "text": "at least one session on the UTC calendar day",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 17",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E18",
+      "label": "players.first_seen",
+      "text": "the UTC date of the first session",
+      "value": null,
+      "unit": null,
+      "file": "header.md",
+      "location": "line 18",
+      "trust": "parsed",
+      "withheld": false
+    },
+    {
+      "id": "E19",
+      "label": "n_min, value (number)",
+      "text": "4",
+      "value": 4.0,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"n_min\"|stat=\"value\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E20",
+      "label": "p_min_act, value (number)",
+      "text": "0.1",
+      "value": 0.1,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"p_min_act\"|stat=\"value\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E21",
+      "label": "p_reference, value (percent)",
+      "text": "5.0",
+      "value": 5.0,
+      "unit": "percent",
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"p_reference\"|stat=\"value\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E22",
+      "label": "k_weeks, value (number)",
+      "text": "4",
+      "value": 4.0,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"k_weeks\"|stat=\"value\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E23",
+      "label": "L, value (number)",
+      "text": "14",
+      "value": 14.0,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"L\"|stat=\"value\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E24",
+      "label": "share_floor, value (percent)",
+      "text": "10.0",
+      "value": 10.0,
+      "unit": "percent",
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"share_floor\"|stat=\"value\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E25",
+      "label": "gross_floor, value (percent)",
+      "text": "10.0",
+      "value": 10.0,
+      "unit": "percent",
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"gross_floor\"|stat=\"value\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E26",
+      "label": "move_floor, value (percent)",
+      "text": "10.0",
+      "value": 10.0,
+      "unit": "percent",
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"move_floor\"|stat=\"value\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E27",
+      "label": "top_segments, value (number)",
+      "text": "10",
+      "value": 10.0,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"top_segments\"|stat=\"value\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E28",
+      "label": "contrast_min_days, value (number)",
+      "text": "7",
+      "value": 7.0,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"contrast_min_days\"|stat=\"value\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E29",
+      "label": "max_cites, value (number)",
+      "text": "16",
+      "value": 16.0,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"max_cites\"|stat=\"value\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E30",
+      "label": "max_sentences, list",
+      "text": "premise 5, what_moved 4, range 4, where 16, coincides 6, reasons 6, conclusions 4, recommendations 6 (51 in all)",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"max_sentences\"|stat=\"list\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E31",
+      "label": "funnel_steps_max, value (number)",
+      "text": "6",
+      "value": 6.0,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"funnel_steps_max\"|stat=\"value\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E32",
+      "label": "change_log_max, value (number)",
+      "text": "30",
+      "value": 30.0,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"change_log_max\"|stat=\"value\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E33",
+      "label": "read_source, list",
+      "text": "acquisition_calendar, marketing_calendar, holiday_calendar, release_notes, sdk_changelog, store_listing_history, incident_log, tracking_plan, experiment_readout",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"read_source\"|stat=\"list\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E34",
+      "label": "instrumentation_audit, list",
+      "text": "sdk_changelog, server_logs, tracking_plan",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"instrumentation_audit\"|stat=\"list\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E35",
+      "label": "share_percent, list",
+      "text": "5%, 10%, 20%",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"share_percent\"|stat=\"list\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E36",
+      "label": "duration_weeks, list",
+      "text": "1, 2, 4",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"duration_weeks\"|stat=\"list\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E37",
+      "label": "within_days, list",
+      "text": "7, 14, 28",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"within_days\"|stat=\"list\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E38",
+      "label": "event_kinds, list",
+      "text": "release, campaign, incident, holiday, experiment_ramp, definition_change, tracking_change",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "parameters|name=\"event_kinds\"|stat=\"list\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E39",
+      "label": "current against base, dates",
+      "text": "base 2026-11-16..2026-11-22 (2026-W47); current 2026-11-23..2026-11-29 (2026-W48)",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "window|win=\"W1\"|stat=\"dates\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E40",
+      "label": "current against base, basis",
+      "text": "week_over_week",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "window|win=\"W1\"|stat=\"basis\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E41",
+      "label": "current against base, length days (number)",
+      "text": "7",
+      "value": 7.0,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "window|win=\"W1\"|stat=\"length_days\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E42",
+      "label": "current against base, as of",
+      "text": "2026-12-01",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "window|win=\"W1\"|stat=\"as_of\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E43",
+      "label": "current against base, time zone",
+      "text": "UTC",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "window|win=\"W1\"|stat=\"time_zone\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E44",
+      "label": "base against the window before it, dates",
+      "text": "base 2026-11-09..2026-11-15 (2026-W46); current 2026-11-16..2026-11-22 (2026-W47)",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "window|win=\"W0\"|stat=\"dates\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E45",
+      "label": "base against the window before it, basis",
+      "text": "week_over_week",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "window|win=\"W0\"|stat=\"basis\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E46",
+      "label": "base against the window before it, length days (number)",
+      "text": "7",
+      "value": 7.0,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "window|win=\"W0\"|stat=\"length_days\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E47",
+      "label": "base against the window before it, as of",
+      "text": "2026-12-01",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "window|win=\"W0\"|stat=\"as_of\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E48",
+      "label": "base against the window before it, time zone",
+      "text": "UTC",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "window|win=\"W0\"|stat=\"time_zone\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E49",
+      "label": "window_shape, state",
+      "text": "passed",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "check|name=\"window_shape\"|stat=\"state\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E50",
+      "label": "partial_window, state",
+      "text": "not_checkable: data_through is not given: date arithmetic alone cannot show that the last day is complete; checkable with: data_through in the header",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "check|name=\"partial_window\"|stat=\"state\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E51",
+      "label": "rows_complete, state",
+      "text": "failed: 3 missing or duplicate rows; first: no rows for 2026-11-16, which the base window 2026-11-16..2026-11-22 holds, before the first period 2026-11-19; checkable with: the tables",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "check|name=\"rows_complete\"|stat=\"state\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E52",
+      "label": "parts_sum_to_total, state",
+      "text": "passed",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "check|name=\"parts_sum_to_total\"|stat=\"state\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E53",
+      "label": "late_arriving_data, state",
+      "text": "not_checkable: no input of version 1 carries ingestion times; checkable with: ingestion times or an earlier export",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "check|name=\"late_arriving_data\"|stat=\"state\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E54",
+      "label": "definition_or_tracking_change, state",
+      "text": "not_checkable: no change log was given; checkable with: a definition_change or tracking_change row in the change log",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "check|name=\"definition_or_tracking_change\"|stat=\"state\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E55",
+      "label": "players_tie_out, state",
+      "text": "not_checkable: no players file was given; checkable with: a players file and a matching breakdown",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "check|name=\"players_tie_out\"|stat=\"state\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E56",
+      "label": "(all), n passed (number)",
+      "text": "2",
+      "value": 2.0,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "check|name=\"(all)\"|stat=\"n_passed\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E57",
+      "label": "(all), n failed (number)",
+      "text": "1",
+      "value": 1.0,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "check|name=\"(all)\"|stat=\"n_failed\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E58",
+      "label": "(all), n not checkable (number)",
+      "text": "4",
+      "value": 4.0,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "check|name=\"(all)\"|stat=\"n_not_checkable\"",
+      "trust": "computed",
+      "withheld": false
+    },
+    {
+      "id": "E59",
+      "label": "Daily active players, current against base, base (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "movement|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"base\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E60",
+      "label": "Daily active players, current against base, current (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "movement|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"current\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E61",
+      "label": "Daily active players, current against base, change (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "movement|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"change\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E62",
+      "label": "Daily active players, current against base, change pct (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "movement|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"change_pct\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E63",
+      "label": "Daily active players, current against base, platform, residual (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"all\"|stat=\"residual\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E64",
+      "label": "Daily active players, current against base, platform, cuts (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"all\"|stat=\"cuts\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E65",
+      "label": "Daily active players, current against base, platform, shares withheld",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"all\"|stat=\"shares_withheld\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E66",
+      "label": "Daily active players, platform=iOS, current against base, base (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"base\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E67",
+      "label": "Daily active players, platform=iOS, current against base, current (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"current\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E68",
+      "label": "Daily active players, platform=iOS, current against base, change (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E69",
+      "label": "Daily active players, platform=iOS, current against base, own change pct (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E70",
+      "label": "Daily active players, platform=iOS, current against base, contribution pp (percentage points)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"contribution_pp\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E71",
+      "label": "Daily active players, platform=iOS, current against base, share of change (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"share_of_change\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E72",
+      "label": "Daily active players, platform=iOS, current against base, share base (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"share_base\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E73",
+      "label": "Daily active players, platform=iOS, current against base, share current (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"share_current\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E74",
+      "label": "Daily active players, platform=iOS, current against base, rank (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"rank\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E75",
+      "label": "Daily active players, platform=Android, current against base, base (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=Android\"|stat=\"base\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E76",
+      "label": "Daily active players, platform=Android, current against base, current (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=Android\"|stat=\"current\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E77",
+      "label": "Daily active players, platform=Android, current against base, change (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=Android\"|stat=\"change\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E78",
+      "label": "Daily active players, platform=Android, current against base, own change pct (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=Android\"|stat=\"own_change_pct\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E79",
+      "label": "Daily active players, platform=Android, current against base, contribution pp (percentage points)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=Android\"|stat=\"contribution_pp\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E80",
+      "label": "Daily active players, platform=Android, current against base, share of change (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=Android\"|stat=\"share_of_change\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E81",
+      "label": "Daily active players, platform=Android, current against base, share base (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=Android\"|stat=\"share_base\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E82",
+      "label": "Daily active players, platform=Android, current against base, share current (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=Android\"|stat=\"share_current\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E83",
+      "label": "Daily active players, platform=Android, current against base, rank (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=Android\"|stat=\"rank\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E84",
+      "label": "Daily active players, current against base, country, residual (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"all\"|stat=\"residual\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E85",
+      "label": "Daily active players, current against base, country, cuts (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"all\"|stat=\"cuts\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E86",
+      "label": "Daily active players, current against base, country, shares withheld",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"all\"|stat=\"shares_withheld\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E87",
+      "label": "Daily active players, country=ROW, current against base, base (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=ROW\"|stat=\"base\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E88",
+      "label": "Daily active players, country=ROW, current against base, current (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=ROW\"|stat=\"current\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E89",
+      "label": "Daily active players, country=ROW, current against base, change (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=ROW\"|stat=\"change\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E90",
+      "label": "Daily active players, country=ROW, current against base, own change pct (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=ROW\"|stat=\"own_change_pct\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E91",
+      "label": "Daily active players, country=ROW, current against base, contribution pp (percentage points)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=ROW\"|stat=\"contribution_pp\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E92",
+      "label": "Daily active players, country=ROW, current against base, share of change (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=ROW\"|stat=\"share_of_change\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E93",
+      "label": "Daily active players, country=ROW, current against base, share base (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=ROW\"|stat=\"share_base\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E94",
+      "label": "Daily active players, country=ROW, current against base, share current (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=ROW\"|stat=\"share_current\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E95",
+      "label": "Daily active players, country=ROW, current against base, rank (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=ROW\"|stat=\"rank\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E96",
+      "label": "Daily active players, country=US, current against base, base (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=US\"|stat=\"base\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E97",
+      "label": "Daily active players, country=US, current against base, current (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=US\"|stat=\"current\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E98",
+      "label": "Daily active players, country=US, current against base, change (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=US\"|stat=\"change\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E99",
+      "label": "Daily active players, country=US, current against base, own change pct (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=US\"|stat=\"own_change_pct\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E100",
+      "label": "Daily active players, country=US, current against base, contribution pp (percentage points)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=US\"|stat=\"contribution_pp\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E101",
+      "label": "Daily active players, country=US, current against base, share of change (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=US\"|stat=\"share_of_change\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E102",
+      "label": "Daily active players, country=US, current against base, share base (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=US\"|stat=\"share_base\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E103",
+      "label": "Daily active players, country=US, current against base, share current (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=US\"|stat=\"share_current\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E104",
+      "label": "Daily active players, country=US, current against base, rank (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=US\"|stat=\"rank\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E105",
+      "label": "Daily active players, platform=iOS;country=US, current against base, (crossed), change (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"(crossed)\"|seg=\"platform=iOS;country=US\"|stat=\"change\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E106",
+      "label": "Daily active players, platform=iOS;country=US, current against base, (crossed), own change pct (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"(crossed)\"|seg=\"platform=iOS;country=US\"|stat=\"own_change_pct\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E107",
+      "label": "Daily active players, platform=iOS;country=US, current against base, (crossed), share of change (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"(crossed)\"|seg=\"platform=iOS;country=US\"|stat=\"share_of_change\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E108",
+      "label": "Daily active players, platform=Android;country=ROW, current against base, (crossed), change (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"(crossed)\"|seg=\"platform=Android;country=ROW\"|stat=\"change\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E109",
+      "label": "Daily active players, platform=Android;country=ROW, current against base, (crossed), own change pct (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"(crossed)\"|seg=\"platform=Android;country=ROW\"|stat=\"own_change_pct\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E110",
+      "label": "Daily active players, platform=Android;country=ROW, current against base, (crossed), share of change (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"(crossed)\"|seg=\"platform=Android;country=ROW\"|stat=\"share_of_change\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E111",
+      "label": "Daily active players, platform=iOS;country=ROW, current against base, (crossed), change (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"(crossed)\"|seg=\"platform=iOS;country=ROW\"|stat=\"change\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E112",
+      "label": "Daily active players, platform=iOS;country=ROW, current against base, (crossed), own change pct (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"(crossed)\"|seg=\"platform=iOS;country=ROW\"|stat=\"own_change_pct\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E113",
+      "label": "Daily active players, platform=iOS;country=ROW, current against base, (crossed), share of change (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"(crossed)\"|seg=\"platform=iOS;country=ROW\"|stat=\"share_of_change\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E114",
+      "label": "Daily active players, platform=Android;country=US, current against base, (crossed), change (number)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"(crossed)\"|seg=\"platform=Android;country=US\"|stat=\"change\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E115",
+      "label": "Daily active players, platform=Android;country=US, current against base, (crossed), own change pct (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"(crossed)\"|seg=\"platform=Android;country=US\"|stat=\"own_change_pct\"",
+      "trust": "computed",
+      "withheld": true
+    },
+    {
+      "id": "E116",
+      "label": "Daily active players, platform=Android;country=US, current against base, (crossed), share of change (percent)",
+      "text": "",
+      "value": null,
+      "unit": null,
+      "file": "analyst-iv-diagnose",
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"(crossed)\"|seg=\"platform=Android;country=US\"|stat=\"share_of_change\"",
+      "trust": "computed",
+      "withheld": true
+    }
+  ],
+  "sentences": [],
+  "dropped": [],
+  "verification": {
+    "rules": [],
+    "problems_left": [],
+    "blockers_missing": []
+  },
+  "attempts": []
+}

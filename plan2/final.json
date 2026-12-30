@@ -1692,7 +1692,9 @@
     "analyst-iv-diagnose/tests/test_computed_table.py",
     "analyst-iv-diagnose/tests/test_report_sections.py",
     "analyst-iv-diagnose/tests/test_verify_claims.py",
-    "analyst-iv-diagnose/tests/test_claims_b.py"
+    "analyst-iv-diagnose/tests/test_claims_b.py",
+    "analyst-iv-diagnose/tests/test_quality.py",
+    "analyst-iv-diagnose/tests/test_diagnose.py"
    ],
    "copies": [],
    "depends_on": [
@@ -1746,7 +1748,8 @@
     "analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py",
     "analyst-iv-diagnose/tests/test_report_sections.py",
     "analyst-iv-diagnose/tests/data/rules/reasons.json",
-    "analyst-iv-diagnose/tests/test_gate_seeds.py"
+    "analyst-iv-diagnose/tests/test_gate_seeds.py",
+    "analyst-iv-diagnose/tests/test_gate_states.py"
    ],
    "copies": [],
    "depends_on": [
@@ -2152,6 +2155,16 @@
    "spec_text": "Contract 7.1 and design sections 3 and 11: the draft and premise schemas pass `schemas.py`, the checker of the API's schema subset written whole here.",
    "issue": "Only the two schema tests used the checker, and the comparison of each schema with its expected text refused every mutant of the schema that was tried.",
    "plan_wording": "No `tests/schemas.py`; each closed schema is compared whole with its expected text; that the provider accepts both is checked only by the first call of the live run."
+  },
+  {
+   "spec_text": "Contract 4.3 and 9.4, condition 4: an onset that is `not_located` reads \"the onset is not located\" in the gate line and `gate.state`.",
+   "issue": "The contract gives those words to `not_located` only; an onset that is `none` (no day of the pair qualifies) closes condition 4 as well and has no words, and the blocker `onset_not_located`, which asks for the windows to be moved, is raised only for `not_located`.",
+   "plan_wording": "An onset that is `none` reads `no onset was found: the series does not move in the headline's direction on any day of the pair` in the gate line and in `gate.state`; `not_located` keeps the contract's words; both close condition 4."
+  },
+  {
+   "spec_text": "Contract 6, `rows_complete`: no missing period between the first and the last, no duplicate row, every cell present in every period.",
+   "issue": "The contract says nothing of a window that the table does not reach (a table that stops inside the current window or starts inside the base window has no period missing between its first and its last), nor of a retention cohort that has no row at all, so the plan's first reading valued such a window on the days that the table holds, with the days it lacks read as nobody (a fall of 34.84% where the whole table gives 7.99%, and 6,438 to 3,810 installs where the whole table gives 4,411).",
+   "plan_wording": "A window is valued only when the table holds all its days: `rows_complete` fails a table that lacks a day (for a table of weeks, the week) of the current or the base window, names the earliest one with the side it lies on, and does so whatever `data_through` says; a window before the base is not required. A cohort with no row is a size that is not known, never 0 installs: the installs of its row and the size of its window are not said, `parts_sum_to_total` names the row that is not there, and a retention headline's `partial_window` reads a cohort with no row as a blank cell (not yet observable while the cohort is not due)."
   }
  ],
  "user_decisions": [

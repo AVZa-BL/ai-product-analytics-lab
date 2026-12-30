@@ -183,5 +183,35 @@
     "change": "the total of the case is read from the cell of the base window against the one before it, in place of the current against the base",
     "caught_by": "test_the_total_of_the_case_is_read_from_the_change_of_its_retention_at_the_first_age",
     "caught": true
+  },
+  {
+    "change": "an onset that is `none` is read like the onset that is not located again (the branch for `none` in condition 4 is dropped)",
+    "caught_by": "test_the_first_condition_that_fails_closes_the_event_with_its_reason[no-onset]",
+    "caught": true
+  },
+  {
+    "change": "the words of the two are swapped: `none` reads `the onset is not located` and `not_located` reads `no onset was found`",
+    "caught_by": "test_the_first_condition_that_fails_closes_the_event_with_its_reason[an-onset-that-is-not-located]",
+    "caught": true
+  },
+  {
+    "change": "an onset that is `none` no longer closes condition 4",
+    "caught_by": "test_the_first_condition_that_fails_closes_the_event_with_its_reason[no-onset]",
+    "caught": true
+  },
+  {
+    "change": "the blocker `onset_not_located` is raised for an onset that is `none` as well",
+    "caught_by": "test_an_onset_that_is_not_located_is_a_blocker_for_the_series_an_event_is_read_on[a-scope-series]",
+    "caught": true
+  },
+  {
+    "change": "the relation entry of an event writes an onset that is `none` as `not_located`",
+    "caught_by": "test_an_event_on_a_series_that_never_fell_reads_that_no_onset_was_found[ev1]",
+    "caught": true
+  },
+  {
+    "change": "condition 4 reads the window before the onset, so that the `in_window` no of a series with no onset says the event does not precede it",
+    "caught_by": "test_an_event_on_a_series_that_never_fell_reads_that_no_onset_was_found[ev1]",
+    "caught": true
   }
 ]

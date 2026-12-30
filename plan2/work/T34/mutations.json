@@ -318,5 +318,80 @@
   "change": "installs_table begins with a line that is no entry's",
   "caught_by": "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
   "caught": true
+ },
+ {
+  "change": "rows_complete: a day outside the first and last period of the table is not a hole",
+  "caught_by": "tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[no-data-through-ends-inside-the-current-window]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: only the current window must be reached",
+  "caught_by": "tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[no-data-through-starts-inside-the-base-window]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: the side of an unreached day (after the last period, before the first) is swapped in the reason",
+  "caught_by": "tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[no-data-through-ends-inside-the-current-window]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: a table of weeks is never asked to reach a window",
+  "caught_by": "tests/test_quality.py::test_a_table_of_weeks_must_hold_the_week_of_each_window[the-current-week-is-not-there]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: the days that the table does not reach are not counted",
+  "caught_by": "tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[no-data-through-ends-inside-the-current-window]",
+  "caught": true
+ },
+ {
+  "change": "partial_window: a cohort with no row at the headline age is not read as a blank cell",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_headline_reads_a_cohort_with_no_row_as_a_cell_that_is_not_there[a-cohort-not-yet-due-with-no-row-is-a-cell-not-yet-observable]",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: a row that a cohort lacks is worded as a sum that differs",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_row_that_a_cohort_lacks_fails_parts_sum_to_total_as_a_row_that_is_not_there",
+  "caught": true
+ },
+ {
+  "change": "computed_table: the size of a window that is not said is written as 0",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_cohort_that_is_not_yet_due_and_has_no_row_is_not_0_installs",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: a segment of the retention table that the breakdown writes in other letters is not looked for",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[a-value-in-other-letters]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: a column of the retention table in other letters is not named",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[a-column-in-other-letters]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: a value spelled as the breakdown spells it is a fault too",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[a-segment-the-breakdown-lacks]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: a value is compared with its case kept",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[a-value-in-other-letters]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: a value that the breakdown does not hold in any letters is a fault",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[a-segment-the-breakdown-lacks]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: a column is compared with its case kept",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[a-column-in-other-letters]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: the faults of other letters come in reverse order",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[two-values-in-other-letters-are-two]",
+  "caught": true
  }
 ]

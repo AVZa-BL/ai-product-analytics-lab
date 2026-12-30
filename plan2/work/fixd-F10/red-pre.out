@@ -1,0 +1,72 @@
+>       assert (check.state, check.reason) == (("failed", reason) if reason else ("passed", ""))
+E       AssertionError: assert ('passed', '') == ('failed', '2...d 2026-11-27')
+E         At index 0 diff: 'passed' != 'failed'
+>       assert (check.state, check.reason) == (("failed", reason) if reason else ("passed", ""))
+E       AssertionError: assert ('passed', '') == ('failed', '3...d 2026-11-19')
+E         At index 0 diff: 'passed' != 'failed'
+>       assert (check.state, check.reason) == (("failed", reason) if reason else ("passed", ""))
+E       AssertionError: assert ('passed', '') == ('failed', 'n...d 2026-11-28')
+E         At index 0 diff: 'passed' != 'failed'
+>       assert (check.state, check.reason) == (("failed", reason) if reason else ("passed", ""))
+E       AssertionError: assert ('passed', '') == ('failed', '2...d 2026-11-27')
+E         At index 0 diff: 'passed' != 'failed'
+>       assert (check.state, check.reason) == (("failed", reason) if reason else ("passed", ""))
+E       AssertionError: assert ('passed', '') == ('failed', '3...d 2026-11-19')
+E         At index 0 diff: 'passed' != 'failed'
+>       assert (check.state, check.reason) == (("failed", reason) if reason else ("passed", ""))
+E       AssertionError: assert ('passed', '') == ('failed', 'n...d 2026-11-28')
+E         At index 0 diff: 'passed' != 'failed'
+>       assert (check.state, check.reason) == (("failed", reason) if reason else ("passed", ""))
+E       AssertionError: assert ('passed', '') == ('failed', 'n...iod 2026-W47')
+E         At index 0 diff: 'passed' != 'failed'
+>       assert (check.state, check.reason) == (("failed", reason) if reason else ("passed", ""))
+E       AssertionError: assert ('passed', '') == ('failed', 'n...iod 2026-W48')
+E         At index 0 diff: 'passed' != 'failed'
+blocker = '- check_failed: the check missing or duplicate rows failed: 2 missing or duplicate rows; first: no rows for 2026-11-2...h the current window 2026-11-23..2026-11-29 holds, after the last period 2026-11-27. Clears with: the corrected input.'
+                "- check_failed: the check missing or duplicate rows failed: no rows for 2026-10-10,"
+                "- check_failed: the check missing or duplicate rows failed: 2026-11-25"
+                "- check_failed: the check missing or duplicate rows failed: 2026-11-20 has no row"
+                "- check_failed: the check missing or duplicate rows failed: 2 missing or duplicate"
+                "- check_failed: the check missing or duplicate rows failed: 3 missing or duplicate"
+E        +  where ('provide_data',) = Gates(checks=(Check(name='window_shape', state='passed', reason='', needs='', withholds=(), action=None), Check(name='...essed: no annual seasonality or holiday model', where='')), premise_state='none', actions=('provide_data',), events=()).actions
+E        +    where Gates(checks=(Check(name='window_shape', state='passed', reason='', needs='', withholds=(), action=None), Check(name='...essed: no annual seasonality or holiday model', where='')), premise_state='none', actions=('provide_data',), events=()) = Diagnosis(header=Header(metric='Daily active players', headline='breakdown', definition='distinct players with at leas...hange', used_by='the change log', note='the closed list of event kinds')), no_model=True, replay_origin=None, notes=()).gates
+blocker = '- check_failed: the check missing or duplicate rows failed: 3 missing or duplicate rows; first: no rows for 2026-11-1...ch the base window 2026-11-16..2026-11-22 holds, before the first period 2026-11-19. Clears with: the corrected input.'
+                "- check_failed: the check missing or duplicate rows failed: no rows for 2026-10-10,"
+                "- check_failed: the check missing or duplicate rows failed: 2026-11-25"
+                "- check_failed: the check missing or duplicate rows failed: 2026-11-20 has no row"
+                "- check_failed: the check missing or duplicate rows failed: 2 missing or duplicate"
+                "- check_failed: the check missing or duplicate rows failed: 3 missing or duplicate"
+E        +  where ('provide_data',) = Gates(checks=(Check(name='window_shape', state='passed', reason='', needs='', withholds=(), action=None), Check(name='...essed: no annual seasonality or holiday model', where='')), premise_state='none', actions=('provide_data',), events=()).actions
+E        +    where Gates(checks=(Check(name='window_shape', state='passed', reason='', needs='', withholds=(), action=None), Check(name='...essed: no annual seasonality or holiday model', where='')), premise_state='none', actions=('provide_data',), events=()) = Diagnosis(header=Header(metric='Daily active players', headline='breakdown', definition='distinct players with at leas...hange', used_by='the change log', note='the closed list of event kinds')), no_model=True, replay_origin=None, notes=()).gates
+            "failed",
+E       AssertionError: assert ('failed', 't...ll row at D1') == ('failed', 'n...platform=iOS')
+state = 'failed'
+                date(2026, 11, 30), date(2026, 11, 29), "failed",
+                date(2026, 12, 1), date(2026, 11, 25), "passed", "",
+E       AssertionError: assert ('passed', '') == ('failed', 't...t observable')
+E         At index 0 diff: 'passed' != 'failed'
+        assert {c.name: c.state for c in diagnosis.computed.checks}["rows_complete"] == "passed"
+FAILED tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[no-data-through-ends-inside-the-current-window]
+FAILED tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[no-data-through-starts-inside-the-base-window]
+FAILED tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[no-data-through-one-day-short]
+FAILED tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[honest-ends-inside-the-current-window]
+FAILED tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[honest-starts-inside-the-base-window]
+FAILED tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[honest-one-day-short]
+FAILED tests/test_quality.py::test_a_table_of_weeks_must_hold_the_week_of_each_window[the-current-week-is-not-there]
+FAILED tests/test_quality.py::test_a_table_of_weeks_must_hold_the_week_of_each_window[the-base-week-is-not-there]
+FAILED tests/test_cohorts.py::test_the_size_of_a_window_is_said_only_when_every_cohort_of_it_has_a_row[a-cohort-with-no-row-has-no-size]
+FAILED tests/test_cohorts.py::test_the_size_of_a_window_is_said_only_when_every_cohort_of_it_has_a_row[a-cohort-has-its-size-from-a-row-of-another-age]
+FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-row-one-high]
+FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-row-absent]
+FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[the-all-row-absent]
+FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-size-one-high]
+FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-blank-is-not-compared-sizes-decide]
+FAILED tests/test_cohorts.py::test_a_cohort_the_table_lacks_is_not_0_installs_and_leaves_its_row_unsaid[a-day-of-the-base-week]
+FAILED tests/test_cohorts.py::test_a_cohort_the_table_lacks_is_not_0_installs_and_leaves_its_row_unsaid[the-last-day-not-yet-due]
+FAILED tests/test_cohorts.py::test_a_cohort_the_table_lacks_is_not_0_installs_and_leaves_its_row_unsaid[a-day-of-one-segment]
+FAILED tests/test_diagnose.py::test_a_table_with_holes_is_a_result_with_its_figures_withheld[a-table-that-ends-inside-the-current-window]
+FAILED tests/test_diagnose.py::test_a_table_with_holes_is_a_result_with_its_figures_withheld[a-table-that-starts-inside-the-base-window]
+FAILED tests/test_retention_pipeline.py::test_a_row_that_a_cohort_lacks_fails_parts_sum_to_total_as_a_row_that_is_not_there
+FAILED tests/test_retention_pipeline.py::test_a_retention_headline_reads_a_cohort_with_no_row_as_a_cell_that_is_not_there[a-cohort-not-yet-due-with-no-row-is-a-cell-not-yet-observable]
+FAILED tests/test_retention_pipeline.py::test_a_cohort_that_is_not_yet_due_and_has_no_row_is_not_0_installs
+23 failed, 203 passed in 36.45s

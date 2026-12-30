@@ -147,6 +147,24 @@ def test_a_run_that_is_not_stopped_holds_every_part_of_prepared():
             " for platform=Android;country=ROW. Clears with: the corrected input.",
             id="a-cell-missing-for-a-day",
         ),
+        pytest.param(
+            lines_without("2026-11-28,", "2026-11-29,"),
+            "- check_failed: the check missing or duplicate rows failed: 2 missing or duplicate"
+            " rows; first: no rows for 2026-11-28, which the current window"
+            " 2026-11-23..2026-11-29 holds, after the last period 2026-11-27."
+            " Clears with: the corrected input.",
+            id="a-table-that-ends-inside-the-current-window",
+        ),
+        pytest.param(
+            lambda text: "".join(
+                line for line in text.splitlines(keepends=True) if not line < "2026-11-19"
+            ),
+            "- check_failed: the check missing or duplicate rows failed: 3 missing or duplicate"
+            " rows; first: no rows for 2026-11-16, which the base window"
+            " 2026-11-16..2026-11-22 holds, before the first period 2026-11-19."
+            " Clears with: the corrected input.",
+            id="a-table-that-starts-inside-the-base-window",
+        ),
     ],
 )
 def test_a_table_with_holes_is_a_result_with_its_figures_withheld(tmp_path, edit, blocker):

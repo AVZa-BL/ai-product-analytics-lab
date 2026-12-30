@@ -1,5 +1,5 @@
 {
-  "fingerprint": "eb03714602c824a83701f9d4645ef1c1fad8834438c5f87a5406a73e2da7042c",
+  "fingerprint": "1680b6f9b0c30f1f5870c850c13f03b7d926141d9b05a02bb62bdcb74274c32c",
   "forms": 487,
   "forms_files": 7,
   "how": "pytest --collect-only -q in the built project (Python 3.12.3, pytest 8.4.2); files and lines counted on src/ and tests/; rows and forms counted in tests/data; the ledger of the case rendered by the package's own prepare() in a temporary folder",
@@ -33,7 +33,7 @@
     },
     {
       "doc": "Retention cells and intervals, the same-age comparison, the retention range, the event contrast\nand the installs timing. Standard library only; intervals are the one place a float is used.",
-      "lines": 453,
+      "lines": 493,
       "module": "analyst_iv_diagnose.cohorts",
       "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/cohorts.py",
       "summary": "Retention cells and intervals, the same-age comparison, the retention range, the event contrast"
@@ -96,7 +96,7 @@
     },
     {
       "doc": "What code decides may be said: checks, ranges, blockers, the premise state, the allowed\nactions, the seven conditions and the `gate` entries.\n\nCheck states are read from the `check` entries of the ledger, never passed in.",
-      "lines": 976,
+      "lines": 982,
       "module": "analyst_iv_diagnose.gates",
       "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py",
       "summary": "What code decides may be said: checks, ranges, blockers, the premise state, the allowed"
@@ -173,7 +173,7 @@
     },
     {
       "doc": "The seven data checks and their three states; all seven entries exist from the first run.",
-      "lines": 581,
+      "lines": 664,
       "module": "analyst_iv_diagnose.quality",
       "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py",
       "summary": "The seven data checks and their three states; all seven entries exist from the first run."
@@ -222,14 +222,14 @@
     },
     {
       "doc": "The players file: `player_id,date,first_seen`, one row per player and active day.",
-      "lines": 74,
+      "lines": 76,
       "module": "analyst_iv_diagnose.readers.players",
       "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/readers/players.py",
       "summary": "The players file: `player_id,date,first_seen`, one row per player and active day."
     },
     {
       "doc": "The retention table: counts only; a blank `retained` is a missing cell, never zero.",
-      "lines": 173,
+      "lines": 193,
       "module": "analyst_iv_diagnose.readers.retention",
       "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/readers/retention.py",
       "summary": "The retention table: counts only; a blank `retained` is a missing cell, never zero."
@@ -361,22 +361,22 @@
     "analyst_iv.proposers.text_block"
   ],
   "source_files": 45,
-  "source_lines": 16155,
+  "source_lines": 16306,
   "test_data_files": 23,
   "test_py_files": 77,
-  "test_py_lines": 28980,
+  "test_py_lines": 29294,
   "tests_by_file": {
     "tests/test_breakdown.py": 38,
     "tests/test_case_files.py": 9,
     "tests/test_changelog.py": 43,
     "tests/test_claims_b.py": 155,
     "tests/test_cli.py": 30,
-    "tests/test_cohorts.py": 85,
+    "tests/test_cohorts.py": 94,
     "tests/test_completeness.py": 1,
     "tests/test_computed_table.py": 69,
     "tests/test_decompose.py": 39,
     "tests/test_decompose_ratio.py": 20,
-    "tests/test_diagnose.py": 20,
+    "tests/test_diagnose.py": 22,
     "tests/test_draft.py": 53,
     "tests/test_each_form.py": 496,
     "tests/test_end_to_end.py": 9,
@@ -387,7 +387,7 @@
     "tests/test_funnel.py": 20,
     "tests/test_gate_actions.py": 17,
     "tests/test_gate_seeds.py": 6,
-    "tests/test_gate_states.py": 80,
+    "tests/test_gate_states.py": 82,
     "tests/test_gate_states_retention.py": 60,
     "tests/test_gates.py": 19,
     "tests/test_harness.py": 17,
@@ -404,9 +404,9 @@
     "tests/test_parameters.py": 22,
     "tests/test_periods.py": 88,
     "tests/test_planted_ratio.py": 3,
-    "tests/test_players.py": 12,
+    "tests/test_players.py": 13,
     "tests/test_premise.py": 56,
-    "tests/test_quality.py": 40,
+    "tests/test_quality.py": 53,
     "tests/test_quotes.py": 10,
     "tests/test_rank.py": 51,
     "tests/test_ratio_pipeline.py": 18,
@@ -418,8 +418,8 @@
     "tests/test_repair.py": 11,
     "tests/test_report.py": 64,
     "tests/test_report_sections.py": 47,
-    "tests/test_retention_pipeline.py": 53,
-    "tests/test_retention_reader.py": 28,
+    "tests/test_retention_pipeline.py": 61,
+    "tests/test_retention_reader.py": 30,
     "tests/test_retention_replay.py": 2,
     "tests/test_retention_words.py": 79,
     "tests/test_rules.py": 264,
@@ -434,5 +434,5 @@
     "tests/test_verify_gates.py": 53,
     "tests/test_verify_reasons.py": 63
   },
-  "tests_collected": 4365
+  "tests_collected": 4402
 }

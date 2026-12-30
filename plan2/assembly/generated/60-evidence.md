@@ -4,9 +4,9 @@ What was checked while the plan was built, and what each check can and cannot sh
 
 ### The plan and its suite
 
-The 38 built tasks add 45 modules (16,155 lines) and 77 test files (28,980 lines), with 23 data files for the tests. The suite collects 4,365 tests. The remaining task, [T38](#manual-task-t38--live-run-manual), is manual and builds nothing: it is the live run.
+The 38 built tasks add 45 modules (16,306 lines) and 77 test files (29,294 lines), with 23 data files for the tests. The suite collects 4,402 tests. The remaining task, [T38](#manual-task-t38--live-run-manual), is manual and builds nothing: it is the live run.
 
-The newest run of the plan's gate, on the tree after the last built task, passed. It ran 4,365 tests in 134.06 seconds and `ruff check` reported nothing. The plan's import tool found 0 problems in 15 imports from slice 1 (the plan may import 9 names), its header tool found 0 problems in 19 files derived from slice 1's plan tree, and 0 copy markers stand in the sections. A collection of the tree as it stands gives the same 4,365 tests.
+The newest run of the plan's gate, on the tree after the last built task, passed. It ran 4,402 tests in 140.43 seconds and `ruff check` reported nothing. The plan's import tool found 0 problems in 15 imports from slice 1 (the plan may import 9 names), its header tool found 0 problems in 19 files derived from slice 1's plan tree, and 0 copy markers stand in the sections. A collection of the tree as it stands gives the same 4,402 tests.
 
 Two limits of this evidence. The import and header tools belong to the plan and are not delivered with the repository; in the delivered repository `tests/test_independence.py` is what keeps slice 2 to slice 1's module `proposers`. And the gate runs `ruff check` only: `ruff format --check` is not part of it, and two test files, `tests/test_parameters.py` and `tests/test_reasons_step5.py`, were found not to be format-clean.
 

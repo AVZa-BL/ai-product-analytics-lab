@@ -1234,6 +1234,26 @@ def refinements(ctx: common.Ctx) -> list[str]:
          "No `tests/schemas.py` is kept: only the two schema tests used it, and the comparison of each closed schema with its expected text refused "
          "every mutant of the schema that was tried. That the provider accepts both schemas is checked only by the first call of the live run.",
          ["T16", "T17", _manual_id(ctx)], None),
+        ("The words of condition 4 for an onset that is `none`",
+         [quote("contract", "an onset that is `not_located` reads \"the onset is not located\" in the gate line and `gate.state`")],
+         "The contract gives the words `the onset is not located` to an onset that is `not_located` (the move began on or before the base window's "
+         "first day) and none to an onset that is `none` (no day of the pair qualifies), which closes condition 4 as well. The plan keeps the "
+         "contract's words for `not_located` and says `no onset was found: the series does not move in the headline's direction on any day of the "
+         "pair` for `none`, in the gate line and in `gate.state`, so that an event on a series that never fell is not told to move the windows, "
+         "which only a `not_located` onset asks for (the blocker `onset_not_located`). Both close condition 4, and the words of `none` sit in one "
+         "place in `gates.py`.",
+         ["T28", "T35"], None),
+        ("A window that the table does not reach, and a cohort with no row",
+         [quote("contract", "no missing period between the first and the last")],
+         "The contract says nothing of a window that the table does not reach, or of a retention cohort that has no row. A table that stops inside "
+         "the current window, or starts inside the base window, has no period missing between its first and its last, and read as it stood it was "
+         "valued on the days that it holds, with the others read as nobody. The plan values a window only when the table holds all of its days: "
+         "`rows_complete` fails a table that lacks a day (for a table of weeks, the week) of the current or the base window, names the earliest "
+         "one and the side it lies on, and does so whatever `data_through` says; a window before the base is not required. A cohort with no row "
+         "is a size that is not known and never 0 installs: the installs of its row and the size of its window are not said, `parts_sum_to_total` "
+         "names the row that is not there, and a retention headline's `partial_window` reads a cohort with no row as a blank cell, which is not yet "
+         "observable while the cohort is not due.",
+         [mod("quality.py"), mod("cohorts.py"), "T34"], None),
     ]
     n = ctx.n("spec_refinements").value
     if len(R) + len(superseded(ctx)) != n:

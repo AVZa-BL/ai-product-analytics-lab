@@ -1,0 +1,22 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___ test_a_listed_form_is_refused_in_its_context[retention_lifecycle:hazard] ___
+tests/test_each_form.py:68: in test_a_listed_form_is_refused_in_its_context
+    report = typed(row)
+             ^^^^^^^^^^
+tests/rules_harness.py:169: in typed
+    cites = ids(row["cites"])
+            ^^^^^^^^^^^^^^^^^
+tests/rules_harness.py:167: in ids
+    return [id_of(fx.ledger, location) for location in locations]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/rules_harness.py:148: in id_of
+    raise LookupError(f"{len(found)} entries at {location!r}: a cite names exactly one")
+E   LookupError: 0 entries at 'lifecycle|metric="Active players in the window"|win="W1"|seg="all"|stat="new"': a cite names exactly one
+----------------------------- Captured stdout call -----------------------------
+breakdown rows 490 retention rows 84 player-days 116229 -> /tmp/case-wi2r_vhg
+rows 126 case rows compared 42 differences 0
+=========================== short test summary info ============================
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:hazard]
+1 failed, 482 deselected in 16.27s
+exit 1

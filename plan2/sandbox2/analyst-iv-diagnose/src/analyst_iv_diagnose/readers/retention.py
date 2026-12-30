@@ -55,7 +55,8 @@ class RetentionTable:
 
 
 def read_retention(table: Table, header: Header) -> RetentionTable:
-    """Type the rows; raises InputError for a percent-only export or two non-`all` segments.
+    """Type the rows; raises InputError for a percent-only export, a column that no row calls
+    `all` (a percent, a rate or a note beside the segments), or two non-`all` segments.
 
     The reading depends on the file alone: the header is not consulted. A blank `retained`, a row
     that is missing, a row twice, a cohort size that changes between ages and an age the header
@@ -66,6 +67,7 @@ def read_retention(table: Table, header: Header) -> RetentionTable:
         if name not in columns:
             raise InputError(f"{file}: has no column named {name}")
     segment_columns = tuple(name for name in columns if name not in _FIXED)
+    _refuse_a_column_with_no_total(table, segment_columns)
     _refuse_too_many_values(table, segment_columns)
     cells: list[Cell] = []
     problems: list[str] = []
@@ -85,6 +87,24 @@ def read_retention(table: Table, header: Header) -> RetentionTable:
         raise InputError(message, problems=problems)
     assert grain is not None  # the table has a row, and none of its rows had a problem
     return RetentionTable(segment_columns=segment_columns, cells=tuple(cells), cohort_grain=grain)
+
+
+def _refuse_a_column_with_no_total(table: Table, segment_columns: tuple[str, ...]) -> None:
+    """Raises InputError for one segment column that holds `all` in no row: every other name is
+    read as a segment, so a percent, a rate or a note would be one, and so would a segment whose
+    total rows are written blank or `All`. Two such columns are a row split by two dimensions,
+    which the reading of the rows refuses in its own words."""
+    lacking = [
+        name
+        for name in segment_columns
+        if "all" not in {row[table.header.index(name)] for row in table.rows}
+    ]
+    if len(lacking) == 1:
+        raise InputError(
+            f"{table.file}: column {lacking[0]} is not one of the fixed columns and holds `all` in"
+            " no row; remove it if it is a percent, a rate or a note, and write `all` in the total"
+            " rows if it is a segment"
+        )
 
 
 def _refuse_too_many_values(table: Table, segment_columns: tuple[str, ...]) -> None:

@@ -131,6 +131,7 @@ _CHANGES: Final = ("definition_change", "tracking_change")
 _WINDOW_LENGTHS: Final = (1, 7)  # days
 _BASIS_DAYS: Final = {"week_over_week": 7, "day_vs_week_earlier": 1}
 _WEEK = 7
+_CASE_ONLY: Final = "differ only in letter case"
 
 
 def run_checks(
@@ -224,7 +225,8 @@ def _check(name: CheckName, state: CheckState, reason: str = "", needs: str | No
 def _partial_window(header: Header, windows: Windows, retention: RetentionTable | None) -> Check:
     """Complete only when the export says that it holds the whole last day of the window. For a
     retention headline: when every cell of the total, at the headline age, of both windows is
-    observable (failed: a cell is not yet observable; not_checkable: one is provisional)."""
+    observable (failed: a cell is not yet observable, and a cohort with no row is such a cell;
+    not_checkable: one is provisional)."""
     if header.headline == "retention":
         return _cells_complete(header, windows, retention)
     last = windows.current.last
@@ -248,12 +250,17 @@ def _cells_complete(header: Header, windows: Windows, table: RetentionTable) -> 
     due = {
         cohort for window in (windows.base, windows.current) for cohort in _cohorts(table, window)
     }
+    held = [
+        cell
+        for cell in table.cells
+        if cell.dim is None and cell.age == age and (cell.cohort_start, cell.cohort_end) in due
+    ]
+    # a cohort with no row at the age is a cell that is not there: it is read as blank, so that a
+    # window with a cohort that is not yet observable is not valued over the cohorts that are
+    units = {cell.age: cell.age_unit for cell in table.cells}
+    lacking = due - {(cell.cohort_start, cell.cohort_end) for cell in held}
     cells = sorted(
-        (
-            cell
-            for cell in table.cells
-            if cell.dim is None and cell.age == age and (cell.cohort_start, cell.cohort_end) in due
-        ),
+        [*held, *(_blank(table, units, start, end, age, None, "all") for start, end in lacking)],
         key=lambda cell: cell.cohort_start,
     )
     states = {"not_yet_observable": [], "provisional": []}
@@ -289,14 +296,44 @@ def _rows_complete(
 ) -> Check:
     if data is None and retention is None:
         return _check("rows_complete", "not_checkable", "no breakdown was given")
-    holes, first = (0, "") if data is None else _holes(data, steps if data.kind == "funnel" else ())
+    wanted = (("base window", windows.base), ("current window", windows.current))
+    holes, first = (
+        (0, "") if data is None else _holes(data, steps if data.kind == "funnel" else (), wanted)
+    )
     faults = [] if retention is None else _retention_faults(retention, header, windows)
+    if data is not None and retention is not None:
+        faults = [*_other_letters(data, retention), *faults]
     holes += len(faults)
     if not holes:
         return _check("rows_complete", "passed")
     first = first or faults[0]
     reason = first if holes == 1 else f"{holes} missing or duplicate rows; first: {first}"
     return _check("rows_complete", "failed", reason)
+
+
+def _other_letters(data: Breakdown, table: RetentionTable) -> list[str]:
+    """The columns and segment values of the retention table that the breakdown writes in other
+    letters (`ios` and `iOS`, `Platform` and `platform`), each named with both spellings: the two
+    tables are joined by the exact spelling, so such a segment would meet no row of the breakdown.
+    A value that the breakdown does not hold in any letters is no fault."""
+    faults = []
+    for column in table.segment_columns:
+        held = {cell.seg for cell in table.cells if cell.dim == column}
+        for index, dim in enumerate(data.dimensions):
+            if column.casefold() != dim.casefold():
+                continue
+            if column != dim:
+                faults.append(f"retention column {column} and breakdown column {dim} {_CASE_ONLY}")
+            values = sorted({row.dims[index] for row in data.rows} - {TOTAL})
+            for seg in sorted(held - set(values)):
+                other = next(
+                    (value for value in values if value.casefold() == seg.casefold()), None
+                )
+                if other is not None:
+                    faults.append(
+                        f"retention {column}={seg} and breakdown {dim}={other} {_CASE_ONLY}"
+                    )
+    return faults
 
 
 def _retention_faults(table: RetentionTable, header: Header, windows: Windows) -> list[str]:
@@ -321,11 +358,7 @@ def _retention_faults(table: RetentionTable, header: Header, windows: Windows) -
             for start, end in _cohorts(table, window):
                 for age in ages:
                     found = rows.get((start, end, age, dim, seg))
-                    blank = Cell(
-                        cohort_start=start, cohort_end=end, age=age,
-                        age_unit=units.get(age, "week" if table.cohort_grain == "week" else "day"),
-                        cohort_size=0, retained=None, dim=dim, seg=seg, line=0,
-                    )  # fmt: skip
+                    blank = _blank(table, units, start, end, age, dim, seg)
                     if cell_state(found or blank, header, header.as_of) != "missing":
                         continue
                     name = f"{start} D{age} {_row_name(dim, seg)}"
@@ -341,16 +374,36 @@ def _retention_faults(table: RetentionTable, header: Header, windows: Windows) -
     return faults
 
 
+def _blank(
+    table: RetentionTable,
+    units: dict[int, Literal["day", "week"]],
+    start: date,
+    end: date,
+    age: int,
+    dim: str | None,
+    seg: str,
+) -> Cell:
+    """The cell that a row the table lacks would be: blank, of nobody."""
+    unit = units.get(age, "week" if table.cohort_grain == "week" else "day")
+    return Cell(
+        cohort_start=start, cohort_end=end, age=age, age_unit=unit,
+        cohort_size=0, retained=None, dim=dim, seg=seg, line=0,
+    )  # fmt: skip
+
+
 def _row_name(dim: str | None, seg: str) -> str:
     return "all" if dim is None else f"{dim}={seg}"
 
 
-def _holes(data: Breakdown, steps: tuple[str, ...]) -> tuple[int, str]:
+def _holes(
+    data: Breakdown, steps: tuple[str, ...], wanted: tuple[tuple[str, DateRange], ...]
+) -> tuple[int, str]:
     """How many rows are missing, repeated or untrue, and the first of them in words: a period
-    with no row between the first and the last, a row that repeats an earlier one, a cell (a
-    funnel step too) that a period lacks although another has it, a numerator over no denominator,
-    a funnel step with more users than the step before. The reader kept every row as found;
-    nothing is repaired."""
+    with no row between the first and the last, a period of a window that the table does not reach
+    (`wanted`: a name and a window each; a window is valued only when the table holds all its
+    days), a row that repeats an earlier one, a cell (a funnel step too) that a period lacks
+    although another has it, a numerator over no denominator, a funnel step with more users than
+    the step before. The reader kept every row as found; nothing is repaired."""
     periods = data.periods()
     stride = timedelta(days=1 if data.grain == "day" else _WEEK)
     days = {_first_day(period) for period in periods}
@@ -363,6 +416,24 @@ def _holes(data: Breakdown, steps: tuple[str, ...]) -> tuple[int, str]:
             day += stride
         between = f"between the first period {periods[0]} and the last {periods[-1]}"
         gap = f"no rows for {_label(day, data.grain)}, {between}"
+    # a day of a window outside [first, last] is no gap of the table, and it is no one's zero either
+    short = [
+        (day, name, window)
+        for name, window in wanted
+        for day in _window_periods(window, data.grain)
+        if not first <= day <= last
+    ]
+    reach = ""
+    if short:
+        day, name, window = min(short, key=lambda found: found[0])
+        side = (
+            f"after the last period {periods[-1]}"
+            if day > last
+            else f"before the first period {periods[0]}"
+        )
+        reach = (
+            f"no rows for {_label(day, data.grain)}, which the {name} {window.iso()} holds, {side}"
+        )
 
     seen: dict[tuple[date | str, tuple[str, ...], str | None], Row] = {}
     repeats, repeat = 0, ""
@@ -403,7 +474,16 @@ def _holes(data: Breakdown, steps: tuple[str, ...]) -> tuple[int, str]:
             if before and after and after.value > before.value:
                 named = f"{period} {_cell(data, dims)}"
                 untrue.append(f"{named}: {later} has more users than {earlier}")
-    return gaps + repeats + absent + len(untrue), gap or repeat or lacking or next(iter(untrue), "")
+    count = gaps + len(short) + repeats + absent + len(untrue)
+    return count, gap or reach or repeat or lacking or next(iter(untrue), "")
+
+
+def _window_periods(window: DateRange, grain: str) -> tuple[date, ...]:
+    """The first days of the periods that make a window: its days, or its week (a window that is
+    not one ISO week of a week-grain table has none: the arithmetic refuses it in words)."""
+    if grain == "day":
+        return window.dates()
+    return (window.first,) if window.week_label() else ()
 
 
 def _first_day(period: date | str) -> date:
@@ -466,9 +546,12 @@ def _parts_sum_to_total(
 
 def _segment_sums(table: RetentionTable, header: Header, windows: Windows) -> list[str]:
     """The segment columns whose rows do not add to the `all` row, at an age and in a window pair
-    (the older pair only when the table holds cohorts of the window before the base)."""
+    (the older pair only when the table holds cohorts of the window before the base); a row that a
+    cohort lacks is named as that, not as a sum that differs."""
     return [
-        f"the rows of {cell.dim} do not add to the all row at D{cell.age}"
+        f"no row for {cell.absent_row}"
+        if cell.absent_row
+        else f"the rows of {cell.dim} do not add to the all row at D{cell.age}"
         for cell in (*retention_cells(table, header, windows), *older_cells(table, header, windows))
         if cell.segment_sum is False
     ]

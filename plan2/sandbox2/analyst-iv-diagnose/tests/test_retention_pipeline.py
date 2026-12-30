@@ -32,6 +32,7 @@ from analyst_iv_diagnose.locations import family_of, make, parse
 from analyst_iv_diagnose.periods import build_windows
 from analyst_iv_diagnose.premise import PremiseQuotes
 from analyst_iv_diagnose.quality import run_checks
+from analyst_iv_diagnose.readers.breakdown import read_breakdown
 from analyst_iv_diagnose.readers.retention import read_retention
 from analyst_iv_diagnose.readers.table import read_table
 from analyst_iv_diagnose.repair import DEFAULT_MAX_REPAIRS
@@ -562,8 +563,8 @@ def world(source="B", **changes):
     return header, windows, read_retention(table, header)
 
 
-def check_of(name, header, windows, table):
-    return next(c for c in run_checks(header, windows, None, retention=table) if c.name == name)
+def check_of(name, header, windows, table, data=None):
+    return next(c for c in run_checks(header, windows, data, retention=table) if c.name == name)
 
 
 def checked(name, header, windows, table):
@@ -625,6 +626,53 @@ def test_a_blank_an_absent_a_repeated_cell_or_a_changing_cohort_size_fails_rows_
         assert checked("rows_complete", header, windows, edit) == (state, reason)
 
 
+OTHER_LETTERS = "differ only in letter case"
+
+
+@pytest.mark.parametrize(
+    ("column", "renames", "state", "reason"),
+    [
+        pytest.param("platform", {"iOS": "Web"}, "passed", "", id="a-segment-the-breakdown-lacks"),
+        pytest.param(
+            "platform",
+            {"iOS": "ios"},
+            "failed",
+            f"retention platform=ios and breakdown platform=iOS {OTHER_LETTERS}",
+            id="a-value-in-other-letters",
+        ),
+        pytest.param(
+            "platform",
+            {"iOS": "ios", "Android": "android"},
+            "failed",
+            "2 missing or duplicate rows; first: retention platform=android and breakdown"
+            f" platform=Android {OTHER_LETTERS}",
+            id="two-values-in-other-letters-are-two",
+        ),
+        pytest.param(
+            "Platform",
+            {},
+            "failed",
+            f"retention column Platform and breakdown column platform {OTHER_LETTERS}",
+            id="a-column-in-other-letters",
+        ),
+    ],
+)
+def test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete(
+    column, renames, state, reason
+):
+    header, windows, table = world()
+    path = file_set("B")["breakdown"]
+    data = read_breakdown(read_table(path.name, path.read_bytes()), header)
+    respelt = replace(table, segment_columns=(column,), cells=tuple(
+        c if c.dim is None else replace(c, dim=column, seg=renames.get(c.seg, c.seg))
+        for c in table.cells
+    ))  # fmt: skip
+
+    check = check_of("rows_complete", header, windows, respelt, data)
+
+    assert (check.state, check.reason) == (state, reason)
+
+
 def test_a_cell_that_cannot_be_observed_yet_is_not_a_hole_and_age_7_is_not_read():
     # the cohort of the 29th has its day 1 on the 30th, a day that as_of 2026-11-30 has not
     # finished; the age 7 cells of the case are blank and age 7 is not declared
@@ -670,6 +718,21 @@ def test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_
     )
     assert check_of("parts_sum_to_total", header, windows, alone).needs == (
         "a segment column in the retention table"
+    )
+
+
+def test_a_row_that_a_cohort_lacks_fails_parts_sum_to_total_as_a_row_that_is_not_there():
+    header, windows, table = world()
+    young = date(2026, 11, 29)
+    no_young_cohort = replace(table, cells=tuple(c for c in table.cells if c.cohort_start != young))
+
+    assert checked("parts_sum_to_total", header, windows, absent(table)) == (
+        "failed",
+        "no row for 2026-11-25 D1 platform=iOS",
+    )
+    assert checked("parts_sum_to_total", header, windows, no_young_cohort) == (
+        "failed",
+        "no row for 2026-11-29 D1 all",
     )
 
 
@@ -740,6 +803,30 @@ def test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_
     )
 
     assert checked("partial_window", header, windows, table) == (state, reason)
+
+
+@pytest.mark.parametrize(
+    ("as_of", "gone", "state", "reason"),
+    [
+        pytest.param(
+            date(2026, 11, 30), date(2026, 11, 29), "failed",
+            "the D1 cell of cohort 2026-11-29 is not yet observable",
+            id="a-cohort-not-yet-due-with-no-row-is-a-cell-not-yet-observable",
+        ),
+        pytest.param(
+            date(2026, 12, 1), date(2026, 11, 25), "passed", "",
+            id="a-due-cohort-with-no-row-is-for-the-rows-check",
+        ),
+    ],
+)  # fmt: skip
+def test_a_retention_headline_reads_a_cohort_with_no_row_as_a_cell_that_is_not_there(
+    as_of, gone, state, reason
+):
+    header, windows, table = world(as_of=as_of)
+    header = replace(header, headline="retention", metric=RET)
+    held = replace(table, cells=tuple(c for c in table.cells if c.cohort_start != gone))
+
+    assert checked("partial_window", header, windows, held) == (state, reason)
 
 
 def test_the_partial_window_of_an_additive_headline_does_not_read_the_table():
@@ -958,6 +1045,33 @@ def test_installs_without_a_timing_or_without_any_say_that_they_were_not_read(re
     ledger = recipes.apply(diagnosis.ledger, recipe, windows=diagnosis.computed.windows)
 
     assert tables.installs_table(ledger) == lines
+
+
+def total_only_without_the_29th(text: str) -> str:
+    """The retention file as the all rows only, without any row of the cohort of the 29th."""
+    rows = list(csv.reader(io.StringIO(text)))
+    kept = [rows[0][:6]] + [r[:6] for r in rows[1:] if r[6] == "all" and r[0] != "2026-11-29"]
+    out = io.StringIO()
+    csv.writer(out, lineterminator="\n").writerows(kept)
+    return out.getvalue()
+
+
+def test_a_cohort_that_is_not_yet_due_and_has_no_row_is_not_0_installs():
+    # as_of the 30th, the cohort of the 29th has no D1 cell yet and the file leaves it out: nothing
+    # is a hole, and the installs of the current window are the six cohorts that the file holds
+    files = edited(file_set("B"), "retention", total_only_without_the_29th, scratch())
+    files = edited(files, "header", lambda t: t.replace("2026-12-01", "2026-11-30"), scratch())
+
+    diagnosis = run_diagnosis(ask(files)).diagnosis
+
+    assert {c.name: c.state for c in diagnosis.computed.checks}["rows_complete"] == "passed"
+    assert texts(diagnosis, "installs") == {}
+    assert section(render_markdown(diagnosis), "Installs") == [
+        "the installs of the scope were not read"
+    ]
+    cells = texts(diagnosis, "retention")
+    assert cells[ret("all", "cohort_size_base")] == "6438"
+    assert ret("all", "cohort_size_current") not in cells  # the six cohorts are not the window
 
 
 def test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log():

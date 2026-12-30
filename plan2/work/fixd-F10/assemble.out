@@ -1,0 +1,5 @@
+build_parts: 15 part(s) written, 309 number(s) recorded in numbers.json
+150 file blocks checked, 114 superseded by a later quote, 0 problem(s)
+parsed 606 blocks: {'file': 262, 'patch': 2, 'copy': 0, 'bash': 127, 'run': 102, 'text': 111, 'other': 2}; tasks: ['T00', 'T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08', 'T09', 'T10', 'T11', 'T12', 'T13', 'T14', 'T15', 'T16', 'T17', 'T18', 'T19', 'T20', 'T21', 'T22', 'T23', 'T24', 'T25', 'T26', 'T27', 'T28', 'T29', 'T30', 'T31', 'T32', 'T33', 'T34', 'T35', 'T36', 'T37']
+lint_document: PASS (39 task sections, 375 headings, 718 links checked)
+assemble: wrote assembly/installed/2026-12-03-analyst-iv-diagnose-replayable-plan.md (6152198 bytes, 124879 lines, sha256 1e04480de83b5c35)

@@ -104,6 +104,12 @@ def test_columns_may_come_in_any_order_and_a_player_is_in_the_set_of_each_active
             id="a-first_seen-that-is-not-iso",
         ),
         pytest.param(
+            HEAD + ",2026-11-23,2026-11-01\n,2026-11-23,2026-11-01\n",
+            f"{NAME}: 2 cell(s) cannot be read; first: {NAME}: row 2, column player_id: (empty)"
+            " is not a player id; a row names a player",
+            id="an-empty-player_id-is-no-player-and-is-not-listed-twice",
+        ),
+        pytest.param(
             HEAD + "p1,bad,bad\n",
             f"{NAME}: 2 cell(s) cannot be read; first: {NAME}: row 2, column date: bad {BAD_DATE}",
             id="two-cells-of-one-row-are-two",

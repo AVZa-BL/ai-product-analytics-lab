@@ -57,8 +57,10 @@ class RetentionCell:
     seg: str  # "all" or the segment value
     dim: str | None  # the segment column; None for "all"
     state: CellStateName  # the weakest state among the cells of both windows
-    cohort_size_base: int | None  # None: a cohort of the older window is not in the file
-    cohort_size_current: int
+    # None: a cohort of the window has no row in the file, whatever the age (not 0 installs), or,
+    # for the base window of the older pair, no row at this age
+    cohort_size_base: int | None
+    cohort_size_current: int | None
     retained_base: int
     retained_current: int
     wilson_base: Interval | None
@@ -67,6 +69,9 @@ class RetentionCell:
     # the dimension's rows add to the `all` row; None for "all", and for the older pair when a
     # cohort of its older window lacks a row to add
     segment_sum: bool | None
+    # the first row that the sum lacks (`2026-11-25 D1 platform=Android`): what makes it fail when
+    # the fault is an absent row and not a count that differs; None otherwise
+    absent_row: str | None
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -202,9 +207,14 @@ def _cells(
                     dim=dim,
                     state=state,
                     cohort_size_base=(
-                        None if older and not view.holds(windows.base, age, dim, seg) else base.size
+                        None
+                        if not view.sized(windows.base, dim, seg)
+                        or (older and not view.holds(windows.base, age, dim, seg))
+                        else base.size
                     ),
-                    cohort_size_current=current.size,
+                    cohort_size_current=(
+                        current.size if view.sized(windows.current, dim, seg) else None
+                    ),
                     retained_base=base.kept,
                     retained_current=current.kept,
                     wilson_base=wilson_base,
@@ -214,6 +224,11 @@ def _cells(
                         None
                         if dim is None
                         else view.segment_sum(windows, age, dim, segment_values[dim], older=older)
+                    ),
+                    absent_row=(
+                        None
+                        if dim is None
+                        else view.first_absent(windows, age, dim, segment_values[dim], older=older)
                     ),
                 )
             )
@@ -295,17 +310,21 @@ def event_contrast(
 def installs(
     table: RetentionTable, header: Header, windows: Windows, direction: Direction
 ) -> tuple[InstallsResult, ...]:
-    """The cohort sizes of the two windows for `all` and each segment value, with their timing."""
+    """The cohort sizes of the two windows for `all` and each segment value, with their timing. A
+    row of which a cohort of either window has no row in the table is left out: that cohort is not
+    0 installs, and what its window held is not said."""
     view = _View(table, header)
     results: list[InstallsResult] = []
     for dim, seg in ((None, "all"), *_segments(table)):
+        if not (view.sized(windows.base, dim, seg) and view.sized(windows.current, dim, seg)):
+            continue
         sizes = {
             (start, end): size
             for (start, end, row_dim, row_seg), size in view.sizes.items()
             if (row_dim, row_seg) == (dim, seg)
         }
         total = {
-            name: sum(sizes.get(cohort, 0) for cohort in view.cohorts(window))
+            name: sum(sizes[cohort] for cohort in view.cohorts(window))
             for name, window in (("base", windows.base), ("current", windows.current))
         }
         if total["base"] == 0:  # a change from nothing is not a change
@@ -399,6 +418,11 @@ class _View:
             return ((window.first, window.last),)
         return tuple((day, day) for day in window.dates())
 
+    def sized(self, window: DateRange, dim: str | None, seg: str) -> bool:
+        """Whether the file has a row, of any age, for every cohort of a window in one row: a
+        cohort with no row has no size, which is not 0."""
+        return all((*cohort, dim, seg) in self.sizes for cohort in self.cohorts(window))
+
     def holds(self, window: DateRange, age: int, dim: str | None, seg: str) -> bool:
         """Whether the file has a row for every cohort of a window at one age of one row."""
         return all((*cohort, age, dim, seg) in self.rows for cohort in self.cohorts(window))
@@ -412,7 +436,7 @@ class _View:
                 cohort_end=end,
                 age=age,
                 age_unit=self.units.get(age, "day"),
-                cohort_size=0,
+                cohort_size=self.sizes.get((start, end, dim, seg), 0),  # a row of another age
                 retained=None,
                 dim=dim,
                 seg=seg,
@@ -428,22 +452,38 @@ class _View:
             whole=all(cell.retained is not None for cell in cells),
         )
 
+    def first_absent(
+        self, windows: Windows, age: int, dim: str, values: list[str], *, older: bool = False
+    ) -> str | None:
+        """The first row, of the `all` row and the rows of `dim`, that a cohort of the two windows
+        lacks, as `2026-11-25 D1 platform=Android`; None when none is lacking. For the older pair
+        (`older`) the window before is not read."""
+        for window in (windows.base, windows.current):
+            if older and window is windows.base:
+                continue
+            for start, end in self.cohorts(window):
+                for row_dim, seg in ((None, "all"), *((dim, value) for value in values)):
+                    if (start, end, age, row_dim, seg) not in self.rows:
+                        return f"{start} D{age} {'all' if row_dim is None else f'{dim}={seg}'}"
+        return None
+
     def segment_sum(
         self, windows: Windows, age: int, dim: str, values: list[str], *, older: bool = False
     ) -> bool | None:
-        """Whether, for every cohort of both windows, the rows of `dim` add to the `all` row. For
-        the older pair (`older`) a cohort of its base window that lacks a row is not added and the
-        answer, unless a cohort that is there fails, is None: nothing says that window is whole."""
+        """Whether, for every cohort of both windows, the rows of `dim` add to the `all` row. A row
+        that a cohort lacks fails the sum (`first_absent`); for the older pair (`older`) a cohort of
+        its base window that lacks a row is not added and the answer, unless a cohort that is there
+        fails, is None: nothing says that window is whole."""
+        if self.first_absent(windows, age, dim, values, older=older):
+            return False
         unread = False
         for window in (windows.base, windows.current):
             for start, end in self.cohorts(window):
                 total = self.rows.get((start, end, age, None, "all"))
                 parts = [self.rows.get((start, end, age, dim, value)) for value in values]
                 if total is None or any(part is None for part in parts):
-                    if older and window is windows.base:
-                        unread = True
-                        continue
-                    return False
+                    unread = True  # the window before, of the older pair
+                    continue
                 rows = [part for part in parts if part is not None]
                 if sum(part.cohort_size for part in rows) != total.cohort_size:
                     return False

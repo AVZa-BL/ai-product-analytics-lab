@@ -12,7 +12,7 @@ from datetime import date
 import pytest
 
 from analyst_iv_diagnose.header import read_header
-from analyst_iv_diagnose.periods import DateRange, build_windows
+from analyst_iv_diagnose.periods import DateRange, Windows, build_windows
 from analyst_iv_diagnose.quality import (
     CHECK_NAMES,
     SHORT_NAMES,
@@ -209,8 +209,66 @@ def test_a_hole_in_the_table_fails_its_check_and_withholds_every_family(
         assert got == consequence("failed", needs[name], "fix_tracking")
 
 
+def between(first, last):
+    """The rows of the case's breakdown whose period lies in [first, last] (ISO dates sort)."""
+    return lambda lines: [lines[0], *(line for line in lines[1:] if first <= line[:10] <= last)]
+
+
+# A table that does not reach a window is cut from the case's: the days that it lacks are named,
+# not read as nobody. The first day is the earliest day of either window that has no row.
+REACH = [
+    pytest.param(
+        between("0", "2026-11-27"),
+        "2 missing or duplicate rows; first: no rows for 2026-11-28, which the current window"
+        " 2026-11-23..2026-11-29 holds, after the last period 2026-11-27",
+        id="ends-inside-the-current-window",
+    ),
+    pytest.param(
+        between("2026-11-19", "9"),
+        "3 missing or duplicate rows; first: no rows for 2026-11-16, which the base window"
+        " 2026-11-16..2026-11-22 holds, before the first period 2026-11-19",
+        id="starts-inside-the-base-window",
+    ),
+    pytest.param(
+        between("2026-11-16", "2026-11-28"),
+        "no rows for 2026-11-29, which the current window 2026-11-23..2026-11-29 holds,"
+        " after the last period 2026-11-28",
+        id="one-day-short",
+    ),
+    pytest.param(between("2026-11-16", "9"), None, id="exactly-the-two-windows"),
+    pytest.param(between("2026-11-09", "9"), None, id="with-the-window-before-too"),
+]
+
+
+@pytest.mark.parametrize(("edit", "reason"), REACH)
+@pytest.mark.parametrize("through", [None, "2026-12-01 06:00"], ids=["no-data-through", "honest"])
+def test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says(
+    header, windows, case_lines, edit, reason, through
+):
+    edited = table("\n".join(edit(case_lines)) + "\n", header)
+
+    checks = named(run_checks(replace(header, data_through=through), windows, edited))
+
+    check = checks["rows_complete"]
+    assert (check.state, check.reason) == (("failed", reason) if reason else ("passed", ""))
+    assert (check.withholds, check.action, check.needs) == consequence(
+        check.state, THE_TABLES, "fix_tracking"
+    )
+
+
 def rows(*lines):
     return "period,platform,value\n" + "".join(f"{line}\n" for line in lines)
+
+
+@pytest.fixture(scope="module")
+def two_days():
+    """Two windows of one day each, the 23rd and the 24th of November, which the small tables
+    below reach: what they lack is then their own, not the case's windows'."""
+
+    def day(number):
+        return DateRange(first=date(2026, 11, number), last=date(2026, 11, number))
+
+    return Windows(current=day(24), base=day(23), before=day(22), basis="day_vs_week_earlier")
 
 
 @pytest.mark.parametrize(
@@ -274,13 +332,37 @@ def rows(*lines):
         ),
     ],
 )
-def test_rows_complete_judges_periods_repeats_and_cells(header, windows, text, state, reason):
-    check = named(run_checks(header, windows, table(text, header)))["rows_complete"]
+def test_rows_complete_judges_periods_repeats_and_cells(header, two_days, text, state, reason):
+    check = named(run_checks(header, two_days, table(text, header)))["rows_complete"]
 
     assert (check.state, check.reason) == (state, reason)
     assert (check.withholds, check.action, check.needs) == consequence(
         state, THE_TABLES, "fix_tracking"
     )
+
+
+@pytest.mark.parametrize(
+    ("text", "reason"),
+    [
+        pytest.param(rows("2026-W47,iOS,2", "2026-W48,iOS,3"), None, id="both-weeks"),
+        pytest.param(
+            rows("2026-W47,iOS,2"),
+            "no rows for 2026-W48, which the current window 2026-11-23..2026-11-29 holds,"
+            " after the last period 2026-W47",
+            id="the-current-week-is-not-there",
+        ),
+        pytest.param(
+            rows("2026-W48,iOS,3"),
+            "no rows for 2026-W47, which the base window 2026-11-16..2026-11-22 holds,"
+            " before the first period 2026-W48",
+            id="the-base-week-is-not-there",
+        ),
+    ],
+)
+def test_a_table_of_weeks_must_hold_the_week_of_each_window(header, windows, text, reason):
+    check = named(run_checks(header, windows, table(text, header)))["rows_complete"]
+
+    assert (check.state, check.reason) == (("failed", reason) if reason else ("passed", ""))
 
 
 @pytest.mark.parametrize(

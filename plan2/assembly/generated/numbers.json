@@ -562,14 +562,14 @@
       "12-for-the-owner",
       "60-evidence"
     ],
-    "value": 4365
+    "value": 4402
   },
   "gate_seconds": {
     "how": "pytest line of the newest gate output",
     "parts": [
       "60-evidence"
     ],
-    "value": 134.06
+    "value": 140.43
   },
   "gate_seeds": {
     "how": "tests/test_gate_seeds.py SEEDS, read with ast from the built tree",
@@ -614,14 +614,14 @@
     "parts": [
       "80-not-verified-tasks"
     ],
-    "value": 299
+    "value": 307
   },
   "items_total": {
     "how": "items of the unverified lists of the result records",
     "parts": [
       "80-not-verified-tasks"
     ],
-    "value": 319
+    "value": 327
   },
   "last_built": {
     "how": "last task with a result record",
@@ -1357,14 +1357,14 @@
     "parts": [
       "61-mutation-table"
     ],
-    "value": 51
+    "value": 53
   },
   "mut_t31_tried": {
     "how": "entries of work/T31/mutations.json",
     "parts": [
       "61-mutation-table"
     ],
-    "value": 52
+    "value": 54
   },
   "mut_t32_not": {
     "how": "entries of work/T32/mutations.json with caught false",
@@ -1399,14 +1399,14 @@
     "parts": [
       "61-mutation-table"
     ],
-    "value": 96
+    "value": 109
   },
   "mut_t33_tried": {
     "how": "entries of work/T33/mutations.json",
     "parts": [
       "61-mutation-table"
     ],
-    "value": 96
+    "value": 109
   },
   "mut_t34_not": {
     "how": "entries of work/T34/mutations.json with caught false",
@@ -1420,14 +1420,14 @@
     "parts": [
       "61-mutation-table"
     ],
-    "value": 59
+    "value": 74
   },
   "mut_t34_tried": {
     "how": "entries of work/T34/mutations.json",
     "parts": [
       "61-mutation-table"
     ],
-    "value": 64
+    "value": 79
   },
   "mut_t35_not": {
     "how": "entries of work/T35/mutations.json with caught false",
@@ -1441,14 +1441,14 @@
     "parts": [
       "61-mutation-table"
     ],
-    "value": 37
+    "value": 43
   },
   "mut_t35_tried": {
     "how": "entries of work/T35/mutations.json",
     "parts": [
       "61-mutation-table"
     ],
-    "value": 37
+    "value": 43
   },
   "mut_t36_not": {
     "how": "entries of work/T36/mutations.json with caught false",
@@ -1514,7 +1514,7 @@
       "40-how-to-review",
       "61-mutation-table"
     ],
-    "value": 3735
+    "value": 3771
   },
   "mutations_earlier_base": {
     "how": "entries of work/Tnn/mutations.json of the tasks that the build notes say were measured on the earlier base",
@@ -1546,7 +1546,7 @@
       "40-how-to-review",
       "61-mutation-table"
     ],
-    "value": 3826
+    "value": 3862
   },
   "origin_commit": {
     "how": "the commit named by the Origin headers of the adapted files",
@@ -1630,7 +1630,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": "4365 passed in 134.06s (0:02:14)"
+    "value": "4402 passed in 140.43s (0:02:20)"
   },
   "pytest_version": {
     "how": "pytest of the measurement",
@@ -1711,7 +1711,7 @@
     "parts": [
       "22-executor"
     ],
-    "value": 113956
+    "value": 116080
   },
   "quotes_superseded": {
     "how": "file blocks that a later file block of the same path replaces or a later Delete line removes",
@@ -1719,14 +1719,14 @@
       "12-for-the-owner",
       "80-not-verified"
     ],
-    "value": 111
+    "value": 114
   },
   "readme_compare": {
     "how": "counts of the built README (tests, rule rows, forms) against the measured ones",
     "parts": [
       "80-not-verified"
     ],
-    "value": "it states other counts than the tree has: test cases (4,136 against 4,365); rows of the rule files (209 against 263); of them that must pass (74 against 91); of them that must be refused (135 against 172); the plan leaves them as its README task quotes them"
+    "value": "it states other counts than the tree has: test cases (4,136 against 4,402); rows of the rule files (209 against 263); of them that must pass (74 against 91); of them that must be refused (135 against 172); the plan leaves them as its README task quotes them"
   },
   "red_tasks": {
     "how": "result records with red_confirmed true",
@@ -1740,7 +1740,7 @@
     "parts": [
       "72-refinements"
     ],
-    "value": 16
+    "value": 18
   },
   "refinements_superseded": {
     "how": "entries of part 72 that no longer differ",
@@ -1939,7 +1939,7 @@
     "parts": [
       "22-executor"
     ],
-    "value": 42
+    "value": 45
   },
   "ruff_tasks": {
     "how": "result records with ruff_clean true",
@@ -2002,7 +2002,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": 120868
+    "value": 123032
   },
   "sections_count": {
     "how": "rows of the table of contract 7.2",
@@ -2051,7 +2051,7 @@
       "60-evidence",
       "72-refinements"
     ],
-    "value": 16155
+    "value": 16306
   },
   "spec_refinements": {
     "how": "entries of 'spec_refinements' in final.json",
@@ -2059,7 +2059,7 @@
       "40-how-to-review",
       "72-refinements"
     ],
-    "value": 18
+    "value": 20
   },
   "steps_total": {
     "how": "distinct 'step' values of the tasks in final.json",
@@ -2076,7 +2076,7 @@
       "12-for-the-owner",
       "20-environment"
     ],
-    "value": 134
+    "value": 140
   },
   "swap_failed": {
     "how": "the re-base rules, decision on the ledger (trial of option B in a copy of the tree)",
@@ -2199,7 +2199,7 @@
       "12-for-the-owner",
       "60-evidence"
     ],
-    "value": 28980
+    "value": 29294
   },
   "tests_changed_tasks": {
     "how": "tasks whose section quotes again, from an earlier section, a file under analyst-iv-diagnose/tests/",
@@ -2216,28 +2216,28 @@
       "30-index",
       "60-evidence"
     ],
-    "value": 4365
+    "value": 4402
   },
   "tests_final_fewer": {
     "how": "tasks whose own test files collect fewer cases in the finished tree than their record says",
     "parts": [
       "30-index"
     ],
-    "value": 10
+    "value": 9
   },
   "tests_final_more": {
     "how": "tasks whose own test files collect more cases in the finished tree than their record says",
     "parts": [
       "30-index"
     ],
-    "value": 8
+    "value": 9
   },
   "tests_index_sum": {
     "how": "sum of collected_tests of the result records",
     "parts": [
       "30-index"
     ],
-    "value": 4000
+    "value": 4020
   },
   "uncapped_seconds": {
     "how": "the timings sentence of the amendment on the fix run (one machine)",

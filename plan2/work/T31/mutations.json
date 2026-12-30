@@ -258,5 +258,15 @@
   "change": "players: the columns are taken by position",
   "caught_by": "test_players.py::test_columns_may_come_in_any_order_and_a_player_is_in_the_set_of_each_active_day",
   "caught": true
+ },
+ {
+  "change": "players: an empty player_id is not refused",
+  "caught_by": "tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[an-empty-player_id-is-no-player-and-is-not-listed-twice]",
+  "caught": true
+ },
+ {
+  "change": "players: an empty player_id goes on to the check of a player twice on one date",
+  "caught_by": "tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[an-empty-player_id-is-no-player-and-is-not-listed-twice]",
+  "caught": true
  }
 ]

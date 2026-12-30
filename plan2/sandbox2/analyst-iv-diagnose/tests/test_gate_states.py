@@ -64,6 +64,11 @@ CAMPAIGN = "closed: the campaign has no product test (9.1)"
 DAY_PAIR = "closed: no onset on a day pair"
 SCOPE_MOVED = "closed at condition 3: the scope did not move with the net change"
 NOT_BEFORE = "closed at condition 4: the event does not precede the onset within 14 days"
+NOT_LOCATED = "the onset is not located"
+NO_ONSET = (
+    "no onset was found: the series does not move in the headline's direction on any day of"
+    " the pair"
+)
 STATES = {
     "ev1": SCOPE_MOVED,
     "ev2": NOT_BEFORE,
@@ -201,17 +206,17 @@ def test_the_six_events_of_the_case_have_these_gate_states_and_only_ev5_is_offer
         pytest.param(
             [put(relation("platform=iOS", "ev5", "onset"), "none")],
             "ev5",
-            "closed at condition 4: the onset is not located",
+            f"closed at condition 4: {NO_ONSET}",
             4,
-            "FAIL; the onset is not located",
+            f"FAIL; {NO_ONSET}",
             id="no-onset",
         ),
         pytest.param(
             [put(relation("platform=iOS", "ev5", "onset"), "not_located")],
             "ev5",
-            "closed at condition 4: the onset is not located",
+            f"closed at condition 4: {NOT_LOCATED}",
             4,
-            "FAIL; the onset is not located",
+            f"FAIL; {NOT_LOCATED}",
             id="an-onset-that-is-not-located",
         ),
         pytest.param(
@@ -642,6 +647,16 @@ def test_a_closed_event_prints_its_state_without_the_tail_and_always_seven_condi
 
     assert lines[0] == header
     assert [line[2] for line in lines if re.match(r"  \d ", line)] == list("1234567")
+
+
+@pytest.mark.parametrize("ev", ["ev1", "ev4"])
+def test_an_event_on_a_series_that_never_fell_reads_that_no_onset_was_found(ev):
+    """Android has onset `none` in the case, and its relations say `in_window` no: the line reads
+    the onset and not the window, and not the onset that is not located, which a move that began
+    before the base window has."""
+    lines = tables.gate_line(case().gates, ev, final=False)
+
+    assert numbered(lines, 4) == f"  4 FAIL; {NO_ONSET}"
 
 
 def test_the_statement_names_the_events_by_id_kind_and_state_and_never_by_the_logs_words():

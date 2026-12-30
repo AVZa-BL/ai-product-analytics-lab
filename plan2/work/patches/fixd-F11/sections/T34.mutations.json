@@ -1,0 +1,362 @@
+[
+ {
+  "change": "partial_window of a retention headline: a cell not yet observable is not_checkable and a provisional one failed (the two swapped)",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[a-day-not-yet-complete]",
+  "caught": true
+ },
+ {
+  "change": "partial_window reads age 1 and not the headline's first declared age",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[the-first-declared-age-is-the-headline-age]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete does not report a repeated retention row",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_blank_an_absent_a_repeated_cell_or_a_changing_cohort_size_fails_rows_complete",
+  "caught": true
+ },
+ {
+  "change": "rows_complete reads the ages 1, 7 and 30 whatever the header declares",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete does not compare the cohort sizes of the ages of one cohort",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_blank_an_absent_a_repeated_cell_or_a_changing_cohort_size_fails_rows_complete",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total reads the current and base windows only, never the older pair",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+  "caught": true
+ },
+ {
+  "change": "an entry with no window (the contrast) is not withheld by a check that withholds W1",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_failed_partial_window_names_itself_on_a_contrast_cell_as_on_any_other_entry",
+  "caught": true
+ },
+ {
+  "change": "the segment_sum flag of a retention is withheld like the other retention entries",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-platform-that-does-not-add-up]",
+  "caught": true
+ },
+ {
+  "change": "a retention range that cannot be judged counts as a series look",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[two-weeks-have-no-history]",
+  "caught": true
+ },
+ {
+  "change": "the intervals of the older window count as looks",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]",
+  "caught": true
+ },
+ {
+  "change": "a contrast is exceeded only when its interval lies below 0",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]",
+  "caught": true
+ },
+ {
+  "change": "the installs of a rise are written with the days below the base week",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_rise_names_the_days_above_the_base_week_in_place_of_those_below_it",
+  "caught": true
+ },
+ {
+  "change": "a range written with no age key",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[two-weeks-have-no-history]",
+  "caught": true
+ },
+ {
+  "change": "the segment names include the splits of every age",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_brief_is_read_against_the_retention_change_and_names_one_segment",
+  "caught": true
+ },
+ {
+  "change": "the level of a contrast written as 95 and not 0.95",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+  "caught": true
+ },
+ {
+  "change": "the installs are looked at in the direction opposite to the headline's change",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_case_gives_the_installs_of_each_row_with_their_days_below_the_base_week",
+  "caught": true
+ },
+ {
+  "change": "the cells of the older window are never made",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag",
+  "caught": true
+ },
+ {
+  "change": "a retention headline gets event contrasts too",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_headline_reads_no_breakdown_and_closes_every_event_for_want_of_a_relation",
+  "caught": true
+ },
+ {
+  "change": "the retention split counts an equal row twice",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rate_counts_each_row_once_and_leaves_out_a_cell_that_cannot_be_observed_yet[a-row-given-twice]",
+  "caught": true
+ },
+ {
+  "change": "the retention split counts cells that are not observable",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rate_counts_each_row_once_and_leaves_out_a_cell_that_cannot_be_observed_yet[the-cell-of-the-last-day-is-not-yet-observable]",
+  "caught": true
+ },
+ {
+  "change": "the retention split of 7-day cohorts counts cohorts that are none of the three windows",
+  "caught_by": "left unrefused: no test of the run reads a table of 7-day cohorts, so a cohort that is none of the three windows never meets the filter",
+  "caught": false
+ },
+ {
+  "change": "a retention range with fewer than two tiles raises instead of being unjudged",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rate_counts_each_row_once_and_leaves_out_a_cell_that_cannot_be_observed_yet[the-cell-of-the-last-day-is-not-yet-observable]",
+  "caught": true
+ },
+ {
+  "change": "the premise reads the change of the last declared age and not the first",
+  "caught_by": "left unrefused: no test declares two ages and reads the brief against the second",
+  "caught": false
+ },
+ {
+  "change": "the retention split takes a blank cell as a row",
+  "caught_by": "no run can tell it apart: the state filter that follows leaves out the same blank cells",
+  "caught": false
+ },
+ {
+  "change": "retention_no_history names n_min and not n_min + 2 weeks",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[two-weeks-have-no-history]",
+  "caught": true
+ },
+ {
+  "change": "retention_no_history is given for any range that is not beyond all, a withheld one too",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-range-that-a-failed-check-withheld-says-nothing]",
+  "caught": true
+ },
+ {
+  "change": "cells_not_observable leaves out the provisional cells",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-last-cohorts-are-within-the-lag]",
+  "caught": true
+ },
+ {
+  "change": "the headline's range is read from the range of any age",
+  "caught_by": "left unrefused: no test declares two ages for a retention headline and reads its range",
+  "caught": false
+ },
+ {
+  "change": "the splits of the ages of one dimension are merged for the blockers",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-retention-split-is-told-by-its-age]",
+  "caught": true
+ },
+ {
+  "change": "segment_sum_failed names the dimensions whose rows do add up",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-case-adds-up]",
+  "caught": true
+ },
+ {
+  "change": "the onset lines take the series of a retention too",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+  "caught": true
+ },
+ {
+  "change": "the movement table puts a rate and a count in one table",
+  "caught_by": "tests/test_tables.py::test_the_movement_table_prints_the_entries_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "a retention split is printed with no line of its metric and age",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+  "caught": true
+ },
+ {
+  "change": "an interval with one withheld end is printed with its figure",
+  "caught_by": "no run can tell it apart: the two ends of an interval are always withheld together",
+  "caught": false
+ },
+ {
+  "change": "the installs section is written for a run with no retention table",
+  "caught_by": "tests/test_report.py::test_the_tables_of_the_case_come_under_their_headings_in_the_order_of_the_report",
+  "caught": true
+ },
+ {
+  "change": "retention_no_history is given for a range that can be judged and not for one that cannot",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[two-weeks-have-no-history]",
+  "caught": true
+ },
+ {
+  "change": "cells_not_observable counts every cell of the table, observable or not",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-case-has-every-cell]",
+  "caught": true
+ },
+ {
+  "change": "the partial_window of an additive headline reads the retention table",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_partial_window_of_an_additive_headline_does_not_read_the_table",
+  "caught": true
+ },
+ {
+  "change": "the command has no --retention flag",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_command_reads_the_retention_file_and_a_retention_headline_needs_no_breakdown",
+  "caught": true
+ },
+ {
+  "change": "an age whose cells are not yet observable is compared from the cohorts that are there",
+  "caught_by": "tests/test_retention_pipeline.py::test_an_age_that_is_not_yet_observable_is_not_compared_unless_it_is_the_headline_age[in-a-dau-run]",
+  "caught": true
+ },
+ {
+  "change": "the headline age of a retention run is left out when its cells are not yet observable",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rate_counts_each_row_once_and_leaves_out_a_cell_that_cannot_be_observed_yet[the-cell-of-the-last-day-is-not-yet-observable]",
+  "caught": true
+ },
+ {
+  "change": "a declared age that the file holds no row of is read as a table with unreached cells",
+  "caught_by": "tests/test_retention_pipeline.py::test_an_age_that_the_header_declares_and_the_file_has_no_row_of_is_refused",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: a failed retention sum keeps the checkable-with text of the breakdown",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: a retention table with no segment column keeps the checkable-with text of the breakdown",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+  "caught": true
+ },
+ {
+  "change": "segment sums of the check: the cells of the window before the base are not read",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+  "caught": true
+ },
+ {
+  "change": "retention in the run: the cells of the base against the window before it are not added",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag",
+  "caught": true
+ },
+ {
+  "change": "the looks count an interval of a retention cell on its exact float, so that a low of 0.0000000248 (printed 0.000000) is exceeded",
+  "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000000]",
+  "caught": true
+ },
+ {
+  "change": "the looks count an event contrast on its exact float, so that a high of -0.0000000248 (printed 0.000000) is exceeded",
+  "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000000]",
+  "caught": true
+ },
+ {
+  "change": "the looks read the ends of an interval at five decimals, not the six that are printed (a low of 0.0000005 is not exceeded)",
+  "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+  "caught": true
+ },
+ {
+  "change": "the looks read only the low end of an interval",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[two-weeks-have-no-history]",
+  "caught": true
+ },
+ {
+  "change": "the looks read only the high end of an interval",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]",
+  "caught": true
+ },
+ {
+  "change": "the looks cut the ends of an interval at six decimals in place of rounding half up",
+  "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+  "caught": true
+ },
+ {
+  "change": "an entry's number is rounded half to even in place of half up (the rounding that the looks share with every entry)",
+  "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: the Question of a retention headline whose window no cohort has reached never names the cause (the denominator text is kept)",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-retention-headline-whose-window-has-no-cohort-at-its-age-by-as_of]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: a window with a cell that is blank and due, beside cells not yet observable, is called one that no cohort has reached",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-window-whose-only-reached-cohort-is-blank]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: a header with no retention keys is read as if it had them (the missing-keys Question is never returned)",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-retention-file-and-a-header-without-retention-keys]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: an age after the headline's whose rate cannot be taken raises instead of being left out",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-retention-headline-whose-window-has-no-cohort-at-its-age-by-as_of]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: any age whose rate cannot be taken, not only the headline's, makes the refusal of a retention headline",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[an-age-after-the-headlines-with-no-rate-to-take-is-left-out-and-the-run-goes-on]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: the ledger Question names the retention table whatever the largest family of the ledger",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_ledger_over_its_limit_names_the_retention_table_when_that_is_the_largest_family[a-long-brief]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: the declared ages in the ledger Question are always counted in the singular",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_ledger_over_its_limit_names_the_retention_table_when_that_is_the_largest_family[sixty-countries-at-two-ages]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: the segment values in the ledger Question are counted by column and not by (column, value)",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_ledger_over_its_limit_names_the_retention_table_when_that_is_the_largest_family[sixty-countries]",
+  "caught": true
+ },
+ {
+  "change": "retention_tables ends with a line that is no entry's",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger",
+  "caught": true
+ },
+ {
+  "change": "installs_table ends with a line that is no entry's",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+  "caught": true
+ },
+ {
+  "change": "installs_table begins with a line that is no entry's",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: a day outside the first and last period of the table is not a hole",
+  "caught_by": "tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[no-data-through-ends-inside-the-current-window]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: only the current window must be reached",
+  "caught_by": "tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[no-data-through-starts-inside-the-base-window]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: the side of an unreached day (after the last period, before the first) is swapped in the reason",
+  "caught_by": "tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[no-data-through-ends-inside-the-current-window]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: a table of weeks is never asked to reach a window",
+  "caught_by": "tests/test_quality.py::test_a_table_of_weeks_must_hold_the_week_of_each_window[the-current-week-is-not-there]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: the days that the table does not reach are not counted",
+  "caught_by": "tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[no-data-through-ends-inside-the-current-window]",
+  "caught": true
+ },
+ {
+  "change": "partial_window: a cohort with no row at the headline age is not read as a blank cell",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_headline_reads_a_cohort_with_no_row_as_a_cell_that_is_not_there[a-cohort-not-yet-due-with-no-row-is-a-cell-not-yet-observable]",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: a row that a cohort lacks is worded as a sum that differs",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_row_that_a_cohort_lacks_fails_parts_sum_to_total_as_a_row_that_is_not_there",
+  "caught": true
+ },
+ {
+  "change": "computed_table: the size of a window that is not said is written as 0",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_cohort_that_is_not_yet_due_and_has_no_row_is_not_0_installs",
+  "caught": true
+ }
+]

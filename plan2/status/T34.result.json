@@ -17,9 +17,11 @@
   "analyst-iv-diagnose/tests/test_computed_table.py",
   "analyst-iv-diagnose/tests/test_report_sections.py",
   "analyst-iv-diagnose/tests/test_verify_claims.py",
-  "analyst-iv-diagnose/tests/test_claims_b.py"
+  "analyst-iv-diagnose/tests/test_claims_b.py",
+  "analyst-iv-diagnose/tests/test_quality.py",
+  "analyst-iv-diagnose/tests/test_diagnose.py"
  ],
- "collected_tests": 60,
+ "collected_tests": 68,
  "examples_passing": 106,
  "red_confirmed": true,
  "green": true,
@@ -345,6 +347,81 @@
    "change": "installs_table begins with a line that is no entry's",
    "caught_by": "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
    "caught": true
+  },
+  {
+   "change": "rows_complete: a day outside the first and last period of the table is not a hole",
+   "caught_by": "tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[no-data-through-ends-inside-the-current-window]",
+   "caught": true
+  },
+  {
+   "change": "rows_complete: only the current window must be reached",
+   "caught_by": "tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[no-data-through-starts-inside-the-base-window]",
+   "caught": true
+  },
+  {
+   "change": "rows_complete: the side of an unreached day (after the last period, before the first) is swapped in the reason",
+   "caught_by": "tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[no-data-through-ends-inside-the-current-window]",
+   "caught": true
+  },
+  {
+   "change": "rows_complete: a table of weeks is never asked to reach a window",
+   "caught_by": "tests/test_quality.py::test_a_table_of_weeks_must_hold_the_week_of_each_window[the-current-week-is-not-there]",
+   "caught": true
+  },
+  {
+   "change": "rows_complete: the days that the table does not reach are not counted",
+   "caught_by": "tests/test_quality.py::test_a_table_that_stops_short_of_a_window_fails_whatever_data_through_says[no-data-through-ends-inside-the-current-window]",
+   "caught": true
+  },
+  {
+   "change": "partial_window: a cohort with no row at the headline age is not read as a blank cell",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_retention_headline_reads_a_cohort_with_no_row_as_a_cell_that_is_not_there[a-cohort-not-yet-due-with-no-row-is-a-cell-not-yet-observable]",
+   "caught": true
+  },
+  {
+   "change": "parts_sum_to_total: a row that a cohort lacks is worded as a sum that differs",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_row_that_a_cohort_lacks_fails_parts_sum_to_total_as_a_row_that_is_not_there",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the size of a window that is not said is written as 0",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_cohort_that_is_not_yet_due_and_has_no_row_is_not_0_installs",
+   "caught": true
+  },
+  {
+   "change": "rows_complete: a segment of the retention table that the breakdown writes in other letters is not looked for",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[a-value-in-other-letters]",
+   "caught": true
+  },
+  {
+   "change": "rows_complete: a column of the retention table in other letters is not named",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[a-column-in-other-letters]",
+   "caught": true
+  },
+  {
+   "change": "rows_complete: a value spelled as the breakdown spells it is a fault too",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[a-segment-the-breakdown-lacks]",
+   "caught": true
+  },
+  {
+   "change": "rows_complete: a value is compared with its case kept",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[a-value-in-other-letters]",
+   "caught": true
+  },
+  {
+   "change": "rows_complete: a value that the breakdown does not hold in any letters is a fault",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[a-segment-the-breakdown-lacks]",
+   "caught": true
+  },
+  {
+   "change": "rows_complete: a column is compared with its case kept",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[a-column-in-other-letters]",
+   "caught": true
+  },
+  {
+   "change": "rows_complete: the faults of other letters come in reverse order",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[two-values-in-other-letters-are-two]",
+   "caught": true
   }
  ],
  "cuts": [
@@ -353,7 +430,9 @@
   "tests/test_computed_table.py: NOT_YET and test_a_family_that_a_later_step_writes_is_refused_by_name were deleted; the retention family is now written, so the test could only assert the opposite of what the task adds.",
   "the two contrast example rows of the rules file (D13) were not written: the verifier has no contrast frame and no definition-cited rule yet; evidence: the rule harness reports 99 + 7 = 106 examples instead of 108.",
   "src/analyst_iv_diagnose/quality.py: the branch of _cells_complete for a table that is None ('no retention table was given', not_checkable) was cut, with the `| None` of its parameter: no run reaches it (a retention headline with no --retention file raises InputError before run_checks is called, and a header without the retention keys returns its 'missing' questions before it); a spy on _cells_complete saw no call with None, and no test ran the line (line coverage of the whole suite: 15 lines uncovered before, 14 after, no line of any other file lost).",
-  "tests/test_retention_pipeline.py: the installs_table assertion of the test that prints the tables was cut and the test renamed test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger; the report test asserts the same lines with the whole of its Installs section: a stray last line (X3) and a stray first line (X4) of installs_table are refused there, a stray last line of retention_tables (X2) is refused by the print test alone, so its Retention assertion stays, and so does the contrast table."
+  "tests/test_retention_pipeline.py: the installs_table assertion of the test that prints the tables was cut and the test renamed test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger; the report test asserts the same lines with the whole of its Installs section: a stray last line (X3) and a stray first line (X4) of installs_table are refused there, a stray last line of retention_tables (X2) is refused by the print test alone, so its Retention assertion stays, and so does the contrast table.",
+  "src/analyst_iv_diagnose/decompose.py: no refusal of a window with a day that the table lacks was added; `prepare` runs the arithmetic after the checks, so a raise there turns the failed `rows_complete` into an input error (tried: the two new rows of tests/test_diagnose.py fail with `InputError: the table has no row for 2026-11-28, a day of 2026-11-23..2026-11-29`); the check alone refuses the table and its figures are withheld.",
+  "tests/test_retention_pipeline.py: the row of the spelling test for a segment spelled exactly as the breakdown spells it was not kept: the change that fails such a segment is refused by 20 tests of the pipeline that run both files through `rows_complete` (among them test_a_cohort_that_is_not_yet_due_and_has_no_row_is_not_0_installs, which asserts that the check passed), and by the other three rows of the test."
  ],
  "contract_changes": [
   {
@@ -385,6 +464,12 @@
    "was": "'the ledger renders to N characters and the limit is 400,000; collapse the largest parts: analyst-iv-diagnose (...), header.md (...), brief.md (...)', naming the computed family as one file",
    "now": "the same, and when the retention family is the largest family of the ledger, '; the retention table writes the most of analyst-iv-diagnose: it holds 41 segment values and 1 age; list fewer', from the segment values (column, value) of the table and the ages that the header declares",
    "why": "a retention table of about 40 segment values stopped the run with a Question that named no input and no fix"
+  },
+  {
+   "name": "rows_complete fails a retention segment or column that the breakdown spells in other letters",
+   "was": "a retention column or segment value that differs from the breakdown's only in letter case ('ios' for 'iOS', the header 'Platform' for 'platform') was accepted with no data check; the join of the installs to the movement was lost and the run ended in new_players_not_read or cannot_say for a cause that no line named",
+   "now": "rows_complete fails, with 'retention platform=ios and breakdown platform=iOS differ only in letter case' or 'retention column Platform and breakdown column platform differ only in letter case', each fault counted as one missing or duplicate row ('2 missing or duplicate rows; first: ...' for two); the failed check withholds every entry family of every window (action fix_tracking); a retention segment that the breakdown lacks in any letters is no fault",
+   "why": "the two files are joined by the exact spelling, and a join that finds no row must not pass in silence; the contract's rows_complete (no missing period between the first and the last) says nothing of a spelling"
   }
  ],
  "deviations_from_task": [
@@ -409,7 +494,8 @@
   "prepare now raises InputError for a declared retention age that the file has no row of; a later task that adds a default for retention.ages must keep a default that the file holds.",
   "tests/test_parameters.py and tests/test_reasons_step5.py (earlier tasks) are not ruff-format clean; ruff check is clean. Left alone.",
   "The parent renames the chat: a subagent has no session-title tool, so run /rename with the new title '✅ [done] <original title>' (never stack the prefix if it is already there).",
-  "diagnose._too_large takes what the retention table holds (a string made by _what_it_holds) as its third argument; a later task that changes the families of the ledger must keep the retention family named 'retention'."
+  "diagnose._too_large takes what the retention table holds (a string made by _what_it_holds) as its third argument; a later task that changes the families of the ledger must keep the retention family named 'retention'.",
+  "A retention column or segment value that differs from the breakdown's only in letter case now fails rows_complete (the blocker reads 'the check missing or duplicate rows failed: retention platform=ios and breakdown platform=iOS differ only in letter case'); a test that edits the case of a segment in one file and expects the figures must edit both."
  ],
  "unverified": [
   "No real retention export was seen; the case's tables and the null rates of the installs table (copied from the contract) were not compared with another source.",
@@ -422,6 +508,11 @@
   "The cause of a retention headline's window that no cohort has reached is read window by window (base first) from the total row of the table; a headline age whose window has a blank due cell beside early ones keeps the denominator text, and a window with no cell at all in the file is not read as unreached.",
   "The ledger Question names the retention table only when the retention family is the largest of its entries; the other families (installs, contrast, split) were never the largest in the tables tried (installs write about a fifth of the retention family per segment value), and no test has one of them largest.",
   "Lines 375-376 (an event range that cannot be taken is left out) and 416 (a 7-day cohort that is none of the three windows is left out of the split) of diagnose.py are run by no test; they are not in this change.",
-  "G7: _cells_complete reads header.retention.ages[0] with a default of 1 and _retention_faults the ages (1, 7, 30) when header.retention is None: the same kind of unreachable arm (a table is read only with the header's retention keys), left as it is; the 7-day-cohort line of _cohorts in quality.py is run by no test (a week table is read through no pipeline test, as the Limits say)"
+  "G7: _cells_complete reads header.retention.ages[0] with a default of 1 and _retention_faults the ages (1, 7, 30) when header.retention is None: the same kind of unreachable arm (a table is read only with the header's retention keys), left as it is; the 7-day-cohort line of _cohorts in quality.py is run by no test (a week table is read through no pipeline test, as the Limits say)",
+  "A table that stops short of a window is refused by `rows_complete` and not by the arithmetic: `decompose` still divides by the days of a window and a caller that skips the checks would value the days it holds.",
+  "The window before the base is not required by `rows_complete` (a shorter history is not refused); a table that starts inside it is valued on the base and current windows and ranked on what it holds.",
+  "The contract's words for `rows_complete` (no missing period between the first and the last) are silent on a window that the table does not reach, and on a cohort that has no row; the plan fails the first and reads the second as a size that is not known: both are the plan's reading.",
+  "The two tables are joined by the exact spelling and `rows_complete` fails only a difference of letter case (compared with casefold) between a retention column or segment value and the breakdown's; a segment that is spelled otherwise, or that the breakdown lacks in any letters, meets no row and is not reported. A failed `rows_complete` withholds every figure of the run, so one segment written `ios` in one file and `iOS` in the other stops the report from printing figures until a file is changed; that it is a failed check and not a note on the run is the plan's choice, not the contract's, and was not put to the owner.",
+  "Wide retention files (one column per age) and files of percents only are still not read: the reader tells a segment column from another column only by the `all` of its total rows, so an extra column that does hold `all` in some row is read as a segment, and two extra columns that hold it in none are refused as two segment columns."
  ]
 }

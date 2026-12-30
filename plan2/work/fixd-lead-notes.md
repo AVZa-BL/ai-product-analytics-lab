@@ -1,7 +1,8 @@
 # What earlier fix groups changed (the lead keeps this current; read it first)
 
-State after chunk 2 (groups F1 to F7), gate PASS, whole suite 4,365 tests, ruff clean, assemble exit 0. The first part
-below is chunk 1; the section 'Chunk 2' after it lists what F4 to F7 changed.
+State after chunk 3 (groups F1 to F11), whole suite 4,402 tests, ruff clean, assemble exit 0 (gate result of chunk 3 is
+in the handover). The first part below is chunk 1; the section 'Chunk 2' lists what F4 to F7 changed and the section
+'Chunk 3' what F8 to F11 changed.
 
 ## Code and test files (sandbox2/analyst-iv-diagnose)
 
@@ -69,3 +70,38 @@ from T04 on; T02 and T05 `N passed` lines.
   `W0`/`W1` as ages in a retention sentence and the D5 complement rule (F4).
 - Recorded outputs that chunk 2 made false (the final replay re-records them): T19 Step 4 `656 passed` is now 674 and its `tests/test_rules.py`
   run `20 passed` is now 27; T20 Step 4 test_rules run; whole-suite counts quoted from T04 on (4,365 now).
+
+## Chunk 3 (F8 to F11): what changed
+
+- F8 (XT-01, plan text only, no sandbox change): T30's quote of `verify_claims.py` no longer holds the lifecycle block (`retention_lifecycle` is
+  `_empty("D19")` again until T32); T32's quote is the T30-to-T32 diff of exactly that block (the 15 forms, the faults `lifecycle` and `churn`, their two
+  patterns, `_lifecycle` and its call). T30 patched by hand (only the fenced body of its `verify_claims.py` block), T32 prose edited in `.md` and
+  `.tpl.md`. A later change of the lifecycle words edits T32's quote (T32-era text) and T36's, the last quote. T30 and T32 stay unsafe.
+- F9 (SIGNAL-04, DEF-02; `gates.py`, `tests/test_gate_states.py`): an onset that is `none` closes condition 4 with its own words,
+  `no onset was found: the series does not move in the headline's direction on any day of the pair` (`gates._NO_ONSET`, the only copy of the words);
+  `not_located` keeps `the onset is not located`; the blocker `onset_not_located` is raised for `not_located` only. T35 now quotes
+  `tests/test_gate_states.py` whole after `test_report_sections.py` (its last quote; T28's quote is an earlier era). `spec_refinements` has 19 then 20
+  entries; `refinements()` in `parts_close.py` has both. T35 patched by hand in `.md` and `.tpl.md`; T35 stays unsafe.
+- F10 (SIGNAL-01, SIGNAL-03; `quality.py`, `cohorts.py`): `rows_complete` fails a table that does not hold every day (week) of the current or the base
+  window (earliest missing day and its side, whatever `data_through` says; the window before the base is not required); a retention cohort with no row
+  is an unknown size, never 0 installs (`cohorts.installs` leaves its row out, cell sizes are `None`, `RetentionCell.absent_row`, `parts_sum_to_total`
+  says `no row for <cohort> D<age> <row>`, the retention headline reads it as a cell not yet observable). T34 now quotes `tests/test_quality.py` and
+  `tests/test_diagnose.py` whole (the latest quotes; T05 and T10 are earlier eras). T33 re-expanded (safe), T34 rebuilt against an era tree (unsafe, red run
+  re-recorded). `decompose` still divides by the days of the window (no raise: it turns a failed check into an InputError). Refinements entry 20.
+- F11 (RG-01, RG-04, RG-05; `readers/retention.py`, `readers/players.py`, `quality.py`): `read_players` refuses an empty `player_id`; `read_retention` refuses a
+  single segment column that holds `all` in no row (before the limit on segment values); `rows_complete` fails a retention column or segment value that
+  differs from the breakdown only in letter case (a failed check withholds every figure). T31 and T33 re-expanded (safe); T34 patched by hand (unsafe),
+  `T34.red.txt` re-recorded (era-33 tree: 61 failed, 7 passed, 137 deselected).
+- Test counts: 4,402 (4,365 + 2 F9 + 28 F10 + 7 F11); F8 adds none. Per file: test_cohorts +9, test_diagnose +2, test_gate_states +2, test_players +1,
+  test_quality +13, test_retention_pipeline +8, test_retention_reader +2.
+- `final.json`: `modifies_existing` of T34 gained `tests/test_quality.py` and `tests/test_diagnose.py`, of T35 `tests/test_gate_states.py` (lead edit);
+  `check_deps.py` still reports 40. Record text must not hold the words the not-verified part refuses.
+- Contract: item 25 of section 14 has sub-items (l) to (n) for chunk 3 (the words of an onset that is `none`; the reach of a window and the cohort with no
+  row; the empty player id, the segment column without `all`, the case-only spelling check).
+- Open owner-question candidates from chunk 3 (to write in R4c, after Q39 and the three of chunk 2): whether a table that holds a window only in part is
+  valued on the days it holds (F10); whether a one-letter spelling mismatch between the retention and breakdown files is a failed check or a note
+  (F11, the plan's choice); the players question and the retention-reader question could name the new refusals (F11 left their wording as it was).
+- Recorded outputs that chunk 3 made false (the final replay re-records them): T34 Step 4 (584 passed for the Step 4 test run, the rules run 144 passed),
+  T35 `test_rules.py` run (158 passed, now 264), whole-suite counts quoted from T04 on (4,402 now); T34 mutation text says 79 hand-made changes (74
+  refused, 5 not), older T34 unverified item 6 (53 made, 48 refused) was left as F10 found it.
+- T35 Step 2 red run does not run `tests/test_gate_states.py`; the red evidence for the new rows is in the fixer's journal only.

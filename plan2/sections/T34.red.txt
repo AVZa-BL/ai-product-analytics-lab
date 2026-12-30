@@ -1,4 +1,4 @@
-FFFFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFFF.F...FFF.FFFFFFFFFFFFFFF                                 [100%]
+FFFFFFFFFFFFFF.FFFFFFFFFFFFF.FFFFFFFFFFFFFF.F...FFF.FFFFFFFFFFFFFFFF                         [100%]
 ===================================== short test summary info ======================================
 FAILED tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age
 FAILED tests/test_retention_pipeline.py::test_the_case_gives_the_installs_of_each_row_with_their_days_below_the_base_week
@@ -27,14 +27,20 @@ FAILED tests/test_retention_pipeline.py::test_the_retention_movement_and_its_spl
 FAILED tests/test_retention_pipeline.py::test_the_retention_movement_and_its_split_by_platform_are_the_same_in_either_headline[headline]
 FAILED tests/test_retention_pipeline.py::test_a_retention_headline_reads_no_breakdown_and_closes_every_event_for_want_of_a_relation
 FAILED tests/test_retention_pipeline.py::test_a_blank_an_absent_a_repeated_cell_or_a_changing_cohort_size_fails_rows_complete
+FAILED tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[a-value-in-other-letters]
+FAILED tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[two-values-in-other-letters-are-two]
+FAILED tests/test_retention_pipeline.py::test_a_segment_that_the_breakdown_spells_in_other_letters_fails_rows_complete[a-column-in-other-letters]
 FAILED tests/test_retention_pipeline.py::test_a_cell_that_cannot_be_observed_yet_is_not_a_hole_and_age_7_is_not_read
 FAILED tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total
+FAILED tests/test_retention_pipeline.py::test_a_row_that_a_cohort_lacks_fails_parts_sum_to_total_as_a_row_that_is_not_there
 FAILED tests/test_retention_pipeline.py::test_a_table_that_starts_inside_the_window_before_the_base_has_no_older_cells_to_count
 FAILED tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[every-cell-observable]
 FAILED tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[a-day-not-yet-complete]
 FAILED tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[within-the-lag]
 FAILED tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[a-cell-not-yet-observable-outweighs-a-provisional-one]
 FAILED tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[the-first-declared-age-is-the-headline-age]
+FAILED tests/test_retention_pipeline.py::test_a_retention_headline_reads_a_cohort_with_no_row_as_a_cell_that_is_not_there[a-cohort-not-yet-due-with-no-row-is-a-cell-not-yet-observable]
+FAILED tests/test_retention_pipeline.py::test_a_retention_headline_reads_a_cohort_with_no_row_as_a_cell_that_is_not_there[a-due-cohort-with-no-row-is-for-the-rows-check]
 FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[two-weeks-have-no-history]
 FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-last-cohort-is-not-yet-observable]
 FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-last-cohorts-are-within-the-lag]
@@ -45,6 +51,7 @@ FAILED tests/test_retention_pipeline.py::test_the_brief_is_read_against_the_rete
 FAILED tests/test_retention_pipeline.py::test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger
 FAILED tests/test_retention_pipeline.py::test_installs_without_a_timing_or_without_any_say_that_they_were_not_read[week-cohorts-have-no-timing]
 FAILED tests/test_retention_pipeline.py::test_installs_without_a_timing_or_without_any_say_that_they_were_not_read[no-installs]
+FAILED tests/test_retention_pipeline.py::test_a_cohort_that_is_not_yet_due_and_has_no_row_is_not_0_installs
 FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log
 FAILED tests/test_retention_pipeline.py::test_the_command_reads_the_retention_file_and_a_retention_headline_needs_no_breakdown
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_figures:1:D2-interval-pass]
@@ -54,4 +61,4 @@ FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_figures:5:D2-counts-fail]
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_figures:6:D16-fail]
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_figures:7:D7-fail]
-54 failed, 6 passed, 130 deselected in 35.56s
+61 failed, 7 passed, 137 deselected in 44.70s

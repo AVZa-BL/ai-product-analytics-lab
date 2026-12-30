@@ -1,0 +1,3 @@
+analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-contract.md
+analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-design.md
+analyst-iv-diagnose/tests/schemas.py

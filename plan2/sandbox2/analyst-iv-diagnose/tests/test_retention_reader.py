@@ -22,6 +22,10 @@ HEAD = "cohort_start,cohort_end,age,age_unit,cohort_size,retained,platform\n"
 DAY = "2026-11-23,2026-11-23,1,day,100,40,all\n"
 BAD_DATE = "is not an ISO date (2026-11-23)"
 NOT_WHOLE = "is not a whole number"
+NO_TOTAL = (
+    "{}: column {} is not one of the fixed columns and holds `all` in no row; remove it if it is a"
+    " percent, a rate or a note, and write `all` in the total rows if it is a segment"
+)
 
 
 @functools.cache
@@ -125,6 +129,23 @@ def test_a_table_of_seven_day_cohorts_is_a_week_grain_and_may_have_no_segment_co
             f"{NAME}: row 2 has two or more segment columns that are not all (platform, country);"
             " a row splits by one dimension at a time",
             id="a-row-split-by-two-dimensions",
+        ),
+        pytest.param(
+            HEAD.rstrip()
+            + ",retention_pct\n"
+            + "".join(
+                f"2026-11-23,2026-11-23,1,day,100,40,{'iOS' if n % 2 else 'all'},{n}.5\n"
+                for n in range(61)
+            ),
+            NO_TOTAL.format(NAME, "retention_pct"),
+            id="a-percent-column-on-every-row-is-no-segment-however-many-values",
+        ),
+        pytest.param(
+            HEAD
+            + "2026-11-23,2026-11-23,1,day,100,40,All\n"
+            + "2026-11-23,2026-11-23,1,day,60,25,iOS\n",
+            NO_TOTAL.format(NAME, "platform"),
+            id="total-rows-written-All-and-not-all",
         ),
         pytest.param(
             HEAD + "23/11/2026,2026-11-23,1,day,100,40,all\n",
