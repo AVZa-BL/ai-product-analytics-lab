@@ -1,0 +1,47 @@
+{
+  "batch": "t7u-cohorts-1",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:363:15:bool:False->True",
+      "verdict": "unreachable",
+      "why": "_beyond is called only from installs, for each day of the current window and only for day-grain tables, after view.sized(base) and view.sized(current) have required a size row for every day of both windows (line 319). Windows come only from periods.build_windows, which makes base exactly current shifted back 7 days, so day and day-7 are always keys of `daily`, and the None guard at line 362 never holds.",
+      "evidence": "Differential run: 3,000 installs() calls on random day-grain tables with ~12% of rows missing, both bases (7-day and 1-day windows), both directions; _beyond was wrapped and called 29,238 times, with daily.get(day) or daily.get(day-7) None 0 times. With either mutant applied the same run still shows 0 hits, and tests/test_cohorts.py installs tests still pass (23 passed). Guards: cohorts.py line 319 (sized) and periods.build_windows line 116-118.",
+      "severity": "none",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:363:15:return:return-None",
+      "verdict": "unreachable",
+      "why": "_beyond is called only from installs, for each day of the current window and only for day-grain tables, after view.sized(base) and view.sized(current) have required a size row for every day of both windows (line 319). Windows come only from periods.build_windows, which makes base exactly current shifted back 7 days, so day and day-7 are always keys of `daily`, and the None guard at line 362 never holds.",
+      "evidence": "Differential run: 3,000 installs() calls on random day-grain tables with ~12% of rows missing, both bases (7-day and 1-day windows), both directions; _beyond was wrapped and called 29,238 times, with daily.get(day) or daily.get(day-7) None 0 times. With either mutant applied the same run still shows 0 hits, and tests/test_cohorts.py installs tests still pass (23 passed). Guards: cohorts.py line 319 (sized) and periods.build_windows line 116-118.",
+      "severity": "none",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:418:19:return:return-None",
+      "verdict": "gap",
+      "why": "A week-grain retention table over a day pair (basis day_vs_week_earlier, 1-day windows; accepted by the contract: retention tables of any cohort grain) reaches the fallback `return ((window.first, window.last),)`, which reads the day as its own cohort, finds no row and gives a blank (missing) cell; the run ends with exit 0. With the mutant the fallback returns None or a 1-tuple, retention_cells and the parts_sum_to_total check raise TypeError/ValueError, and the CLI exits 3 (internal error). No test used 7-day cohorts with a one-day window, so the line was never executed.",
+      "evidence": "tests/test_gap_t7u_cohorts_1.py::test_a_week_table_over_a_day_pair_is_a_run_that_reads_no_cohort_of_a_day: original: 1 passed (run twice); mutant 418:19 return-None (TypeError: 'NoneType' object is not iterable at cohorts.py:432, exit 3): 1 failed, AssertionError assert (3, '') == (0, ''), at tests/test_gap_t7u_cohorts_1.py:24. The same test kills all three 418 mutants (418:19, 418:21, 418:33). Differential via run_diagnosis: original gives a Diagnosis with one cell, state missing, sizes None, installs (); mutants raise before the check runs.",
+      "severity": "result",
+      "test": "tests/test_gap_t7u_cohorts_1.py::test_a_week_table_over_a_day_pair_is_a_run_that_reads_no_cohort_of_a_day"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:418:21:elem:delete-0",
+      "verdict": "gap",
+      "why": "A week-grain retention table over a day pair (basis day_vs_week_earlier, 1-day windows; accepted by the contract: retention tables of any cohort grain) reaches the fallback `return ((window.first, window.last),)`, which reads the day as its own cohort, finds no row and gives a blank (missing) cell; the run ends with exit 0. With the mutant the fallback returns None or a 1-tuple, retention_cells and the parts_sum_to_total check raise TypeError/ValueError, and the CLI exits 3 (internal error). No test used 7-day cohorts with a one-day window, so the line was never executed.",
+      "evidence": "tests/test_gap_t7u_cohorts_1.py::test_a_week_table_over_a_day_pair_is_a_run_that_reads_no_cohort_of_a_day: original: 1 passed (run twice); mutant 418:21 delete-0 (ValueError: not enough values to unpack at cohorts.py:434, exit 3): 1 failed, AssertionError assert (3, '') == (0, ''), at tests/test_gap_t7u_cohorts_1.py:24. The same test kills all three 418 mutants (418:19, 418:21, 418:33). Differential via run_diagnosis: original gives a Diagnosis with one cell, state missing, sizes None, installs (); mutants raise before the check runs.",
+      "severity": "result",
+      "test": "tests/test_gap_t7u_cohorts_1.py::test_a_week_table_over_a_day_pair_is_a_run_that_reads_no_cohort_of_a_day"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:418:33:elem:delete-1",
+      "verdict": "gap",
+      "why": "A week-grain retention table over a day pair (basis day_vs_week_earlier, 1-day windows; accepted by the contract: retention tables of any cohort grain) reaches the fallback `return ((window.first, window.last),)`, which reads the day as its own cohort, finds no row and gives a blank (missing) cell; the run ends with exit 0. With the mutant the fallback returns None or a 1-tuple, retention_cells and the parts_sum_to_total check raise TypeError/ValueError, and the CLI exits 3 (internal error). No test used 7-day cohorts with a one-day window, so the line was never executed.",
+      "evidence": "tests/test_gap_t7u_cohorts_1.py::test_a_week_table_over_a_day_pair_is_a_run_that_reads_no_cohort_of_a_day: original: 1 passed (run twice); mutant 418:33 delete-1 (ValueError: not enough values to unpack at cohorts.py:434, exit 3): 1 failed, AssertionError assert (3, '') == (0, ''), at tests/test_gap_t7u_cohorts_1.py:24. The same test kills all three 418 mutants (418:19, 418:21, 418:33). Differential via run_diagnosis: original gives a Diagnosis with one cell, state missing, sizes None, installs (); mutants raise before the check runs.",
+      "severity": "result",
+      "test": "tests/test_gap_t7u_cohorts_1.py::test_a_week_table_over_a_day_pair_is_a_run_that_reads_no_cohort_of_a_day"
+    }
+  ],
+  "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t7u/out/t7u-cohorts-1/test_gap_t7u_cohorts_1.py",
+  "notes": "Line 363 (the None guard of _beyond) is dead behind the sized() filter and build_windows; line 418 (the not-whole-weeks fallback of _View.cohorts) is live only for 7-day cohort tables over a day pair, which no test used. One CLI-level test kills the three 418 mutants."
+}

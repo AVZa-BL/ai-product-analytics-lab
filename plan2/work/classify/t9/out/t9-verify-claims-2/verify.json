@@ -1,0 +1,151 @@
+{
+ "batch": "t9-verify-claims-2",
+ "test_file": "",
+ "notes": "Plan mode began before I finished, so I could not write verify.json, reset the scratch copy or delete it. The scratch copy .../t9/w/t9-verify-claims-2-v still has mutant 207:14 applied. My scripts are in .../t9/w/v_scripts. All 16 verdicts stay equivalent and none changed. I could not refute any of them. Differential runs prove 13 ids (194 to 206). Ids 207, 208 and 211 rest on the same code-reading argument. I did not run them differentially, because the loop was killed during 207. Caveat for the orchestrator: `cls.py run DEST` with a RELATIVE DEST silently imports the sandbox package, because PYTHONPATH becomes a relative path that does not resolve from cwd=DEST. `cls.py test` refuses in that case. My first loop used a relative DEST and was therefore a no-op on the original code, so I discarded it and redid it with an absolute DEST. Evidence from the first agent that says tests pass under the mutant may have the same flaw. I did not re-check it. Static facts: an AST read of the sandbox text shows 37 lemma names, all unique, and 95 forms, all unique. No name+'X' collides with another lemma name. A repo-wide grep finds _LEMMAS, _LEMMA_OF and _event_lemmas only in verify_claims.py, and no test touches them directly. The lemma names appear in the contract (D12 table) only as table labels, not as any observable text.",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:194:16:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I tried to refute it with a differential run over 6080 D12 decisions with the mutant active, and original and mutant gave identical output. The mutant renames the lemma key 'release' to 'releaseX'. Lemma names are only compared with other lemma names, in `_LEMMA_OF[word] not in held` and `not in classes`. All 37 lemma names are unique, so no collision is possible.",
+   "evidence": "Digest of all problem lines 72a27852...5c4a43? identical to the original: 6080 decisions (every form x every cause kind x hypothesis/acts/describes with no event; every form x event texts holding one form of each lemma; every form x event kinds). Mutant confirmed active: renamed key 'releaseX' present, module imported from the scratch copy. AST: 37 unique lemma names, no name+'X' collision. grep: lemma names are used only inside verify_claims.py."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:195:15:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I tried to refute it with a differential run over 6080 D12 decisions with the mutant active, and original and mutant gave identical output. The mutant renames the lemma key 'update' to 'updateX'. The name is only compared with other lemma names. It is unique and nothing prints it.",
+   "evidence": "Identical digest 72a27852... to the original over 6080 decisions. Renamed key 'updateX' present in the imported scratch module. 37 unique lemma names, no collision."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:196:14:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I tried to refute it with a differential run over 6080 D12 decisions with the mutant active, and original and mutant gave identical output. The mutant renames the lemma key 'patch' to 'patchX'. The name is only an identity token that is compared with other lemma names. It is unique.",
+   "evidence": "Identical digest 72a27852... over 6080 decisions. 'patchX' present in the imported scratch module. 37 unique lemma names."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:197:16:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I tried to refute it with a differential run over 6080 D12 decisions with the mutant active, and original and mutant gave identical output. The mutant renames the lemma key 'rollout' to 'rolloutX'. The name is only compared with other lemma names. It is unique.",
+   "evidence": "Identical digest 72a27852... over 6080 decisions. 'rolloutX' present in the imported scratch module. 37 unique lemma names."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:198:15:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I tried to refute it with a differential run over 6080 D12 decisions with the mutant active, and original and mutant gave identical output. The mutant renames the lemma key 'launch' to 'launchX'. The name is only compared with other lemma names. It is unique.",
+   "evidence": "Identical digest 72a27852... over 6080 decisions. 'launchX' present in the imported scratch module. 37 unique lemma names."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:199:16:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I tried to refute it with a differential run over 6080 D12 decisions with the mutant active, and original and mutant gave identical output. The mutant renames the lemma key 'version' to 'versionX'. The name is only compared with other lemma names. It is unique.",
+   "evidence": "Identical digest 72a27852... over 6080 decisions. 'versionX' present in the imported scratch module. 37 unique lemma names."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:200:17:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I tried to refute it with a differential run over 6080 D12 decisions with the mutant active, and original and mutant gave identical output. The mutant renames the lemma key 'redesign' to 'redesignX'. The name is only compared with other lemma names. It is unique.",
+   "evidence": "Identical digest 72a27852... over 6080 decisions. 'redesignX' present in the imported scratch module. 37 unique lemma names."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:201:19:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I tried to refute it with a differential run over 6080 D12 decisions with the mutant active, and original and mutant gave identical output. The mutant renames the lemma key 'onboarding' to 'onboardingX'. The name is only compared with other lemma names. It is unique.",
+   "evidence": "Identical digest 72a27852... over 6080 decisions. 'onboardingX' present in the imported scratch module. 37 unique lemma names."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:202:17:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I tried to refute it with a differential run over 6080 D12 decisions with the mutant active, and original and mutant gave identical output. The mutant renames the lemma key 'tutorial' to 'tutorialX'. The name is only compared with other lemma names. It is unique.",
+   "evidence": "Identical digest 72a27852... over 6080 decisions. 'tutorialX' present in the imported scratch module. 37 unique lemma names."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:203:16:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I tried to refute it with a differential run over 6080 D12 decisions with the mutant active, and original and mutant gave identical output. The mutant renames the lemma key 'feature' to 'featureX'. The name is only compared with other lemma names. It is unique.",
+   "evidence": "Identical digest 72a27852... over 6080 decisions. 'featureX' present in the imported scratch module. 37 unique lemma names."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:204:13:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I tried to refute it with a differential run over 6080 D12 decisions with the mutant active, and original and mutant gave identical output. The mutant renames the lemma key 'ship' to 'shipX'. The name is only compared with other lemma names. It is unique.",
+   "evidence": "Identical digest 72a27852... over 6080 decisions. 'shipX' present in the imported scratch module. 37 unique lemma names."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:205:15:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I tried to refute it with a differential run over 6080 D12 decisions with the mutant active, and original and mutant gave identical output. The mutant renames the lemma key 'deploy' to 'deployX'. The name is only compared with other lemma names. It is unique.",
+   "evidence": "Identical digest 72a27852... over 6080 decisions. 'deployX' present in the imported scratch module. 37 unique lemma names."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:206:13:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I tried to refute it with a differential run over 6080 D12 decisions with the mutant active, and original and mutant gave identical output. The mutant renames the lemma key 'push' to 'pushX'. The name is only compared with other lemma names. It is unique.",
+   "evidence": "Identical digest 72a27852... over 6080 decisions. 'pushX' present in the imported scratch module. 37 unique lemma names."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:207:14:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I did not complete the differential run for this id, because the loop was killed while this mutant was applied. The verdict rests on code reading: the mutant renames the lemma key 'build' to 'buildX'. The name is only compared with other lemma names, it is unique, no name+'X' collides, and nothing prints it. The 13 sibling renames of identical shape gave identical output.",
+   "evidence": "Not run differentially. The AST check shows 37 unique lemma names with no collision. grep shows the names are used only in verify_claims.py. The sibling mutants 194 to 206 gave identical digests."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:208:16:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I did not run this id differentially. The verdict rests on code reading and on the 13 sibling renames that gave identical output. The mutant renames the lemma key 'go live' to 'go liveX'. I checked with `cls.py show` that the edit lands on the key and not on the forms tuple. The name is only compared with other lemma names and is unique.",
+   "evidence": "Not run differentially. `cls.py show` confirms the diff changes only the key on line 208. The AST check shows 37 unique lemma names with no collision. The sibling mutants gave identical digests."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:211:20:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I did not run this id differentially. The verdict rests on code reading and on the 13 sibling renames that gave identical output. The mutant renames the inner lemma key 'acquisition' to 'acquisitionX'. The class key 'acquisition' on line 210 is untouched. `_LEMMAS.get(cause_kind)` still finds the class, and the inner name is compared only with other lemma names.",
+   "evidence": "Not run differentially. `cls.py show` confirms the diff changes only the inner key on line 211. The class key is unchanged, so the cause-kind lookup is unaffected. 37 unique lemma names, no collision."
+  }
+ ]
+}

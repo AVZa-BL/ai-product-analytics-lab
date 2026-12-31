@@ -1,0 +1,23 @@
+{
+ "batch": "t9-verify-claims-1",
+ "test_file": "",
+ "notes": "No test written (CLAUDE.md: a test must guard behaviour; nothing is guarded here). Unverified: only that no code outside src/ and tests/ constructs, hashes or mutates a WordClass.",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:177:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "frozen=True -> False on the WordClass dataclass only changes two things: assigning an attribute stops raising FrozenInstanceError, and __hash__ becomes None (eq=True, frozen=False). The only uses of a WordClass are the 17 literal constructions at import and attribute reads WORD_CLASSES[name].forms / .rules; the forms are compiled into _SEARCH patterns once at import (line 700ff), so nothing ever hashes, mutates or re-reads an instance at run time.",
+   "evidence": "AST scan of src/ and tests/: every WORD_CLASSES use is subscript+.forms or .rules (no hash, set, replace, asdict, setattr); WordClass is not imported outside verify_claims.py; no doc mentions it. Differential probe on original vs mutant: hash ok vs TypeError and setattr FrozenInstanceError vs ok are the only differences, while the compiled _SEARCH pattern fingerprint is identical (eb2cd5fffd26 on both). Mutation is not reachable from check_claims or any public entry point.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:177:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "kw_only=True -> False only allows positional arguments in WordClass(...) (and adds __match_args__); the result of every keyword construction is identical. All 17 constructions in the module use rules=/forms= keywords and run at import with fixed literals, so no input can reach a positional call.",
+   "evidence": "AST scan of src/ and tests/: 17 WordClass(...) calls, 0 with positional arguments, no other constructor or match statement on WordClass. Differential probe: the original raises TypeError for WordClass(('D1',), ('x',)) and the mutant accepts it, but the table fingerprint (27f12bf7c2fc) and the _SEARCH pattern fingerprint (eb2cd5fffd26) are identical on both.",
+   "test": ""
+  }
+ ]
+}

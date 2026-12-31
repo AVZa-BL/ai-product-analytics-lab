@@ -1,0 +1,71 @@
+{
+ "batch": "t5-readers-docx-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:29:11:int:20000000->20000001",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t5_readers_docx_1.py::test_the_text_part_may_be_the_20_mb_of_the_door_and_not_one_byte_more[one-past-the-cap]",
+   "why": "MAX_PART is the cap on the unzipped text part and is printed in the refusal message (20,000,000); the only existing cap test monkeypatches MAX_PART to 100, so the real value and the boundary are unpinned. With 20,000,001 a part of exactly that size is accepted and the message names the wrong number.",
+   "evidence": "new test with a 20,000,001-byte text part (deflated, about 20 KB zipped). original: 5 passed (run twice, whole new file); mutant: FAILED [one-past-the-cap], 'DID NOT RAISE InputError'. The same test also kills id ...:55:20:cmp:Gt->GtE."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:32:26:elem:delete-2",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t5_readers_docx_1.py::test_text_that_a_tracked_move_left_or_arrived_in_is_a_tracked_change[moveFrom]",
+   "why": "Without 'moveFrom' in _TRACKED a document whose text sits in a w:moveFrom (tracked move, the old place) is no longer refused as having tracked changes: the contract says a Word file with tracked changes is refused. Only w:ins and w:del were tested.",
+   "evidence": "original: 5 passed (twice); mutant: FAILED [moveFrom], 'DID NOT RAISE InputError' (the text is read as a fact instead)."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:32:36:elem:delete-3",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t5_readers_docx_1.py::test_text_that_a_tracked_move_left_or_arrived_in_is_a_tracked_change[moveTo]",
+   "why": "Same refusal for w:moveTo (the new place of a tracked move); no test used it, so the file would be read with its text quoted although it depends on whether the move is accepted.",
+   "evidence": "original: 5 passed (twice); mutant: FAILED [moveTo], 'DID NOT RAISE InputError'."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:38:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "frozen=False only lets a caller assign an attribute of a DocxRead or leaves it unhashable; the one consumer (inputs.py:118-122) reads .facts and .pictures once and never assigns or hashes, and read_docx builds a fresh instance with keywords. No input to read_docx can reach a difference.",
+   "evidence": "differential run: original FrozenInstanceError on r.pictures=5 and hash() works; mutant 'assign ok' and unhashable, but equal repr/eq and same facts; grep of src and tests finds no other use of DocxRead. Not pinned on purpose: no frozen dataclass of the project has a frozenness test, and such a test would only repeat the decorator. Unverified: external library callers that mutate or hash the record."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:38:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "kw_only=False only allows DocxRead(facts, pictures) by position; the only construction is DocxRead(facts=..., pictures=...) at docx.py:104, with identical field order, so the object is the same. No match statement or positional call exists.",
+   "evidence": "differential run: original TypeError on DocxRead((), 0), mutant accepts it; the object built by read_docx has identical repr and equality on both; grep of src and tests finds a single constructor call, with keywords."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:55:20:cmp:Gt->GtE",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t5_readers_docx_1.py::test_the_text_part_may_be_the_20_mb_of_the_door_and_not_one_byte_more[at-the-cap]",
+   "why": "The cap is 'larger than 20,000,000 bytes'; with >= a text part of exactly 20,000,000 bytes (allowed) is refused. The existing cap test only has a part far over a patched cap, never the boundary.",
+   "evidence": "new test with an exactly 20,000,000-byte text part. original: 5 passed (twice); mutant: FAILED [at-the-cap], InputError 'its text part is larger than 20,000,000 bytes' raised where the facts were expected. The same test (one-past-the-cap) also kills id ...:29:11:int:20000000->20000001."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:62:8:elem:delete-3",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "NotImplementedError is a subclass of RuntimeError (mro: NotImplementedError, RuntimeError, Exception), and RuntimeError stays in the same except tuple at line 63, so an unsupported compression method is still caught and re-raised as InputError. The deleted entry is redundant; zipfile raises NotImplementedError('That compression method is not supported') only for that case.",
+   "evidence": "differential run with the central-directory compression field set to 99 and to 9: original and mutant both give 'InputError: b.docx: not a readable Word file (That compression method is not supported)'; issubclass(NotImplementedError, RuntimeError) is True on the interpreter used. A test for it was written, passed on both sides and was dropped as it kills nothing."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:63:8:elem:delete-4",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t5_readers_docx_1.py::test_a_zip_whose_text_part_is_encrypted_is_refused_with_the_fix",
+   "why": "RuntimeError is what zipfile raises when a member is encrypted (password required); without it in the except tuple the reader crashes with a traceback instead of refusing with InputError (exit 2 and the fix message). Only damaged or missing parts were tested.",
+   "evidence": "new test: zip with the 'encrypted' flag set in the central directory entry. original: 5 passed (twice); mutant: FAILED, uncaught RuntimeError: File 'word/document.xml' is encrypted, password required for extraction (the expected InputError is not raised)."
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t5/out/t5-readers-docx-1/test_gap_t5_readers_docx_1.py",
+ "notes": "One new test file, 3 tests (5 cases), about 0.8 s: the 20 MB cap boundary kills 29:11 and 55:20; the tracked-move pair kills 32:26 and 32:36; the encrypted zip kills 63:8. 62:8 is equivalent because NotImplementedError subclasses RuntimeError. 38:18 and 38:32 are equivalent for every input of read_docx; they differ only for attribute assignment, hashing or positional construction, which nothing in src or tests does. Unverified: only Python 3.12 (the tool environment) was run; the cap test builds a 20 MB part in memory (deflated, 0.3 s)."
+}

@@ -1,0 +1,79 @@
+{
+ "batch": "t5-readers-docx-1",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:29:11:int:20000000->20000001",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t5_readers_docx_1.py::test_the_text_part_may_be_the_20_mb_of_the_door_and_not_one_byte_more[one-past-the-cap]",
+   "reason": "Agreed. MAX_PART is the real cap on the unzipped text part and is printed in the refusal; the only old test patches it to 100. I ran the first agent file twice on the original (5 passed both times) and applied the mutant: a 20,000,001-byte part is accepted. The design/contract name only the door's 20 MB caps, so the number is pinned by the code alone and the test is the smallest way to pin it.",
+   "evidence": "original: 5 passed x2; mutant: FAILED [one-past-the-cap] 'DID NOT RAISE InputError'; reset to sandbox text after."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:32:26:elem:delete-2",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t5_readers_docx_1.py::test_text_that_a_tracked_move_left_or_arrived_in_is_a_tracked_change[moveFrom]",
+   "reason": "Agreed. The contract (inputs table, brief row) refuses a Word file with tracked changes, and w:moveFrom is a tracked change; only w:ins and w:del were tested. The test is a two-case parametrization that could also be two more ids in the existing refusal table of tests/test_reader_docx.py.",
+   "evidence": "original: passes x2; mutant (moveFrom removed from _TRACKED): FAILED [moveFrom] 'DID NOT RAISE InputError' (the text would be read as a fact)."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:32:36:elem:delete-3",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t5_readers_docx_1.py::test_text_that_a_tracked_move_left_or_arrived_in_is_a_tracked_change[moveTo]",
+   "reason": "Agreed. Same refusal for w:moveTo, the arrival place of a tracked move; untested before. The same parametrized test kills it with a different case.",
+   "evidence": "original: passes x2; mutant (moveTo removed): FAILED [moveTo] 'DID NOT RAISE InputError'."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:38:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Agreed after trying to refute it. With frozen=False only attribute assignment and hash() differ (my differential run: original FrozenInstanceError on r.pictures=3 and hash ok; mutant assign ok and hash TypeError, repr and == identical). The single consumer (inputs.py:118-122) reads .facts and .pictures once; nothing assigns, hashes, copies, pickles or compares a DocxRead, and Fact stays frozen. Correction to the first agent: the project does pin frozenness twice (test_ledger.py:87 for Fact, test_report.py:993 for the Diagnosis that is checked then written), but those guard ledger entries and a check-then-write property; DocxRead is a transient return value with no such property.",
+   "evidence": "differential script on original and mutant: same repr, same ==, same facts; grep of src and tests finds DocxRead only at docx.py:39/44/104 and the use in inputs.py. Unverified: external library callers that mutate or hash the record."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:38:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Agreed. kw_only=False only allows DocxRead(facts, pictures) by position and changes __match_args__ from () to ('facts','pictures'); the only construction is DocxRead(facts=..., pictures=...) at docx.py:104 with the same field order, and no match statement exists. The object read_docx returns is identical.",
+   "evidence": "differential run: original TypeError on positional construction and __match_args__ (); mutant accepts it and has ('facts','pictures'); read_docx output has equal repr and == on both."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:55:20:cmp:Gt->GtE",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t5_readers_docx_1.py::test_the_text_part_may_be_the_20_mb_of_the_door_and_not_one_byte_more[at-the-cap]",
+   "reason": "Agreed. The cap is 'larger than 20,000,000 bytes', so a part of exactly 20,000,000 bytes must be read; with >= it is refused. The existing patched-cap test only has a part far over its cap. The at-the-cap case builds an exactly 20,000,000-byte deflated part (about 20 KB zipped, 0.3 s) and expects the fact.",
+   "evidence": "original: passes x2; mutant: FAILED [at-the-cap], InputError 'its text part is larger than 20,000,000 bytes' raised where the fact was expected."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:62:8:elem:delete-3",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Agreed after trying to refute it. NotImplementedError is a subclass of RuntimeError (issubclass is True) and RuntimeError stays in the same except tuple, so an unsupported compression method (zipfile raises NotImplementedError) is caught and re-raised as the same InputError with the same text on both sides. No other origin of NotImplementedError exists in the try block; the message is built from the caught error, which is the same object.",
+   "evidence": "differential run with the compression field set to 9 and 99: original and mutant both give 'b.docx: not a readable Word file (That compression method is not supported)'; method 14 (bad CRC) and 12 (OSError) also behave the same on both sides."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:63:8:elem:delete-4",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t5_readers_docx_1.py::test_a_zip_whose_text_part_is_encrypted_is_refused_with_the_fix",
+   "reason": "Agreed. zipfile raises RuntimeError for an encrypted member without a password; without it in the tuple the reader dies with a traceback instead of the InputError refusal (exit 2 with the fix). The test sets the encrypted flag bit in the central directory entry of an otherwise valid zip, which is the smallest honest input.",
+   "evidence": "original: passes x2; mutant: FAILED with the uncaught RuntimeError \"File 'word/document.xml' is encrypted, password required for extraction\" instead of InputError."
+  }
+ ],
+ "notes": "Verified the first agent file unchanged (tests/test_gap_t5_readers_docx_1.py in the output folder): 5 cases pass twice on the original, and each of the 5 gap mutants (29:11, 32:26, 32:36, 55:20, 63:8) makes the named case fail on the behaviour (no refusal, wrongly refused, or uncaught RuntimeError), not on a test error. No verdict changed, so no new test file was written (test_file empty: use the first agent file). 62:8, 38:18 and 38:32 stay equivalent after differential runs and a search for hash, assignment, positional and match use. Minimality: the cases could be folded into the existing parametrized refusal table of tests/test_reader_docx.py (tracked-move-from, tracked-move-to, encrypted) and the cap case would then make test_a_text_part_that_unzips_past_the_cap_is_refused_unread largely redundant. Aside, not a mutant: a zip member with compression method 12 (bzip2) and bad data raises OSError 'Invalid data stream' that read_docx does not catch. Only Python 3.12 was run."
+}

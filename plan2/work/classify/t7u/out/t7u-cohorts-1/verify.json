@@ -1,0 +1,52 @@
+{
+ "batch": "t7u-cohorts-1",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:363:15:bool:False->True",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "reason": "Confirmed. _beyond has one caller (the comprehension at line 337, day-grain tables only), reached after view.sized(base) and view.sized(current) required a size row for every day of both windows, and the windows come only from build_windows, so base == current-7 and both `day` and `day-7` are keys of `daily`; the None guard never holds. I looked for a path with a missing weekday row (dropped rows, day pair, week pair, six-week table) and found none. The guard is reachable only by a hand-built Windows that breaks the build_windows invariant, which no public entry point can pass.",
+   "evidence": "My own differential run through run_diagnosis (all six roles, retention rows dropped at random with p 0.03 to 0.25, week and day pairs, 7-day and six-week tables): 300 runs, 2,201 _beyond calls, the None branch hit 0 times; with the mutant applied 40 runs, 334 calls, 0 hits. tests/test_cohorts.py -k install passes (10) under both mutants. Guards: cohorts.py line 319 (sized on base and current) and periods.build_windows (base == current.shifted(-7)); the only caller is the comprehension at line 337.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:363:15:return:return-None",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "reason": "Confirmed for the same reason as False->True: the guard at line 362 never holds from any public entry point. This mutant is in addition equivalent even if the guard were reachable, because the only caller filters with `if _beyond(...)` and None and False are both falsy; no test or entry reads the return value otherwise.",
+   "evidence": "My own differential run through run_diagnosis (all six roles, retention rows dropped at random with p 0.03 to 0.25, week and day pairs, 7-day and six-week tables): 300 runs, 2,201 _beyond calls, the None branch hit 0 times; with the mutant applied 40 runs, 334 calls, 0 hits. tests/test_cohorts.py -k install passes (10) under both mutants. Guards: cohorts.py line 319 (sized on base and current) and periods.build_windows (base == current.shifted(-7)); the only caller is the comprehension at line 337.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:418:19:return:return-None",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. A 7-day-cohort retention table over a one-day window (day_vs_week_earlier) is accepted by the contract and reaches the not-whole-weeks fallback, which reads the day as its own cohort, finds no row (installs left out, blank cell) and exits 0; the mutant returns None and the run ends with exit 3. The test passes twice on the original and fails on the mutant on the exit-status assertion; it follows the idiom of test_retention_pipeline.py (status, stdout) == (0, \"\") and nothing else in the suite runs the line (status uncovered).",
+   "evidence": "tests/test_gap_t7u_cohorts_1.py::test_a_week_table_over_a_day_pair_is_a_run_that_reads_no_cohort_of_a_day: original 1 passed, run twice; mutant 418:19, 418:21 and 418:33 each fail with AssertionError assert (3, '') == (0, '') (exit 3 = EXIT_INTERNAL, a bug), not an error of the test itself.",
+   "severity": "result",
+   "test": "tests/test_gap_t7u_cohorts_1.py::test_a_week_table_over_a_day_pair_is_a_run_that_reads_no_cohort_of_a_day"
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:418:21:elem:delete-0",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. With the first element deleted the cohort is a 1-tuple and the unpacking `for start, end in self.cohorts(window)` raises ValueError, so the CLI exits 3 instead of 0. The same single test kills it, failing on the exit-status assertion.",
+   "evidence": "tests/test_gap_t7u_cohorts_1.py::test_a_week_table_over_a_day_pair_is_a_run_that_reads_no_cohort_of_a_day: original 1 passed, run twice; mutant 418:19, 418:21 and 418:33 each fail with AssertionError assert (3, '') == (0, '') (exit 3 = EXIT_INTERNAL, a bug), not an error of the test itself.",
+   "severity": "result",
+   "test": "tests/test_gap_t7u_cohorts_1.py::test_a_week_table_over_a_day_pair_is_a_run_that_reads_no_cohort_of_a_day"
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:418:33:elem:delete-1",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. With the second element deleted the cohort is a 1-tuple and the unpacking raises ValueError, so the CLI exits 3 instead of 0. The same single test kills it, failing on the exit-status assertion; one test for three mutants honestly pins one behaviour (the fallback cohort is a (first, last) pair).",
+   "evidence": "tests/test_gap_t7u_cohorts_1.py::test_a_week_table_over_a_day_pair_is_a_run_that_reads_no_cohort_of_a_day: original 1 passed, run twice; mutant 418:19, 418:21 and 418:33 each fail with AssertionError assert (3, '') == (0, '') (exit 3 = EXIT_INTERNAL, a bug), not an error of the test itself.",
+   "severity": "result",
+   "test": "tests/test_gap_t7u_cohorts_1.py::test_a_week_table_over_a_day_pair_is_a_run_that_reads_no_cohort_of_a_day"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t7u/out/t7u-cohorts-1/test_gap_t7u_cohorts_1.py",
+ "notes": "All five first-agent verdicts confirmed, none changed. No refutation found, so no file test_gap_t7u_cohorts_1_v.py was written; test_file is the unchanged first-agent file, which I proved (2 passes on the original, 3 mutants killed on the exit-status assertion). Not verified: a direct unit call of the private _beyond or of installs() with a hand-built Windows that breaks the build_windows invariant would reach line 362, but that is not an input any public entry point can give."
+}

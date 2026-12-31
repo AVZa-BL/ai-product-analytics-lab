@@ -1,0 +1,79 @@
+{
+  "batch": "t4-quality-3",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/quality.py:516:33:boolop:And->Or",
+      "verdict": "equivalent",
+      "severity": "none",
+      "test": "",
+      "why": "The two conditions differ only for a Row that has exactly one of numerator and denominator; no such Row can be received. The readers build rows with both or neither: readers/breakdown.py:_kind refuses a lone numerator or denominator column (lines 134-135) and passes both to Row (113-114), and diagnose.py:_retention_breakdown sets both (430-431).",
+      "evidence": "Invariant script over every Row of case files A, B, C and of _retention_breakdown (1526 rows): (numerator is None) == (denominator is None) always; a file with only a numerator or only a denominator column is refused with 'needs a denominator/numerator column'. Only a hand-made half row differs (original AssertionError, mutant returns a dict holding None); the differential run on all receivable inputs was identical."
+    },
+    {
+      "id": "analyst_iv_diagnose/quality.py:517:26:str:append-X",
+      "verdict": "equivalent",
+      "severity": "none",
+      "test": "",
+      "why": "The names returned by _counts are only half of a dict key (period, name) that is filled for the (total) row and for the parts by the same function, so renaming one name consistently changes nothing; only key[0] (the period) is ever read afterwards and the name is never printed. A collision with another name is impossible: a ratio table yields only these two names, and funnel step names or 'value' come only from non-ratio tables (kind is per table).",
+      "evidence": "Differential run (ratio tables with parts that add up and that differ, 8 players cases, original vs mutant): identical output, 14 of 14 lines. With the mutant applied the key really is renamed (sorted(_counts(row)) gives ['denominator', 'numeratorX']), so the run did exercise it."
+    },
+    {
+      "id": "analyst_iv_diagnose/quality.py:517:56:str:append-X",
+      "verdict": "equivalent",
+      "severity": "none",
+      "test": "",
+      "why": "Same as the numerator key: 'denominatorX' is used for totals and parts alike, stays distinct from 'numerator', and is never read or printed; only key[0] reaches the reason.",
+      "evidence": "Differential run (ratio tables with parts that add up and that differ, 8 players cases, original vs mutant): identical output, 14 of 14 lines. With the mutant applied the key really is renamed (sorted(_counts(row)) gives ['denominator', 'numeratorX']), so the run did exercise it."
+    },
+    {
+      "id": "analyst_iv_diagnose/quality.py:537:58:int:0->1",
+      "verdict": "gap",
+      "severity": "result",
+      "test": "tests/test_gap_t4_quality_3.py::test_parts_sum_to_total_names_the_first_failure_and_the_breakdowns_before_the_retentions",
+      "why": "Retention alone (no breakdown): the check says broken[0], the mutant broken[1]. Every existing test has duplicates (each segment value of a dim repeats the same text), so broken[1] == broken[0]; with one segment value and no older cohorts the mutant raises IndexError (shown on set B with the Android rows dropped).",
+      "evidence": "Test file tests/test_gap_t4_quality_3.py. Original: 4 passed (run 3 times; the 3rd together with tests/test_quality.py, 57 passed). Mutant 537: 1 failed, [retention-alone]: assert ('failed','the rows of platform do not add to the all row at D1') == ('failed','no row for 2026-11-25 D1 platform=iOS'). Also killed by the same test: 543 (with-a-breakdown-that-adds-up) and 542 (a-breakdown-that-fails-too)."
+    },
+    {
+      "id": "analyst_iv_diagnose/quality.py:542:29:str:append-X",
+      "verdict": "gap",
+      "severity": "format",
+      "test": "tests/test_gap_t4_quality_3.py::test_parts_sum_to_total_names_the_first_failure_and_the_breakdowns_before_the_retentions",
+      "why": "'failedX' makes the retention failure replace the breakdown's own failure when both fail, so the reason (and the needs text) of a failed check names the retention sums instead of the breakdown parts that the original reports first. Nothing tests a failing breakdown together with a failing retention table.",
+      "evidence": "Test file tests/test_gap_t4_quality_3.py. Original: 4 passed (twice). Mutant 542: 1 failed, param a-breakdown-that-fails-too-is-said-first: assert ('failed','no row for 2026-11-25 D1 platform=iOS') == ('failed','the parts of 2026-08-24 do not sum to the (total) row')."
+    },
+    {
+      "id": "analyst_iv_diagnose/quality.py:543:61:int:0->1",
+      "verdict": "gap",
+      "severity": "result",
+      "test": "tests/test_gap_t4_quality_3.py::test_parts_sum_to_total_names_the_first_failure_and_the_breakdowns_before_the_retentions",
+      "why": "With a breakdown that adds up and a retention table that fails, the check says broken[0]; the mutant says broken[1] (or raises IndexError when only one failure exists). Existing retention tests call run_checks without a breakdown, so this line was never run with a failing list, and the failures they use are duplicates.",
+      "evidence": "Test file tests/test_gap_t4_quality_3.py. Original: 4 passed (twice). Mutant 543: 1 failed, param with-a-breakdown-that-adds-up: assert ('failed','the rows of platform do not add to the all row at D1') == ('failed','no row for 2026-11-25 D1 platform=iOS')."
+    },
+    {
+      "id": "analyst_iv_diagnose/quality.py:576:89:int:0->1",
+      "verdict": "gap",
+      "severity": "result",
+      "test": "tests/test_gap_t4_quality_3.py::test_a_total_row_with_no_parts_does_not_sum",
+      "why": "The default of a part sum that is not there flips from 0 to 1: a (total) row of 1 with no part rows in its period then passes (and one of 0 would fail). No test has a period that holds only its (total) row.",
+      "evidence": "Test file tests/test_gap_t4_quality_3.py. Original: 4 passed (twice). Mutant 576: 1 failed, test_a_total_row_with_no_parts_does_not_sum: assert ('passed','') == ('failed','the parts of 2026-11-24 do not sum to the (total) row')."
+    },
+    {
+      "id": "analyst_iv_diagnose/quality.py:646:17:arith:Add->Sub",
+      "verdict": "equivalent",
+      "severity": "none",
+      "test": "",
+      "why": "`compared` is a local counter that is read once, in `if not compared:` (line 657); with Sub it is -n instead of n, and -n is falsy exactly when n is 0, so the branch is taken in the same cases.",
+      "evidence": "Differential run over 8 tie-out cases (agree, differ, two periods differ, no common period, week period, zero cell): 14 of 14 output lines identical on the original and on the mutant, including 'the players file holds no period of the breakdown'. The line is the only use of `compared` in _players_tie_out."
+    },
+    {
+      "id": "analyst_iv_diagnose/quality.py:664:33:cond:ifexp-False",
+      "verdict": "equivalent",
+      "severity": "none",
+      "test": "",
+      "why": "_label_of is used only inside two f-strings (lines 640 and 650); for a date, f'{date}' is str(date), which is isoformat(), so returning the date itself gives the same text. A period that is not a date is returned unchanged in both versions, and the periods are date or str only (parse_day, parse_period).",
+      "evidence": "With the mutant applied _label_of(date(2026,11,23)) returns datetime.date(2026, 11, 23) but formats as 2026-11-23, and the day-period messages '2026-11-02: the players file counts 2 and the breakdown 3' (test_lifecycle_pipeline.py lines 170-184, 279-294, 344) still pass; the differential run was identical."
+    }
+  ],
+  "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t4/out/t4-quality-3/test_gap_t4_quality_3.py",
+  "notes": "5 of 9 are equivalent (516, 517 x2, 646, 664), 4 are gaps killed by 3 test cases of 2 tests in tests/test_gap_t4_quality_3.py. Unverified: the full suite was not run with the new file (only the new file and tests/test_quality.py, 57 passed on the original); the 537 and 543 gaps are only visible when the first two failures of the retention sums differ, which needs a segment column with one value or a failure of the older window pair."
+}

@@ -1,0 +1,148 @@
+{
+ "batch": "t8-verify-binding-5",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t8/out/t8-verify-binding-5/test_gap_t8_verify_binding_5_v.py",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1233:25:elem:delete-0",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed the first agent's verdict: with `describes` no longer skipped, _installs reads the installs clause of a describes event sentence a second time against the sentence's own segment, while _filter reads it against the series of its frames (reading.seg, which falls back to `all`). A valid `all` statement in a platform=Android sentence is then refused.",
+   "evidence": "Original: both test files pass twice. Mutant: [describes] fails with `D13 frame slot: the percent writes 31.48, but E335 reads -2.60` (assert [...] == []); [coincides] passes.",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_the_installs_clause_of_an_event_sentence_is_read_in_the_series_of_its_frames[describes]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1233:48:str:append-X",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed the first agent's verdict: `coincidesX` is no kind, so a coincides event sentence is read a second time against the sentence's own segment; the same valid `all` statement is refused (and a wrong figure would be reported twice).",
+   "evidence": "Original: passes twice. Mutant: [coincides] fails with assert [...'D13 frame s...'] == [].",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_the_installs_clause_of_an_event_sentence_is_read_in_the_series_of_its_frames[coincides]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1238:89:boolop:Or->And",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed the first agent's verdict: `sentence.windows` is None when the model writes `none` (draft.py: windows may be None), so `and` reads the standalone installs statement in no window and every slot says no entry in the ledger; the original defaults to W1. The path is reachable from the model JSON.",
+   "evidence": "Original: passes twice. Mutant: test_a_sentence_with_no_window_reads_its_installs_statement_in_W1 fails with assert ['D13 frame s...read against'] == [].",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_a_sentence_with_no_window_reads_its_installs_statement_in_W1"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1264:58:int:30->31",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Confirmed the first agent's verdict: the `begins with` line of the repair block quotes text[:30]; the mutant quotes 31 characters. The width is not in the contract but the line goes to the model, so the exact quote is pinned.",
+   "evidence": "Original: passes twice. Mutant: [no name at the start] fails with assert False (the line no longer holds the 30-character quote).",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_the_line_that_refuses_a_frame_quotes_the_30_characters_where_it_fails[no name at the start]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1272:29:cond:ifexp-False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "reason": "Confirmed the first agent's verdict: with no second comma the original reads the apposition to the end (close = len(text)); the mutant keeps -1, drops the last character (`releas`), emits a false `frame apposition` line and restarts the frame loop at 0.",
+   "evidence": "Original: passes twice. Mutant: test_an_apposition_that_no_comma_closes_is_read_to_the_last_of_its_words fails: refused(found, 'D13 frame apposition') is True (line `releas are no words of the release's kind...`).",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_an_apposition_that_no_comma_closes_is_read_to_the_last_of_its_words"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1272:35:cmp:Lt->LtE",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Could not refute. `text.find(',', pos + 1)` returns -1 or an index >= pos + 1 >= 1 (pos = begin.end() >= 0), so close is never 0 and `close <= 0` equals `close < 0`. Tried a differential over a generated corpus of names, 0 to 2 commas of apposition, joins and tails.",
+   "evidence": "Differential replay of 24,963 texts through check_binding: 0 differences original vs mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1272:37:int:0->1",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Could not refute. Same guard: close is -1 or >= 1 (find starts at pos + 1 >= 1), so `close < 1` is true exactly when `close < 0`.",
+   "evidence": "Differential replay of 24,963 texts: 0 differences."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1273:41:int:1->0",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Could not refute. text[pos] is the comma that the `if` has just tested and close >= pos + 1; _WORD = \\w+(?:[.'-]\\w+)*  cannot match a comma, so findall over text[pos:close] returns the same words as over text[pos+1:close] (casefold leaves a comma alone, the slice is never inverted).",
+   "evidence": "Differential replay of 24,963 texts: 0 differences."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-False",
+   "final_verdict": "gap",
+   "changed": true,
+   "severity": "minor",
+   "reason": "Refuted unpinned-text: the line is a Problem message, and Problem.line() goes into the repair block that repair.py sends to the model (fence.feedback_block) and into the attempt log; the project rule says model-bound wording is a gap. The mutant always writes `no frame at all`, so a word that is no frame (`fell`) is told to the model as `no frame at all ... stands at `fell``.",
+   "evidence": "Original: new test passes twice. Mutant: [a word that is no frame] fails: line is `D13 frame: no frame at all of D13 stands at `fell`;...`, expected `no frame of`.",
+   "test": "tests/test_gap_t8_verify_binding_5_v.py::test_the_refusal_of_a_frame_says_what_stands_where_the_frame_fails[a word that is no frame]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-True",
+   "final_verdict": "gap",
+   "changed": true,
+   "severity": "minor",
+   "reason": "Refuted unpinned-text for the same reason (model-bound repair line). The mutant always writes `no frame`, so a sentence with nothing after the name loses the `at all` that tells the model nothing follows.",
+   "evidence": "Mutant: [nothing after the name] fails: line is `D13 frame: no frame of D13 stands at ``;...`, expected `no frame at all of`.",
+   "test": "tests/test_gap_t8_verify_binding_5_v.py::test_the_refusal_of_a_frame_says_what_stands_where_the_frame_fails[nothing after the name]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1288:37:cmp:Lt->LtE",
+   "final_verdict": "gap",
+   "changed": true,
+   "severity": "minor",
+   "reason": "Refuted unpinned-text for the same reason. At pos == len(text) (a sentence that is only the name) the mutant writes `no frame` where the original writes `no frame at all`; the apposition closed at the end (pos = len+1) does not tell them apart.",
+   "evidence": "Differential: 308 of 24,963 texts differ, all in that wording. Mutant: [nothing after the name] fails (`no frame of` instead of `no frame at all of`).",
+   "test": "tests/test_gap_t8_verify_binding_5_v.py::test_the_refusal_of_a_frame_says_what_stands_where_the_frame_fails[nothing after the name]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1292:70:arith:Add->Sub",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Confirmed the first agent's verdict: `text[pos : pos - 30]` quotes the wrong part (a long tail or nothing) in the `no frame ... stands at` line that goes to the model.",
+   "evidence": "Original: passes twice. Mutant: [no frame after a join] fails with assert False (the line no longer holds `iOS fell 12.07% in the whole o`).",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_the_line_that_refuses_a_frame_quotes_the_30_characters_where_it_fails[no frame after a join]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1292:72:int:30->31",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Confirmed the first agent's verdict: the excerpt of the `no frame ... stands at` line is 31 characters instead of 30.",
+   "evidence": "Original: passes twice. Mutant: [no frame after a join] fails with assert False.",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_the_line_that_refuses_a_frame_quotes_the_30_characters_where_it_fails[no frame after a join]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1305:38:cmp:GtE->Gt",
+   "final_verdict": "gap",
+   "changed": true,
+   "severity": "minor",
+   "reason": "Refuted unpinned-text: a join that ends the text (`iOS 3.4 is dated 2026-11-19,`) gets the `follows a frame` line in the original; the mutant gives the `no frame at all ... stands at ``` line. Both are one D13 frame: line, but the wording is model-bound repair feedback, so it is a gap, not unpinned text.",
+   "evidence": "Differential: 770 of 24,963 texts differ, all in that one line. Mutant: [a join that ends the sentence] fails: line is `D13 frame: no frame at all of D13 stands at ``;...`, expected `D13 frame: `,` follows a frame, and only`.",
+   "test": "tests/test_gap_t8_verify_binding_5_v.py::test_the_refusal_of_a_frame_says_what_stands_where_the_frame_fails[a join that ends the sentence]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1309:46:arith:Add->Sub",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Confirmed the first agent's verdict: `text[pos : pos - 30]` in the `follows a frame` line quotes the wrong part instead of the 30 characters after the frame.",
+   "evidence": "Original: passes twice. Mutant: [no join after a frame] fails with assert False (the line no longer holds ` but has scope platform=iOS an`).",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_the_line_that_refuses_a_frame_quotes_the_30_characters_where_it_fails[no join after a frame]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1309:48:int:30->31",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Confirmed the first agent's verdict: the excerpt of the `follows a frame` line is 31 characters instead of 30.",
+   "evidence": "Original: passes twice. Mutant: [no join after a frame] fails with assert False.",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_the_line_that_refuses_a_frame_quotes_the_30_characters_where_it_fails[no join after a frame]"
+  }
+ ],
+ "notes": "The first agent file test_gap_t8_verify_binding_5.py stays needed (kills 1233:25, 1233:48, 1238:89, 1264:58, 1272:29, 1292:70/72, 1309:46/48); my test_gap_t8_verify_binding_5_v.py adds one parametrized test (3 rows) for the four wording mutants. Both files pass on the original twice. Changed: 1288:33 (x2), 1288:37 and 1305:38 from unpinned-text to gap (minor), because the line is a Problem message that repair.py sends to the model and report.py writes to the attempt log; if the owner decides that this feedback wording need not be pinned, the v test can be dropped and those four are unpinned-text. Equivalents 1272:35, 1272:37, 1273:41 rest on the find() argument plus 24,963-text differential (0 differences); the whole suite was not run."
+}

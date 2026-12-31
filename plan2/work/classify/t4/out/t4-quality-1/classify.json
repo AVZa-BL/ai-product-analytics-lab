@@ -1,0 +1,105 @@
+{
+ "batch": "t4-quality-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/quality.py:60:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "frozen=False only changes what happens when code assigns to a field or hashes the object; no code in src assigns to a Check field, hashes it or puts it in a set or dict key, and the contract and design say nothing about its immutability. The check state, the withheld families and the action are read from the object by value only.",
+   "evidence": "Differential: wrapped Check.__hash__ and ran six pipelines (cases A, B, six weeks, retention headline, failed and not_checkable checks): 0 hash calls. grep src: no assignment to state/reason/needs/withholds/action/families/windows, no setattr, copy, pickle or asdict of it. With the mutant applied tests/test_quality.py, test_gate_actions.py and test_gates.py pass (89 passed), as the whole suite did."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:60:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "kw_only=False only allows positional construction and adds __match_args__; every construction in src (quality._check, gates._check_of, the WITHHOLDS table) uses keywords, there is no match statement and no dataclasses.fields/inspect use on it, and field order is unchanged for repr, eq and replace.",
+   "evidence": "grep src: Check( is called with keywords only (quality.py:215, gates.py:454 and 457); no `match` statement, no inspect.signature. With the mutant applied tests/test_quality.py, test_gate_actions.py and test_gates.py pass (89 passed)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:72:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "frozen=False only changes what happens when code assigns to a field or hashes the object; no code in src assigns to a Withhold field, hashes it or puts it in a set or dict key, and the contract and design say nothing about its immutability. The check state, the withheld families and the action are read from the object by value only.",
+   "evidence": "Differential: wrapped Withhold.__hash__ and ran six pipelines (cases A, B, six weeks, retention headline, failed and not_checkable checks): 0 hash calls. grep src: no assignment to state/reason/needs/withholds/action/families/windows, no setattr, copy, pickle or asdict of it. With the mutant applied tests/test_quality.py, test_gate_actions.py and test_gates.py pass (89 passed), as the whole suite did."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:72:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "kw_only=False only allows positional construction and adds __match_args__; every construction in src (quality._check, gates._check_of, the WITHHOLDS table) uses keywords, there is no match statement and no dataclasses.fields/inspect use on it, and field order is unchanged for repr, eq and replace.",
+   "evidence": "grep src: Withhold( is called with keywords only (the WITHHOLDS table, quality.py:95-106); no `match` statement, no inspect.signature. With the mutant applied tests/test_quality.py, test_gate_actions.py and test_gates.py pass (89 passed)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:249:38:cond:ifexp-True",
+   "verdict": "unreachable",
+   "severity": "none",
+   "why": "_cells_complete runs only for headline == 'retention', and read_header then refuses the run (questions, header None) unless every retention.* key with a question is given, so header.retention is always a RetentionSpec there, and its ages are never empty (_ages refuses empty parts; absent key gives (1, 7, 30)). The `else` branch of `header.retention.ages[0] if header.retention else 1` can only run for a Header built by hand: Header( is called only at header.py:288.",
+   "evidence": "Differential: read_header on headline: retention without retention.* keys returns header None and six questions; with only lag_days and ages absent it gives ages (1, 7, 30). A hand-built replace(header, headline='retention', retention=None) gives original ('failed', 'the D1 cell of cohort 2026-11-29 is not yet observable'), mutant ifexp-True AttributeError 'NoneType' has no attribute 'ages', mutant 1->0 ('passed', ''): the only difference, and it needs an input that read_header cannot return."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:249:60:int:1->0",
+   "verdict": "unreachable",
+   "severity": "none",
+   "why": "_cells_complete runs only for headline == 'retention', and read_header then refuses the run (questions, header None) unless every retention.* key with a question is given, so header.retention is always a RetentionSpec there, and its ages are never empty (_ages refuses empty parts; absent key gives (1, 7, 30)). The `else` branch of `header.retention.ages[0] if header.retention else 1` can only run for a Header built by hand: Header( is called only at header.py:288.",
+   "evidence": "Differential: read_header on headline: retention without retention.* keys returns header None and six questions; with only lag_days and ages absent it gives ages (1, 7, 30). A hand-built replace(header, headline='retention', retention=None) gives original ('failed', 'the D1 cell of cohort 2026-11-29 is not yet observable'), mutant ifexp-True AttributeError 'NoneType' has no attribute 'ages', mutant 1->0 ('passed', ''): the only difference, and it needs an input that read_header cannot return."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:251:30:elem:delete-0",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "The mutant builds the due cohorts from the current window only, so the cells of the base window are no longer counted or named: the contract (partial_window, retention headline) says 'a cell of either window'. The state never changes (a later cohort is never more observable than an earlier one), but the reason's count and its first cohort do: 8 cells from 2026-11-22 become 7 cells from 2026-11-23.",
+   "evidence": "original: 6 passed (twice); mutant: 1 failed, assert ('not_checkable', '7 cells; first: ... cohort 2026-11-23 is provisional') == ('not_checkable', '8 cells; first: ... cohort 2026-11-22 is provisional'). Fuzz of _cells_complete (1500 random tables): 0 state differences, only reason differences.",
+   "test": "tests/test_gap_t4_quality_1.py::test_the_partial_window_of_a_retention_headline_counts_the_cells_of_both_windows_by_row[the-base-window-is-read-as-the-current-one]"
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:256:11:cond:comp-False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "With held always empty every due cohort is read as one blank cell, so a total row of the headline age that the file gives twice (a Cell is one row of the file) counts once instead of twice in the reason; a fuzz of 1500 tables (rows removed, blanked, repeated; ages, lag, as_of) showed no other difference (the unit of a blank cell is taken from the same age's rows). Rarely visible, hence minor.",
+   "evidence": "original: 6 passed (twice); mutant: 1 failed, assert ('failed', 'the D1 cell of cohort 2026-11-29 is not yet observable') == ('failed', '2 cells; first: the D1 cell of cohort 2026-11-29 is not yet observable'). Also killed: 256:70.",
+   "test": "tests/test_gap_t4_quality_1.py::test_the_partial_window_of_a_retention_headline_counts_the_cells_of_both_windows_by_row[a-row-given-twice-is-two-cells]"
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:256:70:elem:delete-1",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "(cell.cohort_start,) is a 1-tuple and is never in the set of (start, end) pairs, so this behaves exactly like `if False` of 256:11: held is empty and every due cohort is a blank. With held always empty every due cohort is read as one blank cell, so a total row of the headline age that the file gives twice (a Cell is one row of the file) counts once instead of twice in the reason; a fuzz of 1500 tables (rows removed, blanked, repeated; ages, lag, as_of) showed no other difference (the unit of a blank cell is taken from the same age's rows). Rarely visible, hence minor.",
+   "evidence": "original: 6 passed (twice); mutant: 1 failed, same assertion as 256:11 ('2 cells; first: ...' expected, no count found). Also killed: 256:11.",
+   "test": "tests/test_gap_t4_quality_1.py::test_the_partial_window_of_a_retention_headline_counts_the_cells_of_both_windows_by_row[a-row-given-twice-is-two-cells]"
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:285:7:cond:if-False",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "For a table of seven-day cohorts the mutant returns seven (day, day) pairs per window instead of the window itself, which no cell matches: every one is read as a cohort with no row, so rows_complete fails every week-grain table ('14 missing or duplicate rows; first: 2026-11-16 D1 all has no row') and the partial window of a retention headline names the wrong cohort. No existing test runs a check on a week-grain table.",
+   "evidence": "original: 6 passed (twice); mutant: 2 failed, assert ('failed', '14 missing or duplicate rows...') == ('passed', '') and assert reason 'the D1 cell of cohort 2026-11-29 is not yet observable' == '... cohort 2026-11-23 ...'. Also killed: 285:34.",
+   "test": "tests/test_gap_t4_quality_1.py::test_a_table_of_seven_day_cohorts_holds_one_cohort_per_window_for_the_checks"
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:285:34:str:append-X",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "'weekX' is never the cohort_grain, so this is the same as `if False` of 285:7. For a table of seven-day cohorts the mutant returns seven (day, day) pairs per window instead of the window itself, which no cell matches: every one is read as a cohort with no row, so rows_complete fails every week-grain table ('14 missing or duplicate rows; first: 2026-11-16 D1 all has no row') and the partial window of a retention headline names the wrong cohort. No existing test runs a check on a week-grain table.",
+   "evidence": "original: 6 passed (twice); mutant: 2 failed (same two assertions as 285:7). Also killed: 285:7.",
+   "test": "tests/test_gap_t4_quality_1.py::test_a_table_of_seven_day_cohorts_holds_one_cohort_per_window_for_the_checks"
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:305:50:elem:delete-1",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "With a breakdown and a retention table both read, the mutant drops the faults of the retention table (blank, absent or repeated cell, changing cohort size) and keeps only the letter-case ones, so rows_complete passes a broken table. The existing tests give the retention table faults only without a breakdown, and the letter-case ones only on a clean table.",
+   "evidence": "original: 6 passed (twice); mutant: 1 failed, assert ('passed', '') == ('failed', '2026-11-25 D1 platform=iOS is blank').",
+   "test": "tests/test_gap_t4_quality_1.py::test_a_fault_of_the_retention_table_fails_rows_complete_with_a_breakdown_beside_it"
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:321:52:cond:comp-True",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "The segments held by the retention table are meant to be those of the column in question; with the condition True the `all` rows (dim None) and the other columns' values are held too, so a breakdown value spelled ALL is reported as the other letters of the retention `all` row and rows_complete fails where the original passes.",
+   "evidence": "original: 6 passed (twice); mutant: 1 failed, assert ('failed', 'retention platform=all and breakdown platform=ALL differ only in letter case') == ('passed', '').",
+   "test": "tests/test_gap_t4_quality_1.py::test_the_all_row_of_the_retention_table_is_no_segment_for_a_breakdown_value_in_capitals"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t4/out/t4-quality-1/test_gap_t4_quality_1.py",
+ "notes": "6 new test cases (4 test functions, one file) kill the 7 gaps; all were run twice on the original (6 passed) and on each mutant (assertion failures on behaviour). Unverified: the frozen=False mutants rest on a search of src plus 6 instrumented pipelines and the passing suite, not on a proof over code that does not exist; a test that assigns to Check.state would kill them but would pin only a declaration."
+}

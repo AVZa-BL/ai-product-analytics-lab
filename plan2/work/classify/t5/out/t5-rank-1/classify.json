@@ -1,0 +1,82 @@
+{
+  "batch": "t5-rank-1",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/rank.py:23:18:bool:True->False",
+      "verdict": "gap",
+      "severity": "minor",
+      "why": "`frozen=True` makes the Rank record unchangeable and hashable once computed; no test assigns to it, so the mutant (a mutable record) passes everything. The project already pins the same property on Fact and Diagnosis (test_ledger.py, test_report.py), but not on these records.",
+      "test": "tests/test_gap_t5_rank_1.py::test_a_record_of_the_usual_range_cannot_be_changed[rank]",
+      "evidence": "original: 5 passed (run twice); mutant: 1 failed, 4 passed, [rank] fails with `DID NOT RAISE FrozenInstanceError`. Only this mutant of the batch is killed by [rank]."
+    },
+    {
+      "id": "analyst_iv_diagnose/rank.py:23:32:bool:True->False",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "`kw_only` only changes which call forms Rank(...) accepts (positional ones stop raising TypeError); the Rank fields have no defaults, so field order is unaffected. All 16 construction sites of Rank, OnsetResult, Looks and SeriesRange in src and tests pass keywords only (AST scan), there is no `match` statement that could use `__match_args__`, and nothing introspects `fields()` or signatures.",
+      "evidence": "Differential run on original and mutant (3000 random 42-day series x fall/rise x k_weeks 4 and 2, plus repr, ==, replace, asdict, hash and assignment of every record): identical output; the only difference is that a positional call `Rank(None, ...)` returns an object instead of raising TypeError."
+    },
+    {
+      "id": "analyst_iv_diagnose/rank.py:37:18:bool:True->False",
+      "verdict": "gap",
+      "severity": "minor",
+      "why": "`frozen=True` makes the OnsetResult record unchangeable and hashable once computed; no test assigns to it, so the mutant (a mutable record) passes everything. The project already pins the same property on Fact and Diagnosis (test_ledger.py, test_report.py), but not on these records.",
+      "test": "tests/test_gap_t5_rank_1.py::test_a_record_of_the_usual_range_cannot_be_changed[onset]",
+      "evidence": "original: 5 passed (run twice); mutant: 1 failed, 4 passed, [onset] fails with `DID NOT RAISE FrozenInstanceError`. Only this mutant of the batch is killed by [onset]."
+    },
+    {
+      "id": "analyst_iv_diagnose/rank.py:37:32:bool:True->False",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "`kw_only` only changes which call forms OnsetResult(...) accepts (positional ones stop raising TypeError); the OnsetResult fields have no defaults, so field order is unaffected. All 16 construction sites of Rank, OnsetResult, Looks and SeriesRange in src and tests pass keywords only (AST scan), there is no `match` statement that could use `__match_args__`, and nothing introspects `fields()` or signatures.",
+      "evidence": "Differential run on original and mutant (3000 random 42-day series x fall/rise x k_weeks 4 and 2, plus repr, ==, replace, asdict, hash and assignment of every record): identical output; the only difference is that a positional call `OnsetResult(None, ...)` returns an object instead of raising TypeError."
+    },
+    {
+      "id": "analyst_iv_diagnose/rank.py:46:18:bool:True->False",
+      "verdict": "gap",
+      "severity": "minor",
+      "why": "`frozen=True` makes the Looks record unchangeable and hashable once computed; no test assigns to it, so the mutant (a mutable record) passes everything. The project already pins the same property on Fact and Diagnosis (test_ledger.py, test_report.py), but not on these records.",
+      "test": "tests/test_gap_t5_rank_1.py::test_a_record_of_the_usual_range_cannot_be_changed[looks]",
+      "evidence": "original: 5 passed (run twice); mutant: 1 failed, 4 passed, [looks] fails with `DID NOT RAISE FrozenInstanceError`. Only this mutant of the batch is killed by [looks]."
+    },
+    {
+      "id": "analyst_iv_diagnose/rank.py:46:32:bool:True->False",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "`kw_only` only changes which call forms Looks(...) accepts (positional ones stop raising TypeError); the Looks fields have no defaults, so field order is unaffected. All 16 construction sites of Rank, OnsetResult, Looks and SeriesRange in src and tests pass keywords only (AST scan), there is no `match` statement that could use `__match_args__`, and nothing introspects `fields()` or signatures.",
+      "evidence": "Differential run on original and mutant (3000 random 42-day series x fall/rise x k_weeks 4 and 2, plus repr, ==, replace, asdict, hash and assignment of every record): identical output; the only difference is that a positional call `Looks(None, ...)` returns an object instead of raising TypeError."
+    },
+    {
+      "id": "analyst_iv_diagnose/rank.py:57:18:bool:True->False",
+      "verdict": "gap",
+      "severity": "minor",
+      "why": "`frozen=True` makes the SeriesRange record unchangeable and hashable once computed; no test assigns to it, so the mutant (a mutable record) passes everything. The project already pins the same property on Fact and Diagnosis (test_ledger.py, test_report.py), but not on these records.",
+      "test": "tests/test_gap_t5_rank_1.py::test_a_record_of_the_usual_range_cannot_be_changed[series-range]",
+      "evidence": "original: 5 passed (run twice); mutant: 1 failed, 4 passed, [series-range] fails with `DID NOT RAISE FrozenInstanceError`. Only this mutant of the batch is killed by [series-range]."
+    },
+    {
+      "id": "analyst_iv_diagnose/rank.py:57:32:bool:True->False",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "`kw_only` only changes which call forms SeriesRange(...) accepts (positional ones stop raising TypeError); the SeriesRange fields have no defaults, so field order is unaffected. All 16 construction sites of Rank, OnsetResult, Looks and SeriesRange in src and tests pass keywords only (AST scan), there is no `match` statement that could use `__match_args__`, and nothing introspects `fields()` or signatures.",
+      "evidence": "Differential run on original and mutant (3000 random 42-day series x fall/rise x k_weeks 4 and 2, plus repr, ==, replace, asdict, hash and assignment of every record): identical output; the only difference is that a positional call `SeriesRange(None, ...)` returns an object instead of raising TypeError."
+    },
+    {
+      "id": "analyst_iv_diagnose/rank.py:125:19:return:return-None",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "`_beyond_from` is private and its only caller is `if _beyond_from(...)` in find_onset (line 149), which reads the value only for truth; None and False are both falsy, so the loop continues the same way. No test or other module calls it, and nothing checks the `bool` annotation at run time.",
+      "evidence": "Differential run: find_onset on 3000 random series x fall/rise x k_weeks 4 and 2 (12000 results: 1892 dates, 10108 'none', the rest not_located) is identical on original and mutant; only a direct call differs (`_beyond_from(...)` gives False vs None). tests/test_onset.py + tests/test_rank.py pass with the mutant applied (79 passed)."
+    },
+    {
+      "id": "analyst_iv_diagnose/rank.py:224:54:cmp:Lt->LtE",
+      "verdict": "gap",
+      "severity": "result",
+      "why": "For a W1 change of exactly 0 (window sums equal), `<` searches the onset as a rise and `<=` as a fall, so the ledger's range `onset` and `onset_days` differ, and the headline's onset when that 0 is beyond_all. diagnose.py line 386 uses the same `< 0` rule (0 is a rise), and no test has a series whose current change is 0.",
+      "test": "tests/test_gap_t5_rank_1.py::test_a_change_of_exactly_0_is_searched_as_a_rise",
+      "evidence": "original: 5 passed (run twice); mutant: 1 failed, 4 passed, `assert OnsetResult(onset='none', ...) == OnsetResult(onset=date(2026, 11, 29), onset_days=1, ...)` (a spike on the last day with the week summing to the base week's 700: onset is that day as a rise, 'none' as a fall)."
+    }
+  ],
+  "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t5/out/t5-rank-1/test_gap_t5_rank_1.py",
+  "notes": "Test file tests/test_gap_t5_rank_1.py (2 tests, 5 cases) imports the helpers of tests/test_rank.py; ruff check and format pass. The four frozen cases are a judgement call: no code in src assigns to or hashes these records (grep), so the guard protects only future code, and CLAUDE.md's cut rule could drop that parametrized test; it is kept because the project pins the same property for Fact and Diagnosis. Unverified: reachability of a current change of exactly 0 through the whole pipeline (checked only at series_range level and by reading computed_table.py and diagnose.py)."
+}

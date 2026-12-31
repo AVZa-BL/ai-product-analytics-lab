@@ -1,0 +1,124 @@
+{
+ "batch": "t4-quality-1",
+ "test_file": "",
+ "notes": "No refutation, so no test of my own: the 7 gaps are covered by the first agent file (kept unchanged, verified in my scratch copy, not copied to the _v file): 6 cases passed twice on the original; each of the 7 mutants fails the named node with an assertion on behaviour, none with an error of the test itself; ruff check and format pass. Merge /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t4/out/t4-quality-1/test_gap_t4_quality_1.py. Minimality: the partial_window case of the week test is redundant for the 285 mutants (the rows_complete case kills them), kept as the second call site of _cohorts. Unverified: the four dataclass mutants rest on a search of src, a hash trap over 225 tests and the whole-suite run, not on a proof over code that does not exist; the two unreachable ones rest on reading read_header and diagnose.py.",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/quality.py:60:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Agree. frozen=False changes only what assignment to a field or hashing a Check does, and no code in src assigns to a Check field, hashes a Check or puts one in a set or dict key; the contract and design do not fix its immutability. I tried to refute it with a hash trap over six pipeline test files and a search for caches, copies and setattr.",
+   "evidence": "Differential in my copy: Check.__hash__ and Withhold.__hash__ replaced by a trap that raises, then 225 tests of test_end_to_end, test_retention_pipeline, test_gates, test_gate_actions, test_quality and test_report ran: 225 passed, 0 hash calls. grep src: no assignment to a field, no setattr, no cache, no set or dict key of a Check or a Withhold; docs say nothing of immutability (only Fact is pinned, tests/test_ledger.py)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:60:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Agree. kw_only=False only lets Check be built positionally and adds __match_args__, and every construction of a Check in src (quality.py, gates.py) uses keywords; field order, repr, eq and replace are unchanged. I searched src for match statements, inspect and fields use and found none.",
+   "evidence": "grep src: Check( is called with keywords only (quality.py:215, gates.py:454, gates.py:457); Withhold( only in the WITHHOLDS table with keywords; no match statement, no inspect, no __match_args__, no subclass, no dataclasses.fields. The whole suite passed with the mutant applied (harness run)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:72:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Agree. Withhold values live in the WITHHOLDS table and are only read (.families, .action, .windows in quality.py, gates.py, tables.py, computed_table.py); nothing assigns to them or hashes them. The hash trap on Withhold over the same 225 tests saw no call.",
+   "evidence": "Differential in my copy: Check.__hash__ and Withhold.__hash__ replaced by a trap that raises, then 225 tests of test_end_to_end, test_retention_pipeline, test_gates, test_gate_actions, test_quality and test_report ran: 225 passed, 0 hash calls. grep src: no assignment to a field, no setattr, no cache, no set or dict key of a Check or a Withhold; docs say nothing of immutability (only Fact is pinned, tests/test_ledger.py)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:72:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Agree. Withhold( is called only in the WITHHOLDS table, with keywords, so allowing positional construction changes nothing; no match statement or inspect use exists.",
+   "evidence": "grep src: Check( is called with keywords only (quality.py:215, gates.py:454, gates.py:457); Withhold( only in the WITHHOLDS table with keywords; no match statement, no inspect, no __match_args__, no subclass, no dataclasses.fields. The whole suite passed with the mutant applied (harness run)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:249:38:cond:ifexp-True",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Agree. _cells_complete runs only for headline retention; _refuse_roles (diagnose.py:577) refuses a retention headline without --retention, and read_header (header.py:332 _is_asked) asks for retention.metric, kind, return_event, anchor_event, denominator and window_model, so a header that reaches run_checks has a RetentionSpec (a plain dataclass, always truthy) with non-empty ages. A table given with header.retention None stops earlier at diagnose.py:170 (_NEEDS_RETENTION), so `if header.retention` is always true here and `if True` is the same.",
+   "evidence": "Read header.py 165-345, diagnose.py 160-195 and 570-583; Header( is built only at header.py:288 and run_checks is called only at diagnose.py:187. Not refuted: no public input gives a retention headline with retention None; only a hand-built replace(header, retention=None) reaches the else branch."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:249:60:int:1->0",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Agree. The `else 1` runs only when header.retention is None, which the guards named for 249:38 exclude for a retention headline (missing retention keys end the run with questions before run_checks, a retention file with no keys ends with _NEEDS_RETENTION, no retention file with this headline is an InputError).",
+   "evidence": "Same reading as 249:38; ages cannot be empty (_ages needs numbers, a blank value is a key not given and takes (1, 7, 30))."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:251:30:elem:delete-0",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "test": "tests/test_gap_t4_quality_1.py::test_the_partial_window_of_a_retention_headline_counts_the_cells_of_both_windows_by_row[the-base-window-is-read-as-the-current-one]",
+   "reason": "Agree. The mutant builds the due cohorts of the current window only, so the reason names 7 cells from 2026-11-23 instead of 8 from 2026-11-22; the contract says 'a cell of either window' and the same reason format is pinned by test_retention_pipeline.py:838. The state is the same for any table with one age unit per age (a base cohort is 7 days earlier), so the reason is what the test pins.",
+   "evidence": "Original: whole file 6 passed, twice. Mutant applied: the node fails with AssertionError '7 cells; first: ... cohort 2026-11-23 is provisional' != '8 cells; first: ... cohort 2026-11-22 is provisional'. ruff check and ruff format pass on the file."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:256:11:cond:comp-False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "test": "tests/test_gap_t4_quality_1.py::test_the_partial_window_of_a_retention_headline_counts_the_cells_of_both_windows_by_row[a-row-given-twice-is-two-cells]",
+   "reason": "Agree with gap. With held always empty every due cohort is one blank cell, so a total row that the file gives twice counts once and the reason loses its '2 cells; first:' form. I also found a state change: when one age has rows with different age_unit (not refused by read_retention), the mutant reads every cell with the unit of the last row (units dict) and partial_window goes passed to failed; I kept severity minor because that table is outside the contract.",
+   "evidence": "Original: 6 passed, twice. Mutant: the node fails with 'the D1 cell of cohort 2026-11-29 is not yet observable' != '2 cells; first: the D1 cell of cohort 2026-11-29 is not yet observable'. Differential (as_of 2026-12-01, an appended age-1 row in unit week): original ('passed', ''), mutant ('failed', '6 cells; first: the D1 cell of cohort 2026-11-24 is not yet observable')."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:256:70:elem:delete-1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "test": "tests/test_gap_t4_quality_1.py::test_the_partial_window_of_a_retention_headline_counts_the_cells_of_both_windows_by_row[a-row-given-twice-is-two-cells]",
+   "reason": "Agree. (cell.cohort_start,) is a 1-tuple that never occurs in the set of (start, end) pairs, so held is empty exactly as in 256:11 and the same test kills it. Same minor severity and the same note on mixed age units.",
+   "evidence": "Mutant applied: the same node fails with the same assertion as 256:11 (no '2 cells; first:' count). Original passes."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:285:7:cond:if-False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t4_quality_1.py::test_a_table_of_seven_day_cohorts_holds_one_cohort_per_window_for_the_checks",
+   "reason": "Agree. For a table of 7-day cohorts the mutant returns seven (day, day) pairs per window, no cell matches them, so rows_complete fails a complete week-grain table ('14 missing or duplicate rows; ...') and partial_window names the wrong cohort. No existing test ran a check on a week-grain table. The test builds the table with read_retention, so the grain comes from the reader.",
+   "evidence": "Original: 6 passed, twice. Mutant applied: both cases fail, rows_complete with ('failed', '1...l has no row') != ('passed', '') and partial_window with a different reason. The rows_complete case alone kills the mutant; the partial_window case only adds the second call site of _cohorts."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:285:34:str:append-X",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t4_quality_1.py::test_a_table_of_seven_day_cohorts_holds_one_cohort_per_window_for_the_checks",
+   "reason": "Agree. 'weekX' is never a cohort_grain, so the mutant is `if False` of 285:7 and the same two cases fail on it.",
+   "evidence": "Mutant applied: both cases fail with the same assertions as 285:7. Original passes."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:305:50:elem:delete-1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t4_quality_1.py::test_a_fault_of_the_retention_table_fails_rows_complete_with_a_breakdown_beside_it",
+   "reason": "Agree. With both a breakdown and a retention table the mutant drops the retention table's own faults and keeps only the letter-case ones, so a blank cell passes rows_complete. The existing tests gave retention faults only without a breakdown.",
+   "evidence": "Original: 6 passed, twice. Mutant applied: AssertionError ('passed', '') != ('failed', '2026-11-25 D1 platform=iOS is blank')."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:321:52:cond:comp-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t4_quality_1.py::test_the_all_row_of_the_retention_table_is_no_segment_for_a_breakdown_value_in_capitals",
+   "reason": "Agree. The segments held by a column must be those of that column; with `if True` the `all` rows (dim None) and the values of other columns are held too, so a breakdown value ALL is reported as a case-only variant of the `all` total row and rows_complete fails a table that the original passes.",
+   "evidence": "Original: 6 passed, twice. Mutant applied: AssertionError ('failed', 'retention platform=all and breakdown platform=ALL differ only in letter case') != ('passed', '')."
+  }
+ ]
+}

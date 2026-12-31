@@ -1,0 +1,39 @@
+{
+  "batch": "t4-problems-1",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/problems.py:23:18:bool:True->False",
+      "verdict": "unreachable",
+      "severity": "none",
+      "test": "",
+      "why": "`frozen=True` on Problem only adds a guard that raises FrozenInstanceError on assignment and keeps the generated __hash__; no code path of the package assigns to a field of these records or hashes them, so the guard never fires from any entry point. The design and contract fix nothing about it (the record is plain data); the guard is purely defensive.",
+      "evidence": "Differential run (probe.py, mutant applied vs original): only Problem.hash (ok -> TypeError) and Problem.assign (FrozenInstanceError -> ok) change; line(), asdict, repr, replace and == are identical. AST scan of src: no `x.attr = ...`, setattr or object.__setattr__ on Problem/Question/Dropped/Attempt/Diagnosis. hash_trap.py on the original (hash of Problem, Question and the records that hold them traced): 463 passed, 0 hash calls (test_repair, diagnose, header, quality, harness, report_sections, verify, report, draft, cli, tables, ratio_pipeline)."
+    },
+    {
+      "id": "analyst_iv_diagnose/problems.py:23:32:bool:True->False",
+      "verdict": "unreachable",
+      "severity": "none",
+      "test": "",
+      "why": "`kw_only=True` on Problem only makes a positional call a TypeError; every one of the 19 constructor calls in src passes keywords, so the guard against swapped str fields (code/where/message) never fires from any entry point. It is purely defensive; the design and contract fix nothing about it.",
+      "evidence": "Differential run (probe.py): only positional construction changes (TypeError -> accepted); line(), asdict, repr, replace, == identical and every field stays keyword-initialisable. AST scan of src: all 19 Problem(...)/Question(...) calls use keywords only, the other 26 references are annotations; no match statements and no __match_args__ or dataclasses.fields use anywhere in src. The original also raises on any positional call, so a positional call in the 4,487 tests would have failed on the original."
+    },
+    {
+      "id": "analyst_iv_diagnose/problems.py:42:18:bool:True->False",
+      "verdict": "unreachable",
+      "severity": "none",
+      "test": "",
+      "why": "`frozen=True` on Question only adds a guard that raises FrozenInstanceError on assignment and keeps the generated __hash__; no code path of the package assigns to a field of these records or hashes them, so the guard never fires from any entry point. The design and contract fix nothing about it (the record is plain data); the guard is purely defensive.",
+      "evidence": "Differential run (probe.py, mutant applied vs original): only Question.hash (ok -> TypeError) and Question.assign (FrozenInstanceError -> ok) change; line(), asdict, repr, replace and == are identical. AST scan of src: no `x.attr = ...`, setattr or object.__setattr__ on Problem/Question/Dropped/Attempt/Diagnosis. hash_trap.py on the original (hash of Problem, Question and the records that hold them traced): 463 passed, 0 hash calls (test_repair, diagnose, header, quality, harness, report_sections, verify, report, draft, cli, tables, ratio_pipeline)."
+    },
+    {
+      "id": "analyst_iv_diagnose/problems.py:42:32:bool:True->False",
+      "verdict": "unreachable",
+      "severity": "none",
+      "test": "",
+      "why": "`kw_only=True` on Question only makes a positional call a TypeError; every one of the 19 constructor calls in src passes keywords, so the guard against swapped str fields (kind/path/text) never fires from any entry point. It is purely defensive; the design and contract fix nothing about it.",
+      "evidence": "Differential run (probe.py, mutant vs original): only Question positional construction changes (TypeError -> accepted); line(), asdict, repr, replace, == identical and every field stays keyword-initialisable. AST scan of src: all 19 Problem(...)/Question(...) calls use keywords only, the other 26 references are annotations; no match statements and no __match_args__ or dataclasses.fields use anywhere in src. The original also raises on any positional call, so a positional call in the 4,487 tests would have failed on the original."
+    }
+  ],
+  "test_file": "",
+  "notes": "No test written: all four are dataclass-flag guards (frozen, kw_only) that no code path trips; the project rule says leave out a test that guards no behaviour. Unverified: a future caller that mutates, hashes or positionally builds a Problem/Question would see the difference; a single parametrized test (assign raises FrozenInstanceError, hash() works, positional call raises TypeError) would kill all four if the owner wants the record shape pinned. Chat not renamed: this is one subtask of a larger running workflow."
+}

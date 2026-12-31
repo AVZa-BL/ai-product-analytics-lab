@@ -1,0 +1,126 @@
+{
+ "batch": "t6-tables-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/tables.py:181:36:cmp:LtE->Lt",
+   "verdict": "equivalent",
+   "why": "`<=` and `<` differ only for code 0xFFFF, and `_escape` has one caller, `_controls`, which passes only Cc/Zl/Zp/Cs or blank-looking characters. U+FFFF is a noncharacter (Cn) and is in no ignorable range, so it is never passed.",
+   "evidence": "Differential over all 0x110000 code points on the original: `tables._controls(chr(cp)) != chr(cp)` for 6322 code points, the highest BMP one 0xFFFB; U+FFFF is left unchanged (`_controls('\\uffff')` returns it as is). So the boundary value cannot reach `_escape`.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/tables.py:181:39:int:65535->65536",
+   "verdict": "equivalent",
+   "why": "`code <= 65536` differs from `code <= 65535` only for code 0x10000, which `_escape` never receives. U+10000 is a letter (Lo, Linear B) that neither the control categories nor the blank-looking ranges contain.",
+   "evidence": "Same all-code-points enumeration of `_controls` on the original: U+10000 is not escaped (`_controls('\\U00010000')` returns it as is), and no code between 0xFFFC and 0x10100 is escaped.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/tables.py:369:7:cond:if-False",
+   "verdict": "equivalent",
+   "why": "With the early return gone, text `passed` falls through to `'passed'.partition(': ')` giving ('passed', '', '') and `''.rpartition('; checkable with: ')` giving ('', '', ''), the same triple the early return builds. It holds for every input, not only `passed`.",
+   "evidence": "Argument from the two stdlib calls at tables.py:366-373: for text without `: ` partition gives (text, '', ''), and the rest is empty so reason and needs are ''. The mutant survived the whole suite, consistent with identical output.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/tables.py:369:22:str:append-X",
+   "verdict": "equivalent",
+   "why": "`text == 'passedX'` is never true for a ledger text, so `passed` takes the fall-through that returns the same ('passed', '', ''). Even a literal `passedX` text would return ('passedX', '', '') on both paths.",
+   "evidence": "Same argument as the `if False` mutant at line 369: the fall-through of `partition`/`rpartition` on a text with no `: ` equals the early return, for every text.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/tables.py:418:22:elem:delete-0",
+   "verdict": "gap",
+   "why": "`_by_kind` puts the blank line between the table of an additive headline and the table of a rate; without it the two Markdown tables run together as one. No test has a ledger with both kinds in `movement` or `range`.",
+   "evidence": "tests/test_gap_t6_tables_1.py::test_a_rate_and_an_additive_headline_each_have_a_movement_table_with_a_blank_line_between: passes on the original (run twice, 6 tests passed both times); with the mutant applied it fails on an assertion: 'At index 3 diff: | metric | window | base % | ... != \"\"'. The same test hand-builds one additive and one rate metric (`number_fact`) and pins both tables whole.",
+   "severity": "format",
+   "test": "tests/test_gap_t6_tables_1.py::test_a_rate_and_an_additive_headline_each_have_a_movement_table_with_a_blank_line_between"
+  },
+  {
+   "id": "analyst_iv_diagnose/tables.py:476:36:cond:ifexp-False",
+   "verdict": "gap",
+   "why": "`range_table` drops the `age` key from the lookup of every range cell, so the range of a retention metric (its entries carry `age`) prints as `n/a` in every column. No test passes a range with an age to `range_table`.",
+   "evidence": "tests/test_gap_t6_tables_1.py::test_the_range_of_a_retention_age_is_read_at_its_age: passes on the original (run twice, 6 tests passed both times); mutant fails with 'assert ... | n/a | n/a | n/a | n/a | n/a | n/a | n/a | == ... -0.050000 | n/a ... | below every earlier change |'. A hand-built ledger holds the rate's `change_pp` movement and the `current` and `position` range entries at age 1.",
+   "severity": "result",
+   "test": "tests/test_gap_t6_tables_1.py::test_the_range_of_a_retention_age_is_read_at_its_age"
+  },
+  {
+   "id": "analyst_iv_diagnose/tables.py:523:39:cond:ifexp-False",
+   "verdict": "equivalent",
+   "why": "`metric` goes only into `make('split', metric=..., ...)` in `_typed_cells`, whose result is used by `.text`, and the location text is not read afterwards; `make` accepts an empty metric. So `''` instead of the header metric changes no output.",
+   "evidence": "Differential: a 447-line dump of `split_tables` over additive and crossed splits (rows beyond the top; no check failed, `parts_sum_to_total` failed, two checks failed; with and without `computed`) has sha256 1ca34a5f... on the original and on the mutant. The same dump changes (18ccbb70...) under the 642 mutant, so it does see typed rows.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/tables.py:533:69:cond:ifexp-True",
+   "verdict": "gap",
+   "why": "`_ratio_block` is given `age` None for every split, so for a retention split `ratio_cells` (which filters `split.age == age`) finds nothing: the rows beyond the top ten are lost and the ledger's `(other)` fold is printed instead. Only splits of at most ten values, or ratio splits of a plain headline, were tested.",
+   "evidence": "tests/test_gap_t6_tables_1.py::test_a_retention_split_prints_the_rows_beyond_its_top_ten_or_the_ledger_fold_without_computed: passes on the original (run twice, 6 tests passed both times); mutant fails on the first assertion: 'At index 10 diff: (other) != p11, right contains one more item: p12'. The fixture is a retention file of 12 platforms read through `prepare`.",
+   "severity": "result",
+   "test": "tests/test_gap_t6_tables_1.py::test_a_retention_split_prints_the_rows_beyond_its_top_ten_or_the_ledger_fold_without_computed"
+  },
+  {
+   "id": "analyst_iv_diagnose/tables.py:570:11:cond:if-True",
+   "verdict": "gap",
+   "why": "Without `computed` (no rows beyond the top to put in its place) `_ratio_block` must keep the ledger's `(other)` fold row, as `_split_block` does and its tests pin; the mutant pops the fold and prints nothing for the values beyond the top. Reachable only by calling `split_tables(ledger, None)` on a ledger of a split with more than ten values, as the documented mode of the additive tests does.",
+   "evidence": "tests/test_gap_t6_tables_1.py::test_a_retention_split_prints_the_rows_beyond_its_top_ten_or_the_ledger_fold_without_computed (its second assertion): passes on the original (run twice, 6 tests passed both times); mutant fails with 'Right contains one more item: (other)'. In the pipeline `computed` is None only on a stopped run, whose ledger holds no split entries.",
+   "severity": "minor",
+   "test": "tests/test_gap_t6_tables_1.py::test_a_retention_split_prints_the_rows_beyond_its_top_ten_or_the_ledger_fold_without_computed"
+  },
+  {
+   "id": "analyst_iv_diagnose/tables.py:601:46:cond:ifexp-True",
+   "verdict": "equivalent",
+   "why": "`floor` is used by `_show` only for an entry with no text that no failed check holds; the only split entry written with no text is `share_of_change` (`_BLANK` is written for it alone, in `_SHARES`), and a split entry blank for any other stat is always held, where `held` wins over `floor`. So passing the floor for every stat changes no printed cell.",
+   "evidence": "Source: `withheld_ids` withholds an entry by (family, window) as `_held_by` reproduces for W1, and all split entries are W1; `Ledger.withhold` has one production caller. The 447-line `split_tables` dump over failed-check and floor scenarios is identical to the original (sha256 1ca34a5f...). Unverified: a hand-built ledger with a blank non-share split entry and no failed check.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/tables.py:608:47:cond:comp-True",
+   "verdict": "gap",
+   "why": "With every typed row treated as beyond the top, the rows of the top are rewritten from `computed` instead of printed as the ledger holds them. The two differ under a failed check for a row whose own change % is undefined (base 0): the ledger holds no entry (`n/a`), the typed path writes `withheld (check failed: ...)` for every stat.",
+   "evidence": "tests/test_gap_t6_tables_1.py::test_a_value_with_no_base_has_no_own_change_in_the_top_and_beyond_it[a-check-fails]: passes on the original (run twice, 6 tests passed both times); mutant fails with 'assert (withheld (check failed: parts sum to total), ...) == (n/a, ...)' ('At index 0 diff'). The case without a failed check passes on the mutant, as expected.",
+   "severity": "format",
+   "test": "tests/test_gap_t6_tables_1.py::test_a_value_with_no_base_has_no_own_change_in_the_top_and_beyond_it[a-check-fails]"
+  },
+  {
+   "id": "analyst_iv_diagnose/tables.py:609:11:cond:if-True",
+   "verdict": "gap",
+   "why": "The fold row is dropped even when no row replaces it. That differs from the original only when the one value beyond the top is itself named `(other)` (a name the reader accepts, and a common bucket in exports), whose `seg` is already in the ledger's segments so `beyond` is empty: the mutant then loses its row.",
+   "evidence": "tests/test_gap_t6_tables_1.py::test_a_value_named_like_the_fold_is_still_printed_when_it_is_the_only_one_beyond_the_top: passes on the original (run twice, 6 tests passed both times); mutant fails with 'assert p10 == (other)' (the last printed row is p10, the fold is gone). The fixture has 11 platforms, the smallest change named `(other)`.",
+   "severity": "minor",
+   "test": "tests/test_gap_t6_tables_1.py::test_a_value_named_like_the_fold_is_still_printed_when_it_is_the_only_one_beyond_the_top"
+  },
+  {
+   "id": "analyst_iv_diagnose/tables.py:615:32:cond:ifexp-False",
+   "verdict": "equivalent",
+   "why": "A crossed cell is named `<dim1>=<v1>;<dim2>=<v2>`, so `removeprefix('(crossed)=')` strips nothing unless the first dimension column is itself named `(crossed)`. Such a column also shares the dim key `(crossed)` with the crossed split, so its output is degenerate in the original already; no real input is changed.",
+   "evidence": "Differential: the 447-line `split_tables` dump, which includes a 12-cell crossed split with `(other)` and failed checks, is identical on the mutant (sha256 1ca34a5f...). Caveat: with a column named `(crossed)` (not refused by the reader, no gate for it) the cell names differ; I judged that not worth a test, as it would pin degenerate output.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/tables.py:642:50:cond:ifexp-True",
+   "verdict": "gap",
+   "why": "For a row beyond the top with no defined own change % (base 0) and no failed check, `_typed_cells` must print `n/a` and withhold only a share under its floor. The mutant withholds every undefined cell as `withheld (share floor)`.",
+   "evidence": "tests/test_gap_t6_tables_1.py::test_a_value_with_no_base_has_no_own_change_in_the_top_and_beyond_it[no-check-fails]: passes on the original (run twice, 6 tests passed both times); mutant fails with 'assert (n/a, withheld (share floor)) == (n/a, n/a)' ('At index 1 diff'). The dump of the split tables also changes under this mutant (18ccbb70...).",
+   "severity": "format",
+   "test": "tests/test_gap_t6_tables_1.py::test_a_value_with_no_base_has_no_own_change_in_the_top_and_beyond_it[no-check-fails]"
+  },
+  {
+   "id": "analyst_iv_diagnose/tables.py:710:19:boolop:Or->And",
+   "verdict": "equivalent",
+   "why": "`or` and `and` differ only when exactly one of the pair is missing; the writers give an interval's low and high together (`_retention` writes all eight interval stats or none, `_contrasts` always writes both floats), so both are present or both absent. Both ledger ends also share one family and window, so they are withheld together.",
+   "evidence": "Checked on pipeline ledgers: case, six-week table, a retention headline with a partial window, and the case with a failed check (`data_through`, a bumped iOS row): 38 interval pairs (9 + 20 unwithheld; 9, 11, 9 withheld) and not one holds half a pair. Unverified: a hand-built ledger with half a pair, which no writer produces.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/tables.py:712:43:boolop:Or->And",
+   "verdict": "equivalent",
+   "why": "`low.withheld or high.withheld` and `and` differ only when one end of a pair is withheld and the other is not; `withheld_ids` withholds by (family, window) and the pair shares both, and a blank text is written only for the three share stats. So both are withheld together.",
+   "evidence": "Same check as the 710 mutant on pipeline ledgers: in the 29 withheld pairs (case and six weeks with `data_through`, case with a bumped row) both ends were withheld and the pairs with no failed check were unwithheld at both ends. `_NEVER_HELD` is ('retention', 'segment_sum'), not an interval stat. Unverified: a hand-built ledger that withholds one end only.",
+   "severity": "none"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t6/out/t6-tables-1/test_gap_t6_tables_1.py",
+ "notes": "Test file tests/test_gap_t6_tables_1.py has 6 tests (7 cases). Each was run on the original twice (passed) and with each killed mutant applied (failed by assertion, reset after each): 418 -> movement test; 476 -> range-with-age test; 533 and 570 -> the 12-platform retention test (different assertions); 608 -> [a-check-fails]; 642 -> [no-check-fails]; 609 -> the (other)-named value test. ruff check and format pass. 570 is reachable only by a direct call with computed=None (documented mode). Equivalents 601, 710 and 712 rest on pipeline invariants and are unverified for hand-built ledgers that break them; 615 differs only for a dimension column literally named (crossed)."
+}

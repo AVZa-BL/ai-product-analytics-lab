@@ -1,0 +1,135 @@
+{
+ "batch": "t9-verify-claims-3",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:212:20:str:append-X",
+   "verdict": "equivalent",
+   "why": "The mutant renames the lemma key 'advertising' to 'advertisingX' in _LEMMAS. A lemma name is read only through _LEMMA_OF (form -> lemma) and compared by membership with the lemmas held by a cited event (_event_lemmas, built from the same _LEMMA_OF) and with the keys of _LEMMAS[cause_kind] in _causes; the name is never printed, tested for a value or read by another module. The rename is a bijection on unique names (no duplicate lemma or form in the table), so every partition of forms by lemma and by class is unchanged.",
+   "evidence": "Differential run on the mutant (apply, run, reset): 2146 calls of check_claims (every lemma's first form x 6 cause kinds + None x hypothesis/acts/describes, and every lemma form x every event holding a form of every lemma) gave the same digest 34887f4883a411cc as the original, with 1999 refusals among them. The probe is sensitive: merging two lemmas in _LEMMA_OF in-process changed the digest, a consistent relabel did not.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:213:24:str:append-X",
+   "verdict": "equivalent",
+   "why": "The mutant renames the lemma key 'store featuring' to 'store featuringX' in _LEMMAS. A lemma name is read only through _LEMMA_OF (form -> lemma) and compared by membership with the lemmas held by a cited event (_event_lemmas, built from the same _LEMMA_OF) and with the keys of _LEMMAS[cause_kind] in _causes; the name is never printed, tested for a value or read by another module. The rename is a bijection on unique names (no duplicate lemma or form in the table), so every partition of forms by lemma and by class is unchanged.",
+   "evidence": "Differential run on the mutant (apply, run, reset): 2146 calls of check_claims (every lemma's first form x 6 cause kinds + None x hypothesis/acts/describes, and every lemma form x every event holding a form of every lemma) gave the same digest 34887f4883a411cc as the original, with 1999 refusals among them. The probe is sensitive: merging two lemmas in _LEMMA_OF in-process changed the digest, a consistent relabel did not.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:216:17:str:append-X",
+   "verdict": "equivalent",
+   "why": "The mutant renames the lemma key 'campaign' to 'campaignX' in _LEMMAS. A lemma name is read only through _LEMMA_OF (form -> lemma) and compared by membership with the lemmas held by a cited event (_event_lemmas, built from the same _LEMMA_OF) and with the keys of _LEMMAS[cause_kind] in _causes; the name is never printed, tested for a value or read by another module. The rename is a bijection on unique names (no duplicate lemma or form in the table), so every partition of forms by lemma and by class is unchanged.",
+   "evidence": "Differential run on the mutant (apply, run, reset): 2146 calls of check_claims (every lemma's first form x 6 cause kinds + None x hypothesis/acts/describes, and every lemma form x every event holding a form of every lemma) gave the same digest 34887f4883a411cc as the original, with 1999 refusals among them. The probe is sensitive: merging two lemmas in _LEMMA_OF in-process changed the digest, a consistent relabel did not.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:217:18:str:append-X",
+   "verdict": "equivalent",
+   "why": "The mutant renames the lemma key 'promotion' to 'promotionX' in _LEMMAS. A lemma name is read only through _LEMMA_OF (form -> lemma) and compared by membership with the lemmas held by a cited event (_event_lemmas, built from the same _LEMMA_OF) and with the keys of _LEMMAS[cause_kind] in _causes; the name is never printed, tested for a value or read by another module. The rename is a bijection on unique names (no duplicate lemma or form in the table), so every partition of forms by lemma and by class is unchanged.",
+   "evidence": "Differential run on the mutant (apply, run, reset): 2146 calls of check_claims (every lemma's first form x 6 cause kinds + None x hypothesis/acts/describes, and every lemma form x every event holding a form of every lemma) gave the same digest 34887f4883a411cc as the original, with 1999 refusals among them. The probe is sensitive: merging two lemmas in _LEMMA_OF in-process changed the digest, a consistent relabel did not.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:218:13:str:append-X",
+   "verdict": "equivalent",
+   "why": "The mutant renames the lemma key 'sale' to 'saleX' in _LEMMAS. A lemma name is read only through _LEMMA_OF (form -> lemma) and compared by membership with the lemmas held by a cited event (_event_lemmas, built from the same _LEMMA_OF) and with the keys of _LEMMAS[cause_kind] in _causes; the name is never printed, tested for a value or read by another module. The rename is a bijection on unique names (no duplicate lemma or form in the table), so every partition of forms by lemma and by class is unchanged.",
+   "evidence": "Differential run on the mutant (apply, run, reset): 2146 calls of check_claims (every lemma's first form x 6 cause kinds + None x hypothesis/acts/describes, and every lemma form x every event holding a form of every lemma) gave the same digest 34887f4883a411cc as the original, with 1999 refusals among them. The probe is sensitive: merging two lemmas in _LEMMA_OF in-process changed the digest, a consistent relabel did not.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:219:14:str:append-X",
+   "verdict": "equivalent",
+   "why": "The mutant renames the lemma key 'offer' to 'offerX' in _LEMMAS. A lemma name is read only through _LEMMA_OF (form -> lemma) and compared by membership with the lemmas held by a cited event (_event_lemmas, built from the same _LEMMA_OF) and with the keys of _LEMMAS[cause_kind] in _causes; the name is never printed, tested for a value or read by another module. The rename is a bijection on unique names (no duplicate lemma or form in the table), so every partition of forms by lemma and by class is unchanged.",
+   "evidence": "Differential run on the mutant (apply, run, reset): 2146 calls of check_claims (every lemma's first form x 6 cause kinds + None x hypothesis/acts/describes, and every lemma form x every event holding a form of every lemma) gave the same digest 34887f4883a411cc as the original, with 1999 refusals among them. The probe is sensitive: merging two lemmas in _LEMMA_OF in-process changed the digest, a consistent relabel did not.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:220:17:str:append-X",
+   "verdict": "equivalent",
+   "why": "The mutant renames the lemma key 'discount' to 'discountX' in _LEMMAS. A lemma name is read only through _LEMMA_OF (form -> lemma) and compared by membership with the lemmas held by a cited event (_event_lemmas, built from the same _LEMMA_OF) and with the keys of _LEMMAS[cause_kind] in _causes; the name is never printed, tested for a value or read by another module. The rename is a bijection on unique names (no duplicate lemma or form in the table), so every partition of forms by lemma and by class is unchanged.",
+   "evidence": "Differential run on the mutant (apply, run, reset): 2146 calls of check_claims (every lemma's first form x 6 cause kinds + None x hypothesis/acts/describes, and every lemma form x every event holding a form of every lemma) gave the same digest 34887f4883a411cc as the original, with 1999 refusals among them. The probe is sensitive: merging two lemmas in _LEMMA_OF in-process changed the digest, a consistent relabel did not.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:221:19:str:append-X",
+   "verdict": "equivalent",
+   "why": "The mutant renames the lemma key 'live event' to 'live eventX' in _LEMMAS. A lemma name is read only through _LEMMA_OF (form -> lemma) and compared by membership with the lemmas held by a cited event (_event_lemmas, built from the same _LEMMA_OF) and with the keys of _LEMMAS[cause_kind] in _causes; the name is never printed, tested for a value or read by another module. The rename is a bijection on unique names (no duplicate lemma or form in the table), so every partition of forms by lemma and by class is unchanged.",
+   "evidence": "Differential run on the mutant (apply, run, reset): 2146 calls of check_claims (every lemma's first form x 6 cause kinds + None x hypothesis/acts/describes, and every lemma form x every event holding a form of every lemma) gave the same digest 34887f4883a411cc as the original, with 1999 refusals among them. The probe is sensitive: merging two lemmas in _LEMMA_OF in-process changed the digest, a consistent relabel did not.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:224:16:str:append-X",
+   "verdict": "equivalent",
+   "why": "The mutant renames the lemma key 'holiday' to 'holidayX' in _LEMMAS. A lemma name is read only through _LEMMA_OF (form -> lemma) and compared by membership with the lemmas held by a cited event (_event_lemmas, built from the same _LEMMA_OF) and with the keys of _LEMMAS[cause_kind] in _causes; the name is never printed, tested for a value or read by another module. The rename is a bijection on unique names (no duplicate lemma or form in the table), so every partition of forms by lemma and by class is unchanged.",
+   "evidence": "Differential run on the mutant (apply, run, reset): 2146 calls of check_claims (every lemma's first form x 6 cause kinds + None x hypothesis/acts/describes, and every lemma form x every event holding a form of every lemma) gave the same digest 34887f4883a411cc as the original, with 1999 refusals among them. The probe is sensitive: merging two lemmas in _LEMMA_OF in-process changed the digest, a consistent relabel did not.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:225:15:str:append-X",
+   "verdict": "equivalent",
+   "why": "The mutant renames the lemma key 'season' to 'seasonX' in _LEMMAS. A lemma name is read only through _LEMMA_OF (form -> lemma) and compared by membership with the lemmas held by a cited event (_event_lemmas, built from the same _LEMMA_OF) and with the keys of _LEMMAS[cause_kind] in _causes; the name is never printed, tested for a value or read by another module. The rename is a bijection on unique names (no duplicate lemma or form in the table), so every partition of forms by lemma and by class is unchanged.",
+   "evidence": "Differential run on the mutant (apply, run, reset): 2146 calls of check_claims (every lemma's first form x 6 cause kinds + None x hypothesis/acts/describes, and every lemma form x every event holding a form of every lemma) gave the same digest 34887f4883a411cc as the original, with 1999 refusals among them. The probe is sensitive: merging two lemmas in _LEMMA_OF in-process changed the digest, a consistent relabel did not.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:226:15:str:append-X",
+   "verdict": "equivalent",
+   "why": "The mutant renames the lemma key 'payday' to 'paydayX' in _LEMMAS. A lemma name is read only through _LEMMA_OF (form -> lemma) and compared by membership with the lemmas held by a cited event (_event_lemmas, built from the same _LEMMA_OF) and with the keys of _LEMMAS[cause_kind] in _causes; the name is never printed, tested for a value or read by another module. The rename is a bijection on unique names (no duplicate lemma or form in the table), so every partition of forms by lemma and by class is unchanged.",
+   "evidence": "Differential run on the mutant (apply, run, reset): 2146 calls of check_claims (every lemma's first form x 6 cause kinds + None x hypothesis/acts/describes, and every lemma form x every event holding a form of every lemma) gave the same digest 34887f4883a411cc as the original, with 1999 refusals among them. The probe is sensitive: merging two lemmas in _LEMMA_OF in-process changed the digest, a consistent relabel did not.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:229:12:str:append-X",
+   "verdict": "equivalent",
+   "why": "The mutant renames the lemma key 'sdk' to 'sdkX' in _LEMMAS. A lemma name is read only through _LEMMA_OF (form -> lemma) and compared by membership with the lemmas held by a cited event (_event_lemmas, built from the same _LEMMA_OF) and with the keys of _LEMMAS[cause_kind] in _causes; the name is never printed, tested for a value or read by another module. The rename is a bijection on unique names (no duplicate lemma or form in the table), so every partition of forms by lemma and by class is unchanged.",
+   "evidence": "Differential run on the mutant (apply, run, reset): 2146 calls of check_claims (every lemma's first form x 6 cause kinds + None x hypothesis/acts/describes, and every lemma form x every event holding a form of every lemma) gave the same digest 34887f4883a411cc as the original, with 1999 refusals among them. The probe is sensitive: merging two lemmas in _LEMMA_OF in-process changed the digest, a consistent relabel did not.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:230:24:str:append-X",
+   "verdict": "equivalent",
+   "why": "The mutant renames the lemma key 'tracking change' to 'tracking changeX' in _LEMMAS. A lemma name is read only through _LEMMA_OF (form -> lemma) and compared by membership with the lemmas held by a cited event (_event_lemmas, built from the same _LEMMA_OF) and with the keys of _LEMMAS[cause_kind] in _causes; the name is never printed, tested for a value or read by another module. The rename is a bijection on unique names (no duplicate lemma or form in the table), so every partition of forms by lemma and by class is unchanged.",
+   "evidence": "Differential run on the mutant (apply, run, reset): 2146 calls of check_claims (every lemma's first form x 6 cause kinds + None x hypothesis/acts/describes, and every lemma form x every event holding a form of every lemma) gave the same digest 34887f4883a411cc as the original, with 1999 refusals among them. The probe is sensitive: merging two lemmas in _LEMMA_OF in-process changed the digest, a consistent relabel did not.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:231:16:str:append-X",
+   "verdict": "equivalent",
+   "why": "The mutant renames the lemma key 'logging' to 'loggingX' in _LEMMAS. A lemma name is read only through _LEMMA_OF (form -> lemma) and compared by membership with the lemmas held by a cited event (_event_lemmas, built from the same _LEMMA_OF) and with the keys of _LEMMAS[cause_kind] in _causes; the name is never printed, tested for a value or read by another module. The rename is a bijection on unique names (no duplicate lemma or form in the table), so every partition of forms by lemma and by class is unchanged.",
+   "evidence": "Differential run on the mutant (apply, run, reset): 2146 calls of check_claims (every lemma's first form x 6 cause kinds + None x hypothesis/acts/describes, and every lemma form x every event holding a form of every lemma) gave the same digest 34887f4883a411cc as the original, with 1999 refusals among them. The probe is sensitive: merging two lemmas in _LEMMA_OF in-process changed the digest, a consistent relabel did not.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:232:12:str:append-X",
+   "verdict": "equivalent",
+   "why": "The mutant renames the lemma key 'bug' to 'bugX' in _LEMMAS. A lemma name is read only through _LEMMA_OF (form -> lemma) and compared by membership with the lemmas held by a cited event (_event_lemmas, built from the same _LEMMA_OF) and with the keys of _LEMMAS[cause_kind] in _causes; the name is never printed, tested for a value or read by another module. The rename is a bijection on unique names (no duplicate lemma or form in the table), so every partition of forms by lemma and by class is unchanged.",
+   "evidence": "Differential run on the mutant (apply, run, reset): 2146 calls of check_claims (every lemma's first form x 6 cause kinds + None x hypothesis/acts/describes, and every lemma form x every event holding a form of every lemma) gave the same digest 34887f4883a411cc as the original, with 1999 refusals among them. The probe is sensitive: merging two lemmas in _LEMMA_OF in-process changed the digest, a consistent relabel did not.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:233:13:str:append-X",
+   "verdict": "equivalent",
+   "why": "The mutant renames the lemma key 'bots' to 'botsX' in _LEMMAS. A lemma name is read only through _LEMMA_OF (form -> lemma) and compared by membership with the lemmas held by a cited event (_event_lemmas, built from the same _LEMMA_OF) and with the keys of _LEMMAS[cause_kind] in _causes; the name is never printed, tested for a value or read by another module. The rename is a bijection on unique names (no duplicate lemma or form in the table), so every partition of forms by lemma and by class is unchanged.",
+   "evidence": "Differential run on the mutant (apply, run, reset): 2146 calls of check_claims (every lemma's first form x 6 cause kinds + None x hypothesis/acts/describes, and every lemma form x every event holding a form of every lemma) gave the same digest 34887f4883a411cc as the original, with 1999 refusals among them. The probe is sensitive: merging two lemmas in _LEMMA_OF in-process changed the digest, a consistent relabel did not.",
+   "test": "",
+   "severity": "none"
+  }
+ ],
+ "test_file": "",
+ "notes": "All 16 survivors rename a lemma label of the closed-world table _LEMMAS (verify_claims.py lines 212-233); the label is an internal grouping key consumed only by consistent set membership, so no test can or should pin it. No test was written."
+}

@@ -1,0 +1,7 @@
+baseline: reusing /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/run-final/baseline/meta.json (made 2026-12-30 20:49:30; sources and tests unchanged)
+baseline: reusing the alone-runs of all 728 test functions (/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/run-final/baseline/alone.jsonl)
+baseline: 4487 tests in 728 test functions; coverage pass 398.4 s, plain pass 195.2 s, fixed cost of one pytest run 0.31 s (the quickest alone-run)
+baseline: 450 test functions pay a one-time cost of 5 s or more when run alone (largest 28.7 s); the timeouts and the estimate count it
+baseline: 0 test functions fail when run alone on the unmutated code: they are left out of the mutant runs and a mutant they might notice is 'unjudged'
+baseline: 43 test functions execute no src line in process: only the name rule (tests of files named like the module) and --confirm can reach them
+confirm: 86 survivors or unjudged mutants not yet confirmed, each against the whole suite (728 test functions, about 195.2 s a run), 4 workers; 11049 other rows left as they are

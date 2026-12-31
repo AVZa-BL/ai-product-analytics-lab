@@ -31,7 +31,7 @@ done
     -o -name .mypy_cache -o -name '*.egg-info' -o -name .git -o -name 'partial-*' -o -name 'replay-*' \
     -o -name 'revise-*' -o -name venvtest -o -name mut-logs -o -name 'probe*' -o -name backup-repo \
     -o -name workers -o -name copies -o -name stcopy -o -name pylib -o -name .uvcache -o -name _runs \
-    -o -path './work/classify/*/w' -o -path './work/classify/chk' \
+    -o -path './work/classify/*/w' -o -path './work/classify/chk' -o -path './work/classify/unc/chk' \
     -o \( -name out ! -path './work/classify/*' \) \) -prune -o \
     -type f -size -2049k ! -name '*.pyc' ! -name '*.jsonl' -print0 ) | tar -C "$P2" --null -T - -cf - | tar -C "$B/plan2" -xf -
 # the sandbox history, kept as plain files

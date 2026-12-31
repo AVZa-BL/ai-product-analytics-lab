@@ -1,0 +1,14 @@
+{
+ "batch": "t5-readers-players-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/readers/players.py:35:11:cond:if-True",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The condition `if text not in days` guards a pure memo: parse_day (periods.py:91-98) is a deterministic regex fullmatch plus date(...) with no state or side effects, and `days` is a local dict that never leaves read_players. Always re-parsing therefore stores and returns the same date or None for the same text, so the returned tables, first_seen, error messages and problem lists are unchanged; only the number of parse_day calls (and a constant-factor runtime) changes.",
+   "evidence": "Differential run on 300 random players tables (valid, impossible dates such as 2026-02-30, month 13, short year, empty, leading space, trailing newline, Arabic-Indic digits, empty and repeated ids): original and mutant gave the same results by repr (8 returns, 292 InputError with identical message and problems, 0 other exceptions; same hash fd4b5d67097db667), while parse_day calls rose from 3229 to 5814. Only object identity of the date objects differs (a pickle of the results differs because of memo sharing), and dates are immutable and no caller compares them by identity. Cost: read_players on a synthetic 116,229-row, 21-day table takes 0.18 s vs 0.37 s with the mutant; the only speed guard, tests/test_players.py::test_the_case_players_file_is_read_whole_and_in_seconds, bounds at 20 s to catch quadratic reads, so a test would need a flaky timing ratio or a call count on parse_day that pins the implementation, not behaviour."
+  }
+ ],
+ "test_file": "",
+ "notes": "No test written. The mutant removes a performance-only memoisation; the 728 selected tests pass because no observable output differs. Unverified: nothing about runtime beyond the two measurements above (a ratio test would depend on the machine)."
+}

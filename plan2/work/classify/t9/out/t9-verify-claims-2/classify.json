@@ -1,0 +1,135 @@
+{
+ "batch": "t9-verify-claims-2",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:194:16:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Renames the lemma key 'release' of _LEMMAS; a lemma name is only an identity token: _LEMMA_OF (built from the same table) maps each form to it and _causes/_event_lemmas only test membership against `held` (also from _LEMMA_OF) and against the keys of _LEMMAS[cause_kind]. An injective rename to a fresh name changes no comparison, and the name is never printed or read elsewhere.",
+   "evidence": "Brute force over every (cause kind, held lemma, form) triple (25270 decisions) with all 16 keys renamed: 0 differ; lemma names are unique across the 6 classes (no duplicates, no X-name collides); grep: _LEMMAS/_LEMMA_OF are used only in verify_claims.py lines 371,446,1177,1198,1203; tests/test_each_form.py passes under this mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:195:15:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Renames the lemma key 'update' of _LEMMAS; a lemma name is only an identity token: _LEMMA_OF (built from the same table) maps each form to it and _causes/_event_lemmas only test membership against `held` (also from _LEMMA_OF) and against the keys of _LEMMAS[cause_kind]. An injective rename to a fresh name changes no comparison, and the name is never printed or read elsewhere.",
+   "evidence": "Brute force over every (cause kind, held lemma, form) triple (25270 decisions) with all 16 keys renamed: 0 differ; lemma names are unique across the 6 classes (no duplicates, no X-name collides); grep: _LEMMAS/_LEMMA_OF are used only in verify_claims.py lines 371,446,1177,1198,1203; tests/test_each_form.py passes under this mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:196:14:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Renames the lemma key 'patch' of _LEMMAS; a lemma name is only an identity token: _LEMMA_OF (built from the same table) maps each form to it and _causes/_event_lemmas only test membership against `held` (also from _LEMMA_OF) and against the keys of _LEMMAS[cause_kind]. An injective rename to a fresh name changes no comparison, and the name is never printed or read elsewhere.",
+   "evidence": "Brute force over every (cause kind, held lemma, form) triple (25270 decisions) with all 16 keys renamed: 0 differ; lemma names are unique across the 6 classes (no duplicates, no X-name collides); grep: _LEMMAS/_LEMMA_OF are used only in verify_claims.py lines 371,446,1177,1198,1203; tests/test_each_form.py passes under this mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:197:16:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Renames the lemma key 'rollout' of _LEMMAS; a lemma name is only an identity token: _LEMMA_OF (built from the same table) maps each form to it and _causes/_event_lemmas only test membership against `held` (also from _LEMMA_OF) and against the keys of _LEMMAS[cause_kind]. An injective rename to a fresh name changes no comparison, and the name is never printed or read elsewhere.",
+   "evidence": "Brute force over every (cause kind, held lemma, form) triple (25270 decisions) with all 16 keys renamed: 0 differ; lemma names are unique across the 6 classes (no duplicates, no X-name collides); grep: _LEMMAS/_LEMMA_OF are used only in verify_claims.py lines 371,446,1177,1198,1203; tests/test_each_form.py passes under this mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:198:15:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Renames the lemma key 'launch' of _LEMMAS; a lemma name is only an identity token: _LEMMA_OF (built from the same table) maps each form to it and _causes/_event_lemmas only test membership against `held` (also from _LEMMA_OF) and against the keys of _LEMMAS[cause_kind]. An injective rename to a fresh name changes no comparison, and the name is never printed or read elsewhere.",
+   "evidence": "Brute force over every (cause kind, held lemma, form) triple (25270 decisions) with all 16 keys renamed: 0 differ; lemma names are unique across the 6 classes (no duplicates, no X-name collides); grep: _LEMMAS/_LEMMA_OF are used only in verify_claims.py lines 371,446,1177,1198,1203; tests/test_each_form.py passes under this mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:199:16:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Renames the lemma key 'version' of _LEMMAS; a lemma name is only an identity token: _LEMMA_OF (built from the same table) maps each form to it and _causes/_event_lemmas only test membership against `held` (also from _LEMMA_OF) and against the keys of _LEMMAS[cause_kind]. An injective rename to a fresh name changes no comparison, and the name is never printed or read elsewhere.",
+   "evidence": "Brute force over every (cause kind, held lemma, form) triple (25270 decisions) with all 16 keys renamed: 0 differ; lemma names are unique across the 6 classes (no duplicates, no X-name collides); grep: _LEMMAS/_LEMMA_OF are used only in verify_claims.py lines 371,446,1177,1198,1203; tests/test_each_form.py passes under this mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:200:17:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Renames the lemma key 'redesign' of _LEMMAS; a lemma name is only an identity token: _LEMMA_OF (built from the same table) maps each form to it and _causes/_event_lemmas only test membership against `held` (also from _LEMMA_OF) and against the keys of _LEMMAS[cause_kind]. An injective rename to a fresh name changes no comparison, and the name is never printed or read elsewhere.",
+   "evidence": "Brute force over every (cause kind, held lemma, form) triple (25270 decisions) with all 16 keys renamed: 0 differ; lemma names are unique across the 6 classes (no duplicates, no X-name collides); grep: _LEMMAS/_LEMMA_OF are used only in verify_claims.py lines 371,446,1177,1198,1203; tests/test_each_form.py passes under this mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:201:19:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Renames the lemma key 'onboarding' of _LEMMAS; a lemma name is only an identity token: _LEMMA_OF (built from the same table) maps each form to it and _causes/_event_lemmas only test membership against `held` (also from _LEMMA_OF) and against the keys of _LEMMAS[cause_kind]. An injective rename to a fresh name changes no comparison, and the name is never printed or read elsewhere.",
+   "evidence": "Brute force over every (cause kind, held lemma, form) triple (25270 decisions) with all 16 keys renamed: 0 differ; lemma names are unique across the 6 classes (no duplicates, no X-name collides); grep: _LEMMAS/_LEMMA_OF are used only in verify_claims.py lines 371,446,1177,1198,1203; tests/test_each_form.py passes under this mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:202:17:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Renames the lemma key 'tutorial' of _LEMMAS; a lemma name is only an identity token: _LEMMA_OF (built from the same table) maps each form to it and _causes/_event_lemmas only test membership against `held` (also from _LEMMA_OF) and against the keys of _LEMMAS[cause_kind]. An injective rename to a fresh name changes no comparison, and the name is never printed or read elsewhere.",
+   "evidence": "Brute force over every (cause kind, held lemma, form) triple (25270 decisions) with all 16 keys renamed: 0 differ; lemma names are unique across the 6 classes (no duplicates, no X-name collides); grep: _LEMMAS/_LEMMA_OF are used only in verify_claims.py lines 371,446,1177,1198,1203; tests/test_each_form.py passes under this mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:203:16:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Renames the lemma key 'feature' of _LEMMAS; a lemma name is only an identity token: _LEMMA_OF (built from the same table) maps each form to it and _causes/_event_lemmas only test membership against `held` (also from _LEMMA_OF) and against the keys of _LEMMAS[cause_kind]. An injective rename to a fresh name changes no comparison, and the name is never printed or read elsewhere.",
+   "evidence": "Brute force over every (cause kind, held lemma, form) triple (25270 decisions) with all 16 keys renamed: 0 differ; lemma names are unique across the 6 classes (no duplicates, no X-name collides); grep: _LEMMAS/_LEMMA_OF are used only in verify_claims.py lines 371,446,1177,1198,1203; tests/test_each_form.py passes under this mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:204:13:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Renames the lemma key 'ship' of _LEMMAS; a lemma name is only an identity token: _LEMMA_OF (built from the same table) maps each form to it and _causes/_event_lemmas only test membership against `held` (also from _LEMMA_OF) and against the keys of _LEMMAS[cause_kind]. An injective rename to a fresh name changes no comparison, and the name is never printed or read elsewhere.",
+   "evidence": "Brute force over every (cause kind, held lemma, form) triple (25270 decisions) with all 16 keys renamed: 0 differ; lemma names are unique across the 6 classes (no duplicates, no X-name collides); grep: _LEMMAS/_LEMMA_OF are used only in verify_claims.py lines 371,446,1177,1198,1203; tests/test_each_form.py passes under this mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:205:15:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Renames the lemma key 'deploy' of _LEMMAS; a lemma name is only an identity token: _LEMMA_OF (built from the same table) maps each form to it and _causes/_event_lemmas only test membership against `held` (also from _LEMMA_OF) and against the keys of _LEMMAS[cause_kind]. An injective rename to a fresh name changes no comparison, and the name is never printed or read elsewhere.",
+   "evidence": "Brute force over every (cause kind, held lemma, form) triple (25270 decisions) with all 16 keys renamed: 0 differ; lemma names are unique across the 6 classes (no duplicates, no X-name collides); grep: _LEMMAS/_LEMMA_OF are used only in verify_claims.py lines 371,446,1177,1198,1203; tests/test_each_form.py passes under this mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:206:13:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Renames the lemma key 'push' of _LEMMAS; a lemma name is only an identity token: _LEMMA_OF (built from the same table) maps each form to it and _causes/_event_lemmas only test membership against `held` (also from _LEMMA_OF) and against the keys of _LEMMAS[cause_kind]. An injective rename to a fresh name changes no comparison, and the name is never printed or read elsewhere.",
+   "evidence": "Brute force over every (cause kind, held lemma, form) triple (25270 decisions) with all 16 keys renamed: 0 differ; lemma names are unique across the 6 classes (no duplicates, no X-name collides); grep: _LEMMAS/_LEMMA_OF are used only in verify_claims.py lines 371,446,1177,1198,1203; tests/test_each_form.py passes under this mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:207:14:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Renames the lemma key 'build' of _LEMMAS; a lemma name is only an identity token: _LEMMA_OF (built from the same table) maps each form to it and _causes/_event_lemmas only test membership against `held` (also from _LEMMA_OF) and against the keys of _LEMMAS[cause_kind]. An injective rename to a fresh name changes no comparison, and the name is never printed or read elsewhere.",
+   "evidence": "Brute force over every (cause kind, held lemma, form) triple (25270 decisions) with all 16 keys renamed: 0 differ; lemma names are unique across the 6 classes (no duplicates, no X-name collides); grep: _LEMMAS/_LEMMA_OF are used only in verify_claims.py lines 371,446,1177,1198,1203; tests/test_each_form.py passes under this mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:208:16:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Renames the lemma key 'go live' of _LEMMAS; a lemma name is only an identity token: _LEMMA_OF (built from the same table) maps each form to it and _causes/_event_lemmas only test membership against `held` (also from _LEMMA_OF) and against the keys of _LEMMAS[cause_kind]. An injective rename to a fresh name changes no comparison, and the name is never printed or read elsewhere.",
+   "evidence": "Brute force over every (cause kind, held lemma, form) triple (25270 decisions) with all 16 keys renamed: 0 differ; lemma names are unique across the 6 classes (no duplicates, no X-name collides); grep: _LEMMAS/_LEMMA_OF are used only in verify_claims.py lines 371,446,1177,1198,1203; tests/test_each_form.py passes under this mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:211:20:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Renames the lemma key 'acquisition' of _LEMMAS; a lemma name is only an identity token: _LEMMA_OF (built from the same table) maps each form to it and _causes/_event_lemmas only test membership against `held` (also from _LEMMA_OF) and against the keys of _LEMMAS[cause_kind]. An injective rename to a fresh name changes no comparison, and the name is never printed or read elsewhere.",
+   "evidence": "Brute force over every (cause kind, held lemma, form) triple (25270 decisions) with all 16 keys renamed: 0 differ; lemma names are unique across the 6 classes (no duplicates, no X-name collides); grep: _LEMMAS/_LEMMA_OF are used only in verify_claims.py lines 371,446,1177,1198,1203; tests/test_each_form.py passes under this mutant.",
+   "test": ""
+  }
+ ],
+ "test_file": "",
+ "notes": "All 16 survivors are 'append X' renames of lemma keys in the _LEMMAS closed-world table (verify_claims.py 194-208, 211). Lemma names are pure identity tokens (see _LEMMA_OF, _event_lemmas, _causes); no test is needed."
+}

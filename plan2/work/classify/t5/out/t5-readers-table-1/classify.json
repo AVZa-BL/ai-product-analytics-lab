@@ -1,0 +1,47 @@
+{
+  "batch": "t5-readers-table-1",
+  "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t5/out/t5-readers-table-1/test_gap_t5_readers_table_1.py",
+  "notes": "One new file with 3 test cases (2 tests): test_a_refusal_names_the_place_as_a_spreadsheet_does (2 params) and test_a_delimiter_in_a_column_name_is_no_other_delimiter_when_the_header_has_several_columns. Each gap mutant is killed by its own case (no case kills two mutants). Original: 3 passed twice, plus tests/test_reader_table.py still passes (22 passed together). Each of the 3 mutants fails exactly one case. The two Table decorator mutants (frozen, kw_only) are equivalent for the program: an AST scan of src finds no attribute assignment or deletion on any object but self, no hash/setattr/__match_args__/signature use of Table, and a single construction Table(file=..., header=..., rows=...) at table.py:58; a differential run showed the only differences are hash(table), setattr on a table and positional construction. Unverified: that a future reader would not mutate or hash a Table (nothing pins frozen/kw_only; the design says only 'Table kept as written').",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/readers/table.py:38:18:bool:True->False",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "frozen=False only removes the FrozenInstanceError on attribute assignment and makes the table unhashable (eq=True with frozen=False sets __hash__ to None); __init__, __eq__ and __repr__ are the same. No code in src assigns, deletes or hashes an attribute of a Table (AST scan: no attribute assignment outside self, no hash(), no setattr, no dataclasses.replace on a Table; the replace() calls in diagnose.py and gates.py are on other objects), and Inputs holds the tables in a dict, which is never hashed. The contract and design do not state immutability of Table ('Table kept as written').",
+      "evidence": "Differential run on original vs mutant: hash(table) ok vs TypeError, setattr(table,'rows',()) FrozenInstanceError vs ok; nothing else differs (repr, ==, keyword construction identical). The whole selected suite (728 tests) passes with the mutant. grep for 'hash(', 'setattr(', 'object.__setattr__' in src finds nothing on a Table.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/readers/table.py:38:32:bool:True->False",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "kw_only=False only allows Table(file, header, rows) positionally and gives __match_args__ ('file','header','rows'). The only construction of a Table in src is table.py:58, which passes file=, header=, rows= by keyword, and no code matches a Table by position or introspects its fields. Keyword construction, field order, eq and repr are identical.",
+      "evidence": "Differential run on original vs mutant: positional Table('r.csv', ('a',), ()) raises TypeError vs works, __match_args__ () vs ('file','header','rows'); keyword construction and equality identical. grep for 'match'/'case', __match_args__, signature(, fields( in src finds none on Table; asdict calls in report.py are on other dataclasses. Test files construct Table only by keyword (tests/test_reader_table.py:127, tests/test_inputs.py:330-343).",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/readers/table.py:67:13:int:0->1",
+      "verdict": "gap",
+      "severity": "format",
+      "why": "`number` is read only in the csv.Error handler (`{number + 1}`); when the error is met while the first record is read, the for loop has not yet assigned it and the initial value is used, so the refusal says row 1 in the original and row 2 in the mutant. The existing refusals (unterminated quote at record 3, over-limit field at record 2, bad quote at record 3) all fail after at least one record was counted, so the initial value is never read by any test.",
+      "evidence": "tests/test_gap_t5_readers_table_1.py::test_a_refusal_names_the_place_as_a_spreadsheet_does[the-first-record-is-row-1]: original 3 passed (twice); mutant: 1 failed, AssertionError 'results.csv:2: not readable as CSV ...' != 'results.csv:1: not readable as CSV (unexpected end of data); reading of this file stops here'.",
+      "test": "tests/test_gap_t5_readers_table_1.py::test_a_refusal_names_the_place_as_a_spreadsheet_does[the-first-record-is-row-1]"
+    },
+    {
+      "id": "analyst_iv_diagnose/readers/table.py:83:7:cond:if-True",
+      "verdict": "gap",
+      "severity": "result",
+      "why": "The delimiter check is meant only for a header of one column (comment at table.py:34: 'A one-column header that holds one of these is a file with another delimiter'). With `if True` a valid multi-column header whose first column name holds ';', tab or '|' is refused as 'looks semicolon-separated'; the original reads the file. All existing delimiter tests use one-column headers and no test has a multi-column header with such a character in its first name.",
+      "evidence": "tests/test_gap_t5_readers_table_1.py::test_a_delimiter_in_a_column_name_is_no_other_delimiter_when_the_header_has_several_columns: original 3 passed (twice); mutant: 1 failed, InputError 'results.csv: looks semicolon-separated; export it comma-separated and try again' raised by read_table for b'arm;variant,n\\ncontrol,1\\n' (the file is refused instead of read as Table(header=('arm;variant','n'))).",
+      "test": "tests/test_gap_t5_readers_table_1.py::test_a_delimiter_in_a_column_name_is_no_other_delimiter_when_the_header_has_several_columns"
+    },
+    {
+      "id": "analyst_iv_diagnose/readers/table.py:120:40:int:26->27",
+      "verdict": "gap",
+      "severity": "format",
+      "why": "_column_letters is only called for the unnamed-column refusal; with base 27 the letters are right for columns A to Z (index 0 to 25) and wrong from index 26 on ('[' for AA, 'AY' for AZ). The only existing test names column B, so no header with 27 or more columns and an unnamed column past Z is ever read.",
+      "evidence": "tests/test_gap_t5_readers_table_1.py::test_a_refusal_names_the_place_as_a_spreadsheet_does[column-letters-go-past-z]: original 3 passed (twice); mutant: 1 failed, AssertionError 'column Z, [, AY, AZ' != 'column Z, AA, AZ, BA'.",
+      "test": "tests/test_gap_t5_readers_table_1.py::test_a_refusal_names_the_place_as_a_spreadsheet_does[column-letters-go-past-z]"
+    }
+  ]
+}

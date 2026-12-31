@@ -1,0 +1,97 @@
+{
+ "batch": "t5-rank-1",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/rank.py:23:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": true,
+   "severity": "none",
+   "reason": "Re-examined: frozen=True changes only that assigning an attribute raises and that the record has a __hash__. No line of src assigns an attribute of Rank (grep for attribute assignment, setattr, __dict__, vars: none) or hashes it (no set, dict key, cache or Counter of records), and a probe on __hash__ of the four records recorded zero calls over 1,495 pipeline tests. So the program behaves the same for every input; a test would guard only a hypothetical later edit, and of the 80 frozen dataclasses in src the project pins only Fact and Diagnosis, which have a check-then-write rationale. The first agent's test does kill the mutant, but nothing would break or be missed without it (CLAUDE.md cut rule), so I withdrew it.",
+   "evidence": "Differential, 4,000 random series x additive/rate x W1/W0 plus find_onset fall and rise (8,000 series_range results, 500 with a change of exactly 0): sha256 of every repr identical to the original for this mutant. Probe over test_end_to_end, test_diagnose, test_log_pipeline, test_rank, test_onset, test_events, test_cohorts, test_computed_table, test_cli, test_report, test_report_sections, test_tables, the retention, ratio and lifecycle pipelines, test_planted_ratio, test_table_72, test_each_form, test_draft, test_repair, test_gates: 1,495 passed, 0 hash calls; the probe fires on a direct hash(). First agent test re-proved: passes twice on the original, mutant fails with DID NOT RAISE FrozenInstanceError.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/rank.py:23:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Tried to refute: kw_only decides only whether positional construction is accepted and what __match_args__ holds. Every construction of Rank in src (rank.py 93, 147, 151, 153, 154, 163, 226; diagnose.py 538; cohorts.py 260; events.py 29) and in the tests passes keywords, there is no match statement in src or tests, and nothing calls fields(), signature or __init__ of the records. The fields have no defaults, so field order cannot matter either; no refutation found.",
+   "evidence": "Differential identical to the original (same sha256 over 8,000 series_range results and 8,000 find_onset results); grep of src and tests for positional construction, match, fields(), signature, __match_args__: nothing.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/rank.py:37:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": true,
+   "severity": "none",
+   "reason": "Re-examined: frozen=True changes only that assigning an attribute raises and that the record has a __hash__. No line of src assigns an attribute of OnsetResult (grep for attribute assignment, setattr, __dict__, vars: none) or hashes it (no set, dict key, cache or Counter of records), and a probe on __hash__ of the four records recorded zero calls over 1,495 pipeline tests. So the program behaves the same for every input; a test would guard only a hypothetical later edit, and of the 80 frozen dataclasses in src the project pins only Fact and Diagnosis, which have a check-then-write rationale. The first agent's test does kill the mutant, but nothing would break or be missed without it (CLAUDE.md cut rule), so I withdrew it.",
+   "evidence": "Differential, 4,000 random series x additive/rate x W1/W0 plus find_onset fall and rise (8,000 series_range results, 500 with a change of exactly 0): sha256 of every repr identical to the original for this mutant. Probe over test_end_to_end, test_diagnose, test_log_pipeline, test_rank, test_onset, test_events, test_cohorts, test_computed_table, test_cli, test_report, test_report_sections, test_tables, the retention, ratio and lifecycle pipelines, test_planted_ratio, test_table_72, test_each_form, test_draft, test_repair, test_gates: 1,495 passed, 0 hash calls; the probe fires on a direct hash(). First agent test re-proved: passes twice on the original, mutant fails with DID NOT RAISE FrozenInstanceError.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/rank.py:37:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Tried to refute: kw_only decides only whether positional construction is accepted and what __match_args__ holds. Every construction of OnsetResult in src (rank.py 93, 147, 151, 153, 154, 163, 226; diagnose.py 538; cohorts.py 260; events.py 29) and in the tests passes keywords, there is no match statement in src or tests, and nothing calls fields(), signature or __init__ of the records. The fields have no defaults, so field order cannot matter either; no refutation found.",
+   "evidence": "Differential identical to the original (same sha256 over 8,000 series_range results and 8,000 find_onset results); grep of src and tests for positional construction, match, fields(), signature, __match_args__: nothing.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/rank.py:46:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": true,
+   "severity": "none",
+   "reason": "Re-examined: frozen=True changes only that assigning an attribute raises and that the record has a __hash__. No line of src assigns an attribute of Looks (grep for attribute assignment, setattr, __dict__, vars: none) or hashes it (no set, dict key, cache or Counter of records), and a probe on __hash__ of the four records recorded zero calls over 1,495 pipeline tests. So the program behaves the same for every input; a test would guard only a hypothetical later edit, and of the 80 frozen dataclasses in src the project pins only Fact and Diagnosis, which have a check-then-write rationale. The first agent's test does kill the mutant, but nothing would break or be missed without it (CLAUDE.md cut rule), so I withdrew it.",
+   "evidence": "Differential, 4,000 random series x additive/rate x W1/W0 plus find_onset fall and rise (8,000 series_range results, 500 with a change of exactly 0): sha256 of every repr identical to the original for this mutant. Probe over test_end_to_end, test_diagnose, test_log_pipeline, test_rank, test_onset, test_events, test_cohorts, test_computed_table, test_cli, test_report, test_report_sections, test_tables, the retention, ratio and lifecycle pipelines, test_planted_ratio, test_table_72, test_each_form, test_draft, test_repair, test_gates: 1,495 passed, 0 hash calls; the probe fires on a direct hash(). First agent test re-proved: passes twice on the original, mutant fails with DID NOT RAISE FrozenInstanceError.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/rank.py:46:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Tried to refute: kw_only decides only whether positional construction is accepted and what __match_args__ holds. Every construction of Looks in src (rank.py 93, 147, 151, 153, 154, 163, 226; diagnose.py 538; cohorts.py 260; events.py 29) and in the tests passes keywords, there is no match statement in src or tests, and nothing calls fields(), signature or __init__ of the records. The fields have no defaults, so field order cannot matter either; no refutation found.",
+   "evidence": "Differential identical to the original (same sha256 over 8,000 series_range results and 8,000 find_onset results); grep of src and tests for positional construction, match, fields(), signature, __match_args__: nothing.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/rank.py:57:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": true,
+   "severity": "none",
+   "reason": "Re-examined: frozen=True changes only that assigning an attribute raises and that the record has a __hash__. No line of src assigns an attribute of SeriesRange (grep for attribute assignment, setattr, __dict__, vars: none) or hashes it (no set, dict key, cache or Counter of records), and a probe on __hash__ of the four records recorded zero calls over 1,495 pipeline tests. So the program behaves the same for every input; a test would guard only a hypothetical later edit, and of the 80 frozen dataclasses in src the project pins only Fact and Diagnosis, which have a check-then-write rationale. The first agent's test does kill the mutant, but nothing would break or be missed without it (CLAUDE.md cut rule), so I withdrew it.",
+   "evidence": "Differential, 4,000 random series x additive/rate x W1/W0 plus find_onset fall and rise (8,000 series_range results, 500 with a change of exactly 0): sha256 of every repr identical to the original for this mutant. Probe over test_end_to_end, test_diagnose, test_log_pipeline, test_rank, test_onset, test_events, test_cohorts, test_computed_table, test_cli, test_report, test_report_sections, test_tables, the retention, ratio and lifecycle pipelines, test_planted_ratio, test_table_72, test_each_form, test_draft, test_repair, test_gates: 1,495 passed, 0 hash calls; the probe fires on a direct hash(). First agent test re-proved: passes twice on the original, mutant fails with DID NOT RAISE FrozenInstanceError.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/rank.py:57:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Tried to refute: kw_only decides only whether positional construction is accepted and what __match_args__ holds. Every construction of SeriesRange in src (rank.py 93, 147, 151, 153, 154, 163, 226; diagnose.py 538; cohorts.py 260; events.py 29) and in the tests passes keywords, there is no match statement in src or tests, and nothing calls fields(), signature or __init__ of the records. The fields have no defaults, so field order cannot matter either; no refutation found.",
+   "evidence": "Differential identical to the original (same sha256 over 8,000 series_range results and 8,000 find_onset results); grep of src and tests for positional construction, match, fields(), signature, __match_args__: nothing.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/rank.py:125:19:return:return-None",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Tried to refute: _beyond_from is private, its only caller is 'if _beyond_from(...)' at rank.py:149 (grep of src, tests and docs finds nothing else), and None and False are both falsy there, so find_onset takes the same branch for every input. The '-> bool' annotation is not checked at run time (no type checker in the project's tests). No refutation found.",
+   "evidence": "Differential identical to the original (sha256 f419a5094f2882ca over 8,000 series_range and find_onset results, fall and rise, with ties, gaps of baseline and 500 zero changes).",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/rank.py:224:54:cmp:Lt->LtE",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed and now shown end to end: with the case's breakdown edited so Android's current week sums to its base week's, run_diagnosis with the case log writes 'platform=Android onset none' on the original but 'onset 2026-11-29' and 'onset_days 1' on the mutant (E145, E146; current 0.00 in both). The rule 'a change of 0 is a rise' is the same one diagnose.py:386 uses for the headline's relations. I replaced the first agent's test by a smaller one in the style of test_a_series_ranked_over_a_pair_of_windows: a week of 90 on weekdays and 125 on the weekend sums to the base week's 700, so a rise dates the onset at the Saturday (2 days) and a fall finds none.",
+   "evidence": "tests/test_gap_t5_rank_1_v.py: passes twice on the original; with the mutant it fails with AssertionError, onset 'none' != date(2026, 11, 28); ruff check and format pass. End to end run on original and mutant as described.",
+   "test": "tests/test_gap_t5_rank_1_v.py::test_a_change_of_exactly_0_is_searched_as_a_rise"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t5/out/t5-rank-1/test_gap_t5_rank_1_v.py",
+ "notes": "Do not merge the first agent's file test_gap_t5_rank_1.py: its zero-change test is superseded by the smaller one in test_gap_t5_rank_1_v.py, and its parametrized frozen test pins an unused property of four computed records (verdicts changed to equivalent). Unverified: the hash probe covers 1,495 pipeline tests, not the whole suite (static grep covers the rest of src); a future edit that assigns to or hashes these records would be caught by the original and not by the mutant."
+}

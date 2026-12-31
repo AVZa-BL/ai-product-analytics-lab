@@ -1,0 +1,88 @@
+{
+ "batch": "t4-quality-3",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/quality.py:516:33:boolop:And->Or",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Refutation attempt failed. Row is built only in readers/breakdown.py (numerator and denominator come from numbers.get, and _kind refuses a lone numerator or denominator column, so a table has both or neither) and in diagnose._retention_breakdown (sets both); `and` and `or` differ only for a row with exactly one of them, which no entry point can produce. I also ran a differential script on the original and the mutant (players tie-out and parts cases, ratio, funnel and additive tables) and the output was identical.",
+   "evidence": "grep: only two Row( construction sites in src (breakdown.py:109, diagnose.py:426); breakdown.py:134-135 raises 'needs a denominator/numerator column'. Differential run exp3 (12 lines): IDENTICAL under mutant 516."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:517:26:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The name is half of the key (period, name) of two dicts that are both filled by _counts, so a consistent rename changes no lookup; afterwards only key[0] (the period) is read, the name is never printed. A collision is impossible: only ratio rows return 'numerator'/'denominator', funnel and additive tables never hold ratio rows (step column needs a value column, kind is per table), and a funnel step named 'numerator' goes through the other return.",
+   "evidence": "Differential run on a ratio table (parts that differ and that add up, zero total with no parts), a funnel table with steps named numerator, denominator and value, and an additive table: identical to the original (12 of 12 lines) with the mutant applied."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:517:56:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Same as 517:26 for 'denominator': it stays distinct from 'numerator', is used for totals and parts alike, and is never read or shown. I tried a funnel table with a step called 'denominator' to force a collision; it goes through the funnel branch and is unaffected.",
+   "evidence": "Same differential run exp3: identical output with mutant 517:56 applied."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:537:58:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t4_quality_3.py::test_parts_sum_to_total_names_the_first_failure_and_the_breakdowns_before_the_retentions[retention-alone]",
+   "reason": "Confirmed. Original passes twice (4 passed each run); with the mutant the param retention-alone fails on the assertion (reason 'the rows of platform do not add to the all row at D1' instead of 'no row for 2026-11-25 D1 platform=iOS'). I also reproduced on a real set-B retention table with one segment value that the mutant raises IndexError where the original reports one failure, so the severity result stands. The test reuses existing helpers and the three params each kill a different mutant (537, 543, 542), so none is a copy.",
+   "evidence": "Mutant 537: 1 failed, AssertionError on tuple index 1 of (state, reason). Script exp2: original 'failed ...rows of platform do not add...'; mutant RAISED IndexError list index out of range."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:542:29:str:append-X",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "test": "tests/test_gap_t4_quality_3.py::test_parts_sum_to_total_names_the_first_failure_and_the_breakdowns_before_the_retentions[a-breakdown-that-fails-too-is-said-first]",
+   "reason": "Confirmed. With the mutant a failing retention sum replaces the breakdown's own failure; state, withholds and action stay the same, only the reason and the needs text change (which is why format and not result). The param a-breakdown-that-fails-too-is-said-first fails on the mutant with an assertion on the reason; the design does not fix the order in words, but the code and the test pin it as a behaviour (reason chosen), not a wording.",
+   "evidence": "Mutant 542: 1 failed [a-breakdown-that-fails-too-is-said-first]: 'no row for 2026-11-25 D1 platform=iOS' != 'the parts of 2026-08-24 do not sum to the (total) row'. _check(): withholds/action depend only on state."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:543:61:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t4_quality_3.py::test_parts_sum_to_total_names_the_first_failure_and_the_breakdowns_before_the_retentions[with-a-breakdown-that-adds-up]",
+   "reason": "Confirmed. Original passes twice; with the mutant the param with-a-breakdown-that-adds-up fails on the assertion (second failure named instead of the first, and an IndexError when only one failure exists, as for 537). The data for this param really holds two different failures (_segment_sums printed: 'no row for ...' then 'the rows of platform ...').",
+   "evidence": "Mutant 543: 1 failed [with-a-breakdown-that-adds-up]: 'the rows of platform do not add to the all row at D1' != 'no row for 2026-11-25 D1 platform=iOS'. Script exp1 shows the two distinct failures on the original."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:576:89:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t4_quality_3.py::test_a_total_row_with_no_parts_does_not_sum",
+   "reason": "Confirmed. A (total) row of 1 in a period with no part rows passes under the mutant (default 1 equals the total) and fails in the original (0 != 1); a total of 0 with no parts would flip the other way. The test goes through the reader (read_breakdown) so the input is receivable, and fails on the mutant with ('passed','') != ('failed', ...). Optional: the same case works as one more pytest.param row of test_parts_sum_to_total_compares_each_period_exactly in tests/test_quality.py (I checked it passes on the original and fails on 576), which would be smaller than a new function.",
+   "evidence": "Mutant 576: 1 failed, assert ('passed','') == ('failed','the parts of 2026-11-24 do not sum to the (total) row'). Same case as a param row: original passes, mutant fails."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:646:17:arith:Add->Sub",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "`compared` is a local int whose only read is `if not compared` (line 657); n and -n are both falsy exactly when n is 0, so the branch is taken in the same cases and nothing else uses the counter. I ran players tie-out cases (agree, differ one and two periods, no common period, absent day, zero cell, week, fractional week cell, week with absent day) on original and mutant: identical.",
+   "evidence": "grep of the function: compared appears at 3 places only (init, +=, `if not compared`). Differential run exp3: IDENTICAL under mutant 646."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:664:33:cond:ifexp-False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "_label_of is only used inside two f-strings (lines 640 and 650) and for a date f'{d}' is format(d, '') = str(d) = isoformat(); a str period (ISO week) is returned unchanged in both. Periods are plain date (parse_day returns date(...)) or str; no datetime is imported by the breakdown reader, so the one case where str and isoformat differ cannot occur. The messages are not printed through anything else.",
+   "evidence": "grep: _label_of has two call sites, both in f-strings. Differential run exp3 with day and week periods ('2026-11-23: the players file counts 2 and the breakdown 3', '2026-W48: ...'): IDENTICAL under mutant 664."
+  }
+ ],
+ "notes": "No verdict changed. The proven gap tests stay in the first agent's file /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t4/out/t4-quality-3/test_gap_t4_quality_3.py (unchanged, run twice on the original: 4 passed each time; each of 537, 542, 543, 576 fails exactly the named param on the mutant by assertion). I wrote no test file of my own. Unverified: the whole suite and the other test files with the new file were not run (only the new file and test_quality -k parts_sum_to_total_compares)."
+}

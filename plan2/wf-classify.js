@@ -169,6 +169,7 @@ const summary = results.map((r, i) => {
     batch: b.name, n: b.n, first: was, final: v ? fin : 'verify failed',
     changed: v ? count(v.results, 'changed', true) : null,
     tests: [r.first.test_file, v ? v.test_file : ''].filter(Boolean),
+    verify_results: v ? v.results : null,
   }
 })
 return summary

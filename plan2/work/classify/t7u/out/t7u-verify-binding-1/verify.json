@@ -1,0 +1,25 @@
+{
+ "batch": "t7u-verify-binding-1",
+ "test_file": "",
+ "notes": "Both verdicts of the first agent are confirmed and its test file is kept unchanged (it is the test for both gaps; no file of my own was needed). Contract row D10, reversal (docs/design contract, line 412) says the form cites the overall change and the reversal entry, so the missing-cite lines are specified behaviour, and the problem text goes to the repair prompt, so it is not unpinned text. The existing rows of tests/data/rules/retention_words.json all assert the prefix 'D10 reversal form', which any missing-item line satisfies, so none of them tells the lines apart; the data rows are also counted by test_completeness (91 pass, 172 fail), so extra rows there would break that count and a separate test derived from the Pass row is the right place.",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:772:8:call:pass",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Reran the first agent test: original passes twice (2 passed each time); with the mutant applied the case change_pp fails with an assertion (no problem begins with 'D10 reversal form: the form cites the overall change (movement change_pp)'; only a D2 figure problem is left) and the other case passes. A differential run with the overall figure left out of the sentence shows the mutant gives no problem at all, where the original gives the D10 line, so a reversal-form sentence that cites no movement change_pp entry is accepted. The contract fixes the cite (D10, reversal), so this is a gap of result severity and the test is minimal (one parametrized test, one case per mutant).",
+   "evidence": "original: 2 passed x2; mutant 772: FAILED [change_pp-...] assert refusal(row, run(row)) is None, problems = [D2 figure only]; [reversal-...] passed. Differential (text 'moved', no change_pp cite): original [D10 reversal form: the form cites the overall change], mutant [].",
+   "test": "tests/test_gap_t7u_verify_binding_1.py::test_the_reversal_form_that_does_not_cite_the_overall_change_or_the_reversal_entry_is_refused[change_pp-the overall change (movement change_pp)]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:774:8:call:pass",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Reran the first agent test: original passes twice; with the mutant applied the case reversal fails with an assertion (no problem begins with 'D10 reversal form: the form cites the reversal entry'; the problems are: []) and the change_pp case passes. A sentence that cites everything but the split.reversal entry gets no refusal at all under the mutant (the 'reads yes' check is skipped too because held is empty), which the contract (D10, reversal) forbids. No existing row leaves the reversal entry out, so no test pins this; the first agent test is honest and minimal.",
+   "evidence": "original: 2 passed x2; mutant 774: FAILED [reversal-the reversal entry] 'the problems are: []'; [change_pp-...] passed. Differential: original [D10 reversal form: the form cites the reversal entry], mutant [].",
+   "test": "tests/test_gap_t7u_verify_binding_1.py::test_the_reversal_form_that_does_not_cite_the_overall_change_or_the_reversal_entry_is_refused[reversal-the reversal entry]"
+  }
+ ]
+}

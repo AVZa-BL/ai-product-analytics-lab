@@ -1,0 +1,20 @@
+analyst_iv_diagnose/cohorts.py:363:15:bool:False->True | rc 0 | 200s | 
+analyst_iv_diagnose/cohorts.py:363:15:return:return-None | rc 0 | 204s | 
+analyst_iv_diagnose/cohorts.py:418:19:return:return-None | rc 0 | 274s | 
+analyst_iv_diagnose/cohorts.py:418:21:elem:delete-0 | rc 0 | 373s | 
+analyst_iv_diagnose/cohorts.py:418:33:elem:delete-1 | rc 0 | 360s | 
+analyst_iv_diagnose/quality.py:286:15:return:return-None | rc 0 | 363s | 
+analyst_iv_diagnose/quality.py:286:17:elem:delete-0 | rc 0 | 345s | 
+analyst_iv_diagnose/quality.py:286:29:elem:delete-1 | rc 0 | 345s | 
+analyst_iv_diagnose/report.py:237:11:bool:False->True | rc 0 | 297s | 
+analyst_iv_diagnose/report.py:237:11:return:return-None | rc 0 | 323s | 
+analyst_iv_diagnose/verify_binding.py:772:8:call:pass | rc 0 | 352s | 
+analyst_iv_diagnose/verify_binding.py:774:8:call:pass | rc 0 | 275s | 
+analyst_iv_diagnose/vocab.py:17:29:elem:delete-0 | rc 1 | 121s | /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/unc/chk/src/analyst_iv_diagnose/ledger.py:53: ValueError: fact dashboard.png, 'top-right card': unknown trust 'read-from-image', expected one 
+analyst_iv_diagnose/vocab.py:17:48:elem:delete-1 | rc 1 | 0s | E   ValueError: fact header.md, 'line 1': unknown trust 'parsed', expected one of ('read-from-image', 'computed') ERROR tests/test_breakdown.py - ValueError: fact header.md, 'line 1': unknown... 
+analyst_iv_diagnose/vocab.py:17:56:elem:delete-2 | rc 1 | 2s | E   ValueError: fact changelog.csv, 'event|ev="ev9"|stat="description"': unknown trust 'computed', expected one of ('read-from-image', 'parsed') ERROR tests/test_claims_b.py - ValueError: fact changelog.csv, 'event|ev="ev9... 
+analyst_iv_diagnose/vocab.py:26:27:elem:delete-0 | rc 1 | 2s | E   ValueError: fact analyst-iv-diagnose, 'split|metric="Daily active players"|win="W0"|dim="platform"|seg="platform=iOS"|stat="share_of_change"': unknown unit 'percent', expected one of ('fraction', 'pp', 'money') ERROR tests/test_hypotheses.py - ValueError: 
+analyst_iv_diagnose/vocab.py:26:38:elem:delete-1 | rc 1 | 21s | E   ValueError: fact Referee results review, 'effect.arms[0]': unknown unit 'fraction', expected one of ('percent', 'pp', 'money') ERROR tests/test_verify_figures.py - ValueError: fact Referee results review,... 
+analyst_iv_diagnose/vocab.py:26:50:elem:delete-2 | rc 1 | 20s | E   ValueError: fact analyst-iv-diagnose, 'split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="contribution_pp"': unknown unit 'pp', expected one of ('percent', 'fraction', 'money') ERROR tests/test_verify.py - ValueError: fact
+analyst_iv_diagnose/vocab.py:26:54:elem:delete-3 | rc 1 | 25s | E   ValueError: fact Referee results review, 'effect.arms[0]': unknown unit 'money', expected one of ('percent', 'fraction', 'pp') ERROR tests/test_verify_figures.py - ValueError: fact Referee results review,... 
+unc done

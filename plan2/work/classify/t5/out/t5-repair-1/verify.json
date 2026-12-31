@@ -1,0 +1,79 @@
+{
+ "batch": "t5-repair-1",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t5/out/t5-repair-1/test_gap_t5_repair_1_v.py",
+ "notes": "All 8 verdicts agree with the first agent (changed=false everywhere); I could not refute the unpinned-text one after a differential run and a search of every reader of str(AnswerError). The _v test file is the first agent's file copied unchanged (verified: 4 passed on the original three times, each of the 7 mutants fails the named case, src reset and equal to the sandbox). Unverified: the whole suite was not run. CLAUDE.md judgement for the parent: the six dataclass-option mutants are minor (no output of any entry point changes; only a Python caller or an on_attempt callback could see them), so dropping the parametrized frozen/kw_only test is defensible; the 40-problem test is the one with a real boundary and could be folded into test_a_long_list_of_problems_goes_back_cut_at_forty_lines as a second parameter.",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/repair.py:34:8:call:pass",
+   "final_verdict": "unpinned-text",
+   "changed": false,
+   "severity": "none",
+   "reason": "Tried to refute: the mutant only changes str(AnswerError) from the violations joined by '; ' to the list repr; .violations, the SCHEMA problems and the feedback lines (built from .violations) are unchanged, so nothing reaches the model prompt. The only reader of str() is the ProposerError text at repair.py:131, printed on stderr by cli.py:219 (exit 4, nothing written); no other except-ValueError handler wraps a parse call (diagnose.py handlers wrap analyse() and the retention code only), and the contract/design fix only 'refuse (exit 4)', not that wording. Tests match only the prefix, which the mutant keeps (tests/test_harness.py match='segment must be one of' is a re.search that also matches the list repr).",
+   "evidence": "Differential run through run_with_repairs: original message ends ': not an object; nothing to read', mutant ends \": ['not an object', 'nothing to read']\"; args ('a; b',) vs (['a', 'b'],); violations identical. grep: AnswerError is raised only in draft.py and premise.py, never str()-ed except at repair.py:131.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:38:18:bool:True->False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Applied the mutant (frozen=True -> False) and ran the first agent's test: it passes on the original twice, and on the mutant the [attempt] case fails with setattr on the first field: 'DID NOT RAISE FrozenInstanceError', an assertion about the behaviour and not a test error. Mutant effect: the class stops being frozen: fields can be assigned (an on_attempt callback or a caller of run_with_repairs could rewrite the record the log is built from) and hash() raises TypeError; nothing in src assigns or hashes it, so no test noticed. Not equivalent: the difference is visible through the public type (FrozenInstanceError, TypeError, hash). Low value under CLAUDE.md but it mirrors the frozen-record tests of Fact (test_ledger) and Diagnosis (test_report), so it is kept as minor.",
+   "evidence": "tests/test_gap_t5_repair_1_v.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[attempt]: original 4 passed (run twice, and once more in the _v copy); mutant: 1 failed, setattr on the first field: 'DID NOT RAISE FrozenInstanceError'; src diff against the sandbox is empty after reset.",
+   "test": "tests/test_gap_t5_repair_1_v.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[attempt]"
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:38:32:bool:True->False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Applied the mutant (kw_only=True -> False) and ran the first agent's test: it passes on the original twice, and on the mutant the [attempt] case fails with positional construction: 'DID NOT RAISE TypeError', an assertion about the behaviour and not a test error. Mutant effect: the class accepts positional construction, so two same-typed tuple fields could be transposed silently; every src call site uses keywords, so no test noticed. Not equivalent: the difference is visible through the public type (FrozenInstanceError, TypeError, hash). Low value under CLAUDE.md but it mirrors the frozen-record tests of Fact (test_ledger) and Diagnosis (test_report), so it is kept as minor.",
+   "evidence": "tests/test_gap_t5_repair_1_v.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[attempt]: original 4 passed (run twice, and once more in the _v copy); mutant: 1 failed, positional construction: 'DID NOT RAISE TypeError'; src diff against the sandbox is empty after reset.",
+   "test": "tests/test_gap_t5_repair_1_v.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[attempt]"
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:48:18:bool:True->False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Applied the mutant (frozen=True -> False) and ran the first agent's test: it passes on the original twice, and on the mutant the [log] case fails with setattr on the first field: 'DID NOT RAISE FrozenInstanceError', an assertion about the behaviour and not a test error. Mutant effect: the class stops being frozen: fields can be assigned (an on_attempt callback or a caller of run_with_repairs could rewrite the record the log is built from) and hash() raises TypeError; nothing in src assigns or hashes it, so no test noticed. Not equivalent: the difference is visible through the public type (FrozenInstanceError, TypeError, hash). Low value under CLAUDE.md but it mirrors the frozen-record tests of Fact (test_ledger) and Diagnosis (test_report), so it is kept as minor.",
+   "evidence": "tests/test_gap_t5_repair_1_v.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[log]: original 4 passed (run twice, and once more in the _v copy); mutant: 1 failed, setattr on the first field: 'DID NOT RAISE FrozenInstanceError'; src diff against the sandbox is empty after reset.",
+   "test": "tests/test_gap_t5_repair_1_v.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[log]"
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:48:32:bool:True->False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Applied the mutant (kw_only=True -> False) and ran the first agent's test: it passes on the original twice, and on the mutant the [log] case fails with positional construction: 'DID NOT RAISE TypeError', an assertion about the behaviour and not a test error. Mutant effect: the class accepts positional construction, so two same-typed tuple fields could be transposed silently; every src call site uses keywords, so no test noticed. Not equivalent: the difference is visible through the public type (FrozenInstanceError, TypeError, hash). Low value under CLAUDE.md but it mirrors the frozen-record tests of Fact (test_ledger) and Diagnosis (test_report), so it is kept as minor.",
+   "evidence": "tests/test_gap_t5_repair_1_v.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[log]: original 4 passed (run twice, and once more in the _v copy); mutant: 1 failed, positional construction: 'DID NOT RAISE TypeError'; src diff against the sandbox is empty after reset.",
+   "test": "tests/test_gap_t5_repair_1_v.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[log]"
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:56:18:bool:True->False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Applied the mutant (frozen=True -> False) and ran the first agent's test: it passes on the original twice, and on the mutant the [result] case fails with setattr on the first field: 'DID NOT RAISE FrozenInstanceError', an assertion about the behaviour and not a test error. Mutant effect: the class stops being frozen: fields can be assigned (an on_attempt callback or a caller of run_with_repairs could rewrite the record the log is built from) and hash() raises TypeError; nothing in src assigns or hashes it, so no test noticed. Not equivalent: the difference is visible through the public type (FrozenInstanceError, TypeError, hash). Low value under CLAUDE.md but it mirrors the frozen-record tests of Fact (test_ledger) and Diagnosis (test_report), so it is kept as minor.",
+   "evidence": "tests/test_gap_t5_repair_1_v.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[result]: original 4 passed (run twice, and once more in the _v copy); mutant: 1 failed, setattr on the first field: 'DID NOT RAISE FrozenInstanceError'; src diff against the sandbox is empty after reset.",
+   "test": "tests/test_gap_t5_repair_1_v.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[result]"
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:56:32:bool:True->False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Applied the mutant (kw_only=True -> False) and ran the first agent's test: it passes on the original twice, and on the mutant the [result] case fails with positional construction: 'DID NOT RAISE TypeError', an assertion about the behaviour and not a test error. Mutant effect: the class accepts positional construction, so two same-typed tuple fields could be transposed silently; every src call site uses keywords, so no test noticed. Not equivalent: the difference is visible through the public type (FrozenInstanceError, TypeError, hash). Low value under CLAUDE.md but it mirrors the frozen-record tests of Fact (test_ledger) and Diagnosis (test_report), so it is kept as minor.",
+   "evidence": "tests/test_gap_t5_repair_1_v.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[result]: original 4 passed (run twice, and once more in the _v copy); mutant: 1 failed, positional construction: 'DID NOT RAISE TypeError'; src diff against the sandbox is empty after reset.",
+   "test": "tests/test_gap_t5_repair_1_v.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[result]"
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:140:18:cmp:Gt->GtE",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "reason": "Applied the mutant and ran the test: it passes on the original twice and fails on the mutant with 'assert 41 == 40' on len(feedback_sent), because at exactly 40 repairable problems the mutant appends '... and 0 more problems of the same kinds' to the model prompt and to the written log. The existing test uses 41 problems, so the boundary at 40 was unpinned; the cut size is code-only (the contract and design do not mention it), so the number is behaviour that only a test can fix. Severity format (prompt/log line, no verdict changes); the test duplicates the shape of the 41 test and could instead be one extra parameter of it.",
+   "evidence": "tests/test_gap_t5_repair_1_v.py::test_exactly_forty_problems_go_back_whole_with_no_line_about_more: original 4 passed (twice); mutant: 1 failed, AssertionError assert (41 == 40) at the len(sent) == 40 check.",
+   "test": "tests/test_gap_t5_repair_1_v.py::test_exactly_forty_problems_go_back_whole_with_no_line_about_more"
+  }
+ ]
+}

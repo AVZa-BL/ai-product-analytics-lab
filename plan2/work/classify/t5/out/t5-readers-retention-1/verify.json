@@ -1,0 +1,64 @@
+{
+ "batch": "t5-readers-retention-1",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t5/out/t5-readers-retention-1/test_gap_t5_readers_retention_1_v.py",
+ "notes": "All seven verdicts of the first agent stand after a refutation attempt (instrumented original over 415 pipeline tests, static grep of src, differential fuzz of 3000 generated files per mutant): six survivors change nothing observable, one (0->1) changes a refusal. Only change: the gap test is replaced by a leaner one (the try/except of the first file was superfluous); it is better merged as a param of the existing blank-retained test. Not verified: immutability and keyword-only construction of Cell/RetentionTable are not pinned by any test, by choice; the whole suite was not run (rule); a hand-built Table with a row of another width is the one input outside read_table that tells 77:50 apart.",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/readers/retention.py:33:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Tried to refute: instrumented the original (hash, __setattr__, __delattr__, positional __init__ on Cell and RetentionTable) over 415 pipeline tests (reader, cohorts, quality, retention pipeline, diagnose, end-to-end, replay): 0 calls. Static grep of src finds no hash, set or dict-key use of a Cell or table (dicts hold Cells as values, sets and keys hold tuples of attributes), no cache, no dataclasses.asdict, no attribute assignment; neither docs/design file asks for immutability here. Only hash(cell) and cell.x = v differ, which nothing does.",
+   "evidence": "Fuzz of read_table + read_retention over 3000 generated files (732 readable, 2268 refused): output hash identical to the original; instrumented run RC 0, calls {hash:0,setattr:0,delattr:0,positional:0}."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/retention.py:33:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "kw_only=False only allows a positional Cell(...) and sets __match_args__; every construction in src is by keyword (cohorts.py:447, quality.py:388, retention.py:182) and src has no match statement or __match_args__ use. Instrumented original saw 0 positional calls over 415 pipeline tests; the fuzz output is identical.",
+   "evidence": "grep 'Cell(' src: three keyword calls; grep for match/__match_args__/fields(/inspect in src: none; fuzz hash identical to the original (12745ac0...)."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/retention.py:48:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "frozen=False makes RetentionTable settable and unhashable; the table is built once (retention.py:89) and only read (table.cells, segment_columns, cohort_grain) in cohorts.py, quality.py, diagnose.py, and no Prepared/Computed/Diagnosis dataclass holds it, so it is never hashed or cached. Instrumented hash and setattr counts were 0 across the pipeline tests; no document asks for immutability.",
+   "evidence": "Fuzz output identical; instrumented run RC 0 with 0 hash/setattr calls; grep of src for lru_cache/cache/hash(/__hash__/setattr: nothing on tables or cells."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/retention.py:48:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "kw_only=False only lets RetentionTable be built positionally; its one construction (retention.py:89) uses keywords, tests build none, and nothing uses __match_args__. No input can tell the two apart.",
+   "evidence": "grep 'RetentionTable(' src: one keyword call; instrumented positional count 0; fuzz hash identical."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/retention.py:77:50:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "reason": "strict=True fires only for a row whose width differs from the header, and read_retention gets its Table only from read_table (inputs.py:116), whose _check_widths refuses every such row with InputError before; Table is built nowhere else in src. Fuzz with 3% of rows given a wrong width gave identical errors on original and mutant; only a hand-built Table with a long row differs (ValueError vs a silent read), which breaks the type's invariant and is not a pipeline input.",
+   "evidence": "Fuzz of 3000 files identical; hand-built Table with 9 cells under an 8-column header: original ValueError 'zip() argument 2 is longer than argument 1', mutant reads age 1; read_table on mismatched rows always raises InputError (table.py:98-108)."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/retention.py:82:11:cond:if-True",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "_read_row returns cell None only under `if failures:` (line 180), and then found grows by len(failures) >= 1, so `if found:` (line 84) raises before `cells` is read at line 89; a None in the list can never be returned. Nothing reads `cells` between the append and the raise.",
+   "evidence": "Fuzz over 3000 files (many with one bad row among good ones): identical messages and problems lists on original and mutant (hash 12745ac0... for both)."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/retention.py:172:51:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed. A blank retained is absent from counts, so the default 0 stands in for it and never exceeds a size of 0; with 1 a cohort of size 0 and a blank retained is refused as 'retained is more than its cohort_size (0)', against contract line 80 (a blank retained is a missing cell, never zero) and against the pipeline itself, which builds such cells (cohorts.py:452, quality.py:388) and handles size 0 (diagnose.py:429). I replaced the first agent's try/except test by a three-line one that proves the same on the original twice and on the mutant; in the repository it should be one more pytest.param of test_holes_and_duplicates_are_kept_for_the_checks_and_never_refused.",
+   "evidence": "original: passes twice (first-agent file also passes twice); mutant: InputError 'retention.csv: row 2, column retained: (empty) is more than its cohort_size (0)' (assertion failure of the first-agent file); fuzz hash differs only for this mutant (2395 refused against 2268).",
+   "test": "tests/test_gap_t5_readers_retention_1_v.py::test_a_blank_retained_of_a_cohort_of_no_installs_is_a_missing_cell_not_a_refusal"
+  }
+ ]
+}

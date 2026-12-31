@@ -1,0 +1,71 @@
+{
+ "batch": "t8-verify-binding-2",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:527:58:int:0->1",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "`moved` decides whether a segment fell or rose in `<S> is the only <noun> that fell`; with `< 1` a segment whose own change is in [0, 1) counts as fallen, so a flat segment is refused as `also fell` and a +0.5% declared segment is accepted as the one that fell. No test puts an own_change_pct of exactly 0 into an enumeration.",
+   "evidence": "tests/test_gap_t8_verify_binding_2.py::test_a_platform_that_did_not_move_has_neither_fallen_nor_risen[fell]. original: 7 passed (run three times); mutant: 1 failed, AssertionError: assert ['D5 enumeration sign: platform=iOS is not the only one that fell: E83 also fell'] == [].",
+   "test": "tests/test_gap_t8_verify_binding_2.py::test_a_platform_that_did_not_move_has_neither_fallen_nor_risen[fell]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:527:85:cmp:Gt->GtE",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "With `>= 0` a segment at exactly 0 counts as having risen, so `<S> is the only platform that rose` is refused when another segment is flat, and a flat declared segment is accepted. The zero boundary of the `rose` side is untested.",
+   "evidence": "tests/test_gap_t8_verify_binding_2.py::test_a_platform_that_did_not_move_has_neither_fallen_nor_risen[rose]. original: 7 passed (three runs); mutant: 1 failed, AssertionError: assert ['D5 enumeration sign: platform=Android is not the only one that rose: E74 also rose'] == [].",
+   "test": "tests/test_gap_t8_verify_binding_2.py::test_a_platform_that_did_not_move_has_neither_fallen_nor_risen[rose]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:584:43:cond:comp-True",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The `not withheld` filter is redundant: the ledger writes one share_of_change entry per segment string (the string starts with its dimension, and only the additive split writes the stat, for the headline metric and W1), so `mine` holds at most one entry. A withheld entry has value None (Ledger.withhold blanks it, the only place withheld is set), so the mutant's share is that entry and returns at the next line `share.value is None`, exactly as the original's None does.",
+   "evidence": "Differential over 372 sentences (all 8 share_of_change entries of the case ledger, 3 of them withheld, kinds accounts, every phrase, every pair in both cite orders): output byte-identical on original and mutant; the new tests also pass on the mutant (7 passed). Only a hand-built ledger with two share entries for one segment string (reachable in theory only through two dimension columns whose `dim=value` strings coincide, which no reader forbids) differs, by one extra `D9 share sign` line on a sentence already refused by `D9 withheld share` and `D9 shares of two dimensions` in both.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:633:39:str:append-X",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "`_range` exempts a sentence that declares `all` (the total has its own range); with `allX` the exemption is gone and a sentence about the total that cites a segment's range entry gets a wrong extra line `D11 no range entry for the segment: no cited range entry is of all`. No test declares `all` with a range of another segment.",
+   "evidence": "tests/test_gap_t8_verify_binding_2.py::test_a_sentence_about_the_total_is_asked_for_no_range_of_a_segment. original: 7 passed (three runs); mutant: 1 failed, AssertionError: assert ['D11 no range entry for the segment: no cited range entry is of all; ...'] == []. The sentence is refused by D5 (seg of a cited entry) in both, so only the line differs.",
+   "test": "tests/test_gap_t8_verify_binding_2.py::test_a_sentence_about_the_total_is_asked_for_no_range_of_a_segment"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:652:55:cond:ifexp-True",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "`_prediction` reads the entries a `predicts` reads only for kind hypothesis; the parser accepts `predicts` on any kind (D15 refuses it later), and check_binding runs on every sentence, so with the mutant a describes sentence that sets `predicts` also gets `D5 prediction not read: ... reads E76`. Existing tests only use kind hypothesis here.",
+   "evidence": "tests/test_gap_t8_verify_binding_2.py::test_only_a_hypothesis_is_asked_for_the_entries_its_prediction_reads. original: 7 passed (three runs); mutant: 1 failed, AssertionError: assert ['D5 prediction not read: segment_holds_movement reads E76; the sentence cites none of them'] == [].",
+   "test": "tests/test_gap_t8_verify_binding_2.py::test_only_a_hypothesis_is_asked_for_the_entries_its_prediction_reads"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:710:62:boolop:Or->And",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "The `D10 both effects` line ends with the ids of the effects the sentence cites, or `none`; with `and` it says `none` whenever any effect is cited and prints nothing when none is. The problem line goes to the model in the repair loop and names entries by id (contract rule for problem lines), but tests assert only the phrase that starts the line.",
+   "evidence": "tests/test_gap_t8_verify_binding_2.py::test_the_effects_line_names_the_entries_the_sentence_cites[none] and [one]. original: 7 passed (three runs); mutant: 2 failed, assert '...it cites '.endswith('it cites none') and assert '...it cites none'.endswith('it cites E124').",
+   "test": "tests/test_gap_t8_verify_binding_2.py::test_the_effects_line_names_the_entries_the_sentence_cites"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:735:11:cond:comp-True",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "The comprehension of `_shares` picks the cited shares of the declared segment; with `if True` every cited entry counts, so a sentence with `audience`, `mix shift` or `shifted toward` that cites the shares of another segment loses `D10 shares`, and one that cites a single share next to another entry (for example share_base and own_change_pct) crashes with KeyError 'share_current' instead of a problem line. The one D10 shares row cites a single entry, which both versions treat alike.",
+   "evidence": "tests/test_gap_t8_verify_binding_2.py::test_the_two_shares_of_a_sentence_are_those_of_its_declared_segment. original: 7 passed (three runs); mutant: 1 failed, assert [] != []. Also checked by a differential run: share_base plus own_change_pct of iOS in an `audience` sentence gives `D10 shares` on the original and KeyError on the mutant (not in the test, which fails by assertion). Kills 735:11 and 736:8.",
+   "test": "tests/test_gap_t8_verify_binding_2.py::test_the_two_shares_of_a_sentence_are_those_of_its_declared_segment"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:736:8:boolop:And->Or",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "With `or` every split entry, every share statistic and every entry of the declared segment is taken as one of its two shares, so the filter by family, statistic and segment is gone: shares of another segment satisfy `len(mine) >= 2` and the D10 refusal disappears, and a single share next to another entry crashes with KeyError. Same behaviour as 735:11.",
+   "evidence": "tests/test_gap_t8_verify_binding_2.py::test_the_two_shares_of_a_sentence_are_those_of_its_declared_segment (same test as 735:11). original: 7 passed; mutant: 1 failed, assert [] != []. Differential: share_base plus own_change_pct raises KeyError 'share_current' on the mutant.",
+   "test": "tests/test_gap_t8_verify_binding_2.py::test_the_two_shares_of_a_sentence_are_those_of_its_declared_segment"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t8/out/t8-verify-binding-2/test_gap_t8_verify_binding_2.py",
+ "notes": "The test file imports helpers from tests/test_verify_binding.py and adds two entries to its VARIANTS dict at import time (ledgers where one platform's own change is exactly 0); when merged into that file they belong in VARIANTS itself. New file: 7 tests, ruff check and format clean, passes together with the 95 tests of test_verify_binding.py on the original. Only 584:43 is left without a test (equivalent)."
+}

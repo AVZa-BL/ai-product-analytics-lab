@@ -1,0 +1,15 @@
+KILLS  analyst_iv_diagnose/quality.py:251:30:elem:delete-0 | test_the_partial_window_of_a_retention_headline_counts_the_c | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/quality.py:256:11:cond:comp-False | test_the_partial_window_of_a_retention_headline_counts_the_c | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/quality.py:256:70:elem:delete-1 | test_the_partial_window_of_a_retention_headline_counts_the_c | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/quality.py:285:7:cond:if-False | test_a_table_of_seven_day_cohorts_holds_one_cohort_per_windo | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/quality.py:285:34:str:append-X | test_a_table_of_seven_day_cohorts_holds_one_cohort_per_windo | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/quality.py:305:50:elem:delete-1 | test_a_fault_of_the_retention_table_fails_rows_complete_with | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/quality.py:321:52:cond:comp-True | test_the_all_row_of_the_retention_table_is_no_segment_for_a_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/quality.py:356:35:elem:delete-0 | test_a_retention_table_with_no_all_row_fails_rows_complete_f | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/quality.py:357:23:elem:delete-0 | test_a_retention_table_with_no_all_row_fails_rows_complete_f | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/quality.py:395:20:cond:ifexp-False | test_a_retention_table_with_no_all_row_fails_rows_complete_f | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/quality.py:537:58:int:0->1 | test_parts_sum_to_total_names_the_first_failure_and_the_brea | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/quality.py:542:29:str:append-X | test_parts_sum_to_total_names_the_first_failure_and_the_brea | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/quality.py:543:61:int:0->1 | test_parts_sum_to_total_names_the_first_failure_and_the_brea | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/quality.py:576:89:int:0->1 | test_a_total_row_with_no_parts_does_not_sum | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+gap rows 14 not confirmed 0

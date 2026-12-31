@@ -1,0 +1,128 @@
+{
+ "batch": "t8-verify-binding-5",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1233:25:elem:delete-0",
+   "verdict": "gap",
+   "why": "Dropping `describes` from the skip list makes `_installs` read the installs clause of a describes event sentence a second time, against the sentence's own segment instead of the series of its frames (`_filter` reads it against `reading.seg`). A valid F4 statement of the `all` series in a sentence whose segment has no relation of ev5 (platform=Android) is then refused.",
+   "severity": "result",
+   "evidence": "original: all 7 tests of the file pass (run twice). mutant: tests/test_gap_t8_verify_binding_5.py::test_the_installs_clause_of_an_event_sentence_is_read_in_the_series_of_its_frames[describes] fails: AssertionError assert ['D13 frame s...s 2026-11-24'] == [] (same test [coincides] kills 1233:48).",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_the_installs_clause_of_an_event_sentence_is_read_in_the_series_of_its_frames[describes]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1233:48:str:append-X",
+   "verdict": "gap",
+   "why": "`coincidesX` is no kind, so a coincides event sentence is no longer skipped and its installs clause is read again against the sentence's own segment, not the series of its frames; same observable as the previous mutant for kind coincides (a valid `all` statement in a platform=Android sentence is refused, a wrong figure is reported twice).",
+   "severity": "result",
+   "evidence": "original: all 7 tests of the file pass (run twice). mutant: tests/test_gap_t8_verify_binding_5.py::test_the_installs_clause_of_an_event_sentence_is_read_in_the_series_of_its_frames[coincides] fails: AssertionError assert ['D13 frame s...s 2026-11-24'] == [].",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_the_installs_clause_of_an_event_sentence_is_read_in_the_series_of_its_frames[coincides]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1238:89:boolop:Or->And",
+   "verdict": "gap",
+   "why": "`sentence.windows and \"W1\"` gives None for a sentence with no window (Sentence.windows may be None), so the standalone installs statement is read in no window and every slot reads `has no entry in the ledger`; the original defaults to W1 (and W0 would be read as W1 by the mutant).",
+   "severity": "result",
+   "evidence": "original: all 7 tests of the file pass (run twice). mutant: tests/test_gap_t8_verify_binding_5.py::test_a_sentence_with_no_window_reads_its_installs_statement_in_W1 fails: AssertionError assert ['D13 frame s...read against'] == [] (every existing installs sentence declares W1, so none reached the default).",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_a_sentence_with_no_window_reads_its_installs_statement_in_W1"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1264:58:int:30->31",
+   "verdict": "gap",
+   "why": "The line that refuses a sentence with no name at the start quotes `text[:30]` of the sentence back to the model; the mutant quotes 31 characters. No test reads the quote (tests match the phrase `D13 frame:` only), so a test pinning the exact excerpt is the only way; severity minor because the line is refused either way.",
+   "severity": "minor",
+   "evidence": "original: all 7 tests of the file pass (run twice). mutant: tests/test_gap_t8_verify_binding_5.py::test_the_line_that_refuses_a_frame_quotes_the_30_characters_where_it_fails[no name at the start] fails: assert False (the line no longer holds `A release iOS 3.4 is dated 202`).",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_the_line_that_refuses_a_frame_quotes_the_30_characters_where_it_fails[no name at the start]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1272:29:cond:ifexp-False",
+   "verdict": "gap",
+   "why": "When no second comma closes the apposition `text.find` returns -1; the original then reads the apposition to the end of the text (close = len(text)), the mutant keeps -1, which drops the last character of the last word (`release` read as `releas`, a false `frame apposition: releas are no words` line) and restarts the frame loop at 0. The sentence is refused either way, but the lines given differ (an extra, wrong D13 frame apposition line).",
+   "severity": "format",
+   "evidence": "original: all 7 tests of the file pass (run twice). mutant: tests/test_gap_t8_verify_binding_5.py::test_an_apposition_that_no_comma_closes_is_read_to_the_last_of_its_words fails: assert not True (a `D13 frame apposition` line appears for 'iOS 3.4, a release.'). Corpus replay of 3497 texts: 547 differ, 3 in line count.",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_an_apposition_that_no_comma_closes_is_read_to_the_last_of_its_words"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1272:35:cmp:Lt->LtE",
+   "verdict": "equivalent",
+   "why": "`close = text.find(\",\", pos + 1)` returns -1 or an index >= pos + 1 >= 1 (pos = begin.end() >= 0), so close is never 0 and `close <= 0` is true exactly when `close < 0`.",
+   "severity": "none",
+   "evidence": "Differential: original and mutant give identical D13 lines for all 3497 texts of a replay corpus (names, appositions with 0 to 2 commas, all frames, joins, tails)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1272:37:int:0->1",
+   "verdict": "equivalent",
+   "why": "Same guard: close is -1 or >= pos + 1 >= 1, so `close < 1` is true exactly when `close < 0`; close == 0 cannot be returned by `find(\",\", pos + 1)`.",
+   "severity": "none",
+   "evidence": "Differential: identical D13 lines on all 3497 texts of the replay corpus (330 of them an apposition with no closing comma)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1273:41:int:1->0",
+   "verdict": "equivalent",
+   "why": "`text[pos]` is the comma that the `if` has just tested; the slice then starts on that comma instead of after it, and `_WORD = \\w+(?:[.'-]\\w+)*` needs a word character, so `findall` skips the comma and returns the same words; close >= pos + 1 so the slice is never inverted.",
+   "severity": "none",
+   "evidence": "Differential: identical D13 lines on all 3497 texts of the replay corpus."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-False",
+   "verdict": "unpinned-text",
+   "why": "`what` only chooses between `no frame` and `no frame at all` in the message `frame: <what> of D13 stands at ...`; the mutant gives always `no frame at all`. Code (D13), prefix (`D13 frame:`), number of lines and the excerpt are unchanged, and neither the contract nor the design fixes the sentence of the message, so a test could only match prose.",
+   "severity": "none",
+   "evidence": "Corpus replay of 3497 texts: differences only in `no frame` vs `no frame at all`, same line count and same first 14 characters of every line."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-True",
+   "verdict": "unpinned-text",
+   "why": "`what` only chooses between `no frame` and `no frame at all` in the message `frame: <what> of D13 stands at ...`; the mutant gives always `no frame`. Code (D13), prefix (`D13 frame:`), number of lines and the excerpt are unchanged, and neither the contract nor the design fixes the sentence of the message, so a test could only match prose.",
+   "severity": "none",
+   "evidence": "Corpus replay of 3497 texts: differences only in `no frame` vs `no frame at all`, same line count and same first 14 characters of every line."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1288:37:cmp:Lt->LtE",
+   "verdict": "unpinned-text",
+   "why": "`what` only chooses between `no frame` and `no frame at all` in the message `frame: <what> of D13 stands at ...`; the mutant gives `no frame` instead of `no frame at all` when pos == len(text). Code (D13), prefix (`D13 frame:`), number of lines and the excerpt are unchanged, and neither the contract nor the design fixes the sentence of the message, so a test could only match prose.",
+   "severity": "none",
+   "evidence": "Corpus replay of 3497 texts: differences only in `no frame` vs `no frame at all`, same line count and same first 14 characters of every line."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1292:70:arith:Add->Sub",
+   "verdict": "gap",
+   "why": "`text[pos : pos - 30]` quotes the wrong part of the sentence in `frame: no frame of D13 stands at ...` (empty when pos >= 30, else a slice that runs to near the end), so the line given back to the model no longer shows where the frame fails. The sentence is refused either way: severity minor.",
+   "severity": "minor",
+   "evidence": "original: all 7 tests of the file pass (run twice). mutant: tests/test_gap_t8_verify_binding_5.py::test_the_line_that_refuses_a_frame_quotes_the_30_characters_where_it_fails[no frame after a join] fails: assert False (the line no longer holds `iOS fell 12.07% in the whole o`).",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_the_line_that_refuses_a_frame_quotes_the_30_characters_where_it_fails[no frame after a join]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1292:72:int:30->31",
+   "verdict": "gap",
+   "why": "The excerpt of the `no frame ... stands at` line is 31 characters instead of 30; pinned by the exact excerpt in the same test (the width is not in the contract, so severity minor).",
+   "severity": "minor",
+   "evidence": "original: all 7 tests of the file pass (run twice). mutant: tests/test_gap_t8_verify_binding_5.py::test_the_line_that_refuses_a_frame_quotes_the_30_characters_where_it_fails[no frame after a join] fails: assert False.",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_the_line_that_refuses_a_frame_quotes_the_30_characters_where_it_fails[no frame after a join]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1305:38:cmp:GtE->Gt",
+   "verdict": "unpinned-text",
+   "why": "The two operators differ only when the join ends exactly at the end of the text (a trailing `,` or `;`): the original gives `frame: `,` follows a frame, ...`, the mutant continues one step and gives `frame: no frame at all of D13 stands at ``; ...`. Both are one D13 `frame:` line, the used frames and `_level` are the same, and the wording is fixed by neither contract nor design.",
+   "severity": "none",
+   "evidence": "Corpus replay of 3497 texts: 202 differ, none in line count or code, all only in the wording of the one `D13 frame:` line."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1309:46:arith:Add->Sub",
+   "verdict": "gap",
+   "why": "`text[pos : pos - 30]` in the `follows a frame` line quotes the wrong part (empty or a long tail) instead of the 30 characters that follow the frame, so the model is not shown the text that no join precedes. The sentence is refused either way: severity minor.",
+   "severity": "minor",
+   "evidence": "original: all 7 tests of the file pass (run twice). mutant: tests/test_gap_t8_verify_binding_5.py::test_the_line_that_refuses_a_frame_quotes_the_30_characters_where_it_fails[no join after a frame] fails: assert False (the line no longer holds ` but has scope platform=iOS an`).",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_the_line_that_refuses_a_frame_quotes_the_30_characters_where_it_fails[no join after a frame]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1309:48:int:30->31",
+   "verdict": "gap",
+   "why": "The excerpt of the `follows a frame` line is 31 characters instead of 30; pinned by the exact excerpt in the same test (width not in the contract, severity minor).",
+   "severity": "minor",
+   "evidence": "original: all 7 tests of the file pass (run twice). mutant: tests/test_gap_t8_verify_binding_5.py::test_the_line_that_refuses_a_frame_quotes_the_30_characters_where_it_fails[no join after a frame] fails: assert False.",
+   "test": "tests/test_gap_t8_verify_binding_5.py::test_the_line_that_refuses_a_frame_quotes_the_30_characters_where_it_fails[no join after a frame]"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t8/out/t8-verify-binding-5/test_gap_t8_verify_binding_5.py",
+ "notes": "One new test file with 4 tests (7 cases), all pass on the original (run twice) and each gap mutant fails exactly the case named in its evidence with an assertion. The excerpt test pins the 30-character quote of the three `D13 frame:` lines (the width is not in the contract; if the owner prefers not to pin it, 1264:58, 1292:72 and 1309:48 are cosmetic and could be dropped, the two Add->Sub mutants are what the test is for). Unverified: the unpinned-text and equivalent verdicts rest on the code argument plus a 3497-text differential replay, not on the whole suite."
+}

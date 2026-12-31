@@ -1,0 +1,151 @@
+{
+ "batch": "t9-verify-claims-3",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:212:20:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I tried to refute the first agent's verdict and could not. The mutant renames the inner lemma key 'advertising' to 'advertisingX' in _LEMMAS. The name is read only through _LEMMA_OF (value) and compared by membership with sets built from the same table (_event_lemmas, keys of _LEMMAS[cause_kind] in _causes), so a rename that keeps the 37 names unique leaves every partition unchanged. It is never printed, compared with a literal, or read by another module, test or data file.",
+   "evidence": "Source reads: lemma names appear only at verify_claims.py 371 (forms only), 446, 1177, 1198, 1203; grep for 'lemma' in tests/data finds 0 hits. Scratch copy loads the module from DEST: 37 lemma names, 0 duplicates, 95 forms, 0 duplicates. My probe (9025 check_claims calls) gives baseline digest 08724e125484f8cc, and the probe is sensitive: merging lemma bug into sdk gives 60ed3dac61a518e9, dropping sdk from the class table gives a1fc365376a1cc10. First agent: digest 34887f4883a411cc equal on the applied mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:213:24:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The mutant renames the inner key 'store featuring' to 'store featuringX'. The name is only a grouping label used by consistent set and dict membership between _LEMMA_OF values, the lemmas of a cited event and the keys of _LEMMAS[cause_kind]; names stay unique, so no partition changes. No output, ledger entry, message or other module carries it.",
+   "evidence": "Same structural facts (37 unique names, 95 unique forms, five reader lines only) and the same sensitivity result of the probe (merge and class-drop change the digest, a relabel cannot). First agent's applied-mutant digest equals the original."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:216:17:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The mutant renames the inner lemma 'campaign' (line 216, indent 8, inside the outer class key 'campaign' of line 215) to 'campaignX'. Only the outer class key is looked up by cause_kind (_LEMMAS.get(sentence.cause_kind)), and it is untouched. The inner name is a membership label only, unique before and after.",
+   "evidence": "Offset 14230 sits after the 8-character indent and the word campaign, i.e. the inner key. Reader lines as above; no duplicate lemma names (the outer 'campaign' key is a different namespace), so no merge or split."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:217:18:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The mutant renames the lemma 'promotion' to 'promotionX'. The label is used only in consistent membership tests (_LEMMA_OF values, event lemma set, keys of the class dict) and never printed or compared with a literal. Tests that use the word promotion (test_a_cause_word_is_allowed_in_a_hypothesis_or_an_act_of_its_own_cause_kind) read forms, not the lemma name, which is why they still pass.",
+   "evidence": "Grep for the quoted name outside the table finds only unrelated cause-kind strings; reader lines as above; probe sensitivity shown."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:218:13:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The mutant renames the lemma 'sale' to 'saleX'. The name is only a grouping key compared by membership with sets built from the same table, so the partition of forms by lemma and by class is unchanged. It reaches no message, ledger entry or file.",
+   "evidence": "37 unique lemma names before and after; reader lines 371, 446, 1177, 1198, 1203; no other file mentions lemma names."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:219:14:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The mutant renames the lemma 'offer' to 'offerX'. Same argument: the label is a consistent grouping key, unique, never output, and the event test (an offer in an event text allowing offers in a sentence) works on the lemma set built from the same renamed table.",
+   "evidence": "Same structural facts and probe sensitivity; the existing test with OFFERS passes on the mutant because it exercises forms, not names."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:220:17:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The mutant renames the lemma 'discount' to 'discountX'. The name is a pure label for set and dict membership against the same table, unique, never printed or read elsewhere.",
+   "evidence": "Same structural facts; reader lines 371, 446, 1177, 1198, 1203; no duplicate lemma or form in the table."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:221:19:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The mutant renames the lemma 'live event' to 'live eventX'. The name is a grouping label compared only against sets and dicts derived from the same table; the forms 'live event' and 'live events' still map to one lemma of the campaign class, so nothing observable changes.",
+   "evidence": "Same structural facts; first agent's digest on the applied mutant equals the original."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:224:16:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The mutant renames the inner lemma 'holiday' to 'holidayX', inside the outer class key 'holiday' (line 223), which stays unchanged and is the only key that cause_kind selects. The inner name is a membership label, unique before and after.",
+   "evidence": "Offset 14560 follows the 8-character indent and the word holiday (inner key); _LEMMAS.get(cause_kind) uses the outer keys only; reader lines as above."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:225:15:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The mutant renames the lemma 'season' to 'seasonX'. The label is only a consistent membership key, unique, never printed or read by another module; the forms season, seasons, seasonal keep their partition.",
+   "evidence": "Same structural facts and sensitivity result; the existing IN_A_SEASON event tests pass on the mutant because they read forms."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:226:15:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The mutant renames the lemma 'payday' to 'paydayX'. A unique label used only for consistent membership tests against sets from the same table; no output, ledger or file carries it.",
+   "evidence": "Same structural facts; reader lines 371, 446, 1177, 1198, 1203."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:229:12:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The mutant renames the lemma 'sdk' (instrumentation class) to 'sdkX'. The outer class key 'instrumentation' is untouched, so the cause_kind lookup is the same. The inner name is a membership label only; hypotheses.py has its own INSTRUMENTATION_WORDS list and does not read this table.",
+   "evidence": "Grep: no other module imports _LEMMAS or _LEMMA_OF; hypotheses.py 84-96 is a separate tuple. My probe's dropclass sensitivity (removing sdk from the class table only) changes the digest to a1fc365376a1cc10, so a label rename, which keeps class and lemma tables consistent, is the only thing the probe cannot see."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:230:24:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The mutant renames the lemma 'tracking change' to 'tracking changeX'. The event kind 'tracking_change' is matched by its forms in the event text (underscore read as a space), never by the lemma name, so the existing CHANGE_OF_TRACKING test still passes. The name is not printed or read elsewhere.",
+   "evidence": "_event_lemmas (1163-1177) builds the held set from _LEMMA_OF values for forms found in the text; _causes compares with the same values. Same structural facts as above."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:231:16:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The mutant renames the lemma 'logging' to 'loggingX'. It is a unique grouping label used by membership against sets built from the same table, and appears in no message, ledger entry or other module.",
+   "evidence": "Same structural facts; the hit of the quoted name 'logging' in hypotheses.py is INSTRUMENTATION_WORDS, an independent tuple of forms."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:232:12:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The mutant renames the lemma 'bug' to 'bugX'. The rename keeps the lemma names unique, so forms bug and bugs stay one lemma of the instrumentation class and no two lemmas merge or split. The label is never output.",
+   "evidence": "My probe detects a lemma merge (bug into sdk gives digest 60ed3dac61a518e9 against 08724e125484f8cc) but a pure relabel cannot change it; reader lines as above."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:233:13:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The mutant renames the lemma 'bots' to 'botsX' (forms 'bot' and 'bots' keep one lemma). The label is only compared by membership against sets from the same table and appears in no output.",
+   "evidence": "Same structural facts; first agent confirmed the mutant applies as botsX and its digest equals the original."
+  }
+ ],
+ "notes": "All 16 verdicts stay equivalent; I changed none. The renames only relabel the 37 lemma names (all unique, 95 unique forms, no duplicate keys). The names are read only at verify_claims.py 446, 1177, 1198 and 1203, by membership against sets built from the same table, and line 371 flattens forms only. I found no consumer in other modules, tests, tests/data (0 hits for 'lemma') or in any output text. What I did not do, because plan mode became active in the middle of the task and forbids edits and non-read-only commands: I did not apply the 16 mutants and run my own probe on them (my probe ran on the original plus two in-process sensitivity variants). I relied on the structural argument and the first agent's applied-mutant digests. I did not write verify.json to the output folder, so this returned object is the only copy. I did not remove the scratch copy t9/w/t9-verify-claims-3-v, which still holds my probe in probe/probe_v3.py and .mut_tmp case folders. A relative DEST path in the first agent's baseline is no concern: my baseline ran with DEST as an absolute path and printed that module path."
+}

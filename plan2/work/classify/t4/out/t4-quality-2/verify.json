@@ -1,0 +1,142 @@
+{
+ "batch": "t4-quality-2",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t4/out/t4-quality-2/test_gap_t4_quality_2_v.py",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/quality.py:344:59:elem:delete-0",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. `_retention_faults` gets a table only from prepare(), after diagnose.py:170-171 returns the question header.retention.metric when a retention file comes with a header that has no retention.* key, so `header.retention` is never None there (the fallback (1, 7, 30) also equals the header's own default ages). I tried to refute it with a 1200-case battery over day and week cohorts, lags, window models and both headlines: with inputs that prepare() lets through all three mutants give the same digest as the original; only direct run_checks calls with header.retention=None change rows_complete.",
+   "evidence": "prepare() with the retention.* keys cut from the case header: questions ['header.retention.metric'], checks (). Battery diff_ret.py seeds 1,2 mode reach: digests 76522b1f37107c52 and b0a53bede732b8cf on original and on each mutant; mode direct: digests differ (original 1f77e25e341a81e7 vs 686c1594a1e58915 / 271580547261c130 / 95da281bdf8c266b)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:344:59:int:1->0",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. `_retention_faults` gets a table only from prepare(), after diagnose.py:170-171 returns the question header.retention.metric when a retention file comes with a header that has no retention.* key, so `header.retention` is never None there (the fallback (1, 7, 30) also equals the header's own default ages). I tried to refute it with a 1200-case battery over day and week cohorts, lags, window models and both headlines: with inputs that prepare() lets through all three mutants give the same digest as the original; only direct run_checks calls with header.retention=None change rows_complete.",
+   "evidence": "prepare() with the retention.* keys cut from the case header: questions ['header.retention.metric'], checks (). Battery diff_ret.py seeds 1,2 mode reach: digests 76522b1f37107c52 and b0a53bede732b8cf on original and on each mutant; mode direct: digests differ (original 1f77e25e341a81e7 vs 686c1594a1e58915 / 271580547261c130 / 95da281bdf8c266b)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:344:63:elem:delete-2",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. `_retention_faults` gets a table only from prepare(), after diagnose.py:170-171 returns the question header.retention.metric when a retention file comes with a header that has no retention.* key, so `header.retention` is never None there (the fallback (1, 7, 30) also equals the header's own default ages). I tried to refute it with a 1200-case battery over day and week cohorts, lags, window models and both headlines: with inputs that prepare() lets through all three mutants give the same digest as the original; only direct run_checks calls with header.retention=None change rows_complete.",
+   "evidence": "prepare() with the retention.* keys cut from the case header: questions ['header.retention.metric'], checks (). Battery diff_ret.py seeds 1,2 mode reach: digests 76522b1f37107c52 and b0a53bede732b8cf on original and on each mutant; mode direct: digests differ (original 1f77e25e341a81e7 vs 686c1594a1e58915 / 271580547261c130 / 95da281bdf8c266b)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:356:35:elem:delete-0",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t4_quality_2_v.py::test_a_retention_table_with_no_all_row_fails_rows_complete_for_both_windows",
+   "reason": "Confirmed gap. The (None, 'all') entry is the only thing that makes the check read the total of a table that holds no all row, which the reader accepts when two segment columns each hold `all` in some row but never in one row; the mutant then reads 'passed'. The first agent's two-case test was cut to the one case that kills all three gaps (the base-week blank case killed nothing the other did not); the rule of CLAUDE.md asks for that.",
+   "evidence": "Single-case test passes on the original twice; mutant 356:35: AssertionError ('passed', '') == ('failed', '14 missing ... D1 all has no row'). File level through prepare(): a case file with a country column and no all/all row gives 'failed: 14 missing or duplicate rows; first: 2026-11-16 D1 all has no row' on the original and 'passed' on the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:357:23:elem:delete-0",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t4_quality_2_v.py::test_a_retention_table_with_no_all_row_fails_rows_complete_for_both_windows",
+   "reason": "Confirmed gap. With only the current window read, the base-window holes (7 of the 14 cohort days) are neither counted nor named, so a hole in the base week is not a fault and withholds nothing. The same single case kills it by its count and its first row: the base window supplies 7 of the 14 faults and the first one named.",
+   "evidence": "Mutant 357:23: AssertionError '7 missing or duplicate rows; first: 2026-11-23 D1 all has no row' != '14 missing or duplicate rows; first: 2026-11-16 D1 all has no row'. Also at file level (same strings)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:387:36:cond:ifexp-False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. The expression is only the default of `units.get(age, ...)`; `units` has the ages of all cells, and `_blank` is called only with a declared age (`ages` of the header, `ages[0]` in `_cells_complete`), while diagnose.py:173-178 raises InputError when a declared age is held by no cell. I ran prepare() with retention.ages 1,7,30 and 1,14 against a file with ages 1 and 7: InputError, never a check. In the 1200-case battery the four 387 mutants equal the original on every input prepare() admits and differ only when a declared age has no cell (direct run_checks).",
+   "evidence": "prepare(): 'retention.ages declares D30, of which the retention file holds no row; list the ages that it holds'. Battery mode reach seeds 1,2: identical digests (76522b1f37107c52, b0a53bede732b8cf) for ifexp-False, ifexp-True, Eq->NotEq and append-X; mode direct: digests differ (9a9b3f6096ba12a4 for ifexp-False and append-X, b1ba51381a7283a1, c4e1be13519efea8)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:387:36:cond:ifexp-True",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. The expression is only the default of `units.get(age, ...)`; `units` has the ages of all cells, and `_blank` is called only with a declared age (`ages` of the header, `ages[0]` in `_cells_complete`), while diagnose.py:173-178 raises InputError when a declared age is held by no cell. I ran prepare() with retention.ages 1,7,30 and 1,14 against a file with ages 1 and 7: InputError, never a check. In the 1200-case battery the four 387 mutants equal the original on every input prepare() admits and differ only when a declared age has no cell (direct run_checks).",
+   "evidence": "prepare(): 'retention.ages declares D30, of which the retention file holds no row; list the ages that it holds'. Battery mode reach seeds 1,2: identical digests (76522b1f37107c52, b0a53bede732b8cf) for ifexp-False, ifexp-True, Eq->NotEq and append-X; mode direct: digests differ (9a9b3f6096ba12a4 for ifexp-False and append-X, b1ba51381a7283a1, c4e1be13519efea8)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:387:55:cmp:Eq->NotEq",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. The expression is only the default of `units.get(age, ...)`; `units` has the ages of all cells, and `_blank` is called only with a declared age (`ages` of the header, `ages[0]` in `_cells_complete`), while diagnose.py:173-178 raises InputError when a declared age is held by no cell. I ran prepare() with retention.ages 1,7,30 and 1,14 against a file with ages 1 and 7: InputError, never a check. In the 1200-case battery the four 387 mutants equal the original on every input prepare() admits and differ only when a declared age has no cell (direct run_checks).",
+   "evidence": "prepare(): 'retention.ages declares D30, of which the retention file holds no row; list the ages that it holds'. Battery mode reach seeds 1,2: identical digests (76522b1f37107c52, b0a53bede732b8cf) for ifexp-False, ifexp-True, Eq->NotEq and append-X; mode direct: digests differ (9a9b3f6096ba12a4 for ifexp-False and append-X, b1ba51381a7283a1, c4e1be13519efea8)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:387:63:str:append-X",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. The expression is only the default of `units.get(age, ...)`; `units` has the ages of all cells, and `_blank` is called only with a declared age (`ages` of the header, `ages[0]` in `_cells_complete`), while diagnose.py:173-178 raises InputError when a declared age is held by no cell. I ran prepare() with retention.ages 1,7,30 and 1,14 against a file with ages 1 and 7: InputError, never a check. In the 1200-case battery the four 387 mutants equal the original on every input prepare() admits and differ only when a declared age has no cell (direct run_checks).",
+   "evidence": "prepare(): 'retention.ages declares D30, of which the retention file holds no row; list the ages that it holds'. Battery mode reach seeds 1,2: identical digests (76522b1f37107c52, b0a53bede732b8cf) for ifexp-False, ifexp-True, Eq->NotEq and append-X; mode direct: digests differ (9a9b3f6096ba12a4 for ifexp-False and append-X, b1ba51381a7283a1, c4e1be13519efea8)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:390:20:int:0->1",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. The blank cell of `_blank` flows only to `cell_state` (reads age, cohort_end, age_unit, retained) and in `_cells_complete` to the sort key and message (cohort_start); cohort_size is read nowhere for it, and `found or blank` is decided by `found`, a frozen dataclass with no __bool__ or __len__, hence always true. I tried to refute it with the 1200-case battery in both modes (including inputs that prepare() would refuse): the digest equals the original in all four runs.",
+   "evidence": "Battery diff_ret.py: reach 1 76522b1f37107c52, reach 2 b0a53bede732b8cf, direct 1 1f77e25e341a81e7, direct 2 97808c5bb49ac427: all identical on original and mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:390:61:int:0->1",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. `line` of the blank cell is read only for the cells of the table (the repeat message at line 352), never for the blank cell, which goes only to `cell_state` and the cohort_start sort/message of `_cells_complete`. The same battery in both modes shows no difference.",
+   "evidence": "Same four digests as the original (76522b1f37107c52, b0a53bede732b8cf, 1f77e25e341a81e7, 97808c5bb49ac427)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:395:20:cond:ifexp-False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "test": "tests/test_gap_t4_quality_2_v.py::test_a_retention_table_with_no_all_row_fails_rows_complete_for_both_windows",
+   "reason": "Confirmed gap, not unpinned text: the reason of rows_complete goes to the ledger, the gates and the report, and the mutant leaks the Python value None into it ('None=all') for the total row, while the cells of segment rows are pinned with their name. No existing test faults a total row; the same single case does, and the all row is also the only one named in that no-all-row table.",
+   "evidence": "Mutant 395:20: AssertionError '14 missing or duplicate rows; first: 2026-11-16 D1 None=all has no row' != '... D1 all has no row'. File level through prepare(): the same two strings."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:428:63:int:0->1",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. `short` lists the base-window days (ascending) before the current-window days, and build_windows (periods.py:111-120) allows only a base equal to current shifted back 7 days with a 1- or 7-day current, so every base day is earlier than every current day; the earliest day and the first entry of the lowest name ('base window' < 'current window', ties keep the first) are the same tuple. Week grain has one entry per window, so also the same.",
+   "evidence": "Own battery diff_bd.py (4,500 trials over 7-day and 1-day windows, day and week grain, additive/ratio/funnel, 1-2 dimensions, holes and repeats; 156-198 'after the last' and 376-392 'before the first' reasons per seed): digests of seeds 1,2,3 equal the original (ea6db017a2e7d440, 9f3d24a65c7e26b6, b5517b8b6144a50d)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:431:19:cmp:Gt->GtE",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. `day` comes from `short`, which holds only days with `not first <= day <= last`, so day == last cannot occur and `day >= last` equals `day > last` for every input.",
+   "evidence": "Same 4,500-trial battery: identical digests to the original for seeds 1,2,3."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:508:93:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. strict matters only if len(data.dimensions) != len(dims); every `_cell` call passes row.dims or keys built from them, and read_breakdown builds dims as one value per dimension column (the only other Breakdown, diagnose.py:437, has dims and dimensions of equal length and does not reach run_checks), while an empty dims returns before the zip.",
+   "evidence": "Same battery with 1 and 2 dimensions and total rows: identical digests to the original for seeds 1,2,3."
+  }
+ ],
+ "notes": "Verdicts of the first agent are all confirmed (none changed); the first agent test (two cases) was cut to one case, in test_gap_t4_quality_2_v.py, because the base-week blank case killed no mutant that the no-all-row case does not kill: that one case kills 356:35, 357:23 and 395:20 (original passes twice, each mutant fails on the assertion). Unverified: the 7 unreachable verdicts rest on the guards in diagnose.prepare (170-171 and 173-178); a direct quality.run_checks call with a header without retention keys or a table lacking a declared age reaches them (the experiments show the rows_complete difference), but no entry point does."
+}

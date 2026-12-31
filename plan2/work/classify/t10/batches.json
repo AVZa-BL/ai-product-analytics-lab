@@ -1,0 +1,46 @@
+[
+ {
+  "name": "t10-verify-claims-1",
+  "module": "analyst_iv_diagnose/verify_claims.py",
+  "functions": [
+   "_absence",
+   "_against",
+   "_distinguishable",
+   "_faults",
+   "_negated",
+   "_shares"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_claims.py:898:18:elem:delete-1",
+   "analyst_iv_diagnose/verify_claims.py:914:61:elem:delete-0",
+   "analyst_iv_diagnose/verify_claims.py:1029:11:cond:if-False",
+   "analyst_iv_diagnose/verify_claims.py:1029:11:cond:if-True",
+   "analyst_iv_diagnose/verify_claims.py:1029:16:cmp:Eq->NotEq",
+   "analyst_iv_diagnose/verify_claims.py:1029:31:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:1049:68:boolop:And->Or",
+   "analyst_iv_diagnose/verify_claims.py:1086:29:boolop:And->Or",
+   "analyst_iv_diagnose/verify_claims.py:1087:58:cmp:Lt->LtE",
+   "analyst_iv_diagnose/verify_claims.py:1097:80:int:3->4",
+   "analyst_iv_diagnose/verify_claims.py:1113:53:elem:delete-1",
+   "analyst_iv_diagnose/verify_claims.py:1113:64:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:1131:52:cond:ifexp-True",
+   "analyst_iv_diagnose/verify_claims.py:1151:7:cond:if-False",
+   "analyst_iv_diagnose/verify_claims.py:1151:39:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:1152:8:call:pass"
+  ]
+ },
+ {
+  "name": "t10-verify-claims-2",
+  "module": "analyst_iv_diagnose/verify_claims.py",
+  "functions": [
+   "_contrary",
+   "_named_checks"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_claims.py:1187:49:boolop:And->Or",
+   "analyst_iv_diagnose/verify_claims.py:1189:38:cond:comp-True",
+   "analyst_iv_diagnose/verify_claims.py:1224:48:cmp:GtE->Gt",
+   "analyst_iv_diagnose/verify_claims.py:1225:57:cmp:LtE->Lt"
+  ]
+ }
+]

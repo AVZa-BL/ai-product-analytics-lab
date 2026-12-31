@@ -1,0 +1,136 @@
+{
+ "batch": "t6-report-1",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/report.py:107:32:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "reason": "Agree. kw_only only decides whether a positional Diagnosis(...) call raises TypeError; the one production constructor (diagnose.py:294), cli.py (which only replace()s replay_origin) and all test builders pass keywords, and no other behaviour of the dataclass differs (fields, order, eq, repr, replace, asdict; no astuple, __match_args__ or inspect use in src or tests). I tried to refute it with a positional 12-argument call and rendering scenarios: only the positional call differs.",
+   "evidence": "own differential (exp/diff.py, 9 scenarios, md and json digests): identical on original and mutant except 'positional: TypeError' -> 'positional: built'."
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:146:22:cond:ifexp-False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "reason": "Agree. The mutant calls named_cause_row(ledger, None) only when gates is None; that function returns [] on its first look at the ledger unless premise cause_text and cause_event entries exist, and those are written only by facts(computed) in prepare(), whose ledger is returned together with gates (every stopped return keeps the plain parsed ledger; reader locations are 'paragraph N' or 'line N', never premise). I tried stopped runs with and without header, empty ledger, and the too-large stop: all identical.",
+   "evidence": "own differential: stopped-noheader, stopped-header, stopped-empty-ledger identical md and json; only a hand-built gates=None run with the full ledger differs (mutant: AttributeError 'NoneType' object has no attribute 'events')."
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:153:42:cond:ifexp-True",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Agree. _holds(ledger,'movement') and movement_table's own _entries_of(ledger,'movement') test the same predicate family_of(location)=='movement' over the same entries, so with no movement entry movement_table builds no group, both blocks are [] and _by_kind returns [], which is what the guard returns; with entries both branches run the same call. No exception differs (family_of is called on every entry in both).",
+   "evidence": "own differential: a ledger with every movement entry removed (renumbered) renders byte-identical md and json on original and mutant; the existing 'no-movement' case of test_a_section_is_written_only_when... also survives."
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:236:43:boolop:And->Or",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed. Original run 3 times (first agent file twice, lean file twice plus once after reset) passes; with 'is not None or < 0' a headline change of 0.0 is read as a fall and the support line of a holdout says 'higher' instead of 'lower' (a None change would raise TypeError). Existing tests only run a falling headline (test_reasons_step5 'higher in the holdout'), so the sign boundary was unpinned. I dropped the first agent's -0.5 holdout control case: it repeats test_reasons_step5 and kills no mutant.",
+   "evidence": "lean file: mutant fails at [no-change-is-not-a-fall] with 'is higher in the holdout' != 'is lower in the holdout'; original passes.",
+   "test": "tests/test_gap_t6_report_1_v.py::test_a_run_check_of_an_open_event_reads_the_sign_of_the_headline_and_its_own_check"
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:236:61:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed. 'value < 1' reads a change of 0 (and 0 to 1) as a fall; the 0.0 case flips the support line from 'lower' to 'higher'. Same test as 236:43.",
+   "evidence": "lean file: mutant fails at [no-change-is-not-a-fall] with 'is higher in the holdout' != 'is lower in the holdout'; original passes.",
+   "test": "tests/test_gap_t6_report_1_v.py::test_a_run_check_of_an_open_event_reads_the_sign_of_the_headline_and_its_own_check"
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:255:7:cond:if-True",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "reason": "Agree. The mutant runs the product_action notice and the gate block for every section, which differs only for a non-recommendation sentence with action product_action or run_check; the only constructor of Sentence is draft._sentence, which refuses any action outside recommendations ('only a recommendation has an action; use none', and an action outside the run's closed list is refused by the enum check), and kept sentences come only from parse_report and DraftReport.without. I tried all sections with typed actions through the parser logic and a hand-built sentence: only the hand-built one differs.",
+   "evidence": "own differential: all-sections run (with monitor, investigate, provide_data, product_action, run_check recommendations) identical; hand-built conclusions/what_moved sentence with action product_action or run_check differs (md digest db697793de -> 529e50bf28)."
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:258:11:cond:if-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "reason": "Confirmed. With the guard always true an investigate recommendation that names a gate-held event (a kept shape, rules row D16 of contrast.json) is followed by a blank line and the final gate line (10 extra lines); the contract prints the gate beside run_check and free-text product_action only (support, data-needs, notice, gate of the event), and no test had an event-naming investigate in front of the report. The test pins the Recommendations section of one such sentence.",
+   "evidence": "lean file: mutant fails 'Left contains 10 more items, first extra item: empty string'; original passes.",
+   "test": "tests/test_gap_t6_report_1_v.py::test_an_investigation_that_names_an_event_is_not_followed_by_the_gate_of_that_event"
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:258:29:boolop:And->Or",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "reason": "Confirmed. With 'or' the action tuple no longer limits the gate line (gates is never None for a kept draft), so the same investigate sentence naming ev5 gets the gate of ev5; killed by the same test as 258:11.",
+   "evidence": "lean file: mutant fails 'Left contains 10 more items'; original passes.",
+   "test": "tests/test_gap_t6_report_1_v.py::test_an_investigation_that_names_an_event_is_not_followed_by_the_gate_of_that_event"
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:264:55:boolop:Or->And",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "reason": "Confirmed. 'sentence.check and \"\"' hands data_needs_line an empty check, which prints the generic held-out counts line instead of the rollback/pause series line; for a holdout both read the same (data_needs_line only special-cases rollback and pause), which is why test_reasons_step5 (holdout only) misses it. The rollback case of test 1 pins it.",
+   "evidence": "lean file: mutant fails at [a-rollback-needs-the-series-of-the-scope]: 'the exposed and the held-out counts ...' != 'a series of the scope for 28 days ...'; original passes.",
+   "test": "tests/test_gap_t6_report_1_v.py::test_a_run_check_of_an_open_event_reads_the_sign_of_the_headline_and_its_own_check"
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:274:15:return:return-None",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Agree. _sentences is private and called only inside render_markdown, where its result is either an argument of _blocks (which skips a falsy block) or a whole section body behind 'if body:'; None and [] are both falsy there, so the Markdown is identical. No other module imports it.",
+   "evidence": "own differential: no-model, live-empty-kept and all three stopped runs (kept None) render byte-identical md and json."
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:324:15:return:return-None",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Agree. _mapping has the single caller render_markdown, which writes the section only 'if body:'; None and [] are both falsy, so a run with no header gets no Mapping section either way.",
+   "evidence": "own differential: stopped-noheader and stopped-empty-ledger (header None) render byte-identical md and json."
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:379:53:elem:delete-1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "reason": "Confirmed. For a run that stopped before its header the placeholder dict gives the keys header, source, windows, basis (all null); with a header the whole dict is replaced, so only a header-less run reads the placeholder. The existing stopped-run test checks only mapping['header'], premise_state and closed_sets, and the full-run keys test never uses the placeholder; the new test compares the whole key list in contract order (KEYS['mapping']).",
+   "evidence": "lean file: mutant fails 'At index 1 diff: (windows, None) != (source, None)'; original passes.",
+   "test": "tests/test_gap_t6_report_1_v.py::test_the_mapping_of_the_json_of_a_run_that_stopped_before_its_header_has_every_key_empty"
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:379:63:elem:delete-2",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "reason": "Confirmed; same placeholder dict, without 'windows' the header-less mapping loses that key although render_json promises the same keys for a stopped run.",
+   "evidence": "lean file: mutant fails 'At index 2 diff: (basis, None) != (windows, None)'; original passes.",
+   "test": "tests/test_gap_t6_report_1_v.py::test_the_mapping_of_the_json_of_a_run_that_stopped_before_its_header_has_every_key_empty"
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:379:72:elem:delete-3",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "reason": "Confirmed; same placeholder dict, without 'basis' the header-less mapping loses that key.",
+   "evidence": "lean file: mutant fails 'At index 3 diff: (premise_state, None) != (basis, None)'; original passes.",
+   "test": "tests/test_gap_t6_report_1_v.py::test_the_mapping_of_the_json_of_a_run_that_stopped_before_its_header_has_every_key_empty"
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:527:69:int:438->439",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Confirmed. 438 is 0o666 (the usual mode under the umask); 439 is 0o667 and adds the execute bit for others (0o645 under umask 022) on both result files. No test or document looked at the mode; the test sets umask 022 inside try/finally and checks both files are 0o644. Minor: a permission detail of a report file, nothing in the contract fixes it.",
+   "evidence": "lean file: mutant fails 'assert [421, 421] == [420, 420]'; original passes.",
+   "test": "tests/test_gap_t6_report_1_v.py::test_the_files_are_written_as_plain_files_under_the_umask"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t6/out/t6-report-1/test_gap_t6_report_1_v.py",
+ "notes": "Verified in own scratch copy (DEST must be an absolute path for cls.py, else the sandbox package is imported). First agent file passed twice on the original and every claimed kill was reproduced with an assertion on behaviour. Lean file test_gap_t6_report_1_v.py = the first agent file minus its '-0.5 holdout' control case (it repeats tests/test_reasons_step5.py::test_a_run_check_of_an_open_event_is_followed_by_support_data_needs_and_gate_lines and kills no mutant): 5 test cases in 4 tests, passes on the original 3 times (stable), kills all 9 gap mutants, ruff check and format pass. Unreachable and equivalent verdicts were tested with an own differential script over 9 scenarios (no-model, live, no movement entries, all sections with every action, stopped with and without header, hand-built gates-None and non-recommendation-with-action cases, positional call); only hand-built inputs differ. Not verified: the test of 258:11 and 258:29 reads the contract section 10 as printing the final gate line beside run_check and free-text product_action only (the _sentence docstring says 'one that names an event the gates hold', which is ambiguous); no verdict was changed."
+}

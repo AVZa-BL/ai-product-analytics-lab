@@ -1,0 +1,21 @@
+{
+  "batch": "t6-report-2",
+  "test_file": "",
+  "notes": "Both survivors are the strict=True -> strict=False flag of a zip() in write_outputs. No test written. Line 559 is equivalent even if the constant is tampered with; line 557 differs only if the module constant OUTPUT_NAMES is edited, which no caller or input can do.",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/report.py:557:51:bool:True->False",
+      "verdict": "unreachable",
+      "severity": "none",
+      "why": "zip(parts, texts, strict=...) only behaves differently when len(parts) != len(texts). texts is a literal 2-tuple (render_markdown, render_json) and parts is built from OUTPUT_NAMES, a Final tuple[str, str] constant of length 2 that no caller, CLI flag or argument can change, so strict=True is a purely defensive invariant check that can never fire.",
+      "evidence": "report.py:79 OUTPUT_NAMES = (\"diagnosis.md\", \"diagnosis.json\"); report.py:553-555 texts is a 2-tuple, parts a comprehension over OUTPUT_NAMES; tests only read OUTPUT_NAMES (grep tests/), cli.py only reads it. Differential run (scratch copy, original vs mutant, render functions stubbed) with the module constant tampered with: 3 names original ValueError 'argument 2 is shorter' vs mutant FileNotFoundError; 1 name original ValueError vs mutant silently writes only 'only.md'; real 2 names identical on both (writes diagnosis.json and diagnosis.md, returns OUTPUT_NAMES). So only editing the source constant tells them apart, never an input.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/report.py:559:58:bool:True->False",
+      "verdict": "equivalent",
+      "why": "zip(parts, OUTPUT_NAMES, strict=...) can only differ when the lengths differ, but parts = [folder / f\".{name}.part\" for name in OUTPUT_NAMES] is built one-to-one from OUTPUT_NAMES a few lines earlier, so len(parts) == len(OUTPUT_NAMES) always, whatever the constant holds. The same pairs are visited and os.replace is called identically with strict True or False.",
+      "evidence": "report.py:555 builds parts from OUTPUT_NAMES; report.py:559 zips them. Differential run with the mutant applied (absolute DEST, import checked from the scratch copy): OUTPUT_NAMES of 3, 1 and 2 names gave exactly the same outcomes as the original (the ValueError comes from the line-557 zip, which stays strict, and the 2-name run returns the same names and files). Even tampering with the constant cannot separate the two."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+ "batch": "t5-readers-changelog-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/readers/changelog.py:24:18:bool:True->False",
+   "verdict": "unreachable",
+   "severity": "none",
+   "why": "frozen=False on Scope only changes what happens when a Scope is assigned to or hashed (FrozenInstanceError / unhashable). No code path assigns to or hashes an Event or a Scope, so frozen=True only guards a misuse that never happens. The source builds Events and Scopes once, in read_changelog (changelog.py:109-120), and every other module only reads attributes: no attribute assignment, no set or dict key made of an Event or Scope (events.py, gates.py, hypotheses.py, computed_table.py, cohorts.py, quality.py grepped), and the one dict.fromkeys in diagnose.py:360 hashes the text of the scope. Equality, repr and every reader output are the same.",
+   "evidence": "Differential on the mutant: hash(Scope) raises TypeError and Scope.pairs can be assigned, both only for hand-written misuse; a 4000-table fuzz of read_changelog (2592 read, 1408 refused, events and refusal messages and problems hashed) gives the identical digest b3ab0fdb279d629e on the original and on this mutant. The whole suite survived it, so no tested path hashes or assigns.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/changelog.py:24:32:bool:True->False",
+   "verdict": "unreachable",
+   "severity": "none",
+   "why": "kw_only=False on Scope only lets a caller write Scope(pairs) positionally; the original refuses that with a TypeError. Every construction in src (changelog.py:116) and in tests (Scope(pairs=...)) uses the keyword, so the misuse guard is never hit; dataclass eq, repr and hash are unchanged.",
+   "evidence": "Probe: Scope((('a','b'),)) raises TypeError on the original and builds on the mutant; the only other difference is Scope.__match_args__ (() versus ('pairs',)) and no src or test has a match statement. Same 4000-table fuzz digest b3ab0fdb279d629e on original and mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/changelog.py:40:18:bool:True->False",
+   "verdict": "unreachable",
+   "severity": "none",
+   "why": "frozen=False on Event only changes what happens when an Event is assigned to or hashed (FrozenInstanceError / unhashable). No code path assigns to or hashes an Event or a Scope, so frozen=True only guards a misuse that never happens. The source builds Events and Scopes once, in read_changelog (changelog.py:109-120), and every other module only reads attributes: no attribute assignment, no set or dict key made of an Event or Scope (events.py, gates.py, hypotheses.py, computed_table.py, cohorts.py, quality.py grepped), and the one dict.fromkeys in diagnose.py:360 hashes the text of the scope. Everything the readers, gates and verifiers take from an Event is read through attributes.",
+   "evidence": "Differential on the mutant: hash(Event) raises TypeError and Event.text can be assigned, only for hand-written misuse; the 4000-table fuzz digest b3ab0fdb279d629e is identical on original and mutant. The whole suite survived it, so no tested path hashes or assigns.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/changelog.py:40:32:bool:True->False",
+   "verdict": "unreachable",
+   "severity": "none",
+   "why": "kw_only=False on Event only lets a caller pass its nine fields positionally; the original refuses that with a TypeError. The only construction in src is Event(id=..., start=..., ...) in read_changelog (changelog.py:110-120), and the tests that build Events (test_rank, test_cohorts, test_events, test_log_pipeline, test_gate_states) all use keywords, so the misuse guard is never hit.",
+   "evidence": "Probe: Event('ev1', date, date, False, 'release', scope, None, 't', 't') raises TypeError on the original and builds on the mutant; the only other difference is Event.__match_args__ and no src or test has a match statement. Fuzz digest b3ab0fdb279d629e identical on original and mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/changelog.py:81:49:bool:True->False",
+   "verdict": "unreachable",
+   "severity": "none",
+   "why": "zip(columns, cells, strict=True) can only differ when a row has another width than the header, and a Table with such a row cannot be made: read_table builds every Table, it is the only producer (inputs.py:116, the only source of inputs.tables), and its _check_widths (table.py:62-72, called at table.py:55) refuses any row whose width differs from the header with an InputError before a Table exists. The same check is pinned by test_inputs.py:176 and test_reader_cap.py:37.",
+   "evidence": "Run on the original: read_table refuses both a short and a long row ('row 2 has 4 cell(s) but the header has 5', and the reverse). Only a hand-built ragged Table reaches the line: the original then raises a bare ValueError (zip() argument 2 is shorter/longer), not a specified refusal; the mutant truncates silently. No such Table exists on any public path.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/changelog.py:108:37:boolop:And->Or",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The assert runs only when `failures` is empty, and then start, kind and pairs are all not None: start is None only after _day appended a failure (parse_day never returns None), kind is None only when line 89-90 appended a failure, and pairs is None only when line 93-94 appended one. With all three true, `and` and `or` both hold, so the assert never fires in either form (it is a type-narrowing statement for mypy).",
+   "evidence": "Fuzz of 4000 random tables (shuffled and optional columns, bad dates, kinds, scopes, bars, empty text; 2592 read, 1408 refused) gives the identical digest b3ab0fdb279d629e of events, refusal messages and problems on the original and on the mutant; the assert can differ only for a state (no failures, some None) that the code before it cannot produce.",
+   "test": ""
+  }
+ ],
+ "test_file": "",
+ "notes": "No gap found, so no test was written. Unverified: external library callers that hash, assign to or positionally construct Event or Scope, or that hand-build a ragged Table; no code in src or tests does any of these. Mutants 1 to 4 are reasoned from a grep of src plus the surviving whole suite and a differential probe, not from a test that fails."
+}

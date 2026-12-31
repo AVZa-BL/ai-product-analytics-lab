@@ -1,0 +1,18 @@
+KILLS  analyst_iv_diagnose/rank.py:224:54:cmp:Lt->LtE | test_a_change_of_exactly_0_is_searched_as_a_rise | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/readers/docx.py:29:11:int:20000000->20000001 | test_the_text_part_may_be_the_20_mb_of_the_door_and_not_one_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+NOKILL  analyst_iv_diagnose/readers/docx.py:32:26:elem:delete-2 | test_text_that_a_tracked_move_left_or_arrived_in_is_a_tracke | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+NOKILL  analyst_iv_diagnose/readers/docx.py:32:36:elem:delete-3 | test_text_that_a_tracked_move_left_or_arrived_in_is_a_tracke | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/readers/docx.py:55:20:cmp:Gt->GtE | test_the_text_part_may_be_the_20_mb_of_the_door_and_not_one_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+NOKILL  analyst_iv_diagnose/readers/docx.py:63:8:elem:delete-4 | test_a_zip_whose_text_part_is_encrypted_is_refused_with_the_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+NOKILL  analyst_iv_diagnose/readers/retention.py:172:51:int:0->1 | test_a_blank_retained_of_a_cohort_of_no_installs_is_a_missin | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/readers/table.py:67:13:int:0->1 | test_a_refusal_names_the_place_as_a_spreadsheet_does[the-fir | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/readers/table.py:83:7:cond:if-True | test_a_delimiter_in_a_column_name_is_no_other_delimiter_when | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/readers/table.py:120:40:int:26->27 | test_a_refusal_names_the_place_as_a_spreadsheet_does[column- | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+NOKILL  analyst_iv_diagnose/repair.py:38:18:bool:True->False | test_the_record_of_the_attempts_cannot_be_changed_and_is_bui | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+NOKILL  analyst_iv_diagnose/repair.py:38:32:bool:True->False | test_the_record_of_the_attempts_cannot_be_changed_and_is_bui | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+NOKILL  analyst_iv_diagnose/repair.py:48:18:bool:True->False | test_the_record_of_the_attempts_cannot_be_changed_and_is_bui | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+NOKILL  analyst_iv_diagnose/repair.py:48:32:bool:True->False | test_the_record_of_the_attempts_cannot_be_changed_and_is_bui | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+NOKILL  analyst_iv_diagnose/repair.py:56:18:bool:True->False | test_the_record_of_the_attempts_cannot_be_changed_and_is_bui | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+NOKILL  analyst_iv_diagnose/repair.py:56:32:bool:True->False | test_the_record_of_the_attempts_cannot_be_changed_and_is_bui | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/repair.py:140:18:cmp:Gt->GtE | test_exactly_forty_problems_go_back_whole_with_no_line_about | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+gap rows 17 not confirmed 10

@@ -1,0 +1,25 @@
+{
+  "batch": "t7u-report-1",
+  "results": [
+    {
+      "id": "analyst_iv_diagnose/report.py:237:11:bool:False->True",
+      "final_verdict": "unreachable",
+      "changed": false,
+      "severity": "none",
+      "reason": "Confirmed. The fall-through of `_fell` runs only when the ledger has no `movement seg=all stat=change_pct` entry, and its only caller (report.py:263) reaches it only under `held.open` of a typed run_check. For every real run that combination cannot occur: change_pct is missing only for a rate/funnel/retention headline (gates._state returns STATE_RELATIONS for kind != additive, so no gate is open) or for an additive headline whose base is 0, where series_range raises on `values[1] == 0` (base == current shifted -7 by periods.build_windows, same daily sums as the movement), so there is no W1 range entry and gates._range_read closes condition 2. I tried to refute it with zero, net-zero (signed) and total-row-only zero base weeks under sum and mean aggregation, with and without dimensions: each run was refused (InputError), closed at condition 1 or closed at condition 2, never open. Only a hand-built Diagnosis (gate open, ledger without change_pct) makes original print 'lower' and the mutant print 'higher', an inconsistent input no pipeline produces, so a test would guard dead, defensive code.",
+      "evidence": "Differential on the noretention fixture (ev5 open) with the movement change_pct entry removed by hand: original '... is lower in the holdout ...', mutant False->True '... is higher in the holdout ...'; with the entry present both print 'higher'. Real-pipeline runs (tests.rules_harness._run on edited breakdowns): base week zero via dimension-less table, mean or sum or net-zero: movement entries base/current/change only, 0 W1 range entries, every event 'closed at condition 2: the move is not outside the usual range'; zero (total) rows only: 'closed at condition 1: a data check failed'; zero base with the platform dimension: InputError 'the total of the base window is 0, so no share is defined'. With the mutant applied, tests/test_reasons_step5.py, test_report_sections.py and test_report.py (188 tests) pass; a wrapper on report._fell over those files plus test_end_to_end.py and test_cli.py (227 tests) saw one call, with change_pct present, so no test reaches line 237.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/report.py:237:11:return:return-None",
+      "final_verdict": "equivalent",
+      "changed": false,
+      "severity": "none",
+      "reason": "Confirmed. `_fell` has one caller (report.py:263), which passes its value only as `fall=` to tables.support_line; there `fall` is read once, in `'higher' if fall else 'lower'`, and None is falsy exactly like False, so output is identical even for the hand-built input that reaches the fall-through. Nothing else sees the value (no JSON field, ledger entry, file or exit code), and the repository has no runtime type enforcement (no typeguard or beartype in pyproject or src) that would turn the `-> bool` annotation into an error. The line is also unreachable from a real run, for the reasons of the other mutant of this line.",
+      "evidence": "Same differential as above with the return-None mutant applied: the hand-built Diagnosis without change_pct prints '... is lower in the holdout ...' exactly as the original, and the one with change_pct prints '... is higher ...' as the original. grep: `_fell` appears only at report.py:229 and :263, `fall` only in tables.support_line (lines 979-992); grep for typeguard/beartype/enforce in pyproject.toml and src finds nothing.",
+      "test": ""
+    }
+  ],
+  "test_file": "",
+  "notes": "Both verdicts of the first agent stand; no test written (CLAUDE.md rule: a test for line 237 would only guard dead defensive code, and for the return-None mutant there is no behaviour to pin). Unverified: the whole suite was not run (not allowed), so 'no test reaches line 237' rests on the mutant row (uncovered, 0 selected tests) plus the 227-test wrapper run above. Side observation, not a verdict: the suite's only call of `_fell` is on a falling headline, so the 'lower' branch of the support line is pinned only at the support_line unit level (test_report_sections parametrization), not through render_markdown; this is outside this batch."
+}

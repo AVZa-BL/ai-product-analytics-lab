@@ -1,0 +1,127 @@
+{
+ "batch": "t4-quality-2",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/quality.py:344:59:elem:delete-0",
+   "verdict": "unreachable",
+   "why": "`_retention_faults` is called only with a retention table, and `diagnose.prepare` returns the question _NEEDS_RETENTION (diagnose.py:170-171) when the table is given and `header.retention` is None, so the `(1, 7, 30)` fallback of line 344 is never taken; the header's own default ages are the same (1, 7, 30) (`_DEFAULT_AGES`, header.py:194). Only a direct call of `run_checks` with a header without retention keys and a table reaches it.",
+   "evidence": "diagnose.py:169-171 (`if header.retention is None: return ... _NEEDS_RETENTION`) before `read_retention` and `run_checks`; run on the original: prepare() with the retention keys removed from the header gives questions ['header.retention.metric'] and no checks.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:344:59:int:1->0",
+   "verdict": "unreachable",
+   "why": "`_retention_faults` is called only with a retention table, and `diagnose.prepare` returns the question _NEEDS_RETENTION (diagnose.py:170-171) when the table is given and `header.retention` is None, so the `(1, 7, 30)` fallback of line 344 is never taken; the header's own default ages are the same (1, 7, 30) (`_DEFAULT_AGES`, header.py:194). Only a direct call of `run_checks` with a header without retention keys and a table reaches it.",
+   "evidence": "diagnose.py:169-171 (`if header.retention is None: return ... _NEEDS_RETENTION`) before `read_retention` and `run_checks`; run on the original: prepare() with the retention keys removed from the header gives questions ['header.retention.metric'] and no checks.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:344:63:elem:delete-2",
+   "verdict": "unreachable",
+   "why": "`_retention_faults` is called only with a retention table, and `diagnose.prepare` returns the question _NEEDS_RETENTION (diagnose.py:170-171) when the table is given and `header.retention` is None, so the `(1, 7, 30)` fallback of line 344 is never taken; the header's own default ages are the same (1, 7, 30) (`_DEFAULT_AGES`, header.py:194). Only a direct call of `run_checks` with a header without retention keys and a table reaches it.",
+   "evidence": "diagnose.py:169-171 (`if header.retention is None: return ... _NEEDS_RETENTION`) before `read_retention` and `run_checks`; run on the original: prepare() with the retention keys removed from the header gives questions ['header.retention.metric'] and no checks.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:356:35:elem:delete-0",
+   "verdict": "gap",
+   "why": "The (None, \"all\") entry is the only thing that makes the check read the total row of a table that holds no all row; the reader accepts two segment columns that each hold `all` in some row but never in the same row, and the run then reads rows_complete 'passed' instead of 'failed: 14 missing or duplicate rows; first: 2026-11-16 D1 all has no row'. Every existing table has a total row, so the entry was never needed.",
+   "evidence": "tests/test_gap_t4_quality_2.py::test_rows_complete_fails_for_a_base_week_cell_and_for_a_table_with_no_all_row[no-all-row-at-all]: original 2 passed (run twice); mutant: 1 failed, assert ('passed', '') == ('failed', '14 missing or duplicate rows; first: 2026-11-16 D1 all has no row'). File-level: a case file with a country column and no all/all row gives the same failed reason through prepare().",
+   "severity": "result",
+   "test": "tests/test_gap_t4_quality_2.py::test_rows_complete_fails_for_a_base_week_cell_and_for_a_table_with_no_all_row[no-all-row-at-all]"
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:357:23:elem:delete-0",
+   "verdict": "gap",
+   "why": "The base window is no longer read for blank or missing retention cells, so a hole in the base week passes rows_complete and withholds nothing; the contract (rows_complete: a retention cell that is missing, history included) covers both windows and only current-window holes (2026-11-25) are tested.",
+   "evidence": "tests/test_gap_t4_quality_2.py::test_rows_complete_fails_for_a_base_week_cell_and_for_a_table_with_no_all_row[a-blank-cell-of-the-base-week]: original 2 passed (run twice); mutant: 2 failed, assert ('passed', '') == ('failed', '2026-11-16 D1 platform=iOS is blank') (the other id fails too: '7 missing...' != '14 missing...').",
+   "severity": "result",
+   "test": "tests/test_gap_t4_quality_2.py::test_rows_complete_fails_for_a_base_week_cell_and_for_a_table_with_no_all_row[a-blank-cell-of-the-base-week]"
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:387:36:cond:ifexp-False",
+   "verdict": "unreachable",
+   "why": "The expression is only the default of `units.get(age, ...)`, and `units` is built from the same cells as the guard at diagnose.py:174-178, which raises InputError when a declared age is held by no cell; `_blank` is called only with a declared age (`ages` of the header, or `ages[0]` in `_cells_complete`), so the key is always found and the default is never used.",
+   "evidence": "diagnose.py:174-178; run on the original: a header with retention.ages 1,7 and a file with no D7 row gives InputError 'retention.ages declares D7, of which the retention file holds no row'. Only a direct run_checks call with such a table (rows_complete 'passed' on the mutant, 24 faults on the original) differs.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:387:36:cond:ifexp-True",
+   "verdict": "unreachable",
+   "why": "The expression is only the default of `units.get(age, ...)`, and `units` is built from the same cells as the guard at diagnose.py:174-178, which raises InputError when a declared age is held by no cell; `_blank` is called only with a declared age (`ages` of the header, or `ages[0]` in `_cells_complete`), so the key is always found and the default is never used.",
+   "evidence": "diagnose.py:174-178; run on the original: a header with retention.ages 1,7 and a file with no D7 row gives InputError 'retention.ages declares D7, of which the retention file holds no row'. Only a direct run_checks call with such a table (rows_complete 'passed' on the mutant, 24 faults on the original) differs.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:387:55:cmp:Eq->NotEq",
+   "verdict": "unreachable",
+   "why": "The expression is only the default of `units.get(age, ...)`, and `units` is built from the same cells as the guard at diagnose.py:174-178, which raises InputError when a declared age is held by no cell; `_blank` is called only with a declared age (`ages` of the header, or `ages[0]` in `_cells_complete`), so the key is always found and the default is never used.",
+   "evidence": "diagnose.py:174-178; run on the original: a header with retention.ages 1,7 and a file with no D7 row gives InputError 'retention.ages declares D7, of which the retention file holds no row'. Only a direct run_checks call with such a table (rows_complete 'passed' on the mutant, 24 faults on the original) differs.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:387:63:str:append-X",
+   "verdict": "unreachable",
+   "why": "The expression is only the default of `units.get(age, ...)`, and `units` is built from the same cells as the guard at diagnose.py:174-178, which raises InputError when a declared age is held by no cell; `_blank` is called only with a declared age (`ages` of the header, or `ages[0]` in `_cells_complete`), so the key is always found and the default is never used.",
+   "evidence": "diagnose.py:174-178; run on the original: a header with retention.ages 1,7 and a file with no D7 row gives InputError 'retention.ages declares D7, of which the retention file holds no row'. Only a direct run_checks call with such a table (rows_complete 'passed' on the mutant, 24 faults on the original) differs.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:390:20:int:0->1",
+   "verdict": "equivalent",
+   "why": "The blank cell of `_blank` goes only to `cell_state`, which reads age, cohort_end, age_unit and retained, and to `_cells_complete`, which reads cohort_start; cohort_size and line are never read, and `found or blank` is decided by `found`, a dataclass that is always true.",
+   "evidence": "Differential on 360 outcomes (5 as_of dates x lag 0/2 x breakdown/retention headline x 6 table edits x 3 checks, 14 distinct outcomes, 36 partial_window failures): identical digest on the original and on the mutant.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:390:61:int:0->1",
+   "verdict": "equivalent",
+   "why": "The blank cell of `_blank` goes only to `cell_state`, which reads age, cohort_end, age_unit and retained, and to `_cells_complete`, which reads cohort_start; cohort_size and line are never read, and `found or blank` is decided by `found`, a dataclass that is always true.",
+   "evidence": "Same 360-outcome differential: identical digest on the original and on the mutant.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:395:20:cond:ifexp-False",
+   "verdict": "gap",
+   "why": "For the all row (dim None) the mutant writes `None=all` instead of `all` in the reason of rows_complete, which goes to the ledger (computed_table.py:348), the gate texts (gates.py:484) and the written report; no test faults an all row, only platform=iOS rows.",
+   "evidence": "tests/test_gap_t4_quality_2.py::test_rows_complete_fails_for_a_base_week_cell_and_for_a_table_with_no_all_row[no-all-row-at-all]: original 2 passed (run twice); mutant: 1 failed, '14 missing or duplicate rows; first: 2026-11-16 D1 None=all has no row' != '...D1 all has no row'.",
+   "severity": "format",
+   "test": "tests/test_gap_t4_quality_2.py::test_rows_complete_fails_for_a_base_week_cell_and_for_a_table_with_no_all_row[no-all-row-at-all]"
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:428:63:int:0->1",
+   "verdict": "equivalent",
+   "why": "`short` holds the days of the base window then those of the current window, each in ascending order, and build_windows makes base = current shifted back 7 days (disjoint, earlier), so the earliest day is always the first base-window entry, else the first current-window entry; key `found[1]` (the name, 'base window' < 'current window', ties keep the first) picks the same tuple as key `found[0]` (the day).",
+   "evidence": "Differential over 414 rows_complete outcomes (day grain with 7-day and 1-day windows, week grain, additive and ratio, one and two dimensions, holes and repeats; 172 'after the last period' and 170 'before the first period' messages): identical digest on the original and on the mutant.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:431:19:cmp:Gt->GtE",
+   "verdict": "equivalent",
+   "why": "`day` comes from `short`, which holds only days with not (first <= day <= last), so day == last cannot occur and `day >= last` equals `day > last` for every input.",
+   "evidence": "Same 414-outcome differential: identical digest on the original and on the mutant.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:508:93:bool:True->False",
+   "verdict": "equivalent",
+   "why": "strict only matters when `data.dimensions` and `dims` differ in length; `_cell` is called only with dims of rows (lines 446, 458, 467, 475), and read_breakdown builds `dims=tuple(record[name] for name in dimensions)`, the one other Breakdown (diagnose.py:437) has dims and dimensions of the same length; the all-(total) case returns before the zip.",
+   "evidence": "Same 414-outcome differential (rows_complete reasons name cells through `_cell` at all four call sites): identical digest on the original and on the mutant.",
+   "severity": "none",
+   "test": ""
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t4/out/t4-quality-2/test_gap_t4_quality_2.py",
+ "notes": "One test file, one parametrized test with two cases, kills 3 mutants (356:35, 357:23, 395:20); each was applied alone and failed with an assertion on the check's state or reason. Unverified: the 7 unreachable verdicts rest on the guards in diagnose.prepare (170-171 and 174-178); a direct call of quality.run_checks with a header without retention keys, or with a table that lacks a declared age, does reach them and the mutants then change rows_complete, so they are unreachable only from the CLI and prepare()."
+}

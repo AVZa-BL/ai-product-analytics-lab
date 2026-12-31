@@ -1,0 +1,9 @@
+KILLS  analyst_iv_diagnose/cohorts.py:418:19:return:return-None | test_a_week_table_over_a_day_pair_is_a_run_that_reads_no_coh | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/cohorts.py:418:21:elem:delete-0 | test_a_week_table_over_a_day_pair_is_a_run_that_reads_no_coh | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/cohorts.py:418:33:elem:delete-1 | test_a_week_table_over_a_day_pair_is_a_run_that_reads_no_coh | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+NOKILL  analyst_iv_diagnose/quality.py:286:15:return:return-None | test_a_table_of_7_day_cohorts_wants_one_row_for_each_window | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+NOKILL  analyst_iv_diagnose/quality.py:286:17:elem:delete-0 | test_a_table_of_7_day_cohorts_wants_one_row_for_each_window | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+NOKILL  analyst_iv_diagnose/quality.py:286:29:elem:delete-1 | test_a_table_of_7_day_cohorts_wants_one_row_for_each_window | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_binding.py:772:8:call:pass | test_the_reversal_form_that_does_not_cite_the_overall_change | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_binding.py:774:8:call:pass | test_the_reversal_form_that_does_not_cite_the_overall_change | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+gap rows 8 not confirmed 3

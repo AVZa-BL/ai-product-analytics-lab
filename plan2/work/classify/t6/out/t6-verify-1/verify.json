@@ -1,0 +1,25 @@
+{
+ "batch": "t6-verify-1",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify.py:49:18:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. frozen=False only removes the FrozenInstanceError path on assignment and makes the class unhashable; DraftOutcome is built once (verify.py:111, keywords) and read once by attribute (diagnose.py:293), and no code assigns to, hashes, replaces or serializes it. Tried to refute: grep of src, tests and docs (no other use, no monkeypatch of run_draft, no doc or contract line that fixes immutability), and a differential run of the CLI on the clean and blockers replays (diagnosis.md, diagnosis.json, stderr, exit code) which is byte-identical under original and mutant. The project pins frozen only where it guards a property (Diagnosis, tests/test_report.py:993; Fact, tests/test_ledger.py:87), not on this carrier, so a test would only test the decorator.",
+   "evidence": "Class probe (absolute DEST): original raises FrozenInstanceError on o.kept=2 and hash works; mutant assigns and hash raises TypeError. CLI differential on clean and blockers replays: same sha ea0532f60a06ed8c for original and mutant. tests/test_verify.py passes on the mutant. Unverified: a future caller that assigns to or hashes an outcome; 'equivalent' would also fit."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify.py:49:32:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. kw_only=False only lets DraftOutcome(a, b, c) be built positionally and fills __match_args__; the only construction (verify.py:111) uses keywords, and there is no match/case on it, no inspect.signature of it, no positional call in src or tests. Tried to refute by grep of src and tests and by the same CLI differential on the clean and blockers replays, whose files, stderr and exit codes are byte-identical under original and mutant.",
+   "evidence": "Class probe: original raises TypeError on DraftOutcome(1, (), 3) and has __match_args__ == (); mutant accepts it and has ('kept','dropped','log'). CLI differential: same sha ea0532f60a06ed8c for original and mutant. tests/test_verify.py passes on the mutant. Unverified: a future positional caller."
+  }
+ ],
+ "notes": "Both survivors are decorator flags on the carrier DraftOutcome. Both change class-level behaviour that only a hypothetical new caller could exercise. No test is warranted under the CLAUDE.md rule (nothing would break or be missed). Note on method: cls.py run needs an ABSOLUTE DEST, because it sets PYTHONPATH relative to cwd=DEST; with a relative DEST the script imports the sandbox package and a differential shows no difference."
+}

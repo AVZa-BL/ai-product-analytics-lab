@@ -1,0 +1,151 @@
+{
+ "batch": "t9-verify-claims-4",
+ "test_file": "",
+ "notes": "All 16 verdicts agree with the first agent, so nothing is changed. I added no test of my own: the first agent file (/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t9/out/t9-verify-claims-4/test_gap_t9_verify_claims_4.py) is valid as it stands. It passed twice on the original (9 passed each run). Each of its 8 gap mutants made the named test fail by its own assertion. The two time-word cases (708) each kill the mutant alone. I kept both because they guard the two branches of the first-five rule, the kind refusal and the missing date. Plan mode began after the evidence was gathered and blocks two writes: verify.json was NOT written to the output folder (this object is the content) and the scratch copy .../t9/w/t9-verify-claims-4-v was NOT removed, so please rm -rf it. My first differential run used a relative DEST, which imports the sandbox package, so I discarded it and redid every differential with an absolute DEST. Left unverified: the whole suite was not run with the new file (rule), and the equivalence of 385 rests on a read of every use of WORD_CLASSES in src, tests and docs, plus identical compiled patterns.",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:234:18:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I tried to refute it with a key collision: no lemma key and no form is duplicated across cause kinds (95 forms, 95 entries in _LEMMA_OF). The key is read only through _LEMMA_OF and _event_lemmas (sets of labels), compared with labels from the same tables or tested in _LEMMAS[cause_kind] (lines 446, 1177, 1198-1203); line 371 reads forms only, no message prints a label and no other module reads _LEMMAS. Renaming one key to a fresh string is a consistent relabelling that changes no membership test.",
+   "evidence": "cls.py run with an absolute DEST: the canonical form partition by lemma and by cause kind has hash d8ecfed394f8 (95 forms) on the original and on this mutant; grep of src, tests and docs finds no reader of _LEMMAS or _LEMMA_OF outside verify_claims.py."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:235:26:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Same as 234: 'definition change' is an opaque label of the instrumentation class, used only as a key compared with other labels from the same tables. No duplicate key or form exists, so the appended X can neither collide nor split a lemma. Tried to find a printed or externally read label and found none.",
+   "evidence": "Absolute-DEST differential: partition hash d8ecfed394f8 equal on original and mutant; the mutant text was confirmed applied (one key now ends in X); labels appear only at lines 446, 1177, 1198-1203."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:238:15:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The key 'outage' of the other_external class is an opaque label. It is compared only with the lemma labels derived from the same _LEMMAS, in _causes (held and classes) and _event_lemmas. A consistent rename cannot change which word is allowed or refused or what any message says.",
+   "evidence": "Absolute-DEST differential: partition hash d8ecfed394f8 (95 forms) equal on original and mutant; no duplicate keys or forms across kinds."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:239:13:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The key 'news' is an opaque label of the other_external class, read only through _LEMMA_OF and the key test in _causes. I looked for a collision with another label, with a form, or with a cause kind and found none. Every comparison stays between labels of the same tables.",
+   "evidence": "Absolute-DEST differential: partition hash d8ecfed394f8 equal on original and mutant; _LEMMAS/_LEMMA_OF are read nowhere else in src, tests or docs."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:240:19:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The key 'competitor' is an opaque label of the other_external class and is used only as a key compared with labels of the same tables (_causes, _event_lemmas). The rename is bijective and consistent in _LEMMAS and _LEMMA_OF, so the set of allowed and refused cause words is identical for every sentence.",
+   "evidence": "Absolute-DEST differential: partition hash d8ecfed394f8 equal on original and mutant; dict and set order are unchanged and only membership is tested."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:376:67:elem:delete-3",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "test": "tests/test_gap_t9_verify_claims_4.py::test_a_problem_names_the_phrase_of_the_list_and_not_the_shorter_word_inside_it",
+   "reason": "Without the form 'pure mix' the word 'pure' still refuses the same sentences, but the D10 problem line that goes back to the model now quotes 'pure' instead of the listed phrase 'pure mix'. The contract lists 'pure mix' as a form (design contract line 442) and the quoted word is the matched form, not prose, so this is a gap, not unpinned-text. The test fails on the mutant with 'D10 refused phrase (\\'pure\\')' and passes on the original.",
+   "evidence": "Original: 9 passed, twice. Mutant 376: this node fails, assert names([\"D10 refused phrase ('pure') ...\"], 'pure mix'). The refusal itself is unchanged, hence format."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:385:60:elem:delete-15",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "WORD_CLASSES['retention_lifecycle'].forms is read at one place (line 719), through a filter that removes exactly the two hypothesis-only forms again, and the same two forms are searched through _HYPOTHESIS_ONLY. Nothing outside verify_claims.py reads WORD_CLASSES (grep of src, tests, docs, the whole sandbox), and the two class-shape tests do not include this class. So only the content of an unread constant changes, not any output of an entry point.",
+   "evidence": "Absolute-DEST differential: hash of the 28 compiled _SEARCH patterns 4c44eeaab5 equal on original and mutant, _DRAWN_AS equal, while len(forms) is 17 vs 15; grep -rIl WORD_CLASSES finds only verify_claims.py, test_verify_claims.py and test_claims_b.py."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:444:29:elem:delete-1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t9_verify_claims_4.py::test_every_agree_word_of_the_premise_is_met_by_an_agreement_that_says_yes[is correct]",
+   "reason": "Dropping 'is correct' from _AGREE moves it into the disagree search (line 729), so a premise sentence 'The brief is correct that ...' with an agreement that says yes is refused as a disagree word against yes. The existing D18 tests type only 'is right', 'agrees' and 'differs'. The test fails by its own assertion on the mutant and the contract fixes the agree words.",
+   "evidence": "Original: 9 passed, twice. Mutant 444:29: this node fails, assert ['D18 disagree word against yes (\\'is correct\\') need a cited agreement entry that says no'] == []."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:444:51:elem:delete-3",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t9_verify_claims_4.py::test_every_agree_word_of_the_premise_is_met_by_an_agreement_that_says_yes[matches]",
+   "reason": "Dropping 'matches' from _AGREE turns it into a disagree word, so an allowed premise sentence 'The brief matches ...' with an agreement that says yes is refused. The fit rule already lets 'matches' stand in a premise (test_claims_b), but no test types it against the state of an agreement entry. The test fails on the mutant with the wrong refusal and passes on the original.",
+   "evidence": "Original: 9 passed, twice. Mutant 444:51: this node fails, assert ['D18 disagree word against yes (\\'matches\\') need a cited agreement entry that says no'] == []."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:453:79:elem:delete-9",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t9_verify_claims_4.py::test_rises_beside_no_figure_is_a_noun_and_no_direction",
+   "reason": "'rises' is one of the ten words that count as a direction only beside a figure (_contrary lines 1229-1231, contract line for D6). Without it in _AT_A_FIGURE, 'iOS rises: its share of the base total is 28.8%.' is read against the cited fall of the segment and refused. The other nine words are pinned; 'rises' was not. The test fails on the mutant with the D6 direction refusal.",
+   "evidence": "Original: 9 passed, twice. Mutant 453:79: this node fails, assert not True where refused([\"D6 direction: 'rises' says a rise, but E74 holds the change of platform=iOS as a fall\"], 'D6 direction')."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:456:37:elem:delete-2",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t9_verify_claims_4.py::test_the_change_and_the_change_in_pp_of_the_segment_are_what_a_direction_word_is_read_against[change_pp]",
+   "reason": "_CHANGES (line 1272) selects the entries a direction word is read against. Without 'change_pp', a sentence 'The players fell.' that cites only the pp change of a rate metric (D1 retention) finds no change entry and is refused as 'needs the change entry ... cited'. Existing direction tests cite change_pct, own_change_pct and rate_change_pp only. The test passes on the original and fails on the mutant with that refusal.",
+   "evidence": "Original: 9 passed, twice. Mutant 456:37: this param fails, assert [\"D6 direction: 'fell' needs the change entry of all cited, or a figure right after it, or from A to B\"] == []."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:456:66:elem:delete-4",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t9_verify_claims_4.py::test_the_change_and_the_change_in_pp_of_the_segment_are_what_a_direction_word_is_read_against[change]",
+   "reason": "'change' is the absolute change entry (movement.change). Without it in _CHANGES, 'The players fell.' citing only that entry is refused as 'needs the change entry ... cited' although the entry holds the fall. The test shares one function with the change_pp case, which is one behaviour in two parameters, and fails on the mutant by its own assertion.",
+   "evidence": "Original: 9 passed, twice. Mutant 456:66: this param fails, assert [\"D6 direction: 'fell' needs the change entry of all cited, or a figure right after it, or from A to B\"] == []."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:553:63:int:127232->127233",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The range then starts at U+1F101 and drops only U+1F100, named DIGIT ZERO FULL STOP, which matches no branch of _SYMBOL_LETTER, so the filter would have dropped it from _DRAWN_AS anyway. Assigned code point names never change, and the range bounds are used nowhere else. I looked for a name match at the border and for a second use of the range and found none.",
+   "evidence": "Absolute-DEST differential: _DRAWN_AS has 242 entries and hash 520a0d95ed on original and mutant; unicodedata.name(chr(0x1F100)) = 'DIGIT ZERO FULL STOP', not in the table."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:553:72:int:127488->127489",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The exclusive end moves from U+1F200 to U+1F201, which adds only U+1F200, named SQUARE HIRAGANA HOKA. That name has no 'SQUARED' and no Latin-letter form, so _SYMBOL_LETTER does not match and the table is the same. The first code point past the old end is 'SQUARED KATAKANA KOKO', which does not match either, so no real border letter is at stake.",
+   "evidence": "Absolute-DEST differential: _DRAWN_AS has 242 entries and hash 520a0d95ed on original and mutant; chr(0x1F200) is named 'SQUARE HIRAGANA HOKA' and is not in the table."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:708:69:cond:comp-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "test": "tests/test_gap_t9_verify_claims_4.py::test_a_time_word_of_the_second_five_is_refused_in_every_kind_and_in_no_other_way[no-date-in-a-describing-sentence]",
+   "reason": "With all ten time words in the 'after' search, each of 'when', 'once' ... is also reported as a first-five word: 'needs an ISO date' in a describing sentence without a date, or 'is refused in a sentence of kind coincides'. The refusal still happens, so only the problem lines change (a wrong hint to the model next to the right line), hence format. Both cases of the test fail on the mutant and each alone suffices, but they guard the two branches (if and elif) of the first-five rule, so I kept both.",
+   "evidence": "Original: 9 passed, twice. Mutant 708:69: both params fail, assert 2 == 1 with lines \"time word ('when') needs an ISO date ...\" and \"time word ('once') is refused in a sentence of kind coincides ...\" next to the correct 'refused in every kind' line."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:711:70:cond:comp-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "test": "tests/test_gap_t9_verify_claims_4.py::test_a_verdict_word_is_no_fit_word",
+   "reason": "With all verdict-class forms in the 'fit' search, a verdict word that is no fit word ('confirms') gets a second, wrong line 'D15 fit word' next to its D14 line, because _fit allows only three forms. Verdict words are refused unconditionally by D14, so no refusal appears or goes away and only the model-facing lines change, hence format. The test fails on the mutant by its own assertion.",
+   "evidence": "Original: 9 passed, twice. Mutant 711:70: this node fails, assert (True and not True), with the extra line \"D15 fit word ('confirms') is refused in a model sentence ...\"."
+  }
+ ]
+}

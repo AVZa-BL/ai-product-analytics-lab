@@ -1,0 +1,151 @@
+{
+ "batch": "t8-verify-binding-3",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:769:34:cond:ifexp-False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Re-ran the first agent's test on the applied mutant. The mutant reads the split from effects[0] even when a reversal entry is cited, so the effects of the country split are accepted beside the reversal entry of the platform split; the original refuses them with the D10 'both effects of the split' line. Assertion failure on the behaviour, not an error of the test.",
+   "evidence": "original: the file's 10 cases pass twice (alone, and in one process with test_retention_words, test_event_frames and test_verify_binding); mutant: 1 failed, assert \"no problem begins with 'D10 reversal form'; the problems are: [D2 figure ..., D10 dimension ...]\" is None",
+   "test": "tests/test_gap_t8_verify_binding_3.py::test_the_effects_of_the_reversal_form_are_those_of_the_split_of_its_reversal_entry"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:769:34:cond:ifexp-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Re-ran the test on the applied mutant. With a constant True the mutant takes held[0] although no reversal entry is cited, so a model sentence that writes the reversal form without the entry crashes check 3 (IndexError at verify_binding.py:769) where the original refuses it. The crash comes from the mutated source on a sentence the verifier can receive, not from the test.",
+   "evidence": "original: the file's 10 cases pass twice (alone, and in one process with test_retention_words, test_event_frames and test_verify_binding); mutant: 2 failed ([no reversal entry], [no reversal entry and one effect]), IndexError: list index out of range at verify_binding.py:769",
+   "test": "tests/test_gap_t8_verify_binding_3.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects[no reversal entry]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:769:63:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Re-ran the test on the applied mutant. With no reversal entry the split is read from effects[0]; effects[1] does not exist when the sentence cites a single effect, so check 3 crashes (IndexError) instead of refusing. Only the case with no reversal entry and one effect reaches it, and it kills the mutant.",
+   "evidence": "original: the file's 10 cases pass twice (alone, and in one process with test_retention_words, test_event_frames and test_verify_binding); mutant: 1 failed ([no reversal entry and one effect]), IndexError: list index out of range at verify_binding.py:769",
+   "test": "tests/test_gap_t8_verify_binding_3.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects[no reversal entry and one effect]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:771:7:cond:if-False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Re-ran the test on the applied mutant: the overall change (movement change_pp) is a required cite of the reversal form (contract D10) and the mutant drops that check, so the D10 reversal line is gone in both cases. In the contract sentence a D2 figure line stays beside it, so the test pins the D10 line by its phrase, as the rows of the rules do.",
+   "evidence": "original: the file's 10 cases pass twice (alone, and in one process with test_retention_words, test_event_frames and test_verify_binding); mutant: 2 failed ([no overall change], [another statistic of the movement]), assert \"no problem begins with 'D10 reversal form'; the problems are: [D2 figure ...]\" is None",
+   "test": "tests/test_gap_t8_verify_binding_3.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects[no overall change]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:771:38:boolop:And->Or",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Re-ran the test on the applied mutant: with `or` any movement entry satisfies the cite, so the sentence that cites the movement `current` instead of `change_pp` is no longer refused by D10. Only the case 'another statistic of the movement' fails, as it should.",
+   "evidence": "original: the file's 10 cases pass twice (alone, and in one process with test_retention_words, test_event_frames and test_verify_binding); mutant: 1 failed ([another statistic of the movement]), assert \"no problem begins with 'D10 reversal form'; the problems are: [D2 figure ...]\" is None",
+   "test": "tests/test_gap_t8_verify_binding_3.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects[another statistic of the movement]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:773:7:cond:if-False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Re-ran the test on the applied mutant: without the check, a reversal sentence that cites everything but the reversal entry is accepted by every check (the problem list is empty), so the rule that the entry must read yes is skipped. The existing rows that omit the entry also omit other things, which is why they did not notice.",
+   "evidence": "original: the file's 10 cases pass twice (alone, and in one process with test_retention_words, test_event_frames and test_verify_binding); mutant: 1 failed ([no reversal entry]), assert \"no problem begins with 'D10 reversal form'; the problems are: []\" is None",
+   "test": "tests/test_gap_t8_verify_binding_3.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects[no reversal entry]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:775:65:cond:comp-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Re-ran the test on the applied mutant: with `if True` the effects of any split count as the two effects, so mix and rate effects of the country split are accepted beside the reversal entry of the platform split. The fixture adds the country effects to the ledger with the harness's own Put, and the original refuses them.",
+   "evidence": "original: the file's 10 cases pass twice (alone, and in one process with test_retention_words, test_event_frames and test_verify_binding); mutant: 1 failed, assert \"no problem begins with 'D10 reversal form'; the problems are: [D2 figure ..., D10 dimension ...]\" is None",
+   "test": "tests/test_gap_t8_verify_binding_3.py::test_the_effects_of_the_reversal_form_are_those_of_the_split_of_its_reversal_entry"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:776:8:call:pass",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Re-ran the test on the applied mutant: the 'both effects of the split' line is dropped. In the test the only thing missing is the effects of the platform split, so no other D10 line can stand in for it. The same test kills 769:34 False and 775:65.",
+   "evidence": "original: the file's 10 cases pass twice (alone, and in one process with test_retention_words, test_event_frames and test_verify_binding); mutant: 1 failed, assert \"no problem begins with 'D10 reversal form'; the problems are: [D2 figure ..., D10 dimension ...]\" is None",
+   "test": "tests/test_gap_t8_verify_binding_3.py::test_the_effects_of_the_reversal_form_are_those_of_the_split_of_its_reversal_entry"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:803:27:cmp:Lt->LtE",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Re-ran the test on the applied mutant: a rate term of exactly 0 is flagged by D10 for `rose` only, which breaks the symmetry with `fell` (`> 0`). The sentence is refused by D6 either way (a zero term disagrees with both words), so the mutant adds one redundant D10 line; only the [rose] case is needed to kill it, the [fell] case pins the other side of the same boundary.",
+   "evidence": "original: the file's 10 cases pass twice (alone, and in one process with test_retention_words, test_event_frames and test_verify_binding); mutant: 1 failed ([rose]), AssertionError: ['D10 reversal form: the rate rose in both, but E136 reads 0.000000; E149 reads 0.000000'] == []; [fell] passes on both",
+   "test": "tests/test_gap_t8_verify_binding_3.py::test_a_rate_term_of_zero_is_no_contradiction_of_the_direction_word_of_the_reversal_form[rose]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:835:39:boolop:And->Or",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Re-ran the test on the applied mutant: with `or`, any cited retention entry (here cohort_size_current) satisfies D19 'the definition entry is cited', and the sentence has no other problem, so it is accepted. The existing D19 rows cite no retention entry at all, so they could not tell `and` from `or`.",
+   "evidence": "original: the file's 10 cases pass twice (alone, and in one process with test_retention_words, test_event_frames and test_verify_binding); mutant: 1 failed, assert \"no problem begins with 'D19 the definition entry is not cited'; the problems are: []\" is None",
+   "test": "tests/test_gap_t8_verify_binding_3.py::test_a_retention_sentence_cites_the_definition_entry_and_no_other_of_the_retention"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:878:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Tried to refute: `frozen` only blocks attribute assignment and generates __hash__; _Reading is private, built only by _reading() and read only by helpers of the module. An AST scan of verify_binding.py finds no attribute Store/Del, no hash/setattr/delattr/replace/copy/asdict call, no cache decorator, and no set or dict key that holds a reading (it is also unhashable in the original, as `held` is a list, so hashing raises TypeError in both). Nothing outside the module names the class (grep of src and tests), so no input can tell the two apart.",
+   "evidence": "AST scan: Store/Del attribute targets [], hash/setattr/delattr/replace/copy calls []; grep _Reading in src and tests: only verify_binding.py; 1702 tests with an instrumented _Reading.entry ran green",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:889:11:cond:if-False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Re-ran the test on the applied mutant: without the window key a W0 sentence reads the W1 relation and candidates entries, so the D13 'has no entry' lines disappear and the frame figures match. Severity lowered from result to minor: the same sentence still gets D5 'window differs' lines from check 3 (checked on the original), because relations and candidates exist for W1 only, so only the D13 lines of an already refused sentence change.",
+   "evidence": "original: the file's 10 cases pass twice (alone, and in one process with test_retention_words, test_event_frames and test_verify_binding); mutant: 2 failed ([the lag of a relation], [the counts of the candidates]), AssertionError: assert False where False = refused([], 'D13 frame slot: the lag has no entry')",
+   "test": "tests/test_gap_t8_verify_binding_3.py::test_a_frame_reads_the_entries_of_the_window_that_its_sentence_declares"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:889:60:elem:delete-0",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Re-ran the test on the applied mutant: with `relation` out of the tuple the relation entries (lag, in_window, scope_moved) are read in any window, so only the case 'the lag of a relation' fails. Same note as 889:11 on severity: D5 refuses a W0 sentence that cites W1 entries in any case.",
+   "evidence": "original: the file's 10 cases pass twice (alone, and in one process with test_retention_words, test_event_frames and test_verify_binding); mutant: 1 failed ([the lag of a relation]), AssertionError: assert False",
+   "test": "tests/test_gap_t8_verify_binding_3.py::test_a_frame_reads_the_entries_of_the_window_that_its_sentence_declares[the lag of a relation]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:889:83:str:append-X",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Re-ran the test on the applied mutant: `candidatesX` matches no family, so the F4 counts are read in any window and only the case 'the counts of the candidates' fails (the other D13 slot lines of the installs statement stay, which is why the test names the slot in its phrase). Same note as 889:11 on severity.",
+   "evidence": "original: the file's 10 cases pass twice (alone, and in one process with test_retention_words, test_event_frames and test_verify_binding); mutant: 1 failed ([the counts of the candidates]), AssertionError: assert False where False = refused([...D13 frame slot: the percent has no entry..., ...], 'D13 frame slot: the events within L days before the onset has no entry')",
+   "test": "tests/test_gap_t8_verify_binding_3.py::test_a_frame_reads_the_entries_of_the_window_that_its_sentence_declares[the counts of the candidates]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:896:8:call:pass",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "reason": "Tried to refute: the sort only reorders when `found` has two or more entries, which needs two entries with the same family and keys but different `metric`; only `relation` carries a metric, and _relations (computed_table.py) writes header.metric only, one headline per run (contract: relation entries carry the headline's metric), while candidates, contrast, coverage and parameters have no metric key and one entry per key set. Instrumented the original _Reading.entry over 1702 tests (event frames, rules rows, retention, end to end, gates, reasons): 0 queries found more than one entry (relation: 267 found one, 3 none; candidates 180; contrast, coverage, parameters 36 each). The mutant differs only on a hand-built ledger with a second relation metric, which no pipeline entry point builds.",
+   "evidence": "probe on the original: CALLS relation 0:3, relation 1:267, candidates 1:180, contrast/coverage/parameters 1:36 each; MULTI 0; 1702 passed",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:896:54:cmp:NotEq->Eq",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "reason": "Same argument as 896:8: the key only orders entries when a query finds two or more, and every query of _Reading.entry finds at most one (producer writes one metric per run; instrumented run over 1702 tests found 0 multi-entry queries). For the families without a metric key all keys are equal in both versions, so a stable sort changes nothing either.",
+   "evidence": "probe on the original: MULTI 0 over 1702 tests; no producer writes a second relation metric (computed_table._relations uses header.metric only)",
+   "test": ""
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t8/out/t8-verify-binding-3/test_gap_t8_verify_binding_3.py",
+ "notes": "All 16 ids judged; the 13 gap verdicts of the first agent and the three others are confirmed (no verdict changed; severity of the three 889 mutants lowered to minor, since D5 refuses the same W0 sentence). Each gap mutant was applied through the helper and the test file run against it: the named node fails (two by an IndexError raised in verify_binding.py:769 on a legitimate model sentence, the rest by assertion), and it passes twice on the original, alone and in one process with test_retention_words, test_event_frames and test_verify_binding; ruff check and format are clean. I wrote no new test: test_file is the first agent's file, unchanged, and no _v file exists. Not verified: the whole suite was not run; unreachable (896) rests on the producers and a 1702-test instrumented run, not on every possible run; the [fell] case of the zero-term test kills no mutant of this batch."
+}

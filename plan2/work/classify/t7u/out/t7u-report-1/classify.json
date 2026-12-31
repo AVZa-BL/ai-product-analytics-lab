@@ -1,0 +1,23 @@
+{
+  "batch": "t7u-report-1",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/report.py:237:11:bool:False->True",
+      "verdict": "unreachable",
+      "severity": "none",
+      "why": "The fall-through `return False` of `_fell` runs only when the ledger has no `movement ... seg=all stat=change_pct` entry, and `_fell` is called only at report.py:263 under `held.open` (an open event gate) for a typed run_check. The entry is missing only for a rate headline (movement has change_pp only) or an additive headline whose base window is 0 (decompose.movement: change_pct None); the first closes every gate (gates._state: kind != additive -> STATE_RELATIONS), the second makes series_range raise ('the older not 0'), so no W1 range entry exists, condition 2 (gates._range_read) fails and the gate is closed. So with a consistent Diagnosis the line is never executed (coverage says uncovered, 0 tests selected); only a hand-built Diagnosis whose ledger lacks the entry while its gate is open can reach it.",
+      "evidence": "Real pipeline runs on the original code (tests.rules_harness._run on the case with the base week set to 0 through a dimension-less breakdown): movement has no change_pct entry, there is no W1 range entry, and every event reads 'closed at condition 2: the move is not outside the usual range ...'; with only the (total) row of the base week zeroed: 'closed at condition 1: a data check failed', no W1 range entry. The `ratio` fixture: no event open, ev5 'closed: relations are computed for additive headlines'. periods.build_windows forces base == current shifted -7 days, so the base sum used by movement is the same number series_range tests (values[1] == 0). Differential with a hand-built Diagnosis (noretention fixture, movement change_pct removed, ev5 open): original prints 'is lower in the holdout', mutant True prints 'is higher', which shows the line is only observable with an input that no run produces.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/report.py:237:11:return:return-None",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "`_fell` is private and has one caller, report.py:263, which passes its result as `fall=` to tables.support_line; that function reads `fall` only in `'higher' if fall else 'lower'`, and None is falsy exactly like False. So even for the hand-built input that reaches the fall-through, the printed text is identical, and nothing else (ledger, JSON, files, exit code) sees the value. The fall-through is also unreachable from a real run (same guards as the other mutant of this line).",
+      "evidence": "Differential on the hand-built Diagnosis that does reach the fall-through (noretention fixture, movement change_pct removed, ev5 open): original and the return-None mutant both print '  - support: Daily active players for platform=iOS is lower in the holdout than in the exposed group after 2 weeks, with 10% of the scope held out'; the output with the change_pct entry present is unchanged ('higher'). grep shows `_fell` is used once (report.py:263) and `fall` once (tables.py support_line).",
+      "test": ""
+    }
+  ],
+  "test_file": "",
+  "notes": "No test written: the only way to reach the changed line is a Diagnosis whose gate is open although its ledger has no headline change_pct, which no run produces, so a test would guard dead code (CLAUDE.md rule). Unverified: I did not run the whole suite (not allowed); the claim that no test reaches line 237 rests on the mutant row's 'uncovered, 0 selected tests' status and on the code reading above. Note for the maintainers, not a verdict: `_fell` reads only change_pct, so for a rate headline (gates closed today) it would return False even for a fall; this has no effect while those gates stay closed."
+}

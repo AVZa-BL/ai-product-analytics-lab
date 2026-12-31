@@ -1,0 +1,43 @@
+{
+ "batch": "t8-verify-binding-6",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t8/out/t8-verify-binding-6/test_gap_t8_verify_binding_6_v.py",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1328:83:cmp:Eq->NotEq",
+   "final_verdict": "gap",
+   "severity": "minor",
+   "changed": false,
+   "test": "tests/test_gap_t8_verify_binding_6_v.py::test_a_retention_metric_is_one_the_ledger_defines_by_a_definition_entry",
+   "reason": "Confirmed gap. I read computed_table._retention: every real cell writes `definition` and `cell_state` together, and a ledger is never read from a file (withhold keeps locations), so the two sets are equal for every ledger the pipeline builds and only a hand-built Ledger passed to check_binding (as the suite's own EXTRA/put ledgers are) tells the mutant apart; that is why the severity is minor, not result. The test adds a D7 retention metric once with only a definition entry (D19 must fire) and once with only newcombe entries (D19 must not); each case alone kills the mutant, the pair pins both sides of the rule.",
+   "evidence": "original: 5 passed on two runs of the file; mutant applied: both cases of this test fail ('assert True is False' for the none case, no D19 line for the defined case); reset checked against the sandbox src."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1337:55:boolop:And->Or",
+   "final_verdict": "gap",
+   "severity": "result",
+   "changed": false,
+   "test": "tests/test_gap_t8_verify_binding_6_v.py::test_only_a_cited_brief_paragraph_lends_its_words_to_a_quotation",
+   "reason": "Confirmed gap. With `or`, any cited entry that exists is treated as a brief paragraph, so a quotation of a cited event is dropped before the D5 names check (contract D3: outside a premise quotation of a brief paragraph, a quotation is checked like any text), and a cite the ledger lacks (which model output can contain; verify() runs check_binding after check_evidence without stopping) makes `entry.location` raise AttributeError. Both cases kill the mutant by different effects and pin different rules, so I kept both.",
+   "evidence": "original: 5 passed on two runs; mutant: 2 failed, case 'a-quotation-of-a-cited-event...' 'assert False is True' (D5 'text names an event' line gone), case 'a-cite-the-ledger-lacks...' AttributeError 'NoneType' has no attribute 'location' at verify_binding.py:1337."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1357:30:arith:Sub->Add",
+   "final_verdict": "gap",
+   "severity": "format",
+   "changed": false,
+   "test": "tests/test_gap_t8_verify_binding_6_v.py::test_the_line_that_counts_the_rest_says_how_many_and_has_the_code_of_the_first_left_out",
+   "reason": "Confirmed gap. The count N of `and N more` is a number the repair loop and report show; the existing cap test only looks for 'more (not listed' in the last line, never N. The first agent test asserted the whole last line with the prose hard-coded; I changed it to `f\"D19 {more_lines(2)}\"` so it pins the code and N, not the wording (the contract does not fix that sentence).",
+   "evidence": "original: 5 passed on two runs; mutant: 1 failed, 'At index 4 diff: D19 and 10 more (not listed; ...) != D19 and 2 more (not listed; ...)'."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1358:75:int:0->1",
+   "final_verdict": "gap",
+   "severity": "format",
+   "changed": false,
+   "test": "tests/test_gap_t8_verify_binding_6_v.py::test_the_line_that_counts_the_rest_says_how_many_and_has_the_code_of_the_first_left_out",
+   "reason": "Confirmed gap, not unpinned-text: the first element of the line is the rule code of the Problem, which drop_failed, the repair feedback and the report read, not prose. The mutant puts the message of the first cut line into the code slot; the existing cap test cannot see it because it only searches the joined line for 'more (not listed'. The same test kills 1357 and 1358 because the sentence has four D5 lines and then D19 lines, so the code of the first cut line (D19) is told apart from the code of the others (D5) and from a message.",
+   "evidence": "original: 5 passed on two runs; mutant: 1 failed, 'At index 4 diff: the definition entry is not cited: a sentence about D1 retention ... and 2 more (not listed...) != D19 and 2 more (not listed...)'."
+  }
+ ],
+ "notes": "All four verdicts agree with the first agent. Own file test_gap_t8_verify_binding_6_v.py supersedes the first agent file (do not merge both): it is the same 3 test functions (5 cases) except that the cap test builds its expected last line with more_lines(2) instead of repeating the prose. Each of the four mutants was applied alone and reset (src diff against the sandbox is empty). Not verified: the whole suite was not run; 1328 differs only for a hand-built ledger, so it is the weakest gap (minor)."
+}

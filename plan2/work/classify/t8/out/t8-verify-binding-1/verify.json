@@ -1,0 +1,146 @@
+{
+ "batch": "t8-verify-binding-1",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:112:38:elem:delete-2",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. Existing CASES in test_event_frames pin only a, an, with, and; with `the` removed from _SMALL an apposition such as 'the new tutorial' gets a false 'D13 frame apposition' line. The word list is an implementation choice but the refusal of a correct sentence is observable, so it is a gap of low severity.",
+   "evidence": "Original: the file passes 11/11, three runs. Mutant applied: only [the new tutorial] fails, with `assert ['D13 frame a...iption (ev5)'] == []` and the line 'the are no words of the release's kind, name or description (ev5)'.",
+   "test": "tests/test_gap_t8_verify_binding_1.py::test_an_apposition_may_use_the_small_words_that_join_the_events_own[the new tutorial]",
+   "severity": "minor"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:112:79:elem:delete-8",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed, same reasoning as for `the`: `on` is not pinned by the existing apposition case. The case 'a tutorial on SDK update' uses only event words and `on`.",
+   "evidence": "Mutant applied: only [a tutorial on SDK update] fails with the D13 frame apposition line 'on are no words of the release's kind, name or description (ev5)'; original passes.",
+   "test": "tests/test_gap_t8_verify_binding_1.py::test_an_apposition_may_use_the_small_words_that_join_the_events_own[a tutorial on SDK update]",
+   "severity": "minor"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:128:28:elem:delete-0",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. _MIX_RATE_EFFECTS drives both the `effects` list (line 698) and the 'both effects' set test (704, 775); without mix_effect_pp a sentence that cites only a rate effect passes D10, a contract rule (D10 cites both effects of one split). The assertion is a weak `!= []` on the D10 line but it fails exactly on the mutant.",
+   "evidence": "Original passes; mutant: `assert [] != []` on the 'D10 both effects' lines only.",
+   "test": "tests/test_gap_t8_verify_binding_1.py::test_a_sentence_that_quotes_a_rate_effect_cites_the_mix_effect_too",
+   "severity": "result"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:209:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Could not refute. frozen only changes __hash__ (None when not frozen) and whether attribute assignment raises. _Cited holds a dict field, so hashing it raises TypeError in both versions; nothing in the module hashes, sets, dict-keys, caches, assigns to or pickles a _Cited (grep of the module: no cache, no attribute assignment, sets hold ids and strings), and no other module imports the class. A _Cited is built per check and only read.",
+   "evidence": "Static scan of verify_binding.py for hash/cache/set/dict-key/attribute assignment on _Cited and _Event: none; importers of the module use check_binding, INSTALLS, LAG_WORDS, lag_frame, squeezed, BEFORE_ONSET only. The first agent's differential (hash patched to raise, 204 tests, 0 hash calls) agrees. Unverified: a proof against code outside the repository.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:222:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Could not refute. _Event is hashable only when frozen, but no code hashes or mutates it: events are compared by id in comprehensions, `sorted` uses a (len, bool) key, and `_Reading` (which holds an _Event) is never hashed. Same argument as _Cited; __eq__ and __repr__ are the same in both.",
+   "evidence": "Same static scan as 209:18; first agent's differential with _Event.__hash__ patched to raise ran 204 tests with 0 calls. Unverified: external pickling or hashing outside the package.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:246:58:cmp:Gt->GtE",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "reason": "Could not refute. The only difference is a description with exactly 2 fields (mutant: IndexError on fields[2]). The sole writer (computed_table._events) always writes `id | days | kind | scope | text`, 5 fields; the kind is a closed word, the days an ISO date or range, and the changelog reader refuses ` | ` in a scope or a text (_holds_bar, after _one_line), so no row can add or lose a separator. A Ledger is never read from a file.",
+   "evidence": "My differential of _events on descriptions of 1 to 6 fields: original and mutant are identical for 1, 4, 5, 6 fields and the 3-field one; only the 2-field one differs (IndexError). Every event description made from the case has 5 fields.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:246:60:int:2->3",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "reason": "Could not refute. `len(fields) > 3` differs from `> 2` only for a 3-field description (kind read as empty), and the ledger always holds 5 fields: single writer computed_table._events and `_holds_bar` in the changelog reader. A withheld entry has empty text (1 field), which is the same in both.",
+   "evidence": "Differential of _events on 1 to 6 fields: only the 3-field description differs (kind '' instead of 'release'); 5-field descriptions identical.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:254:21:cond:ifexp-False",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed as a gap, not unpinned text: _declared is used in nine problem lines that go back to the model in the repair loop, and `none` is the typed-field vocabulary of the contract (a metric of `none`). The mutant writes `None`. The test asserts the tail 'the sentence declares none' of one line, which is the part the mutant changes.",
+   "evidence": "Original passes; mutant: `AssertionError: assert 'the sentence declares none' in 'D5 metric differs: E64 is of Daily active players; the sentence declares None'`.",
+   "test": "tests/test_gap_t8_verify_binding_1.py::test_a_problem_line_tells_the_model_what_it_declared_and_what_is_allowed[a field that is none]",
+   "severity": "minor"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:257:45:bool:True->False",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. With ignore_case False by default, an event name or id written in another case ('us thanksgiving', 'EV6') is no longer found, so the D5 fence 'text names an event that is not the declared one' (contract D5: an event id or name of the closed set that the text writes) is lost. Existing tests use the exact case 'US Thanksgiving' and 'ev5', which a case-sensitive match also finds. The [the id] case kills it as well.",
+   "evidence": "Original passes; mutant: both cases fail with `assert [] == ['D5 text names an event that is not the declared one: ev6; the sentence declares ev5']`.",
+   "test": "tests/test_gap_t8_verify_binding_1.py::test_an_event_is_named_in_any_case[the name]",
+   "severity": "result"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:383:28:int:1->0",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. The line is sent to the model; with only[0] it names the key ('its name') instead of the allowed value ('its L'), which tells the model to cite the wrong entry. Existing tests assert only the start of the line.",
+   "evidence": "Original passes; mutant: `assert 'is a parameters entry other than its L, the only one that coincides cites' in 'D5 family not allowed: E21 is a parameters entry other than its name, ...'`.",
+   "test": "tests/test_gap_t8_verify_binding_1.py::test_a_problem_line_tells_the_model_what_it_declared_and_what_is_allowed[the one entry a section cites]",
+   "severity": "minor"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:394:18:cond:ifexp-False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Could not refute. The local `age` is used once, in `keys['age'] != age`; the age line prints sentence.age, not the local. The mutant makes it the string 'None' for an undeclared age, and every `age` key of the ledger is str(int) (computed_table lines 367, 390, 605, 793, 850 and the Ledger is built only by the pipeline), so both None and 'None' differ from every key.",
+   "evidence": "Reading of all writers of an `age` key (all str of an int); first agent's differential over 36 sentence cases gave identical problem lines. Unverified: a hand-built Ledger with a literal age key 'None' (the location grammar would accept it, no writer produces it).",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:480:31:cond:comp-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. Without the filter `own` also takes the other split entries the sentence cites (here the contribution_pp of iOS), so a negative contribution counts as one more segment that fell and a correct enumeration gets a false 'also fell' line (contract D5 enumeration).",
+   "evidence": "Original passes; mutant: `assert ['D5 enumerat...75 also fell'] == []` with 'D5 enumeration sign: platform=iOS is not the only one that fell: E75 also fell'.",
+   "test": "tests/test_gap_t8_verify_binding_1.py::test_an_enumeration_reads_only_the_own_change_of_each_segment",
+   "severity": "result"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:480:51:boolop:And->Or",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. With `or`, every split entry counts as an own-change entry; the same sentence is refused falsely. Same test.",
+   "evidence": "Original passes; mutant fails with the same 'E75 also fell' line.",
+   "test": "tests/test_gap_t8_verify_binding_1.py::test_an_enumeration_reads_only_the_own_change_of_each_segment",
+   "severity": "result"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:505:16:str:append-X",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed, and I proved reachability end to end (the first agent had not): a header whose metric equals retention.metric (header.py only demands it for a retention headline) with more than 10 platform values in the retention table gives the pipeline ledger an age-bearing `platform=(other)` split of the headline metric; with the key `ageX` the enumeration group takes it and adds 'platform has an (other) group'. Contrived, hence minor.",
+   "evidence": "Pipeline run (prepare on the case with `metric: D1 retention of installs`, 12 retention platforms, no questions): original gives only the sign line, mutant adds `D5 enumeration incomplete: platform has an (other) group, which no sentence lists`. The test mirrors that ledger entry via a VARIANTS entry and fails on the mutant with the same line.",
+   "test": "tests/test_gap_t8_verify_binding_1.py::test_an_enumeration_reads_the_split_of_the_headline_and_no_split_at_an_age",
+   "severity": "minor"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:529:21:cond:ifexp-False",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. The verb always `rose`: for a sentence that wrote `fell` the line sent to the model states the opposite direction. The [fell] case uses the ledger where Android fell too, so the line must say 'fell'.",
+   "evidence": "Original passes; mutant: `assert ['platform=iOS is not the only one that rose'] == ['platform=iOS is not the only one that fell']`.",
+   "test": "tests/test_gap_t8_verify_binding_1.py::test_the_enumeration_sign_line_says_the_verb_the_sentence_wrote[fell]",
+   "severity": "minor"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:529:21:cond:ifexp-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. The verb always `fell`: the [rose] case (iOS fell, so it is not the only one that rose) gets the opposite word.",
+   "evidence": "Original passes; mutant: `assert ['platform=iOS is not the only one that fell'] == ['platform=iOS is not the only one that rose']`.",
+   "test": "tests/test_gap_t8_verify_binding_1.py::test_the_enumeration_sign_line_says_the_verb_the_sentence_wrote[rose]",
+   "severity": "minor"
+  }
+ ],
+ "notes": "No verdict changed. I wrote no new test: the gap tests are the first agent's file (/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t8/out/t8-verify-binding-1/test_gap_t8_verify_binding_1.py, unchanged), proven: 11/11 pass on the original in three runs (alone, with test_verify_binding.py and test_event_frames.py in both orders), and each of the 11 gap mutants fails the named node(s) with an assertion about behaviour; the five equivalent or unreachable mutants pass it, as expected. The file adds one entry to tests.test_verify_binding.VARIANTS at import (looked up by key only, nothing iterates it); at merge it is cleaner to put it into that file. Two assertions match the tail of a model-facing line ('declares none', 'its L'); they pin the variable part the mutant changes. Not verified: external use of the private dataclasses, a hand-built Ledger with an age key 'None' or a 2/3-field event description. Rename of the chat not done here (no title tool used); the user can run /rename."
+}

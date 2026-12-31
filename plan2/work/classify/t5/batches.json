@@ -1,0 +1,155 @@
+[
+ {
+  "name": "t5-rank-1",
+  "module": "analyst_iv_diagnose/rank.py",
+  "functions": [
+   "Looks",
+   "OnsetResult",
+   "Rank",
+   "SeriesRange",
+   "_beyond_from",
+   "series_range"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/rank.py:23:18:bool:True->False",
+   "analyst_iv_diagnose/rank.py:23:32:bool:True->False",
+   "analyst_iv_diagnose/rank.py:37:18:bool:True->False",
+   "analyst_iv_diagnose/rank.py:37:32:bool:True->False",
+   "analyst_iv_diagnose/rank.py:46:18:bool:True->False",
+   "analyst_iv_diagnose/rank.py:46:32:bool:True->False",
+   "analyst_iv_diagnose/rank.py:57:18:bool:True->False",
+   "analyst_iv_diagnose/rank.py:57:32:bool:True->False",
+   "analyst_iv_diagnose/rank.py:125:19:return:return-None",
+   "analyst_iv_diagnose/rank.py:224:54:cmp:Lt->LtE"
+  ]
+ },
+ {
+  "name": "t5-readers-breakdown-1",
+  "module": "analyst_iv_diagnose/readers/breakdown.py",
+  "functions": [
+   "Breakdown",
+   "Row",
+   "read_breakdown"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/readers/breakdown.py:32:18:bool:True->False",
+   "analyst_iv_diagnose/readers/breakdown.py:32:32:bool:True->False",
+   "analyst_iv_diagnose/readers/breakdown.py:45:18:bool:True->False",
+   "analyst_iv_diagnose/readers/breakdown.py:45:32:bool:True->False",
+   "analyst_iv_diagnose/readers/breakdown.py:76:49:bool:True->False"
+  ]
+ },
+ {
+  "name": "t5-readers-changelog-1",
+  "module": "analyst_iv_diagnose/readers/changelog.py",
+  "functions": [
+   "Event",
+   "Scope",
+   "read_changelog"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/readers/changelog.py:24:18:bool:True->False",
+   "analyst_iv_diagnose/readers/changelog.py:24:32:bool:True->False",
+   "analyst_iv_diagnose/readers/changelog.py:40:18:bool:True->False",
+   "analyst_iv_diagnose/readers/changelog.py:40:32:bool:True->False",
+   "analyst_iv_diagnose/readers/changelog.py:81:49:bool:True->False",
+   "analyst_iv_diagnose/readers/changelog.py:108:37:boolop:And->Or"
+  ]
+ },
+ {
+  "name": "t5-readers-docx-1",
+  "module": "analyst_iv_diagnose/readers/docx.py",
+  "functions": [
+   "<module>",
+   "DocxRead",
+   "read_docx"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/readers/docx.py:29:11:int:20000000->20000001",
+   "analyst_iv_diagnose/readers/docx.py:32:26:elem:delete-2",
+   "analyst_iv_diagnose/readers/docx.py:32:36:elem:delete-3",
+   "analyst_iv_diagnose/readers/docx.py:38:18:bool:True->False",
+   "analyst_iv_diagnose/readers/docx.py:38:32:bool:True->False",
+   "analyst_iv_diagnose/readers/docx.py:55:20:cmp:Gt->GtE",
+   "analyst_iv_diagnose/readers/docx.py:62:8:elem:delete-3",
+   "analyst_iv_diagnose/readers/docx.py:63:8:elem:delete-4"
+  ]
+ },
+ {
+  "name": "t5-readers-players-1",
+  "module": "analyst_iv_diagnose/readers/players.py",
+  "functions": [
+   "read_players.day"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/readers/players.py:35:11:cond:if-True"
+  ]
+ },
+ {
+  "name": "t5-readers-retention-1",
+  "module": "analyst_iv_diagnose/readers/retention.py",
+  "functions": [
+   "Cell",
+   "RetentionTable",
+   "_read_row",
+   "read_retention"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/readers/retention.py:33:18:bool:True->False",
+   "analyst_iv_diagnose/readers/retention.py:33:32:bool:True->False",
+   "analyst_iv_diagnose/readers/retention.py:48:18:bool:True->False",
+   "analyst_iv_diagnose/readers/retention.py:48:32:bool:True->False",
+   "analyst_iv_diagnose/readers/retention.py:77:50:bool:True->False",
+   "analyst_iv_diagnose/readers/retention.py:82:11:cond:if-True",
+   "analyst_iv_diagnose/readers/retention.py:172:51:int:0->1"
+  ]
+ },
+ {
+  "name": "t5-readers-table-1",
+  "module": "analyst_iv_diagnose/readers/table.py",
+  "functions": [
+   "Table",
+   "_check_header",
+   "_column_letters",
+   "_filled_rows"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/readers/table.py:38:18:bool:True->False",
+   "analyst_iv_diagnose/readers/table.py:38:32:bool:True->False",
+   "analyst_iv_diagnose/readers/table.py:67:13:int:0->1",
+   "analyst_iv_diagnose/readers/table.py:83:7:cond:if-True",
+   "analyst_iv_diagnose/readers/table.py:120:40:int:26->27"
+  ]
+ },
+ {
+  "name": "t5-readers-text-1",
+  "module": "analyst_iv_diagnose/readers/text.py",
+  "functions": [
+   "clean_text"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/readers/text.py:56:43:str:append-X"
+  ]
+ },
+ {
+  "name": "t5-repair-1",
+  "module": "analyst_iv_diagnose/repair.py",
+  "functions": [
+   "AnswerError.__init__",
+   "Attempt",
+   "AttemptLog",
+   "RepairResult",
+   "_feedback_lines"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/repair.py:34:8:call:pass",
+   "analyst_iv_diagnose/repair.py:38:18:bool:True->False",
+   "analyst_iv_diagnose/repair.py:38:32:bool:True->False",
+   "analyst_iv_diagnose/repair.py:48:18:bool:True->False",
+   "analyst_iv_diagnose/repair.py:48:32:bool:True->False",
+   "analyst_iv_diagnose/repair.py:56:18:bool:True->False",
+   "analyst_iv_diagnose/repair.py:56:32:bool:True->False",
+   "analyst_iv_diagnose/repair.py:140:18:cmp:Gt->GtE"
+  ]
+ }
+]

@@ -1,0 +1,61 @@
+{
+ "batch": "t5-readers-changelog-1",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/readers/changelog.py:24:18:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "reason": "Re-checked by search and by a trap. grep of src finds no set, dict key, cache or hash() on an Event or Scope (verify_binding has its own _Event with str fields) and no attribute assignment on them. I then replaced Event.__hash__ and Scope.__hash__ with a recorder in my scratch conftest and ran about 35 test files (changelog, events, rank, cohorts, log/lifecycle/retention pipelines, gate states, hypotheses, quality, tables, end-to-end, cli, diagnose, draft, verifiers, inputs, tamper, repair): zero hash calls. Applied the mutant to the same Event-related files: all pass. The label stays unreachable (a misuse guard, not pinned by design or contract: no doc says frozen, immutable or hashable; test_ledger and test_report pin immutability of Fact and Report only, not of Event or Scope).",
+   "evidence": "My differential probe (3000 random change-log CSVs, 540 read and 2468 refused, plus hand-made misuse) gives the same digest of events, refusal messages and problems on the original and on the mutant. Only the explicit hash(Scope) and assignment probes differ (TypeError on the mutant). The hash trap saw no call in the ~35 files run.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/changelog.py:24:32:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "reason": "Re-checked. kw_only=False only admits a positional call, which the original refuses with TypeError, and changes __match_args__ and the field's kw_only flag. src builds Event and Scope once, by keyword (changelog.py:110-120); every test that builds one uses keywords; no src or test has a match statement, inspect.signature on these classes, or an assertion on TypeError for them. No public entry point passes such a call.",
+   "evidence": "CSV-path digest 3d54bf3c95b9 is identical on original and mutant; only my explicit Scope((('a','b'),)) positional probe differs (builds on the mutant, TypeError on the original).",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/changelog.py:40:18:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "reason": "Re-checked by search and by a trap. grep of src finds no set, dict key, cache or hash() on an Event or Scope (verify_binding has its own _Event with str fields) and no attribute assignment on them. I then replaced Event.__hash__ and Scope.__hash__ with a recorder in my scratch conftest and ran about 35 test files (changelog, events, rank, cohorts, log/lifecycle/retention pipelines, gate states, hypotheses, quality, tables, end-to-end, cli, diagnose, draft, verifiers, inputs, tamper, repair): zero hash calls. Applied the mutant to the same Event-related files: all pass. The label stays unreachable (a misuse guard, not pinned by design or contract: no doc says frozen, immutable or hashable; test_ledger and test_report pin immutability of Fact and Report only, not of Event or Scope).",
+   "evidence": "CSV-path digest 3d54bf3c95b9 identical on original and mutant; only hash(Event) and ev.text assignment probes differ. Event-related test files (changelog, events, rank, cohorts, log_pipeline, gate_states(+retention), hypotheses, event_frames, quality) pass with the mutant applied; the hash trap recorded no call.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/changelog.py:40:32:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "reason": "Re-checked. kw_only=False only admits a positional call, which the original refuses with TypeError, and changes __match_args__ and the field's kw_only flag. src builds Event and Scope once, by keyword (changelog.py:110-120); every test that builds one uses keywords; no src or test has a match statement, inspect.signature on these classes, or an assertion on TypeError for them. No public entry point passes such a call.",
+   "evidence": "CSV-path digest 3d54bf3c95b9 is identical on original and mutant. Event(...) is built only with keywords in src (changelog.py:110) and in test_cohorts, test_log_pipeline, test_events, test_rank.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/changelog.py:81:49:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "reason": "Re-checked. The only producer of a Table in src is read_table (table.py:58; inputs.py:116 is its only caller), and read_table calls _check_widths (table.py:55) which raises InputError for any row whose width differs from the header, so zip(columns, cells) never sees unequal lengths. The tables in test_inputs.py:330-345 are built to equal read_table output. A hand-built ragged Table gives a bare ValueError on the original (not a specified refusal) and a silent truncation on the mutant, but no public entry point can make one; my 3000-file probe including ragged CSV rows (refused by read_table) gives the same digest on both.",
+   "evidence": "CSV-path digest 3d54bf3c95b9 identical on original and mutant (ragged CSV rows are refused by read_table before read_changelog). Only 50 hand-built ragged Tables differ (ValueError vs truncation).",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/changelog.py:108:37:boolop:And->Or",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Re-checked line by line. The assert runs only when failures is empty. Then start is a date (parse_day returns a date or raises PeriodError, which _day turns into a failure plus None), kind is not None (a None kind appends a failure at line 90) and pairs is not None (a None pairs appends a failure at line 94), so all three operands are true and `and` and `or` both hold. The two forms differ only for a state with no failure and some operand None, which the code cannot reach; it only narrows types for mypy.",
+   "evidence": "CSV-path digest 3d54bf3c95b9 identical on original and mutant over 3000 random tables (shuffled and optional columns, bad dates, kinds, scopes, bars, empty names); the full digest including hand-built tables is also identical.",
+   "test": ""
+  }
+ ],
+ "notes": "All six verdicts of the first agent confirmed after a real attempt to refute them (no change, no gap, no test written). Unverified: external Python callers that hash, assign to or positionally construct Event or Scope, or hand-build a ragged Table; nothing in src or the tests does. I ran about 35 of the test files with the Event and Scope hash trap, not the whole suite. Probe script: probe_v.py in the output folder (not a test)."
+}

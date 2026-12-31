@@ -1,0 +1,98 @@
+{
+  "batch": "t6-tables-2",
+  "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t6/out/t6-tables-2/test_gap_t6_tables_2.py",
+  "notes": "One new file, 5 test cases (3 parametrized + 2), ruff check and format clean, passes twice on the original. The three return-None mutants are absorbed by report._blocks (falsy block skipped), so render_markdown cannot show them; they are pinned only as the documented list return of public functions (minor). 884:68 and 884:80 produce the same mutated line. Differentials (scratch only): events_table on hand-built descriptions with 0..6 separators (original vs 4->5, delete-1, delete-4); fit_line, gate_line and events_table dumps over 7 fixtures plus a failed partial-window run, 126 lines, byte-identical for the 971, 1065 and 905 mutants. Sweeps on the original: 252 gate conditions (no empty first line), 755 fits (no empty detail), 18 relations in 3 ledgers (in_window and scope_moved always withheld together). Unverified: no whole-suite run (forbidden); 748 is judged unpinned-text because neither the contract nor the design fixes the wording of the undeclared-age line.",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/tables.py:725:15:return:return-None",
+      "verdict": "gap",
+      "severity": "minor",
+      "why": "With no retention entry retention_tables returns None instead of [] although it is typed list[str]; report._blocks drops any falsy block, so the report is unchanged and only a direct caller sees the type. No test called a table on an empty ledger.",
+      "evidence": "original: 5 passed (run twice); mutant: 1 failed, 'assert None == []' in test_a_table_with_no_entry_to_print_is_an_empty_list[retention]. Same test also kills 810 and 897.",
+      "test": "tests/test_gap_t6_tables_2.py::test_a_table_with_no_entry_to_print_is_an_empty_list[retention]"
+    },
+    {
+      "id": "analyst_iv_diagnose/tables.py:746:7:cond:if-True",
+      "verdict": "gap",
+      "severity": "format",
+      "why": "The `if extra` guard decides whether the 'not declared in the header' line is printed; with if True a file whose ages are all declared gets the line ' are in the file and not declared in the header: listed, not compared' with no age named. Only RETENTION_B (one undeclared age) was compared, never a file with none, which is the usual case.",
+      "evidence": "original: 5 passed (run twice); mutant: 1 failed, last line ' are in the file and not declared...' != 'definition: kind on; ...' in test_the_retention_table_lists_no_age_when_the_file_holds_only_declared_ones.",
+      "test": "tests/test_gap_t6_tables_2.py::test_the_retention_table_lists_no_age_when_the_file_holds_only_declared_ones"
+    },
+    {
+      "id": "analyst_iv_diagnose/tables.py:748:23:cond:ifexp-True",
+      "verdict": "unpinned-text",
+      "severity": "none",
+      "why": "Only the verb of the line about undeclared ages changes: 'D7, D14 is in the file' for 'are'. The contract (line 219) fixes only that an undeclared age is listed, not compared; the sentence itself is in neither the contract nor the design, and the singular form is already pinned by RETENTION_B.",
+      "evidence": "grep of docs/design for 'not declared', 'listed, not' finds only the contract rule at line 219, not this wording; the line is report prose, never read by code or the model prompt."
+    },
+    {
+      "id": "analyst_iv_diagnose/tables.py:778:22:cond:ifexp-False",
+      "verdict": "gap",
+      "severity": "format",
+      "why": "side is always 'below', so for a rise (entries first_day_above_base, days_above_base) daily is False: the days-above columns are dropped and the table ends with 'the daily installs of the scope were not read', which is false. Only falls and week cohorts were printed in tests.",
+      "evidence": "original: 5 passed (run twice); mutant: 1 failed, head line '| segment | installs base | installs current | change % |' != the 7-column head with 'first day above base' in test_the_installs_of_a_rise_print_the_days_above_the_base_week_not_those_below_it. Same test kills 778:47.",
+      "test": "tests/test_gap_t6_tables_2.py::test_the_installs_of_a_rise_print_the_days_above_the_base_week_not_those_below_it"
+    },
+    {
+      "id": "analyst_iv_diagnose/tables.py:778:47:str:append-X",
+      "verdict": "gap",
+      "severity": "format",
+      "why": "The key 'first_day_above_baseX' never matches an entry, so side is always 'below': same effect as 778:22, the rise loses its days-above columns.",
+      "evidence": "original: 5 passed (run twice); mutant: 1 failed, same assertion on the table head line in test_the_installs_of_a_rise_print_the_days_above_the_base_week_not_those_below_it (also kills 778:22).",
+      "test": "tests/test_gap_t6_tables_2.py::test_the_installs_of_a_rise_print_the_days_above_the_base_week_not_those_below_it"
+    },
+    {
+      "id": "analyst_iv_diagnose/tables.py:810:15:return:return-None",
+      "verdict": "gap",
+      "severity": "minor",
+      "why": "With no contrast entry contrast_table returns None instead of the documented empty list ('Empty when the run has none'); report._blocks skips it, so only a direct caller sees the difference.",
+      "evidence": "original: 5 passed (run twice); mutant: 1 failed, 'assert None == []' in test_a_table_with_no_entry_to_print_is_an_empty_list[contrast].",
+      "test": "tests/test_gap_t6_tables_2.py::test_a_table_with_no_entry_to_print_is_an_empty_list[contrast]"
+    },
+    {
+      "id": "analyst_iv_diagnose/tables.py:884:64:int:4->5",
+      "verdict": "unreachable",
+      "why": "maxsplit 4 or 5 differs only for a description with 5 or more ' | ', that is a name, scope or kind holding ' | '. readers/changelog.py:95-101 (_holds_bar on scope and text, the BAR rule pinned in tests/test_changelog.py) refuses such a row with InputError, the kind is a closed list, the id and days are generated, so every description has exactly 4 separators.",
+      "evidence": "Differential on events_table with hand-built descriptions of 0 to 6 separators: identical for 0..4, different only for 5 and 6 (name cut at its first ' | '), an input no reader produces."
+    },
+    {
+      "id": "analyst_iv_diagnose/tables.py:884:68:elem:delete-1",
+      "verdict": "equivalent",
+      "why": "str.split with a separator returns at least one element (even ''.split(' | ') is ['']), so the split plus 4 pads always holds 5 elements and [:5] cuts the same list as with 5 pads; the pads past the first fifth are never read. Mutants 884:68 and 884:80 give the same line.",
+      "evidence": "Differential on events_table, hand-built descriptions of 0 to 6 separators and the case ledger: output identical to the original."
+    },
+    {
+      "id": "analyst_iv_diagnose/tables.py:884:80:elem:delete-4",
+      "verdict": "equivalent",
+      "why": "Same mutated line as 884:68 (one of five identical pad strings removed): split gives at least 1 element, 4 pads make at least 5, and [:5] takes the same elements.",
+      "evidence": "Differential on events_table, hand-built descriptions of 0 to 6 separators and the case ledger: output identical to the original."
+    },
+    {
+      "id": "analyst_iv_diagnose/tables.py:897:15:return:return-None",
+      "verdict": "gap",
+      "severity": "minor",
+      "why": "A ledger with no coverage caveat (no log) makes events_table return None instead of the documented empty list ('Empty when the run has no log'); report._blocks drops it, so only a direct caller sees the type.",
+      "evidence": "original: 5 passed (run twice); mutant: 1 failed, 'assert None == []' in test_a_table_with_no_entry_to_print_is_an_empty_list[events].",
+      "test": "tests/test_gap_t6_tables_2.py::test_a_table_with_no_entry_to_print_is_an_empty_list[events]"
+    },
+    {
+      "id": "analyst_iv_diagnose/tables.py:905:26:boolop:Or->And",
+      "verdict": "equivalent",
+      "why": "or and and differ only when exactly one of in_window and scope_moved is withheld. Both are relation entries of window W1 and withheld_ids (computed_table.py:254-269) withholds by (family, window) alone, except the share stats (scope_share, not these two), and Ledger.withhold has one caller (diagnose.py:244), so they are always withheld together.",
+      "evidence": "Over the case, the six-week case and a failed partial_window run, 18 relation pairs: in_window.withheld == scope_moved.withheld in all (6 of 6 withheld in the failed run); events_table dumps identical under the mutant."
+    },
+    {
+      "id": "analyst_iv_diagnose/tables.py:971:55:cond:ifexp-True",
+      "verdict": "unreachable",
+      "why": "The else branch needs an empty detail. fit_line replaces the detail with _NO_PREDICTION when predicts is none, and hypotheses.py gives every other Fit a non-empty detail: _cannot_say gets a constant phrase or contrast_unread (the only None, line 295, is the none prediction) and every Fit( ) builds an f-string.",
+      "evidence": "Sweep on the original: 755 fits (gate fits, rivals, hypotheses.fit over 3 predictions x every scope x 3 headline kinds on 7 fixtures), none with an empty detail; fit_line and gate_line dumps (126 lines) identical under the mutant."
+    },
+    {
+      "id": "analyst_iv_diagnose/tables.py:1065:85:cond:ifexp-True",
+      "verdict": "unreachable",
+      "why": "The else branch needs a condition whose first line is empty. Conditions 2 to 7 are built from non-empty words, and condition 1 reads '' only if no check failed and none is not_checkable, but run_checks (quality.py:158-162) always writes late_arriving_data as not_checkable and gates._checks (gates.py:433-442) re-reads that entry.",
+      "evidence": "Sweep on the original: 252 conditions of 7 fixtures, no empty first line; gate_line dumps for every event, final and not final, identical under the mutant."
+    }
+  ]
+}

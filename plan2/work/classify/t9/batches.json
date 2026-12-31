@@ -1,0 +1,109 @@
+[
+ {
+  "name": "t9-verify-claims-1",
+  "module": "analyst_iv_diagnose/verify_claims.py",
+  "functions": [
+   "WordClass"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_claims.py:177:18:bool:True->False",
+   "analyst_iv_diagnose/verify_claims.py:177:32:bool:True->False"
+  ]
+ },
+ {
+  "name": "t9-verify-claims-2",
+  "module": "analyst_iv_diagnose/verify_claims.py",
+  "functions": [
+   "<module>"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_claims.py:194:16:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:195:15:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:196:14:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:197:16:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:198:15:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:199:16:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:200:17:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:201:19:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:202:17:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:203:16:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:204:13:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:205:15:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:206:13:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:207:14:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:208:16:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:211:20:str:append-X"
+  ]
+ },
+ {
+  "name": "t9-verify-claims-3",
+  "module": "analyst_iv_diagnose/verify_claims.py",
+  "functions": [
+   "<module>"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_claims.py:212:20:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:213:24:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:216:17:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:217:18:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:218:13:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:219:14:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:220:17:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:221:19:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:224:16:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:225:15:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:226:15:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:229:12:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:230:24:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:231:16:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:232:12:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:233:13:str:append-X"
+  ]
+ },
+ {
+  "name": "t9-verify-claims-4",
+  "module": "analyst_iv_diagnose/verify_claims.py",
+  "functions": [
+   "<module>"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_claims.py:234:18:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:235:26:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:238:15:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:239:13:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:240:19:str:append-X",
+   "analyst_iv_diagnose/verify_claims.py:376:67:elem:delete-3",
+   "analyst_iv_diagnose/verify_claims.py:385:60:elem:delete-15",
+   "analyst_iv_diagnose/verify_claims.py:444:29:elem:delete-1",
+   "analyst_iv_diagnose/verify_claims.py:444:51:elem:delete-3",
+   "analyst_iv_diagnose/verify_claims.py:453:79:elem:delete-9",
+   "analyst_iv_diagnose/verify_claims.py:456:37:elem:delete-2",
+   "analyst_iv_diagnose/verify_claims.py:456:66:elem:delete-4",
+   "analyst_iv_diagnose/verify_claims.py:553:63:int:127232->127233",
+   "analyst_iv_diagnose/verify_claims.py:553:72:int:127488->127489",
+   "analyst_iv_diagnose/verify_claims.py:708:69:cond:comp-True",
+   "analyst_iv_diagnose/verify_claims.py:711:70:cond:comp-True"
+  ]
+ },
+ {
+  "name": "t9-verify-claims-5",
+  "module": "analyst_iv_diagnose/verify_claims.py",
+  "functions": [
+   "<module>",
+   "_pattern",
+   "_registered",
+   "_series"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_claims.py:714:68:cond:comp-True",
+   "analyst_iv_diagnose/verify_claims.py:719:70:cond:comp-True",
+   "analyst_iv_diagnose/verify_claims.py:723:23:elem:delete-0",
+   "analyst_iv_diagnose/verify_claims.py:736:47:elem:delete-1",
+   "analyst_iv_diagnose/verify_claims.py:754:61:elem:delete-2",
+   "analyst_iv_diagnose/verify_claims.py:756:35:elem:delete-1",
+   "analyst_iv_diagnose/verify_claims.py:485:66:elem:delete-1",
+   "analyst_iv_diagnose/verify_claims.py:834:44:cond:ifexp-True",
+   "analyst_iv_diagnose/verify_claims.py:867:60:cond:comp-True"
+  ]
+ }
+]

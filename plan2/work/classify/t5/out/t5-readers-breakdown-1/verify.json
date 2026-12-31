@@ -1,0 +1,52 @@
+{
+  "batch": "t5-readers-breakdown-1",
+  "test_file": "",
+  "notes": "All five verdicts of the first agent stand; no test was written, so there is no test file. Refutation attempts: (1) a whole no-model CLI run (diagnose --no-model, stderr, diagnosis.md and diagnosis.json, temp paths normalised) over the four case file sets A, B, C and day_pair gives the same digest c3e098eaa3c2a51e on the original and on each of the five mutants; (2) class probes show each mutant changes exactly what its edit says (hash, attribute assignment, positional call) and nothing else; (3) static search of src finds no hash, set or dict-key use of a Row or Breakdown, no attribute assignment on either, no lru_cache, pickle, copy or match statement, and every Row(...) and Breakdown(...) call in src and tests uses keywords; (4) 4000 random CSV texts with wrong widths, blank rows, quoted line breaks and a BOM through read_table then read_breakdown give the same digest 9d1b076c276565f1 on the original and on the zip mutant. Unverified: callers outside this repository that hash, mutate or positionally build Row or Breakdown, or that hand-build a Table with a ragged row (such a Table gives ValueError on the original and a silently dropped cell or a KeyError on the mutant, but no entry point can produce one: Table is built only in read_table, after _check_widths). The docs (contract and design) say nothing about frozen or keyword-only. The chat was not renamed: this is one verification batch of a larger workflow, not the whole task.",
+  "results": [
+    {
+      "id": "analyst_iv_diagnose/readers/breakdown.py:32:18:bool:True->False",
+      "final_verdict": "equivalent",
+      "changed": false,
+      "severity": "none",
+      "test": "",
+      "reason": "frozen=False on Row only changes hash(row) (TypeError) and attribute assignment (allowed); I looked for a caller of either and found none. Row appears in src only as a keyword-built value, as a dict VALUE in quality.py:438 (keys are row.period, row.dims, row.step), and as an argument to decompose; nothing hashes a Prepared, Breakdown or Row, and the contract and design do not mention immutability. A whole no-model CLI run over case sets A, B, C and day_pair is byte-identical to the original.",
+      "evidence": "Class probe on the mutant: hash(Row) ok -> TypeError, row.line = 9 FrozenInstanceError -> ok. CLI digest c3e098eaa3c2a51e on original and on this mutant (4 case sets, stderr + diagnosis.md + diagnosis.json). grep of src: no assignment to .period/.dims/.value/.numerator/.denominator/.step/.line, no hash(, lru_cache, pickle, deepcopy, Counter or set of rows."
+    },
+    {
+      "id": "analyst_iv_diagnose/readers/breakdown.py:32:32:bool:True->False",
+      "final_verdict": "equivalent",
+      "changed": false,
+      "severity": "none",
+      "test": "",
+      "reason": "kw_only=False on Row only lets Row(...) be called positionally, and gives the class a __match_args__; every construction in src (breakdown.py:109, diagnose.py:426) and in tests uses keywords and no match statement names Row. Only a test that asserts a positional call raises TypeError would fail, and that would only restate the declaration.",
+      "evidence": "Class probe on the mutant: positional Row(...) TypeError -> ok, nothing else differs. CLI digest c3e098eaa3c2a51e identical to the original. grep of src and tests finds no positional Row( call and no case Row( pattern."
+    },
+    {
+      "id": "analyst_iv_diagnose/readers/breakdown.py:45:18:bool:True->False",
+      "final_verdict": "equivalent",
+      "changed": false,
+      "severity": "none",
+      "test": "",
+      "reason": "frozen=False on Breakdown only changes hash(breakdown) (TypeError) and attribute assignment (allowed). Breakdown is passed as an argument (quality, decompose) and stored in Prepared, whose Inputs holds a dict of tables so Prepared was never hashable; analyst_iv receives only Proposer types, never a Breakdown. No assignment to a breakdown attribute exists in src.",
+      "evidence": "Class probe on the mutant: hash(Breakdown) ok -> TypeError, setattr(b, 'grain', 'week') FrozenInstanceError -> ok. CLI digest c3e098eaa3c2a51e identical to the original on all four case sets. No lru_cache, set, dict-key or pickle use of a Breakdown found in src."
+    },
+    {
+      "id": "analyst_iv_diagnose/readers/breakdown.py:45:32:bool:True->False",
+      "final_verdict": "equivalent",
+      "changed": false,
+      "severity": "none",
+      "test": "",
+      "reason": "kw_only=False on Breakdown only allows a positional Breakdown(...) call and adds __match_args__; src (breakdown.py:124, diagnose.py:437) and tests (test_breakdown.py, test_decompose_ratio.py, test_lifecycle_pipeline.py) all build it with keywords and nothing matches on it. A test could only assert that a positional call is refused, which is the declaration itself.",
+      "evidence": "Class probe on the mutant: positional Breakdown(...) TypeError -> ok, nothing else differs. CLI digest c3e098eaa3c2a51e identical to the original."
+    },
+    {
+      "id": "analyst_iv_diagnose/readers/breakdown.py:76:49:bool:True->False",
+      "final_verdict": "unreachable",
+      "changed": false,
+      "severity": "none",
+      "test": "",
+      "reason": "zip(strict=True) can only raise when a row and the header differ in width, and read_table's _check_widths (table.py:98-109) refuses every such file before a Table exists; Table is built only at table.py:58 and read_breakdown is called only with inputs.tables['breakdown'] (diagnose.py:181) or with a read_table result in tests, so the strict check is purely defensive. I tried to get a ragged row past read_table (blank rows, quoted line breaks, BOM, trailing commas, 4000 random texts) and could not: all give the same InputError or the same Breakdown on both sides.",
+      "evidence": "Fuzz of 4000 CSV texts through read_table then read_breakdown: digest 9d1b076c276565f1 on the original and on the mutant (29 read, 3971 refused). Only a hand-built Table differs (wide row: ValueError 'zip() argument 2 is longer' -> extra cell silently dropped; short row: ValueError -> KeyError 'value'), and no entry point can build one. CLI digest c3e098eaa3c2a51e identical on the mutant."
+    }
+  ]
+}

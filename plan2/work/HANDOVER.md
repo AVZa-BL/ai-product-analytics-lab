@@ -304,3 +304,55 @@ LAYER 31 (T37): run wf_b3e15941-15b, task wkfgkp5t2 (args {layers:[31]}). Resume
 ## 2026-12-31 17:35 UTC - tranche 3 done
 - Tranche 3 (wf_54ccb209-e87): 34 of 34 judged: 18 equivalent, 11 unreachable, 5 gap (1 result, 1 format, 3 minor). chk_gaps t3: all 5 gap mutants make the named test fail (3 on an assertion, 2 "DID NOT RAISE" frozen records of ledger.py).
 - Totals so far: t1 169 + t2 71 + t3 34 = 274 judged. Remaining: modules the confirm has not finished (problems onward).
+
+## 2026-12-31 17:58 UTC - backup 4c4b8a3, tranche 4 running
+- backup.sh fixed (before-copy work/patches/backup.sh.before-L43): it used to prune every folder named `out`, which dropped the classification outputs (`work/classify/t*/out`); now only non-classify `out` folders are pruned, `work/classify/*/w` and `work/classify/chk` (scratch copies) are pruned, and the live mutation results and the frozen tranche rows are carried as `.jsonl.gz` (`work/mut/live-gz/results-live.jsonl.gz`, `work/classify/t*/results.jsonl.gz`).
+- Pushed backup `4c4b8a39c29370edb73e57e2c2f789dc95e6d419` on slice2-build-backup-2 (carries classify outputs t1-t3, wf-classify.js, mut_summary.py, live results at 17:39 UTC). Checked with git ls-remote.
+- Tranche 4 (wf_27740272-026, task w1lwf56ij): problems 4 + quality 37 = 41 survivors, 4 batches, dir work/classify/t4.
+- Confirm chunk 3 at 72/421 at 17:39 UTC (quotes.py).
+- work/mut_summary.py RESULTS OUT.json TRANCHE_DIR... prints the per-module table.
+
+## 2026-12-31 18:40 UTC - tranche 4 done, tranche 5 running, confirm chunk 4 running
+- Confirm chunk 3 ended 18:29 exit 124: results line `killed 10369, survived 663, timeout 3, error 81, uncovered 19; score 0.940`; 296 of 421 not recorded. Chunk 4 started 18:31:24 UTC (harness task bttnvpff3, `timeout -s INT 7000`, ends about 20:28; exit file work/mut/confirm-chunk4.exit, log confirm-run-4.log). Now at report.py (confirm walks alphabetically; remaining: report, tables, verify, verify_binding 75, verify_claims 107, verify_figures 32, verify_gates 11, verify_reasons 24).
+- t4 (wf_27740272-026): problems 4 + quality 37 = 41 judged: 14 equivalent, 13 unreachable, 14 gap (9 result, 3 format, 2 minor); verifier changed 0; id coverage 0 missing/0 extra. chk_gaps: all 14 gap mutants make their test fail (chk-gaps-t4.out). Totals judged: 315.
+- t5 (wf_50f2441e-f2f, task w02q8y10a): rank 10, readers/{breakdown 5, changelog 6, docx 8, players 1, retention 7, table 5, text 1}, repair 8 = 51 survivors, 9 batches, dir work/classify/t5. Skip file t1234-ids.txt.
+
+## 2026-12-31 19:15 UTC - tranche 5 done
+- t5 (wf_50f2441e-f2f): 51 judged: 26 equivalent, 7 unreachable, 1 unpinned-text, 17 gap (8 result, 3 format, 6 minor); id coverage 0 missing/0 extra. Verifier changed 4 (all rank.py:23/37/46/57 `frozen=True->False`: gap -> equivalent; reason: nothing assigns an attribute or hashes the records; probe 0 hash calls in 1,495 tests; differential sha256 identical). Tests: rank 1 gap, docx 5, retention 1, table 3, repair 7.
+- chk_gaps t5: 17 of 17 gap mutants make their named test fail (7 assertions; 10 flagged by the strict check but real: docx.py:32 x2 "DID NOT RAISE" the tracked-move refusal; docx.py:63 mutant raises RuntimeError for an encrypted part instead of the refusal; retention.py:172 mutant raises InputError; repair.py 6 frozen/kw_only "DID NOT RAISE"). Totals judged: 366.
+- CONSISTENCY NOTE for the final summary: the frozen=True/kw_only mutants are judged differently across tranches (t1 diagnose/draft and t5 repair: gap minor, test given; t5 rank: equivalent by the verifier). Merge policy says frozen/kw_only record gaps are evidence only (no test). In mut_summary give them their own column ("record flag: frozen/kw_only") so the verdict labels are not mixed; count by the mutant's `original`/`mutated` text (`frozen=True`/`kw_only=True`).
+
+## 2026-12-31 19:20 UTC - tranche 6 running, uncovered whole-suite run running
+- t6 (wf_37dbcb93-ce8, task waht20q04): report 17 + tables 29 + verify 2 = 48 survivors, 5 batches, dir work/classify/t6; skip file t12345-ids.txt (366 ids).
+- The 19 uncovered mutants: work/classify/unc/ (results.jsonl, ids.txt, run_unc.sh, unc-run.out). Whole suite per mutant in the scratch copy unc/chk (made with cls.py prep, no gap tests), `nice -n 15`, one at a time, harness task bmc4088xq. A line `rc 0` = the whole suite passes with the mutant (survives); rc 1 = killed. First two (cohorts.py:363) survive (rc 0, ~200 s each).
+- Confirm chunk 4 at verify_binding (52/296 at 19:15).
+
+## 2026-12-31 20:25 UTC - tranche 6 done, uncovered mutants judged by whole suite, t7u launched
+- t6 (wf_37dbcb93-ce8): report 17 + tables 29 + verify 2 = 48 judged: 15 equivalent, 8 unreachable, 1 unpinned-text, 24 gap (4 result, 13 format, 7 minor); id coverage 0 missing/0 extra. Verifier changed 2, both in the direction of a NEW gap (tables.py:615:32 equivalent->gap minor, a dimension column named `(crossed)`; tables.py:1065:85 unreachable->gap format, a tracking_change event gives the `6 pass` line a trailing `; `). chk_gaps t6: 24 of 24 gap mutants make their test fail (chk-gaps-t6.out). Totals judged: 414.
+- Uncovered 19 (work/classify/unc/unc-run.out, whole suite, scratch copy): 7 vocab.py mutants killed (rc 1: ledger.py:52-55 validates trust/unit against TRUSTS/UNITS, import/collection errors in the suite); 12 survive (rc 0): cohorts.py 363 x2, 418 x3, quality.py 286 x3, report.py 237 x2, verify_binding.py 772, 774. These 12 = tranche t7u (wf launched 20:25; rows marked confirm=survived, selection=whole-suite, status_before_confirm=uncovered, confirm_by text).
+- Confirm chunk 4: about [98/296] at 20:13; exit file confirm-chunk4.exit about 20:28.
+
+## 2026-12-31 20:30 UTC - confirm chunk 4 ended; chunk 5 started
+- Chunk 4 (18:31-20:28) exit 124, 112 more confirmed, no change in the kill/survive totals line (killed 10369, survived 663). 184 of 296 not recorded. Chunk 5 started 20:29:04 UTC (harness task b505k4kr7, ends about 22:26; exit file confirm-chunk5.exit, log confirm-run-5.log).
+
+## 2026-12-31 20:52 UTC - t8 launched (verify_binding)
+- verify_binding.py fully confirmed (75 confirmed survivors); t8 = 75 survivors in 6 batches (dir work/classify/t8, skip file t123456-ids.txt = 414 ids). t7u (12 uncovered survivors, wf_0184135c-422, task wrftfcwow) still running. Confirm chunk 5 at verify_claims (20/184 at 20:49).
+- Pipelining rule: classify a module's CONFIRMED survivors before the whole confirm ends (a confirmed row never changes); remaining: verify_claims 107, verify_figures 32, verify_gates 11, verify_reasons 24 (batch from the confirmed rows as they appear, with --skip of all earlier tranche ids).
+
+## 2026-12-31 21:05 UTC - t7u done (12 uncovered survivors)
+- t7u (wf_0184135c-422): 12 judged: 8 gap (all severity result), 3 unreachable, 1 equivalent; verifier changed 0; coverage 0 missing/0 extra. Gaps: cohorts.py:418 x3 (7-day-cohort retention table over a one-day window: the not-whole-weeks fallback; one test, CLI exit status), quality.py:286 x3 (week branch of `_cohorts` through `prepare()`), verify_binding.py:772 and :774 (the D10 reversal form: missing "the overall change" / "the reversal entry" problems). Unreachable: cohorts.py:363 x2 (guard no entry point reaches), report.py:237 `False->True`; equivalent: report.py:237 `return None` (None falsy like False).
+- chk_gaps t7u: 8 of 8 make their test fail (5 assertions; the 3 quality.py:286 mutants crash with TypeError/ValueError inside quality.py:358 where the original passes). Totals judged: 426 (414 + 12); the 7 vocab.py uncovered mutants are killed by the whole suite (not in any tranche).
+
+## 2026-12-31 22:00 UTC - t8 done, t9 launched (verify_claims, confirmed so far)
+- t8 (wf_995f5ad4-3f4): verify_binding 75 judged: 54 gap (25 result, 24 minor, 5 format), 16 equivalent, 5 unreachable; coverage 0 missing/0 extra; verifier changed 5, all toward gap (584:43 equivalent->gap minor; 1288:33 x2, 1288:37, 1305:38 unpinned-text->gap minor: Problem lines go into the repair block sent to the model, so the model-bound wording rule makes them gaps). Gap re-check running (chk-gaps-t8.out). Totals judged: 501 (426 + 75).
+- t9 (wf_04b81ab0-39f, task wtd4l0ojo): verify_claims 59 CONFIRMED survivors so far (of 107), 5 batches, dir work/classify/t9, skip file t1to8-ids.txt (489 ids; t7u ids are not in the skip file because make_batches only selects status survived). The rest of verify_claims (48), verify_figures 32, verify_gates 11, verify_reasons 24 follow as tranche t10 once confirmed.
+- Confirm chunk 5 at verify_claims line ~867 (78/184 at 21:55); ends about 22:26, chunk 6 needed.
+
+## 2026-12-31 23:57 UTC (box rebooted 23:53; worker restart 22:19 killed confirm chunk 5)
+- Confirm chunk 5 stopped cleanly on the signal at 22:19 (98 of 184 done; results line: killed 10378, survived 654, timeout 3, error 81, uncovered 19; score 0.941; 86 not recorded). Chunk 6 started 23:54 (task buf5hnwws, `confirm-run-6.log`, exit file `confirm-chunk6.exit`). Modules left: rest of verify_claims (after line 1225), verify_figures, verify_gates, verify_reasons.
+- t9 (verify_claims, 59 confirmed): 45 equivalent, 9 gap (5 result, 4 format), 4 verifier "unclear" (plan mode was on while the verifier ran: 719:70, 723:23, 736:47, 754:61 - all first-pass gaps with a named test), 1 unreachable (756:35). Verifier changed 0 verdicts except those 4. Batches 2-5 had no verify.json (only batch 1 wrote it): rebuilt from the workflow journal `wf_04b81ab0-39f/journal.jsonl`; the 4 unclear rows were set back to the first-pass gap (field `verifier_original`, `note`; original file `verify.json.orig` in batch 5) and are re-run by chk_gaps like the other gaps.
+- `wf-classify.js` now also returns `verify_results` in its summary (before-copy `work/patches/wf-classify.js.before-full`), so the task output carries every final verdict.
+- t8 gap re-check was killed by the reboot at 44 of 54 KILLS (`chk-gaps-t8-part1.out`, a mutant was left applied in `chk`; `cls.py reset` restored it, `diff -rq src` against the sandbox clean). Resumed: `chk_gaps.py` takes an optional 3rd argument (an earlier chk-gaps output whose ids are skipped); t9 then t8 rest run as task bh7dk3gtg -> `chk-gaps-t9.out`, `chk-gaps-t8-part2.out`.
+- t10 (verify_claims, 20 confirmed rows after t9; ids file `t1to9-ids.txt`, 548 ids) launched as wf_673775c4-f43 (task w2ntdg2i4).
+- backup.sh: `-path './work/classify/unc/chk'` added to the prune list (before-copy `work/patches/backup.sh.before-L45`); backup L45 started 23:56 (output `work/backup-L45.out`).
+- Nothing in sandbox, sections, base2, baseline3, the contract or the assembler changed. Repo HEAD 0f35ba6, clean.

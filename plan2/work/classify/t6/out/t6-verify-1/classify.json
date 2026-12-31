@@ -1,0 +1,21 @@
+{
+  "batch": "t6-verify-1",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/verify.py:49:18:bool:True->False",
+      "verdict": "unreachable",
+      "severity": "none",
+      "why": "frozen=True only makes an assignment to, or hash of, a DraftOutcome behave differently. The one producer (verify.py:111, run_draft) builds it with keywords and the one consumer (diagnose.py:285-293) reads .kept, .dropped, .log and copies them into the frozen Diagnosis; nothing assigns, hashes, replaces or serializes an outcome, and no test constructs one. The fence property (the text checked is the text written) is held and pinned on Diagnosis (tests/test_report.py:993), not on this carrier object.",
+      "evidence": "Differential: original gives FrozenInstanceError on o.kept=2 and hash ok; mutant gives 'assign ok' and hash TypeError, so the class differs, but run_draft on the blockers case yields an identical repr/kept/dropped/log under original and mutant (same sha 8f5275f090676973). grep: DraftOutcome occurs only in verify.py; run_draft only in diagnose.py and two tests, all reading attributes. No test needed under the CLAUDE.md rule; unverified: a future caller that assigns to an outcome is not guarded."
+    },
+    {
+      "id": "analyst_iv_diagnose/verify.py:49:32:bool:True->False",
+      "verdict": "unreachable",
+      "severity": "none",
+      "why": "kw_only=True only makes a positional DraftOutcome(a, b, c) raise TypeError (and empties __match_args__). The single constructor call (verify.py:111) passes kept=, dropped=, log=, there is no match statement over it in src, and no test or code constructs it positionally. Field names, order, defaults, eq and repr are the same, so every output of run_draft and diagnose is unchanged.",
+      "evidence": "Differential: original positional DraftOutcome(1,(),3) raises TypeError and match_args is (); mutant accepts it and match_args is ('kept','dropped','log'). run_draft outcome on the blockers case is identical under original and mutant (sha 8f5275f090676973). grep of src and tests: no positional construction, no match/case on DraftOutcome, no inspect.signature of it. Unverified: a future positional caller."
+    }
+  ],
+  "test_file": "",
+  "notes": "Both survivors are decorator flags on DraftOutcome, a carrier built once (keywords) and read once (attributes). Both mutants change class-level behaviour (assign/hash; positional construction) that only a hypothetical new caller could exercise; I found none in src or tests, and ran no new test because none is warranted by the CLAUDE.md rule. Scratch copy removed."
+}

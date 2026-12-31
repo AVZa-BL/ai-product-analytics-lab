@@ -1,0 +1,52 @@
+{
+ "batch": "t5-readers-table-1",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/readers/table.py:38:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Kept. frozen=False only changes hash(table) (TypeError), use of a Table in a set or as a dict key, and attribute assignment or deletion on a Table. An AST scan of all of src finds no attribute assignment or deletion on any object but self, no hash/setattr/delattr/vars call on a Table, no lru_cache, and no set or dict key built from a Table. Table is built once (table.py:58) and only read through attributes by the readers, and Inputs (which holds the tables in a dict) is itself unhashable. Neither the contract nor the design says Table is immutable.",
+   "evidence": "My own differential script (hash, set, setattr, delattr, replace, asdict, astuple, copy, deepcopy, pickle, fields, signature, repr, eq, dict value, hash(Inputs)) on original vs mutant: only hash/set (ok vs TypeError) and setattr/delattr (FrozenInstanceError vs ok) differ. No src path does any of the four. The whole-suite run with this mutant already passed. Unverified: that a future reader would not mutate or hash a Table."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/table.py:38:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Kept. kw_only=False only allows positional construction Table(file, header, rows) and gives __match_args__ ('file','header','rows'). The single construction in src (table.py:58) passes file=, header=, rows= by keyword, nothing in src does match/case or inspects signature/fields on a Table, and tests build a Table by keyword only (test_reader_table.py, test_inputs.py). Field order, repr, eq and keyword construction are identical in both.",
+   "evidence": "Differential on original vs mutant: only inspect.signature (keyword-only vs positional), Table('r.csv', ('a',), ()) (TypeError vs ok) and __match_args__ ((), ('file','header','rows')) differ; repr, eq, replace, asdict, copy and pickle are the same. grep of src for 'Table(' finds only table.py:58."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/table.py:67:13:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "test": "tests/test_gap_t5_readers_table_1.py::test_a_refusal_names_the_place_as_a_spreadsheet_does[the-first-record-is-row-1]",
+   "reason": "Confirmed. The variable number is read only in the csv.Error handler; when the error comes while the first record is read (b'\"arm,n\\ncontrol,1\\n': a quote never closed), the loop has not assigned it and the initial value gives the place in the refusal (row 1 in the original, row 2 in the mutant). All existing refusal tests fail at record 2 or later, so the initial value is never read. The place of a refusal is promised by the module docstring (naming the file and the place) and the refusal itself is unchanged, hence format.",
+   "evidence": "Original: the file passes twice (3 passed) and together with tests/test_reader_table.py (22 passed). Mutant applied: exactly this case fails, AssertionError 'results.csv:2: not readable as CSV ...' != 'results.csv:1: not readable as CSV (unexpected end of data); reading of this file stops here'; the other two cases pass."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/table.py:83:7:cond:if-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t5_readers_table_1.py::test_a_delimiter_in_a_column_name_is_no_other_delimiter_when_the_header_has_several_columns",
+   "reason": "Confirmed. The delimiter check is documented (table.py:34) as only for a one-column header; with the condition forced to True, a valid file whose multi-column header holds ';', tab or '|' in its first name is refused as 'looks semicolon-separated'. Every existing delimiter test has a one-column header, so len(header) == 1 is never exercised from the false side. A valid file being refused is a changed refusal, hence result.",
+   "evidence": "Original: 3 passed twice. Mutant applied: only this test fails, with InputError 'results.csv: looks semicolon-separated; export it comma-separated and try again' raised by read_table for b'arm;variant,n\\ncontrol,1\\n' (the original returns Table(header=('arm;variant','n'))); the other two cases pass."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/table.py:120:40:int:26->27",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "test": "tests/test_gap_t5_readers_table_1.py::test_a_refusal_names_the_place_as_a_spreadsheet_does[column-letters-go-past-z]",
+   "reason": "Confirmed. _column_letters is reached only from the unnamed-column refusal; with base 27 the letters are right for index 0 to 25 and wrong from 26 on ('[' for AA, 'AY' for AZ). The only existing test names column B, so no file with an unnamed column past Z is read. The 53-column header leaves Z, AA, AZ and BA unnamed, which pins the Z/AA and AZ/BA carries in one case. Wrong letters in a refusal message are format.",
+   "evidence": "Original: 3 passed twice. Mutant applied: only this case fails, AssertionError 'results.csv: the header row has no name in column Z, [, AY, AZ' != '... column Z, AA, AZ, BA'; the other two cases pass."
+  }
+ ],
+ "notes": "Verifier agrees with the first agent on all 5 ids (changed=false everywhere). No new test written, so test_file is empty and the first agent file stays the test: /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t5/out/t5-readers-table-1/test_gap_t5_readers_table_1.py (2 test functions, 3 cases, one mutant per case). Proof run in a private scratch copy: original 3 passed twice and 22 passed together with tests/test_reader_table.py; each of the 3 gap mutants fails only its own case (an assertion on the message, or a valid file refused). The test is honest and small; it could also be merged as rows of REFUSALS and NORMALISATIONS in tests/test_reader_table.py (no new functions), and its full-message equality could be a fragment match like the existing REFUSALS test. The two Table decorator mutants stay equivalent for the program; residue unverified: a future reader that hashes or mutates a Table (nothing pins frozen or kw_only). Scratch copy removed."
+}

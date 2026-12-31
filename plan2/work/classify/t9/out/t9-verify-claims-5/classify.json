@@ -1,0 +1,79 @@
+{
+ "batch": "t9-verify-claims-5",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:714:68:cond:comp-True",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "With the mutant the `share` pattern also searches the five coincidence words, so a coincidence word outside kind `accounts` gets a D9 `share word` line besides its D13 `frame word` line (the contract splits the two: share words are D9, coincidence words D13). The extra line carries the wrong advice and counts toward MAX_PROBLEM_LINES; the neighbouring test only asserts that the D13 line is there.",
+   "evidence": "tests/test_gap_t9_verify_claims_5.py::test_a_coincidence_word_outside_kind_accounts_is_a_frame_word_and_no_share_word. original: 3 passed (twice); mutant: 3 failed, assert not refused(found, 'D9') -> a 'D9 share word in kind describes (...)' line is present.",
+   "test": "tests/test_gap_t9_verify_claims_5.py::test_a_coincidence_word_outside_kind_accounts_is_a_frame_word_and_no_share_word"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:719:70:cond:comp-True",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "With the mutant the `lifecycle` search also holds `cohort quality` and `the release hit everyone`, so a hypothesis sentence (section reasons, any computed family may be cited) that cites a lifecycle entry is refused for the two forms that kind `hypothesis` allows (D19). No existing row cites a lifecycle entry in a hypothesis sentence; the hypothesis rows cite retention entries only.",
+   "evidence": "tests/test_gap_t9_verify_claims_5.py::test_a_hypothesis_that_cites_a_lifecycle_entry_may_write_a_hypothesis_only_form (2 cases). original: 2 passed (twice); mutant: 2 failed, assert [D19 retention word ('cohort quality') ...] == [].",
+   "test": "tests/test_gap_t9_verify_claims_5.py::test_a_hypothesis_that_cites_a_lifecycle_entry_may_write_a_hypothesis_only_form"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:723:23:elem:delete-0",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "The `churn` pattern is the check of D19 that `churn` and `churned` need the late-arriving data check; the mutant searches `churned` only, so a sentence that cites a lifecycle entry and writes `churn` without the check is no longer refused. The existing row writes `churned` only.",
+   "evidence": "tests/test_gap_t9_verify_claims_5.py::test_churn_as_well_as_churned_needs_the_late_arriving_data_check. original: passed (twice); mutant: failed, assert False where False = refused([], 'D19 churn without the check').",
+   "test": "tests/test_gap_t9_verify_claims_5.py::test_churn_as_well_as_churned_needs_the_late_arriving_data_check"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:736:47:elem:delete-1",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "`_EFFECT_WORDS` decides that a sentence is about a rate or mix effect (D10) without citing an effect entry. The plural `mix effects` is not matched by `mix effect` (whole words only), so with the mutant `purely mix effects` is not refused, while `rate effects` still is. The existing plural row is checked by the binding check (`D10 both effects`), and its refused-phrase row is `rate effects`.",
+   "evidence": "tests/test_gap_t9_verify_claims_5.py::test_a_sentence_that_writes_mix_effects_is_read_as_if_it_quoted_one. original: passed (twice); mutant: failed, assert False where False = refused([], 'D10 refused phrase').",
+   "test": "tests/test_gap_t9_verify_claims_5.py::test_a_sentence_that_writes_mix_effects_is_read_as_if_it_quoted_one"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:754:61:elem:delete-2",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "`_INTERVAL` is the set of entries that `distinguishable from sampling noise` must cite (the three interval entries, contract D19). Without `interval_level` a sentence that cites the two ends but not the level passes (and is then read against the interval); the original refuses it with `(interval_level not cited)`. The existing cases drop all three entries at once.",
+   "evidence": "tests/test_gap_t9_verify_claims_5.py::test_distinguishable_needs_the_interval_level_entry_cited_beside_the_two_ends. original: passed (twice); mutant: failed, 'no problem begins with D19 distinguishable from sampling noise: it needs the interval entries of the declared segment cited (interval_level not cited)'.",
+   "test": "tests/test_gap_t9_verify_claims_5.py::test_distinguishable_needs_the_interval_level_entry_cited_beside_the_two_ends"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:756:35:elem:delete-1",
+   "verdict": "unreachable",
+   "severity": "none",
+   "why": "`_unobserved` is called only once the ledger holds the `newcombe_low`/`newcombe_high` entries of the cell, and those entries are written only for a cell whose state is `observable` or `provisional` (cohorts._cells: `if state in (\"observable\", \"provisional\") and base.whole ...` is the only place that sets `newcombe`; computed_table._retention writes the interval only `if cell.newcombe`). A withheld cell has text \"\", so no real ledger holds an interval beside `cell_state` = `not_yet_observable`; the extra member of the tuple is defensive.",
+   "evidence": "Scan of the retention cells of the fixtures case, lag1, retention6w, daypair: every cell that holds newcombe_low is observable (case, retention6w) or provisional (lag1). A differential run on a ledger edited by hand (cell_state put to not_yet_observable) differs (original: 'an observable cell (E287 reads not_yet_observable)'; mutant: no D19 line), which a pipeline cannot produce.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:485:66:elem:delete-1",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The deleted element is `*more` of `_pattern(words, *more)`, which is empty in every call: an AST scan of src/ and tests/ finds 28 calls of `_pattern`, all with exactly one positional argument (verify_claims, and `_MARKERS` in verify_reasons). With `more` empty, `'|'.join((_alternatives(words), *more))` and `'|'.join((_alternatives(words),))` are the same string.",
+   "evidence": "Differential run: the pattern strings of all 82 compiled patterns of verify_claims and verify_reasons (including `_SEARCH`, `_NEGATORS`, `_MARKERS`) hash the same on the original and on the mutant (690661af827ab2d1); the AST scan found no call with a second argument.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:834:44:cond:ifexp-True",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "`value` is empty only for segment `all` (or none); then the mutant's `seg` is `(?:\\s+)?` and `changes` becomes `earlier\\s+(?:\\s+)?changes`, which matches exactly the strings of `earlier\\s+changes` (one or more whitespace characters, then `changes`), from the same start to the same end, and no group lies inside it. For a non-empty value the line is unchanged.",
+   "evidence": "Differential run: `_registered` on 1,600 random texts (segments none, all, platform=iOS, platform=Android; random whitespace between the words of `larger than all N earlier changes`, `within the range of the N earlier changes` and `the smallest p ...`): plain text, kinds, spans and groups hash the same on the original and the mutant (003ae4ffb1ab6be8).",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:867:60:cond:comp-True",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The mutant keeps stats whose entry is None in the dict that `_series` returns. Its only consumers, `_unusual` and `_faults` (and `entry_of` inside it), read it with `series.get(stat)`, which gives None for a missing key and for a None value alike; nothing tests its length, truthiness or keys.",
+   "evidence": "Differential run: check_claims on all 50 range, looks and D19 rows of tests/data/rules (18 citing a range entry) gives the same problem lines on the original and the mutant (hash 546e355401dbec60).",
+   "test": ""
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t9/out/t9-verify-claims-5/test_gap_t9_verify_claims_5.py",
+ "notes": "5 gaps killed by 4 test functions (8 cases) in one file: each case passes on the original (run twice, last file version 8 passed three times) and fails on its mutant with an assertion. 756 is unreachable only for the real pipeline (a hand-edited ledger distinguishes it). Not verified: the 3 equivalent verdicts rest on differential runs and the code argument, not on exhaustive input. Not renamed the chat to done: this is a workflow subagent and the title belongs to the orchestrating session."
+}

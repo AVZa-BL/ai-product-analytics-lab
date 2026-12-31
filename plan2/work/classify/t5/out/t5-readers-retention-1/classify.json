@@ -1,0 +1,57 @@
+{
+ "batch": "t5-readers-retention-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/readers/retention.py:33:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "frozen=False only makes Cell settable and unhashable; nothing in src sets an attribute of a retention Cell, hashes it, or uses it as a key or in a cache (it is only read through its attributes and iterated), and no design or contract text asks for immutability here. The other `Cell` in decompose.py is the breakdown reader's own class, not this one.",
+   "evidence": "Differential run (diff1.py) on original vs mutant: only hash(cell) (int vs TypeError), hash(table) and cell.age = 2 (FrozenInstanceError vs OK) differ; read_retention results and every InputError are identical. grep of src for setattr/hash/lru_cache/cache/attribute assignment on cells finds none, and the 728 selected tests (the whole case pipeline) pass with the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/retention.py:33:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "kw_only=False only lets Cell be built with positional arguments (and sets __match_args__); every construction in src is by keyword (retention.py:182, cohorts.py:447, quality.py:388 all use keywords) and no `match` statement exists, so no input can tell the two apart.",
+   "evidence": "Differential run: the only difference is Cell(*values) positional (TypeError on the original, builds a Cell on the mutant) and Cell.__match_args__ ((): ('cohort_start', ...)); keyword construction and read_retention output are identical. grep -rn 'Cell(' src shows only keyword calls."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/retention.py:48:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "frozen=False only makes RetentionTable settable and unhashable; nothing in src sets an attribute of a retention RetentionTable, hashes it, or uses it as a key or in a cache (it is only read through its attributes and iterated), and no design or contract text asks for immutability here. The other `Cell` in decompose.py is the breakdown reader's own class, not this one.",
+   "evidence": "Differential run: only hash(table) differs (int vs TypeError unhashable); the table is built once at retention.py:89 and passed by reference to cohorts.py, quality.py and diagnose.py, which only read table.cells, table.segment_columns and table.cohort_grain. No hash( or cache in src."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/retention.py:48:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "kw_only=False only lets RetentionTable be built with positional arguments (and sets __match_args__); every construction in src is by keyword (its one construction, retention.py:89) and no `match` statement exists, so no input can tell the two apart.",
+   "evidence": "The only construction in src is RetentionTable(segment_columns=..., cells=..., cohort_grain=...) at retention.py:89 (tests do not build one either); the mutant differs only for a positional call, which nothing makes. Differential run of read_retention shows identical results and errors."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/retention.py:77:50:bool:True->False",
+   "verdict": "unreachable",
+   "severity": "none",
+   "why": "strict=True can only fire for a row whose width differs from the header, and read_retention receives its Table only from read_table (inputs.py:116), whose _check_widths (table.py:98-108) refuses every such row with InputError before this line runs; Table is built nowhere else in src (table.py:58).",
+   "evidence": "Differential run: read_table on a long row and on a short row both raise InputError ('row 2 has 8 cell(s) but the header has 7'). Only a hand-built Table with a long row differs (original ValueError 'zip() argument 2 is longer', mutant reads it); no public entry point can make one."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/retention.py:82:11:cond:if-True",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "_read_row returns cell None only on the `if failures:` branch (line 180-181), and then len(failures) >= 1 is added to `found`, so after the loop `if found:` (line 84) raises InputError before `cells` is read; a None can sit in the list only on a path that never returns it.",
+   "evidence": "Differential run with one bad row among good rows, with only bad rows, and with 30 bad rows: identical InputError message and 20 problems on original and mutant. `cells` is used only at line 89, after the raise."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/retention.py:172:51:int:0->1",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "A blank `retained` is absent from counts, so the default stands in for it; with default 1 a cohort_size of 0 with a blank retained is refused as 'retained is more than its cohort_size (0)'. The docstring and contract say a blank retained is a missing cell kept as data, never refused, and 0 is a whole number the reader accepts; no test had a size of 0 with a blank.",
+   "evidence": "original: 1 passed (run twice, plus test_retention_reader.py 30 passed); mutant: 1 failed, AssertionError: assert 'retention.csv: row 2, column retained: (empty) is more than its cohort_size (0)' is None",
+   "test": "tests/test_gap_t5_readers_retention_1.py::test_a_blank_retained_of_a_cohort_of_no_installs_is_a_missing_cell_not_a_refusal"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t5/out/t5-readers-retention-1/test_gap_t5_readers_retention_1.py",
+ "notes": "Six of seven survivors are not tied to any input: frozen/kw_only on the two dataclasses (nothing hashes, mutates or positionally builds them), the zip strict guard that read_table already enforces, and the `if cell is not None` that an InputError always precedes. Only the 0->1 default of counts.get('retained') changes a refusal, killed by one test (cohort_size 0 with blank retained). Not verified: immutability of Cell/RetentionTable is not pinned by any test, by choice; whole suite not run (rule)."
+}

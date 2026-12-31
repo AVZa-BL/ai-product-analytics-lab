@@ -1,0 +1,39 @@
+{
+ "batch": "t8-verify-binding-6",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t8/out/t8-verify-binding-6/test_gap_t8_verify_binding_6.py",
+ "notes": "One new file with 3 test functions (5 cases). Each was run twice on the original (5 passed both times), then with each mutant applied and reset afterwards. Docstrings were edited after the mutant runs; no code changed. Not verified: whole suite not run (rule), and the test for 1328 uses hand-built ledgers because the pipeline never builds the asymmetric ledger.",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1328:83:cmp:Eq->NotEq",
+   "verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t8_verify_binding_6.py::test_a_retention_metric_is_one_the_ledger_defines_by_a_definition_entry",
+   "why": "`defined` is the set of retention metrics that have a `definition` entry, and _retention (D19) reads a sentence that declares an age as 'about a retention metric' only when its metric is in that set; the mutant builds the set of metrics with any other retention entry instead. No existing ledger has a retention metric whose definition entry and other entries differ, so both sets were {D1}. A ledger built by computed_table._retention always writes `definition` and `cell_state` together for every cell, so only a hand-built Ledger shows the difference.",
+   "evidence": "original: 5 passed twice (2 cases of this test); mutant: 2 failed, case 'a-metric-with-a-definition-entry' assert False is True (no D19 line for a defined D7), case 'a-metric-with-none' assert True is False (D19 line for an undefined D7)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1337:55:boolop:And->Or",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t8_verify_binding_6.py::test_only_a_cited_brief_paragraph_lends_its_words_to_a_quotation",
+   "why": "With `or`, every cited entry that exists counts as a brief paragraph, so a quotation of a cited event or other non-brief entry is dropped from the text before the D5 names check (the contract, D3, says elsewhere a quotation is checked like any text). A cite the ledger lacks, which check 1 reports and check_binding must pass over (see _cited), makes `entry.location` raise AttributeError and crashes the verifier. No test cited a non-paragraph entry with a quotation of it, or an unknown id, through check_binding.",
+   "evidence": "original: 5 passed twice (2 cases of this test); mutant: 2 failed, case 'a-quotation-of-a-cited-event...' assert False is True (the D5 'text names an event' line is gone), case 'a-cite-the-ledger-lacks...' AttributeError: 'NoneType' object has no attribute 'location' at verify_binding.py:1337."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1357:30:arith:Sub->Add",
+   "verdict": "gap",
+   "severity": "format",
+   "test": "tests/test_gap_t8_verify_binding_6.py::test_the_line_that_counts_the_rest_says_how_many_and_has_the_code_of_the_first_left_out",
+   "why": "The line that counts the sentence's extra problem lines says 'and N more' with N = len(lines) - MAX_PROBLEM_LINES; the mutant adds them. The existing cap test only looks for the words 'more (not listed' in the last line and checks the number of lines, never N. The new test caps at 4 over 6 lines and asserts the exact last line (N = 2).",
+   "evidence": "original: 5 passed twice (1 of them this test); mutant: 1 failed, 'At index 4 diff: D19 and 10 more (not listed; ...) != D19 and 2 more (not listed; ...)'. Same test kills 1358:75."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1358:75:int:0->1",
+   "verdict": "gap",
+   "severity": "format",
+   "test": "tests/test_gap_t8_verify_binding_6.py::test_the_line_that_counts_the_rest_says_how_many_and_has_the_code_of_the_first_left_out",
+   "why": "The count line takes the code of the first line that was cut (lines[MAX][0]); the mutant takes its message (index 1), so the Problem's code becomes a sentence of prose, which the report lists as a code of a dropped sentence. The existing test never reads the code of the last line, and a sentence whose lines all carry one code cannot show it. The new test uses a sentence whose first four lines are D5 and the cut ones D19.",
+   "evidence": "original: 5 passed twice (1 of them this test); mutant: 1 failed, 'At index 4 diff: the definition entry is not cited: a sentence about D1 retention ... and 2 more (not listed...) != D19 and 2 more (not listed...)'. Same test kills 1357:30."
+  }
+ ]
+}

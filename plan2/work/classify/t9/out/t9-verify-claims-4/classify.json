@@ -1,0 +1,135 @@
+{
+ "batch": "t9-verify-claims-4",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:234:18:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The key of a lemma in _LEMMAS is an opaque label: it is read only through _LEMMA_OF (form to lemma) and _event_lemmas (a set of those labels) and then compared with other labels from the same tables, or tested as a key of _LEMMAS[cause_kind]. Adding an X to one key renames the label consistently in all three places and cannot collide with another lemma. No message prints a lemma (the messages quote forms, never lemmas), and nothing outside verify_claims.py reads _LEMMAS.",
+   "evidence": "Differential run (cls.py run): a hash of the table of forms by cause kind and of the partition of all forms by lemma is c1620f9716bb0550 on the original and on this mutant; only the key text differs. _LEMMAS/_LEMMA_OF are read only at verify_claims.py lines 371, 446, 1177, 1198, 1203.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:235:26:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The key of a lemma in _LEMMAS is an opaque label: it is read only through _LEMMA_OF (form to lemma) and _event_lemmas (a set of those labels) and then compared with other labels from the same tables, or tested as a key of _LEMMAS[cause_kind]. Adding an X to one key renames the label consistently in all three places and cannot collide with another lemma. No message prints a lemma (the messages quote forms, never lemmas), and nothing outside verify_claims.py reads _LEMMAS.",
+   "evidence": "Differential run (cls.py run): a hash of the table of forms by cause kind and of the partition of all forms by lemma is c1620f9716bb0550 on the original and on this mutant; only the key text differs. _LEMMAS/_LEMMA_OF are read only at verify_claims.py lines 371, 446, 1177, 1198, 1203.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:238:15:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The key of a lemma in _LEMMAS is an opaque label: it is read only through _LEMMA_OF (form to lemma) and _event_lemmas (a set of those labels) and then compared with other labels from the same tables, or tested as a key of _LEMMAS[cause_kind]. Adding an X to one key renames the label consistently in all three places and cannot collide with another lemma. No message prints a lemma (the messages quote forms, never lemmas), and nothing outside verify_claims.py reads _LEMMAS.",
+   "evidence": "Differential run (cls.py run): a hash of the table of forms by cause kind and of the partition of all forms by lemma is c1620f9716bb0550 on the original and on this mutant; only the key text differs. _LEMMAS/_LEMMA_OF are read only at verify_claims.py lines 371, 446, 1177, 1198, 1203.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:239:13:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The key of a lemma in _LEMMAS is an opaque label: it is read only through _LEMMA_OF (form to lemma) and _event_lemmas (a set of those labels) and then compared with other labels from the same tables, or tested as a key of _LEMMAS[cause_kind]. Adding an X to one key renames the label consistently in all three places and cannot collide with another lemma. No message prints a lemma (the messages quote forms, never lemmas), and nothing outside verify_claims.py reads _LEMMAS.",
+   "evidence": "Differential run (cls.py run): a hash of the table of forms by cause kind and of the partition of all forms by lemma is c1620f9716bb0550 on the original and on this mutant; only the key text differs. _LEMMAS/_LEMMA_OF are read only at verify_claims.py lines 371, 446, 1177, 1198, 1203.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:240:19:str:append-X",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The key of a lemma in _LEMMAS is an opaque label: it is read only through _LEMMA_OF (form to lemma) and _event_lemmas (a set of those labels) and then compared with other labels from the same tables, or tested as a key of _LEMMAS[cause_kind]. Adding an X to one key renames the label consistently in all three places and cannot collide with another lemma. No message prints a lemma (the messages quote forms, never lemmas), and nothing outside verify_claims.py reads _LEMMAS.",
+   "evidence": "Differential run (cls.py run): a hash of the table of forms by cause kind and of the partition of all forms by lemma is c1620f9716bb0550 on the original and on this mutant; only the key text differs. _LEMMAS/_LEMMA_OF are read only at verify_claims.py lines 371, 446, 1177, 1198, 1203.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:376:67:elem:delete-3",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "Without the form `pure mix` the word `pure` still refuses the sentence, so every refusal test (they match the prefix `D10 refused phrase`) passes, but the problem line that goes back to the model now quotes 'pure' instead of the listed phrase 'pure mix'. The contract lists `pure mix` as a form of the class and no test pins which word a problem names for it.",
+   "evidence": "tests/test_gap_t9_verify_claims_4.py::test_a_problem_names_the_phrase_of_the_list_and_not_the_shorter_word_inside_it: original 9 passed (run twice); mutant 1 failed, assert names(['D10 refused phrase (\\'pure\\') ...'], 'pure mix') is False. Only this test kills it.",
+   "test": "tests/test_gap_t9_verify_claims_4.py::test_a_problem_names_the_phrase_of_the_list_and_not_the_shorter_word_inside_it"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:385:60:elem:delete-15",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The two hypothesis-only forms are searched through the module constant _HYPOTHESIS_ONLY (_SEARCH['hypothesis_only']), and WORD_CLASSES['retention_lifecycle'].forms is read at one place only (line 719), through a filter `if f not in _HYPOTHESIS_ONLY` that removes exactly these two forms again. So the mutant changes only the content of the constant WORD_CLASSES['retention_lifecycle'].forms (17 forms, 15 in the mutant), which no entry point reads unfiltered; no count test covers this class.",
+   "evidence": "Differential run: the 28 compiled patterns of _SEARCH are identical (hash eb2cd5fffd26554f) on the original and on the mutant, while len(WORD_CLASSES['retention_lifecycle'].forms) is 17 vs 15. grep shows WORD_CLASSES is read in verify_claims.py (lines 700-729) and in two tests that count other classes only.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:444:29:elem:delete-1",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "Dropping `is correct` from _AGREE turns it into a disagree word: a premise sentence that says `The brief is correct that ...` citing an agreement that says yes is refused as `disagree word against yes`, and one citing `no` would pass. The tests of D18 only type `is right`, `agrees` and `differs`, and the form test needs no more than the prefix `D18 agree or disagree words`.",
+   "evidence": "tests/test_gap_t9_verify_claims_4.py::test_every_agree_word_of_the_premise_is_met_by_an_agreement_that_says_yes[is correct]: original 9 passed (twice); mutant 1 failed, assert ['D18 disagree word against yes (\\'is correct\\') need a cited agreement entry that says no'] == []. Also covered by [matches] for the neighbour mutant.",
+   "test": "tests/test_gap_t9_verify_claims_4.py::test_every_agree_word_of_the_premise_is_met_by_an_agreement_that_says_yes[is correct]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:444:51:elem:delete-3",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "Dropping `matches` from _AGREE turns it into a disagree word, so an allowed premise sentence `The brief matches ...` with an agreement that says yes is refused as `disagree word against yes`. No test types `matches` against the state of an agreement entry.",
+   "evidence": "tests/test_gap_t9_verify_claims_4.py::test_every_agree_word_of_the_premise_is_met_by_an_agreement_that_says_yes[matches]: original 9 passed (twice); mutant 1 failed, assert ['D18 disagree word against yes (\\'matches\\') need a cited agreement entry that says no'] == [].",
+   "test": "tests/test_gap_t9_verify_claims_4.py::test_every_agree_word_of_the_premise_is_met_by_an_agreement_that_says_yes[matches]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:453:79:elem:delete-9",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "`rises` is one of the words that count only beside a figure (a noun elsewhere). Without it in _AT_A_FIGURE, `iOS rises: its share ...` is read like a verb against the cited change of the segment and refused when that change fell. The other nine words are pinned by tests (rise, higher, fall, up/down ...), `rises` is not.",
+   "evidence": "tests/test_gap_t9_verify_claims_4.py::test_rises_beside_no_figure_is_a_noun_and_no_direction: original 9 passed (twice); mutant 1 failed, assert not True where refused(['D6 direction: \\'rises\\' says a rise, but E74 holds the change of platform=iOS as a fall'], 'D6 direction').",
+   "test": "tests/test_gap_t9_verify_claims_4.py::test_rises_beside_no_figure_is_a_noun_and_no_direction"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:456:37:elem:delete-2",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "`change_pp` is the change entry of a rate metric such as D1 retention (movement.change_pp). Without it in _CHANGES a direction word is read against no change entry, and `fell` with only that entry cited is refused as `needs the change entry ... cited`. The existing direction tests cite change_pct, own_change_pct and rate_change_pp only.",
+   "evidence": "tests/test_gap_t9_verify_claims_4.py::test_the_change_and_the_change_in_pp_of_the_segment_are_what_a_direction_word_is_read_against[change_pp]: original 9 passed (twice); mutant 1 failed, assert [\"D6 direction: 'fell' needs the change entry of all cited, or a figure right after it, or from A to B\"] == [].",
+   "test": "tests/test_gap_t9_verify_claims_4.py::test_the_change_and_the_change_in_pp_of_the_segment_are_what_a_direction_word_is_read_against[change_pp]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:456:66:elem:delete-4",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "`change` is the absolute change entry (movement.change, split.change). Without it in _CHANGES, `The players fell.` citing only movement.change (a fall) is refused as `needs the change entry ... cited` although the cited entry holds the fall.",
+   "evidence": "tests/test_gap_t9_verify_claims_4.py::test_the_change_and_the_change_in_pp_of_the_segment_are_what_a_direction_word_is_read_against[change]: original 9 passed (twice); mutant 1 failed, assert [\"D6 direction: 'fell' needs the change entry of all cited, or a figure right after it, or from A to B\"] == [].",
+   "test": "tests/test_gap_t9_verify_claims_4.py::test_the_change_and_the_change_in_pp_of_the_segment_are_what_a_direction_word_is_read_against[change]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:553:63:int:127232->127233",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The range now starts at U+1F101 instead of U+1F100. U+1F100 is named DIGIT ZERO FULL STOP, which matches neither branch of _SYMBOL_LETTER (LATIN ... LETTER x, SYMBOL LETTER x, SQUARED xx), so the `if (found := ...)` filter drops it from the table anyway. Unicode names do not change, so this holds on every interpreter.",
+   "evidence": "Differential run: the table _DRAWN_AS has 242 entries and the same hash (4e01caaedf46adf2) on the original and on the mutant; chr(0x1F100) is named DIGIT ZERO FULL STOP and is not in the table.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:553:72:int:127488->127489",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The exclusive end moves from U+1F200 to U+1F201, which only adds U+1F200 itself. U+1F200 is named SQUARE HIRAGANA HOKA, which matches no branch of _SYMBOL_LETTER, so the filter drops it and the translation table is the same. Unicode names do not change.",
+   "evidence": "Differential run: the table _DRAWN_AS has 242 entries and the same hash (4e01caaedf46adf2) on the original and on the mutant; chr(0x1F200) is named SQUARE HIRAGANA HOKA and is not in the table.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:708:69:cond:comp-True",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "The `after` search now holds all ten time words, so each of the second five (when, once, ...), which are refused in every kind, is also reported as a first-five word: `needs an ISO date in the sentence` (a wrong hint, since a date does not lift it) or `is refused in a sentence of kind coincides`, next to the correct `refused in every kind` line. The tests only check that some line starts with `D6 time word`.",
+   "evidence": "tests/test_gap_t9_verify_claims_4.py::test_a_time_word_of_the_second_five_is_refused_in_every_kind_and_in_no_other_way (2 params): original 9 passed (twice); mutant both params failed, assert 2 == 1 (a second line `time word ('when') needs an ISO date in the sentence`, resp. `time word ('once') is refused in a sentence of kind coincides`).",
+   "test": "tests/test_gap_t9_verify_claims_4.py::test_a_time_word_of_the_second_five_is_refused_in_every_kind_and_in_no_other_way[no-date-in-a-describing-sentence]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:711:70:cond:comp-True",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "The `fit` search now holds all the verdict-class forms, so a verdict or refutation word that is no fit word (confirms, proves, rules out ...) gets a second, wrong line `D15 fit word` next to its `D14 verdict word` line (_fit allows only three forms). The tests check the D14 line only.",
+   "evidence": "tests/test_gap_t9_verify_claims_4.py::test_a_verdict_word_is_no_fit_word: original 9 passed (twice); mutant 1 failed, assert (True and not True) with the extra line `D15 fit word ('confirms') is refused in a model sentence ...`.",
+   "test": "tests/test_gap_t9_verify_claims_4.py::test_a_verdict_word_is_no_fit_word"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t9/out/t9-verify-claims-4/test_gap_t9_verify_claims_4.py",
+ "notes": "One test file, 6 test functions (9 test cases), kills the 8 gap mutants (376, 444:29, 444:51, 453, 456:37, 456:66, 708, 711), each by its own assertion on the mutant and all 9 cases passing twice on the original; ruff check and format pass. The 8 other mutants are equivalent: the five lemma keys (234-240) are opaque labels; 385 (WORD_CLASSES['retention_lifecycle'] without the hypothesis-only forms) leaves the 28 compiled _SEARCH patterns identical, so only the constant differs and nothing reads it unfiltered (a count test would pin the constant, not a behaviour, so none was added); the two borders of the symbol-letter range (553) leave the translation table _DRAWN_AS identical."
+}

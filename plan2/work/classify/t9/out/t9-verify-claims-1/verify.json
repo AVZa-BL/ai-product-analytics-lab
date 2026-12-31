@@ -1,0 +1,25 @@
+{
+ "batch": "t9-verify-claims-1",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:177:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Re-ran the AST scan over src/ and tests/ plus a repo-wide grep (the name occurs in no other package or doc): WORD_CLASSES is only read through `[name].forms` (16 times, at import, to build _SEARCH) and `[name].rules`/`.forms` in two shape tests; WordClass is never hashed, set-keyed, replaced, copied, pickled or assigned to. A differential probe (original vs mutant) gave identical table and _SEARCH fingerprints and identical eq, repr, fields, replace, deepcopy and pickle; the only differences are hash() (ok vs TypeError) and setattr (FrozenInstanceError vs ok), neither reachable. frozen=True is also nominal protection only, since WORD_CLASSES is a plain dict that stays assignable and _SEARCH is compiled once at import. The two shape tests pass on the mutant; no test could pin frozen-ness without pinning a dataclass option.",
+   "evidence": "AST scan (ast_scan_v.py): 17 WordClass(...) calls with 0 positional arguments; WORD_CLASSES used only as Subscript->.forms (16, src) and .rules/.forms (tests). Probe: table fp 6ee63ed03762 and _SEARCH fp 9eb4b10f8b8a identical on original and mutant; hash ok vs TypeError, setattr FrozenInstanceError vs ok. Tests tests/test_verify_claims.py and tests/test_claims_b.py -k hold_the_forms pass on the mutant.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:177:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Same scan: all 17 constructions use keywords rules= and forms= with fixed literals at import, so no input can reach a positional call, and no match statement uses WordClass. The probe showed identical table and _SEARCH fingerprints; the only differences are that WordClass(('D1',),('x',)) is accepted by the mutant (TypeError on the original) and __match_args__ becomes ('rules','forms') instead of (). Neither is reachable from check_claims or any entry point. The two shape tests pass on the mutant.",
+   "evidence": "AST scan: 17 constructions, all kw=['rules','forms'], 0 positional. Probe: table fp 6ee63ed03762 and _SEARCH fp 9eb4b10f8b8a identical; positional construction TypeError vs accepted, __match_args__ () vs ('rules','forms'). Shape tests pass on the mutant; reset verified (src equals sandbox).",
+   "severity": "none",
+   "test": ""
+  }
+ ],
+ "notes": "Both verdicts of the first agent confirmed; no test written, per CLAUDE.md no test can guard these without pinning a dataclass option. Not verified: code outside the repository that might import WordClass (a repo-wide grep finds none)."
+}

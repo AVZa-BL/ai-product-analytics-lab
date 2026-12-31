@@ -11,6 +11,13 @@ for f in sorted(glob.glob(str(T / "out" / "*" / "verify.json"))):
     for r in json.load(open(f))["results"]:
         if r["final_verdict"] == "gap":
             rows.append(r)
+# optional 3rd argument: a chk-gaps output file whose KILLS/NOKILL ids are skipped (resume after an interrupted run)
+done = set()
+if len(sys.argv) > 3:
+    for l in open(sys.argv[3]):
+        if l.startswith(("KILLS", "NOKILL")):
+            done.add(l.split()[1])
+rows = [r for r in rows if r["id"] not in done]
 def cls(*a):
     return subprocess.run([sys.executable, "-I", str(HERE / "cls.py"), *a], capture_output=True, text=True)
 bad = 0

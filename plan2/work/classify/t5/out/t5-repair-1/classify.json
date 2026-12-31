@@ -1,0 +1,71 @@
+{
+ "batch": "t5-repair-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/repair.py:34:8:call:pass",
+   "verdict": "unpinned-text",
+   "severity": "none",
+   "why": "The mutant skips super().__init__(\"; \".join(violations)), so str(AnswerError) is the list repr instead of the violations joined by '; '. The only reader of str(error) is the ProposerError text at repair.py:131 (stderr at exit 4); .violations, the SCHEMA problems and the feedback lines are unchanged, and neither contract nor design fixes that wording (tests match only the prefix 'wrong structure after N attempt').",
+   "evidence": "Differential run: original message ends ': not an object; nothing to read', mutant ends \": ['not an object', 'nothing to read']\"; args ('a; b',) vs (['a', 'b'],). No other src code reads str() of an AnswerError (draft.py and premise.py only raise it).",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:38:18:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "Attempt stops being a frozen value: its fields can be assigned and it becomes unhashable (eq=True without frozen sets __hash__ to None). No code in src assigns to or hashes it, and no test did, so all 4,487 tests pass; the project guards the same property on Fact and Diagnosis.",
+   "evidence": "tests/test_gap_t5_repair_1.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[attempt]: original 4 passed twice; mutant: 1 failed, 'DID NOT RAISE FrozenInstanceError' on setattr of the first field. Differential run: original assign raises FrozenInstanceError and hash works, mutant assigns silently and hash raises TypeError.",
+   "test": "tests/test_gap_t5_repair_1.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[attempt]"
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:38:32:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "kw_only=True on Attempt makes a positional construction a TypeError (Attempt and RepairResult each hold two same-typed tuple fields that could be transposed silently). Every call site in src uses keywords, so only a positional caller sees the difference, and none exists.",
+   "evidence": "tests/test_gap_t5_repair_1.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[attempt]: original 4 passed twice; mutant: 1 failed, 'DID NOT RAISE TypeError' on the positional construction. Differential run: original positional call raises TypeError, mutant builds the object.",
+   "test": "tests/test_gap_t5_repair_1.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[attempt]"
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:48:18:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "AttemptLog stops being a frozen value: its fields can be assigned and it becomes unhashable (eq=True without frozen sets __hash__ to None). No code in src assigns to or hashes it, and no test did, so all 4,487 tests pass; the project guards the same property on Fact and Diagnosis.",
+   "evidence": "tests/test_gap_t5_repair_1.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[log]: original 4 passed twice; mutant: 1 failed, 'DID NOT RAISE FrozenInstanceError' on setattr of the first field. Differential run: original assign raises FrozenInstanceError and hash works, mutant assigns silently and hash raises TypeError.",
+   "test": "tests/test_gap_t5_repair_1.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[log]"
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:48:32:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "kw_only=True on AttemptLog makes a positional construction a TypeError (Attempt and RepairResult each hold two same-typed tuple fields that could be transposed silently). Every call site in src uses keywords, so only a positional caller sees the difference, and none exists.",
+   "evidence": "tests/test_gap_t5_repair_1.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[log]: original 4 passed twice; mutant: 1 failed, 'DID NOT RAISE TypeError' on the positional construction. Differential run: original positional call raises TypeError, mutant builds the object.",
+   "test": "tests/test_gap_t5_repair_1.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[log]"
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:56:18:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "RepairResult stops being a frozen value: its fields can be assigned and it becomes unhashable (eq=True without frozen sets __hash__ to None). No code in src assigns to or hashes it, and no test did, so all 4,487 tests pass; the project guards the same property on Fact and Diagnosis.",
+   "evidence": "tests/test_gap_t5_repair_1.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[result]: original 4 passed twice; mutant: 1 failed, 'DID NOT RAISE FrozenInstanceError' on setattr of the first field. Differential run: original assign raises FrozenInstanceError and hash works, mutant assigns silently and hash raises TypeError.",
+   "test": "tests/test_gap_t5_repair_1.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[result]"
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:56:32:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "kw_only=True on RepairResult makes a positional construction a TypeError (Attempt and RepairResult each hold two same-typed tuple fields that could be transposed silently). Every call site in src uses keywords, so only a positional caller sees the difference, and none exists.",
+   "evidence": "tests/test_gap_t5_repair_1.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[result]: original 4 passed twice; mutant: 1 failed, 'DID NOT RAISE TypeError' on the positional construction. Differential run: original positional call raises TypeError, mutant builds the object.",
+   "test": "tests/test_gap_t5_repair_1.py::test_the_record_of_the_attempts_cannot_be_changed_and_is_built_by_name[result]"
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:140:18:cmp:Gt->GtE",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "With exactly 40 repairable problems the mutant still enters the cut branch: more is 0 and a spurious line '... and 0 more problems of the same kinds' is appended, so 41 lines go to the model in the repair prompt and into feedback_sent of the log. The existing test only uses 41 problems, so the boundary at 40 is not pinned.",
+   "evidence": "tests/test_gap_t5_repair_1.py::test_exactly_forty_problems_go_back_whole_with_no_line_about_more: original 4 passed twice; mutant: 1 failed, 'assert 41 == 40' on len(feedback_sent). Differential run: _feedback_lines for 40 problems gives 40 lines on the original and 41 (last '... and 0 more problems') on the mutant.",
+   "test": "tests/test_gap_t5_repair_1.py::test_exactly_forty_problems_go_back_whole_with_no_line_about_more"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t5/out/t5-repair-1/test_gap_t5_repair_1.py",
+ "notes": "Two tests in one file kill 7 of 8 mutants; the AnswerError.__init__ mutant is unpinned text. The six dataclass-option mutants are minor gaps (no product output changes): under CLAUDE.md the parent may drop the one parametrized test as low value; it is 14 lines and mirrors the existing frozen-record tests (test_ledger, test_report). Mutants were applied one at a time and src reset after each; the whole suite was not run."
+}

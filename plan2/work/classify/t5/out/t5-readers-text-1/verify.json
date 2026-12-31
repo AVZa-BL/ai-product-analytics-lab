@@ -1,0 +1,16 @@
+{
+ "batch": "t5-readers-text-1",
+ "test_file": "",
+ "notes": "Single survivor; first agent's equivalent verdict confirmed by an independent differential run and a caller review. No test written. Scratch copy removed.",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/readers/text.py:56:43:str:append-X",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Re-ran an independent differential over all 0x110000 code points in four wrappings (c, 'a'+c+'b', c+c, ' '+c+' ') and hashed the repr of each clean_text output: original and mutant give the same sha256 (3a574b99...). In the code, kept is a generator over a str, so c is always one character and the widened test c in \"\\n\\tX\" can only newly match 'X', whose category is Lu, so the second operand (category not in Cc, Cf) already keeps it; the translate step only maps no-break spaces to ' '. All callers (read_text, docx add, table _filled_rows from csv.reader, header line 219 from a regex group) pass str, and a non-str would fail at .translate in both versions, so no error or type difference is reachable.",
+   "evidence": "unicodedata.category('X') == 'Lu'; clean_text('X') == 'X' on original and mutant; full-range differential hash identical on both (3a574b99e6a124f2cbf2c3f30a545c68bc60bc7aceff3304bfc1abbcf0415af4)."
+  }
+ ]
+}

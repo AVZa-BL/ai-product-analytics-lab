@@ -1,0 +1,15 @@
+{
+ "batch": "t5-readers-players-1",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/readers/players.py:35:11:cond:if-True",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The mutant makes the day memo in read_players always re-parse; I confirmed it is active (3 identical rows: 2 parse_day calls on the original, 6 on the mutant). parse_day (periods.py:91-98) is a pure function of its text (ASCII-only regex fullmatch plus date(); only ValueError, which becomes PeriodError, is possible), and `days` is local to read_players and only ever read back as days[text] right after being written, so the stored date or None, the problems, the messages, the key order of both returned dicts and their types cannot change. Only object identity of equal immutable dates and the run time differ; nothing in the contract or design states a run-time property of this reader, and the sole speed test (20 s bound, quadratic guard) could only be tightened to a parse_day call count that pins the implementation, not behaviour.",
+   "evidence": "Own differential run (verify_diff.py, seeds 1 and 2, 1200 random players CSVs: valid and invalid dates such as 2026-02-30, month 13, year 0000, 29 Feb in leap and non-leap years, Arabic-Indic digits, trailing newline, leading space, 5000-character cells, empty and non-ASCII ids, both column orders, repeated ids and dates): original and mutant give identical results (608 returns, 592 InputError, 0 other exceptions), with the same sha256 of repr of results, messages, problems and dict key order (e93412fd9ba457ee and bc98669efe3c7569 in both). Unverified: wall time beyond the first agent's two measurements (0.18 s vs 0.37 s on 116,229 rows)."
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+[
+ {
+  "name": "t6-report-1",
+  "module": "analyst_iv_diagnose/report.py",
+  "functions": [
+   "Diagnosis",
+   "_fell",
+   "_mapping",
+   "_mapping_json",
+   "_sentence",
+   "_sentences",
+   "_write_part",
+   "render_markdown"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/report.py:107:32:bool:True->False",
+   "analyst_iv_diagnose/report.py:146:22:cond:ifexp-False",
+   "analyst_iv_diagnose/report.py:153:42:cond:ifexp-True",
+   "analyst_iv_diagnose/report.py:236:43:boolop:And->Or",
+   "analyst_iv_diagnose/report.py:236:61:int:0->1",
+   "analyst_iv_diagnose/report.py:255:7:cond:if-True",
+   "analyst_iv_diagnose/report.py:258:11:cond:if-True",
+   "analyst_iv_diagnose/report.py:258:29:boolop:And->Or",
+   "analyst_iv_diagnose/report.py:264:55:boolop:Or->And",
+   "analyst_iv_diagnose/report.py:274:15:return:return-None",
+   "analyst_iv_diagnose/report.py:324:15:return:return-None",
+   "analyst_iv_diagnose/report.py:379:53:elem:delete-1",
+   "analyst_iv_diagnose/report.py:379:63:elem:delete-2",
+   "analyst_iv_diagnose/report.py:379:72:elem:delete-3",
+   "analyst_iv_diagnose/report.py:527:69:int:438->439"
+  ]
+ },
+ {
+  "name": "t6-report-2",
+  "module": "analyst_iv_diagnose/report.py",
+  "functions": [
+   "write_outputs"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/report.py:557:51:bool:True->False",
+   "analyst_iv_diagnose/report.py:559:58:bool:True->False"
+  ]
+ },
+ {
+  "name": "t6-tables-1",
+  "module": "analyst_iv_diagnose/tables.py",
+  "functions": [
+   "_by_kind",
+   "_check_text",
+   "_escape",
+   "_interval",
+   "_ratio_block",
+   "_split_block",
+   "_typed_cells",
+   "range_table",
+   "split_tables"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/tables.py:181:36:cmp:LtE->Lt",
+   "analyst_iv_diagnose/tables.py:181:39:int:65535->65536",
+   "analyst_iv_diagnose/tables.py:369:7:cond:if-False",
+   "analyst_iv_diagnose/tables.py:369:22:str:append-X",
+   "analyst_iv_diagnose/tables.py:418:22:elem:delete-0",
+   "analyst_iv_diagnose/tables.py:476:36:cond:ifexp-False",
+   "analyst_iv_diagnose/tables.py:523:39:cond:ifexp-False",
+   "analyst_iv_diagnose/tables.py:533:69:cond:ifexp-True",
+   "analyst_iv_diagnose/tables.py:570:11:cond:if-True",
+   "analyst_iv_diagnose/tables.py:601:46:cond:ifexp-True",
+   "analyst_iv_diagnose/tables.py:608:47:cond:comp-True",
+   "analyst_iv_diagnose/tables.py:609:11:cond:if-True",
+   "analyst_iv_diagnose/tables.py:615:32:cond:ifexp-False",
+   "analyst_iv_diagnose/tables.py:642:50:cond:ifexp-True",
+   "analyst_iv_diagnose/tables.py:710:19:boolop:Or->And",
+   "analyst_iv_diagnose/tables.py:712:43:boolop:Or->And"
+  ]
+ },
+ {
+  "name": "t6-tables-2",
+  "module": "analyst_iv_diagnose/tables.py",
+  "functions": [
+   "_evidence_level",
+   "contrast_table",
+   "events_table",
+   "fit_line",
+   "gate_line",
+   "installs_table",
+   "retention_tables"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/tables.py:725:15:return:return-None",
+   "analyst_iv_diagnose/tables.py:746:7:cond:if-True",
+   "analyst_iv_diagnose/tables.py:748:23:cond:ifexp-True",
+   "analyst_iv_diagnose/tables.py:778:22:cond:ifexp-False",
+   "analyst_iv_diagnose/tables.py:778:47:str:append-X",
+   "analyst_iv_diagnose/tables.py:810:15:return:return-None",
+   "analyst_iv_diagnose/tables.py:884:64:int:4->5",
+   "analyst_iv_diagnose/tables.py:884:68:elem:delete-1",
+   "analyst_iv_diagnose/tables.py:884:80:elem:delete-4",
+   "analyst_iv_diagnose/tables.py:897:15:return:return-None",
+   "analyst_iv_diagnose/tables.py:905:26:boolop:Or->And",
+   "analyst_iv_diagnose/tables.py:971:55:cond:ifexp-True",
+   "analyst_iv_diagnose/tables.py:1065:85:cond:ifexp-True"
+  ]
+ },
+ {
+  "name": "t6-verify-1",
+  "module": "analyst_iv_diagnose/verify.py",
+  "functions": [
+   "DraftOutcome"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify.py:49:18:bool:True->False",
+   "analyst_iv_diagnose/verify.py:49:32:bool:True->False"
+  ]
+ }
+]

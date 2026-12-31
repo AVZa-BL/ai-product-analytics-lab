@@ -1,0 +1,79 @@
+{
+ "batch": "t8-verify-binding-2",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t8/out/t8-verify-binding-2/test_gap_t8_verify_binding_2_v.py",
+ "notes": "Gap tests for 527:58, 527:85, 633:39, 652:55, 710:62, 735:11 and 736:8 stay in the first agent's file test_gap_t8_verify_binding_2.py (7 tests, each proven on the original twice and failed by the mutants with assertions about behaviour; it adds two ledgers to VARIANTS of test_verify_binding.py at import, which belong in VARIANTS itself when merged). 584:43 changed from equivalent to gap (minor): new test in my file test_gap_t8_verify_binding_2_v.py (one test, also adds one VARIANTS ledger at import); all three test files pass together with test_verify_binding.py (103 tests) on the original, ruff check and format clean. Use absolute DEST paths with cls.py: a relative one imports the sandbox package.",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:527:58:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed: the contract says S alone has the stated sign, and a segment at exactly 0 has neither sign; no existing case puts a 0 into an enumeration. The test (two VARIANTS ledgers with one platform at 0.00, parametrized fell/rose) passes on the original twice and fails on the mutant with a behavioural assertion. Minimal and honest: one parametrized test, two mutants, no prose matching.",
+   "evidence": "Original: 7 passed twice (tests/test_gap_t8_verify_binding_2.py). Mutant 527:58: FAILED ...[fell], AssertionError: assert ['D5 enumeration sign: platform=iOS is not the only one that fell: E83 also fell'] == [].",
+   "test": "tests/test_gap_t8_verify_binding_2.py::test_a_platform_that_did_not_move_has_neither_fallen_nor_risen[fell]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:527:85:cmp:Gt->GtE",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed: the zero boundary of the rose side is untested; with >= 0 a flat segment counts as having risen and the true enumeration is refused. Same parametrized test, rose case; fails on the mutant with a behavioural assertion and passes on the original.",
+   "evidence": "Mutant 527:85: FAILED ...[rose], AssertionError: assert ['D5 enumeration sign: platform=Android is not the only one that rose: E74 also rose'] == [].",
+   "test": "tests/test_gap_t8_verify_binding_2.py::test_a_platform_that_did_not_move_has_neither_fallen_nor_risen[rose]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:584:43:cond:comp-True",
+   "final_verdict": "gap",
+   "changed": true,
+   "severity": "minor",
+   "reason": "Refuted the equivalence: the 'at most one share entry per segment' premise fails for a CSV with two dimension columns whose dim=value strings coincide (columns `a` and `a=b`, cells `b=y` and `y`); readers/breakdown.py forbids only reserved, empty or repeated names, and the real ledger then holds two share_of_change entries of seg `a=b=y`, one blank and withheld (E94) and one of 75.0 (E46). Cited withheld-first, the original skips the withheld entry and adds `D9 share sign` for the next one, the mutant returns at once and loses that line; the sentence is refused either way (shares of two dimensions, withheld share), so only a problem line differs. Wrote one small test (a second share of Android under dim `platform=Android` next to its withheld one) that passes on the original twice and fails on the mutant.",
+   "evidence": "Differential on a ledger built from the CSV through additive_splits/facts/withhold: original lines [D9 withheld share, D9 shares of two dimensions, D9 share sign (E46 reads 75.0)], mutant lacks the share sign line with E94 first. New test: original 1 passed twice (ruff clean), mutant 584:43: FAILED, assert [] != [].",
+   "test": "tests/test_gap_t8_verify_binding_2_v.py::test_the_share_that_the_words_are_read_against_is_the_first_that_is_not_withheld"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:633:39:str:append-X",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Confirmed: with `allX` a sentence that declares the total and cites a segment's range entry gets an extra, misleading `D11 no range entry for the segment: no cited range entry is of all` line (D5 refuses the sentence in both). The test passes on the original and fails on the mutant by assertion on that line; existing cases only declare None or a segment, never `all`.",
+   "evidence": "Mutant 633:39: FAILED, AssertionError: assert ['D11 no range entry for the segment: no cited range entry is of all; a segment has one only where a change-log scope names it'] == [].",
+   "test": "tests/test_gap_t8_verify_binding_2.py::test_a_sentence_about_the_total_is_asked_for_no_range_of_a_segment"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:652:55:cond:ifexp-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Confirmed: draft.py takes `predicts` on any kind and D15 refuses it later, and verify.py runs check_binding on every sentence, so with the mutant a describes sentence with `predicts` also gets `D5 prediction not read`. The test (kind describes, predicts set) passes on the original and fails on the mutant by assertion; existing prediction tests all use kind hypothesis.",
+   "evidence": "Mutant 652:55: FAILED, AssertionError: assert ['D5 prediction not read: segment_holds_movement reads E76; the sentence cites none of them'] == [].",
+   "test": "tests/test_gap_t8_verify_binding_2.py::test_only_a_hypothesis_is_asked_for_the_entries_its_prediction_reads"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:710:62:boolop:Or->And",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "reason": "Confirmed: the line goes to the model in the repair loop and names the cited effects by id; with `and` it says `none` when effects are cited and nothing when none are. Not unpinned text: the ids are content, not wording. The test checks only how the line ends (ids or `none`), two parametrized cases, both fail on the mutant.",
+   "evidence": "Mutant 710:62: 2 failed, [none] assert '...it cites '.endswith('it cites none'), [one] assert '...it cites none'.endswith('it cites E124').",
+   "test": "tests/test_gap_t8_verify_binding_2.py::test_the_effects_line_names_the_entries_the_sentence_cites"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:735:11:cond:comp-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed: with `if True` the shares of another segment satisfy len(mine) >= 2 and the D10 shares refusal disappears (a single share next to another entry would raise KeyError). The existing hidden-character row cites one own_change_pct entry, which the mutant treats alike, so it does not pin this. The new test cites the two shares of Android in a sentence declaring iOS, passes on the original and fails on the mutant.",
+   "evidence": "Mutant 735:11: FAILED, assert [] != [] (no `D10 shares` line).",
+   "test": "tests/test_gap_t8_verify_binding_2.py::test_the_two_shares_of_a_sentence_are_those_of_its_declared_segment"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:736:8:boolop:And->Or",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed: with `or` every split entry, every share statistic and every entry of the segment passes the filter, so the shares of another segment are taken as the declared ones and the D10 refusal is lost (KeyError when one share stands next to another entry). Killed by the same test as 735:11, which pins one behaviour honestly.",
+   "evidence": "Mutant 736:8: FAILED, assert [] != [] (no `D10 shares` line).",
+   "test": "tests/test_gap_t8_verify_binding_2.py::test_the_two_shares_of_a_sentence_are_those_of_its_declared_segment"
+  }
+ ]
+}

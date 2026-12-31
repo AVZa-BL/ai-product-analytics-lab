@@ -1,0 +1,23 @@
+{
+ "batch": "t7u-verify-binding-1",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t7u/out/t7u-verify-binding-1/test_gap_t7u_verify_binding_1.py",
+ "notes": "One parametrized test (2 cases) kills both survivors; each case kills exactly one. Both are the same hole: the reversal form of D10 loses one of its required cites without any refusal. No other check (D2 figure, D6 direction) catches the missing reversal entry; the missing overall change is caught by D2 only when the sentence quotes the overall figure.",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:772:8:call:pass",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "The line adds 'the overall change (movement change_pp)' to the D10 reversal-form problem when the sentence does not cite the movement change_pp entry, which the contract (D10, reversal) requires. With the mutant the reversal form passes the binding check with no D10 line at all. No existing row cites the form without the overall change, so line 772 was never executed by any test.",
+   "evidence": "original: 2 passed (run twice); mutant: 1 failed, 1 passed (case change_pp: assert 'no problem begins with D10 reversal form: the form cites the overall change (movement change_pp)'; the problems are only D2 figure). Differential: with the figure left out of the text the mutant gives no D10 line.",
+   "test": "tests/test_gap_t7u_verify_binding_1.py::test_the_reversal_form_that_does_not_cite_the_overall_change_or_the_reversal_entry_is_refused[change_pp-the overall change (movement change_pp)]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:774:8:call:pass",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "The line adds 'the reversal entry' to the D10 reversal-form problem when no split.reversal entry is cited; the contract says the form cites the reversal entry (reading yes). With the mutant the sentence that cites everything but the reversal entry gets no problem at all, so the 'stands only where reversal reads yes' check below it is also skipped (held is empty). No row cites the form without the reversal entry.",
+   "evidence": "original: 2 passed (run twice); mutant: 1 failed, 1 passed (case reversal: assert 'no problem begins with D10 reversal form: the form cites the reversal entry'; the problems are: [] ).",
+   "test": "tests/test_gap_t7u_verify_binding_1.py::test_the_reversal_form_that_does_not_cite_the_overall_change_or_the_reversal_entry_is_refused[reversal-the reversal entry]"
+  }
+ ]
+}

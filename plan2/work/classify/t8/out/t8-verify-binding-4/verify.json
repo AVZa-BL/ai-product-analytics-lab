@@ -1,0 +1,142 @@
+{
+ "batch": "t8-verify-binding-4",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:900:11:cond:if-False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree. `seg` is None only when `_reading` found no relation entry with ev == event.id, and `entry('relation', ev=event.id, ...)` requires exactly that ev, so it finds nothing with or without the guard. Tried the no-relation ledgers (relations removed, day pair) with every declared segment and window, F3/F3b/F6/F4: no difference.",
+   "evidence": "Own differential battery (OUT/v_diff.py, 1886 cases: lag 4/1/0/-2/none, plain and withheld lag, F3/F6/F4/F5 sentences, segments iOS/none/all/Android/unknown, windows W1/None/W0, ledgers case, no relations, no candidates, daypair, retention6w, campaign_logged, _begin and lag_frame direct) gave 0 differing cases on the original against this mutant (0 differing); pipeline fixtures: daypair holds 0 relation segments per event, all others 1.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:905:23:cond:ifexp-False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree. With seg None the mutant looks up `candidates` entries whose `seg` equals None, but `locations.parse` makes `seg` a required string key of the family (and `_held` parses every location), so no entry can match. Tried F4 on ledgers with no relation and with no candidates: no difference.",
+   "evidence": "Own differential battery (OUT/v_diff.py, 1886 cases: lag 4/1/0/-2/none, plain and withheld lag, F3/F6/F4/F5 sentences, segments iOS/none/all/Android/unknown, windows W1/None/W0, ledgers case, no relations, no candidates, daypair, retention6w, campaign_logged, _begin and lag_frame direct) gave 0 differing cases on the original against this mutant (0 differing); locations.py FamilySpec candidates required=('win','seg','stat').",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:967:47:int:1->0",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree. In the else branch of `_lag` (no date, no n) `sign` is read only by the `elif given['n'] is not None` branch, which cannot run because given['n'] is None there. Control-flow proof; the battery (F3 on the onset day, F3 by 0 days, all lags) agrees.",
+   "evidence": "Own differential battery (OUT/v_diff.py, 1886 cases: lag 4/1/0/-2/none, plain and withheld lag, F3/F6/F4/F5 sentences, segments iOS/none/all/Android/unknown, windows W1/None/W0, ledgers case, no relations, no candidates, daypair, retention6w, campaign_logged, _begin and lag_frame direct) gave 0 differing cases on the original against this mutant (0 differing).",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:971:45:boolop:Or->And",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree. The expression is the `written` argument of `_slot` on the `lag is None` branch, i.e. entry None, withheld or valueless, and `_slot` returns its 'has no entry' line before it uses `written`; the message does not contain it. Tried withheld lag entries as well as absent ones (the first agent had only absent): no difference.",
+   "evidence": "Own differential battery (OUT/v_diff.py, 1886 cases: lag 4/1/0/-2/none, plain and withheld lag, F3/F6/F4/F5 sentences, segments iOS/none/all/Android/unknown, windows W1/None/W0, ledgers case, no relations, no candidates, daypair, retention6w, campaign_logged, _begin and lag_frame direct) gave 0 differing cases on the original against this mutant (0 differing).",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:985:7:cond:if-False",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Agree. With the guard off an F6 sentence with a date other than the event's is accepted. The first agent's test passes twice on the original and fails on this mutant with `assert False` on refused([], 'D13 frame slot: the date is 2026-11-20'); no other test of the file fails on it.",
+   "evidence": "original: 5 passed twice; mutant: only test_the_date_of_an_f6_frame_is_the_date_of_the_event fails (no D13 line). Own battery on the mutant: 155 differing cases.",
+   "test": "tests/test_gap_t8_verify_binding_4.py::test_the_date_of_an_f6_frame_is_the_date_of_the_event",
+   "severity": "result"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1047:7:cond:if-False",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Agree, as format. The refusal and its start `D13 installs clause` stay (existing test pins that), but the model-facing repair line loses the three shapes (statement template and the two 'not read' clauses) the contract lists for <installs> and offers only the allowed one; model-prompt wording is a gap, not unpinned text. The test asserts the three shapes in the line and passes twice on the original; it fails on the mutant with `'installs fell <x>%' in \"...is the installs statement, because...\"`.",
+   "evidence": "original: 5 passed twice; mutant: only the shapes test fails. Problem.message goes to the model through repair._feedback_lines. Own battery on the mutant: 155 differing cases.",
+   "test": "tests/test_gap_t8_verify_binding_4.py::test_an_unrecognised_installs_clause_is_refused_with_the_three_shapes_that_can_be_written",
+   "severity": "format"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1067:83:boolop:Or->And",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Agree. `windows and 'W1'` is None for a sentence that declares no window (and W1 for W0), so `_statement` finds no installs entry and a correct filter is refused with four 'no entry' lines; `or 'W1'` is the default that `_installs` also uses. The test (windows=None) passes on the original twice and fails on the mutant with 4 extra lines.",
+   "evidence": "original: 5 passed twice; mutant: only test_the_filter_of_a_sentence_that_declares_no_window_reads_the_installs_of_w1 fails (`assert [4 lines] == []`). Own battery: 90 differing cases (windows None and W0).",
+   "test": "tests/test_gap_t8_verify_binding_4.py::test_the_filter_of_a_sentence_that_declares_no_window_reads_the_installs_of_w1",
+   "severity": "result"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1109:8:call:pass",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Agree. A statement whose first-day entry is withheld or missing is refused by this line alone; without it the sentence passes. The test withholds first_day_below_base of iOS, passes on the original twice and fails on the mutant with `[] == ['frame slot: the first day has no entry ...']`.",
+   "evidence": "original: 5 passed twice; mutant: only test_an_installs_statement_whose_first_day_the_ledger_withholds_is_refused fails. Own battery: 46 differing cases.",
+   "test": "tests/test_gap_t8_verify_binding_4.py::test_an_installs_statement_whose_first_day_the_ledger_withholds_is_refused",
+   "severity": "result"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1134:28:elem:delete-0",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree, for ledgers the pipeline builds. `event_contrast` is called once per event at spec.ages[0] and the contract has one contrast per event, so segs has at most one element and every preference order returns it (measured: at most 1 contrast segment per (event, age) on all 9 fixtures). A hand-built ledger with two contrast series for one event does tell them apart (I built one: mutant reads `all` for a declared iOS), but the Ledger has no loader and only the pipeline writes it.",
+   "evidence": "Own differential battery (OUT/v_diff.py, 1886 cases: lag 4/1/0/-2/none, plain and withheld lag, F3/F6/F4/F5 sentences, segments iOS/none/all/Android/unknown, windows W1/None/W0, ledgers case, no relations, no candidates, daypair, retention6w, campaign_logged, _begin and lag_frame direct) gave 0 differing cases on the original against this mutant (0 differing); OUT/v_segs.py: max contrast segs/(ev,age) = 1 on 9 fixtures; OUT/v_multi.py: hand-built 2-series ledger differs (2 cases).",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1134:52:elem:delete-1",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree, same producer argument as 1134:28: one contrast series per (event, age), so dropping `all` from the preference cannot change the chosen series. It differs only on a hand-built ledger with a second contrast series that sorts before `all` (built one: sentence declaring no segment reads the other series).",
+   "evidence": "Own differential battery (OUT/v_diff.py, 1886 cases: lag 4/1/0/-2/none, plain and withheld lag, F3/F6/F4/F5 sentences, segments iOS/none/all/Android/unknown, windows W1/None/W0, ledgers case, no relations, no candidates, daypair, retention6w, campaign_logged, _begin and lag_frame direct) gave 0 differing cases on the original against this mutant (0 differing); OUT/v_multi.py: hand-built 2-series ledger differs (1 case); 9 fixtures: at most 1 contrast segment per (event, age).",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1134:64:cond:comp-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Agree. With `if True` the first tuple element is taken even if it is not among the contrast series, so a sentence that declares no segment (or another one) reads `no entry` for the three slots, where the original falls back to the event's own contrast. The test (segment none on retention6w) passes on the original twice and fails on the mutant with 3 extra D13 lines.",
+   "evidence": "original: 5 passed twice; mutant: only test_the_contrast_frame_reads_the_contrast_of_the_event_when_the_sentence_declares_no_segment fails. Own battery: 18 differing cases; OUT/v_multi.py also differs.",
+   "test": "tests/test_gap_t8_verify_binding_4.py::test_the_contrast_frame_reads_the_contrast_of_the_event_when_the_sentence_declares_no_segment",
+   "severity": "result"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1139:15:cond:ifexp-False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree. `seg` is None only when no contrast entry has ev == event.id and age == age, and the inner lookup requires both keys, so it returns None for any seg; the guard is redundant. Proof from the code; F5 with the contrast removed from retention6w and campaign_logged and every declared segment showed no difference.",
+   "evidence": "Own differential battery (OUT/v_diff.py, 1886 cases: lag 4/1/0/-2/none, plain and withheld lag, F3/F6/F4/F5 sentences, segments iOS/none/all/Android/unknown, windows W1/None/W0, ledgers case, no relations, no candidates, daypair, retention6w, campaign_logged, _begin and lag_frame direct) gave 0 differing cases on the original against this mutant (0 differing).",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1182:44:elem:delete-1",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree, for pipeline ledgers: events.relations writes one relation series per event (_series(event.scope)), so there is one candidate segment and the order own, all, first is not observable (max 1 relation segment per event on all 9 fixtures; 0 on daypair). Only a hand-built ledger with a second relation series that sorts before 'all' would differ. The tests' own two-series ledger (iOS plus a total at lag 9) does not, because 'all' sorts before 'platform=iOS'.",
+   "evidence": "Own differential battery (OUT/v_diff.py, 1886 cases: lag 4/1/0/-2/none, plain and withheld lag, F3/F6/F4/F5 sentences, segments iOS/none/all/Android/unknown, windows W1/None/W0, ledgers case, no relations, no candidates, daypair, retention6w, campaign_logged, _begin and lag_frame direct) gave 0 differing cases on the original against this mutant (0 differing, including the test ledger with the added total relation at lag 9); OUT/v_segs.py: max relation segs per event = 1.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1188:51:cond:ifexp-True",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree. With an empty kind the mutant's optional noun needs two spaces after `the`, and both callers pass text through `squeezed` (single spaces); also the reader refuses a blank kind, so `_Event.kind` is never empty for a ledger from the pipeline. Differential on `_begin` with kinds '', 'release', 'bank holiday' and 11 texts, raw and squeezed: the only difference is the unsqueezed 'the  Zeta is dated'.",
+   "evidence": "Own differential battery (OUT/v_diff.py, 1886 cases: lag 4/1/0/-2/none, plain and withheld lag, F3/F6/F4/F5 sentences, segments iOS/none/all/Android/unknown, windows W1/None/W0, ledgers case, no relations, no candidates, daypair, retention6w, campaign_logged, _begin and lag_frame direct) gave 0 differing cases on the original against this mutant: 1 differing case, only for the double-spaced text that squeezed() cannot produce; changelog.read_changelog raises InputError for a kind outside EVENT_KINDS.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1200:20:cond:ifexp-False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "reason": "Agree. `lag_frame` has one caller, verify_reasons._statements, reached only via `_product`, whose `log[gate.ev]` (verify_reasons.py:523) raises KeyError first for an event the ledger does not describe; `_log` keys are a subset of `_events` ids (both read the `event` description entries of the same ledger), so `event` is never None at this line. The mutant differs only for a direct call with an unknown id (AttributeError instead of None).",
+   "evidence": "Own differential battery (OUT/v_diff.py, 1886 cases: lag 4/1/0/-2/none, plain and withheld lag, F3/F6/F4/F5 sentences, segments iOS/none/all/Android/unknown, windows W1/None/W0, ledgers case, no relations, no candidates, daypair, retention6w, campaign_logged, _begin and lag_frame direct) gave 0 differing cases on the original against this mutant: 1 differing case, lag_frame(..., 'ev99') raises AttributeError (direct call only); ev5 and ev1 identical.",
+   "test": "",
+   "severity": "none"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t8/out/t8-verify-binding-4/test_gap_t8_verify_binding_4.py",
+ "notes": "All 15 verdicts of the first agent confirmed, none changed. The five gap tests are the first agent's file (copied unchanged into a private copy): 5 passed on the original in two runs; each of the five gap mutants makes exactly its own test fail with an assertion on the behaviour (not a test error), and no other test of the file. I wrote no test of my own, so test_file points at the first agent's file (no _v.py exists). 1134:28, 1134:52 and 1182:44 are equivalent only because the pipeline writes one relation series per event and one contrast per (event, age): a hand-built Ledger with two series would tell them apart (OUT/v_multi.py), and the module docstring does state the preference order, so a reviewer who wants it pinned on hand-built ledgers could call these gaps (format/minor); I judged a test on a ledger the pipeline cannot build not worth keeping under the project rule. Not exhaustive: the batteries are finite; the proofs (900, 905, 967, 971, 1139, 1188, 1200) rest on control flow, locations.parse required keys and the call path. Only the gap test file, the batteries and own scripts were run, never the whole suite. Scratch copy removed; v_diff.py, v_segs.py, v_multi.py stay in the output folder."
+}

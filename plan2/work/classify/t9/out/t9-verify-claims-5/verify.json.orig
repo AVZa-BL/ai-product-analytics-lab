@@ -1,0 +1,84 @@
+{
+ "batch": "t9-verify-claims-5",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:714:68:cond:comp-True",
+   "final_verdict": "gap",
+   "severity": "format",
+   "changed": false,
+   "reason": "Confirmed by my own run. The first agent file passes on the original twice (8 cases), and with the mutant applied all 3 cases of this test fail on `assert not refused(found, 'D9')`: a `D9 share word in kind describes (...)` line is added beside the D13 `frame word` line. The contract keeps share words (D9) and coincidence words (D13) apart, so this is a real behaviour change; the test is small (one parametrized test over 3 of the 5 coincidence words), though one case would also kill the mutant.",
+   "evidence": "Mutant applied: 3 failed, 'where True = refused([\"D9 share word in kind describes (...) ...\"], \"D9\")'. Original: 8 passed, run twice. Scratch copy reset afterwards and diffed identical to the sandbox text.",
+   "test": "tests/test_gap_t9_verify_claims_5.py::test_a_coincidence_word_outside_kind_accounts_is_a_frame_word_and_no_share_word"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:719:70:cond:comp-True",
+   "final_verdict": "unclear",
+   "severity": "none",
+   "changed": true,
+   "reason": "I could not finish the proof: my mutant run was interrupted and plan mode then forbade running further commands. The first agent's claim is not refuted and code reading supports it: `_read` calls `_lifecycle` for every kind, the mutant adds `cohort quality` and `the release hit everyone` to the `lifecycle` search, so a hypothesis sentence that cites a lifecycle entry would get `D19 retention word`, which the test asserts is absent (it passes on the original, twice). Missing: one apply, run and reset of this test node on this mutant. Predicted verdict gap, severity result.",
+   "evidence": "Original: test passed twice (2 cases). Mutant run not completed by me; first agent reported 2 failures with `[D19 retention word ('cohort quality') ...] == []`.",
+   "test": "tests/test_gap_t9_verify_claims_5.py::test_a_hypothesis_that_cites_a_lifecycle_entry_may_write_a_hypothesis_only_form"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:723:23:elem:delete-0",
+   "final_verdict": "unclear",
+   "severity": "none",
+   "changed": true,
+   "reason": "Not re-proved by me because plan mode stopped execution before I reached this mutant. Code reading supports the first agent: `_words('churn', plain)` is the only source of `D19 churn without the check`, and `churn` alone is not in the retention_lifecycle forms, so with the mutant (`churned` only) the test sentence with `churn` and no late_arriving_data check gets no D19 line. The test passes on the original twice. Missing: one apply, run and reset of this node. Predicted verdict gap, severity result (contract D19 names both churn and churned).",
+   "evidence": "Original: passed twice. Mutant run not done by me; first agent reported `assert False where False = refused([], 'D19 churn without the check')`.",
+   "test": "tests/test_gap_t9_verify_claims_5.py::test_churn_as_well_as_churned_needs_the_late_arriving_data_check"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:736:47:elem:delete-1",
+   "final_verdict": "unclear",
+   "severity": "none",
+   "changed": true,
+   "reason": "Not re-proved by me because plan mode stopped execution before I reached this mutant. Code reading supports the first agent: in `_read` the D10 check runs only when `_effect_cited(entries)` or `_EFFECT_WORDS.search(plain)` holds, and the test cites no effect entry, so with `mix effects` gone from `_EFFECT_WORDS` (whole words only, so `mix effect` does not match it) `mixed` stays empty while `rate effects` would still trigger it. The test passes on the original twice. Missing: one apply, run and reset of this node. Predicted verdict gap, severity result.",
+   "evidence": "Original: passed twice. Mutant run not done by me; first agent reported `assert False where False = refused([], 'D10 refused phrase')`.",
+   "test": "tests/test_gap_t9_verify_claims_5.py::test_a_sentence_that_writes_mix_effects_is_read_as_if_it_quoted_one"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:754:61:elem:delete-2",
+   "final_verdict": "unclear",
+   "severity": "none",
+   "changed": true,
+   "reason": "Not re-proved by me because plan mode stopped execution before I reached this mutant. Code reading supports the first agent: in `_distinguishable` the interval dict and `missing` are both built from `_INTERVAL`, so without `interval_level` a sentence that cites the two ends but not the level gets no `(interval_level not cited)` need, while the original refuses it; the existing rows drop all three entries at once. The test passes on the original twice. Missing: one apply, run and reset of this node. Predicted verdict gap, severity result.",
+   "evidence": "Original: passed twice. Mutant run not done by me; first agent reported 'no problem begins with D19 distinguishable from sampling noise: it needs ... (interval_level not cited)'.",
+   "test": "tests/test_gap_t9_verify_claims_5.py::test_distinguishable_needs_the_interval_level_entry_cited_beside_the_two_ends"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:756:35:elem:delete-1",
+   "final_verdict": "unreachable",
+   "severity": "none",
+   "changed": false,
+   "reason": "I tried to refute it and could not. `_unobserved` runs only when the ledger holds `newcombe_low` and `newcombe_high` of the cell; the only writer of retention entries is computed_table._retention, which writes them only `if cell.newcombe`, and cohorts._cells sets `newcombe` only when `state in ('observable','provisional')`, while `cell_state` is written from the same `cell.state`. The only CLI command is `diagnose`, no ledger is loaded from a file, and the existing tests use real fixture ledgers (`met(..., fixture_name=...)`), so no input has an interval beside `not_yet_observable`; the contract only forbids `distinguishable` for provisional cells. The hand-edited ledger difference the first agent found was not re-run by me.",
+   "evidence": "Read-only: grep of src for every writer and reader of `cell_state`/`newcombe` (computed_table.py:799-819, cohorts.py:187-222, gates.py:559, hypotheses.py:673), cli.py has only the `diagnose` subcommand, tests/test_retention_words.py:265 pins `provisional` through a fixture ledger (lag1)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:485:66:elem:delete-1",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "reason": "I re-ran the AST scan: 28 calls of `_pattern` in src and tests (27 in verify_claims.py, 1 in verify_reasons.py, which imports it), every one with exactly one positional argument and no starred argument or keyword. So `*more` is always empty and `'|'.join((a, *more))` equals `'|'.join((a,))`. I looked for a dynamic caller (alias, partial, tests importing it) and found none.",
+   "evidence": "AST scan output: 28 calls, all `len(args)==1`, `len(keywords)==0`; grep shows `_pattern` is imported only by verify_reasons.py and mentioned only in a comment elsewhere."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:834:44:cond:ifexp-True",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "reason": "I could not refute it. For an empty `value` (segment `all`, none, or `dim=` with no value) the mutant gives `earlier\\s+(?:\\s+)?changes`, which accepts exactly the strings of `earlier\\s+changes` with the same start and end, and the group is non-capturing, so no group number or span changes; for a non-empty value the line is unchanged. I checked that `_plain` does not collapse blank runs, so long blank runs can occur, but the only difference then is a quadratic instead of a linear failing match, not an output. I did not re-run the first agent's 1,600-text differential.",
+   "evidence": "Read-only: verify_claims.py:821-854 (`changes` is used only inside `phrases` and `smallest`, no capture group wraps it), `_normal`/`_plain` at 560-601."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:867:60:cond:comp-True",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "reason": "I could not refute it. The dict that `_series` returns is local to `_read` (lines 1358, 1366, 1367); every consumer reads it with `series.get(stat)` followed by an `is None` test (`history`/`position` 899, `entry_of` 906, `median` 952, `smallest`/`history` 977, `_unusual` 1366), so a missing key and a None value give the same result, and nothing tests its length, truthiness, keys or items. I did not re-run the first agent's 50-row differential.",
+   "evidence": "Read-only: grep of `series` in verify_claims.py lists every use; none is `series[...]`, `len`, `if series`, `.items()`, `.values()` or `in series`."
+  }
+ ],
+ "notes": "Plan mode became active partway through, so I could not finish the work. I did not write verify.json, did not run the mutants for 719, 723, 736 and 754 (those four are reported as unclear and changed=true only because their proof is missing), and did not rm -rf the scratch copy. The scratch copy at /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t9/w/t9-verify-claims-5-v is reset (verify_claims.py diffed identical to the sandbox text) and holds a copy of the first agent test file in tests/. Proven by me: the 8 cases of the first agent file pass on the original twice, and mutant 714 fails 3 of 3 cases on the D9 assertion. Argued by reading, not by differential rerun: 485, 834, 867 equivalent and 756 unreachable. I wrote no new test file, so test_file is empty (the first agent file stays the test file). A plan file with the remaining apply/run/reset commands is at /root/.claude/plans/keen-hopping-rossum-agent-a105a5bdb6e7df23e.md. Minimality: the first agent tests are small; the 714 and 719 tests each kill their mutant with one case, so their extra parametrized cases add little. Chat title not renamed: the task is partial."
+}

@@ -1,0 +1,43 @@
+{
+ "batch": "t4-problems-1",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/problems.py:23:18:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I re-ran the differential myself (the first agent probe was reproduced) and tried to refute: searched src for any place that hashes a Problem or a record holding it (sets, dict keys, fromkeys, Counter, caches), assigns a field, subclasses it or pickles or copies it, and found none. The dataclass flag only adds a never-tripped guard (FrozenInstanceError) and a generated __hash__ that nothing calls, so no public entry point (cli, run_diagnosis, readers, verifier) can see a difference; the design and contract fix nothing about it. A test would only pin the declared record shape and nothing in the package would break without it (CLAUDE.md: leave it out); unverified: an outside caller that hashes or mutates the record.",
+   "evidence": "Differential probe (probe_v.py, absolute scratch path, original vs mutant): with the mutant only hash, set member, dict key become TypeError and assignment stops raising FrozenInstanceError; line(), asdict, repr, replace and == are the same. Static AST scans of src: no attribute assignment, setattr or object.__setattr__ on these records; every set, set comprehension, dict key, fromkeys and setdefault site (about 200) is fed by strings, ints or tuples of them, never a Problem, Question or a record holding them (tables.py:1020 hashes problem.code, a str); no subclass of Problem or Question, no pickle, copy, lru_cache or hypothesis; no test hashes or assigns either (the whole suite passed with the mutant). The design and contract do not mention frozen, immutable or hashable (grep)."
+  },
+  {
+   "id": "analyst_iv_diagnose/problems.py:23:32:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I re-ran the differential myself and tried to refute: scanned src and tests for positional or **kwargs construction of Problem, match statements, __match_args__, inspect.signature and dataclasses.fields use, and found none; all calls pass keywords. kw_only=True only adds a TypeError guard against swapped str fields that no call in the package trips, so no public entry point sees a difference and the design and contract fix nothing about it. A test would only pin the declared record shape (CLAUDE.md: leave it out); unverified: an outside caller that builds the record positionally.",
+   "evidence": "Differential probe (probe_v.py, original vs mutant): only positional construction (TypeError -> accepted), inspect.signature, __match_args__ and Field.kw_only change; line(), asdict, repr, replace and == are the same. AST scan of src and tests: every Problem(...) and Question(...) call passes keywords only (no positional, no **kwargs); src has no match statement, no inspect, signature, get_type_hints, dataclasses.fields or astuple use (only .py files matched). 66 of 72 dataclasses of the package carry the same frozen=True, kw_only=True convention; docs fix nothing about it."
+  },
+  {
+   "id": "analyst_iv_diagnose/problems.py:42:18:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I re-ran the differential myself (the first agent probe was reproduced) and tried to refute: searched src for any place that hashes a Question or a record holding it (sets, dict keys, fromkeys, Counter, caches), assigns a field, subclasses it or pickles or copies it, and found none. The dataclass flag only adds a never-tripped guard (FrozenInstanceError) and a generated __hash__ that nothing calls, so no public entry point (cli, run_diagnosis, readers, verifier) can see a difference; the design and contract fix nothing about it. A test would only pin the declared record shape and nothing in the package would break without it (CLAUDE.md: leave it out); unverified: an outside caller that hashes or mutates the record.",
+   "evidence": "Differential probe (probe_v.py, absolute scratch path, original vs mutant): with the mutant only hash, set member, dict key become TypeError and assignment stops raising FrozenInstanceError; line(), asdict, repr, replace and == are the same. Static AST scans of src: no attribute assignment, setattr or object.__setattr__ on these records; every set, set comprehension, dict key, fromkeys and setdefault site (about 200) is fed by strings, ints or tuples of them, never a Problem, Question or a record holding them (tables.py:1020 hashes problem.code, a str); no subclass of Problem or Question, no pickle, copy, lru_cache or hypothesis; no test hashes or assigns either (the whole suite passed with the mutant). The design and contract do not mention frozen, immutable or hashable (grep)."
+  },
+  {
+   "id": "analyst_iv_diagnose/problems.py:42:32:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "I re-ran the differential myself and tried to refute: scanned src and tests for positional or **kwargs construction of Question, match statements, __match_args__, inspect.signature and dataclasses.fields use, and found none; all calls pass keywords. kw_only=True only adds a TypeError guard against swapped str fields that no call in the package trips, so no public entry point sees a difference and the design and contract fix nothing about it. A test would only pin the declared record shape (CLAUDE.md: leave it out); unverified: an outside caller that builds the record positionally.",
+   "evidence": "Differential probe (probe_v.py, original vs mutant): only positional construction (TypeError -> accepted), inspect.signature, __match_args__ and Field.kw_only change; line(), asdict, repr, replace and == are the same. AST scan of src and tests: every Problem(...) and Question(...) call passes keywords only (no positional, no **kwargs); src has no match statement, no inspect, signature, get_type_hints, dataclasses.fields or astuple use (only .py files matched). 66 of 72 dataclasses of the package carry the same frozen=True, kw_only=True convention; docs fix nothing about it."
+  }
+ ],
+ "test_file": "",
+ "notes": "All four first-agent verdicts confirmed (unreachable: purely defensive dataclass flags frozen and kw_only on Problem and Question). No test written. Note for any rerun: the helper's run and test commands need an ABSOLUTE DEST, otherwise PYTHONPATH is relative to the new cwd and the sandbox package is imported instead of the mutant (my first differential showed no difference for that reason; redone with absolute paths). Chat not renamed: this is one verification subtask of a larger running workflow."
+}

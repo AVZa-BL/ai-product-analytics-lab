@@ -1,0 +1,47 @@
+{
+ "batch": "t5-readers-breakdown-1",
+ "test_file": "",
+ "notes": "No test written: four dataclass-declaration mutants are equivalent for every input the program can receive (they differ only for a hash, an assignment or a positional call that no caller makes), and the zip(strict) mutant is defensive code behind read_table's width check. Evidence: prepare() on case A gives an identical digest (e4610e73c2aa2dc3) on the original and on each of the five mutants; the whole suite already passes on all five (given). Unverified: external library callers that might hash or mutate Row/Breakdown or build them by position; none exists in this repository. The chat was not renamed to done: this was one classification batch of a larger workflow, not the whole task.",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/readers/breakdown.py:32:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "Frozen only forbids attribute assignment and gives the class a __hash__; no code in src assigns to a Row, hashes it, or uses it as a dict key or set member, and no test or contract line pins immutability. The only differences are for such callers (hash(...) raises TypeError and an assignment succeeds on the mutant), and none exists.",
+   "evidence": "Differential on the mutant: hash(Row) goes ok -> TypeError and an assignment goes FrozenInstanceError -> ok, but a real prepare() on case A gives the same digest of breakdown, checks, ledger (141 entries), questions and gates on the original and the mutant (e4610e73c2aa2dc3). grep of src finds no assignment to a row/breakdown attribute and no hash, cache, pickle or copy use; Row appears only as a dict VALUE in quality.py:438 (the keys are row.period, row.dims, row.step); Prepared holds Inputs.tables, a dict, so it was never hashable."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/breakdown.py:32:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "keyword-only only changes whether Row(...) may be called with positional arguments. Every construction in src uses keywords (breakdown.py:109 and diagnose.py:426) and there is no match statement on it; the file's input never builds a Row by position. A test for it would only match the declaration.",
+   "evidence": "Differential: a positional Row(...) call goes TypeError -> ok on the mutant, nothing else differs; the case-A prepare() digest is identical to the original (e4610e73c2aa2dc3). No positional call exists in src or tests (grep)."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/breakdown.py:45:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "Frozen only forbids attribute assignment and gives the class a __hash__; no code in src assigns to a Breakdown, hashes it, or uses it as a dict key or set member, and no test or contract line pins immutability. The only differences are for such callers (hash(...) raises TypeError and an assignment succeeds on the mutant), and none exists.",
+   "evidence": "Differential on the mutant: hash(Breakdown) goes ok -> TypeError and an assignment goes FrozenInstanceError -> ok, but a real prepare() on case A gives the same digest of breakdown, checks, ledger (141 entries), questions and gates on the original and the mutant (e4610e73c2aa2dc3). grep of src finds no assignment to a row/breakdown attribute and no hash, cache, pickle or copy use; Row appears only as a dict VALUE in quality.py:438 (the keys are row.period, row.dims, row.step); Prepared holds Inputs.tables, a dict, so it was never hashable."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/breakdown.py:45:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "keyword-only only changes whether Breakdown(...) may be called with positional arguments. Every construction in src uses keywords (breakdown.py:124 and diagnose.py:437) and there is no match statement on it; the file's input never builds a Breakdown by position. A test for it would only match the declaration.",
+   "evidence": "Differential: a positional Breakdown(...) call goes TypeError -> ok on the mutant, nothing else differs; the case-A prepare() digest is identical to the original (e4610e73c2aa2dc3). No positional call exists in src or tests (grep)."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/breakdown.py:76:49:bool:True->False",
+   "verdict": "unreachable",
+   "severity": "none",
+   "test": "",
+   "why": "zip(strict=True) can only raise when a row has a different width from the header, and read_table's _check_widths (table.py:98-109) refuses every such file before a Table exists. read_table is the only constructor of Table in src (table.py:58, called from inputs.py:116) and read_breakdown is called only at diagnose.py:181 with inputs.tables['breakdown'], so the strict check is purely defensive.",
+   "evidence": "Differential: a short row and a long row through read_table give the same InputError ('1 row(s) do not match the header') on the original and on the mutant; only a hand-built Table with a short row differs (ValueError 'zip() argument 2 is shorter' vs KeyError 'value'), which no entry point can produce. case-A prepare() digest identical."
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+[
+ {
+  "name": "t8-verify-binding-1",
+  "module": "analyst_iv_diagnose/verify_binding.py",
+  "functions": [
+   "<module>",
+   "_Cited",
+   "_Event",
+   "_declared",
+   "_enumeration",
+   "_events",
+   "_fields",
+   "_section",
+   "_whole"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_binding.py:112:38:elem:delete-2",
+   "analyst_iv_diagnose/verify_binding.py:112:79:elem:delete-8",
+   "analyst_iv_diagnose/verify_binding.py:128:28:elem:delete-0",
+   "analyst_iv_diagnose/verify_binding.py:209:18:bool:True->False",
+   "analyst_iv_diagnose/verify_binding.py:222:18:bool:True->False",
+   "analyst_iv_diagnose/verify_binding.py:246:58:cmp:Gt->GtE",
+   "analyst_iv_diagnose/verify_binding.py:246:60:int:2->3",
+   "analyst_iv_diagnose/verify_binding.py:254:21:cond:ifexp-False",
+   "analyst_iv_diagnose/verify_binding.py:257:45:bool:True->False",
+   "analyst_iv_diagnose/verify_binding.py:383:28:int:1->0",
+   "analyst_iv_diagnose/verify_binding.py:394:18:cond:ifexp-False",
+   "analyst_iv_diagnose/verify_binding.py:480:31:cond:comp-True",
+   "analyst_iv_diagnose/verify_binding.py:480:51:boolop:And->Or",
+   "analyst_iv_diagnose/verify_binding.py:505:16:str:append-X",
+   "analyst_iv_diagnose/verify_binding.py:529:21:cond:ifexp-False",
+   "analyst_iv_diagnose/verify_binding.py:529:21:cond:ifexp-True"
+  ]
+ },
+ {
+  "name": "t8-verify-binding-2",
+  "module": "analyst_iv_diagnose/verify_binding.py",
+  "functions": [
+   "_enumeration.moved",
+   "_mix_rate",
+   "_prediction",
+   "_range",
+   "_shares",
+   "_split_words"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_binding.py:527:58:int:0->1",
+   "analyst_iv_diagnose/verify_binding.py:527:85:cmp:Gt->GtE",
+   "analyst_iv_diagnose/verify_binding.py:584:43:cond:comp-True",
+   "analyst_iv_diagnose/verify_binding.py:633:39:str:append-X",
+   "analyst_iv_diagnose/verify_binding.py:652:55:cond:ifexp-True",
+   "analyst_iv_diagnose/verify_binding.py:710:62:boolop:Or->And",
+   "analyst_iv_diagnose/verify_binding.py:735:11:cond:comp-True",
+   "analyst_iv_diagnose/verify_binding.py:736:8:boolop:And->Or"
+  ]
+ },
+ {
+  "name": "t8-verify-binding-3",
+  "module": "analyst_iv_diagnose/verify_binding.py",
+  "functions": [
+   "_Reading",
+   "_Reading.entry",
+   "_retention",
+   "_reversal"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_binding.py:769:34:cond:ifexp-False",
+   "analyst_iv_diagnose/verify_binding.py:769:34:cond:ifexp-True",
+   "analyst_iv_diagnose/verify_binding.py:769:63:int:0->1",
+   "analyst_iv_diagnose/verify_binding.py:771:7:cond:if-False",
+   "analyst_iv_diagnose/verify_binding.py:771:38:boolop:And->Or",
+   "analyst_iv_diagnose/verify_binding.py:773:7:cond:if-False",
+   "analyst_iv_diagnose/verify_binding.py:775:65:cond:comp-True",
+   "analyst_iv_diagnose/verify_binding.py:776:8:call:pass",
+   "analyst_iv_diagnose/verify_binding.py:803:27:cmp:Lt->LtE",
+   "analyst_iv_diagnose/verify_binding.py:835:39:boolop:And->Or",
+   "analyst_iv_diagnose/verify_binding.py:878:18:bool:True->False",
+   "analyst_iv_diagnose/verify_binding.py:889:11:cond:if-False",
+   "analyst_iv_diagnose/verify_binding.py:889:60:elem:delete-0",
+   "analyst_iv_diagnose/verify_binding.py:889:83:str:append-X",
+   "analyst_iv_diagnose/verify_binding.py:896:8:call:pass",
+   "analyst_iv_diagnose/verify_binding.py:896:54:cmp:NotEq->Eq"
+  ]
+ },
+ {
+  "name": "t8-verify-binding-4",
+  "module": "analyst_iv_diagnose/verify_binding.py",
+  "functions": [
+   "_Reading.count",
+   "_Reading.relation",
+   "_begin",
+   "_contrast",
+   "_contrast.entry",
+   "_filter",
+   "_lag",
+   "_reading",
+   "_statement",
+   "lag_frame"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_binding.py:900:11:cond:if-False",
+   "analyst_iv_diagnose/verify_binding.py:905:23:cond:ifexp-False",
+   "analyst_iv_diagnose/verify_binding.py:967:47:int:1->0",
+   "analyst_iv_diagnose/verify_binding.py:971:45:boolop:Or->And",
+   "analyst_iv_diagnose/verify_binding.py:985:7:cond:if-False",
+   "analyst_iv_diagnose/verify_binding.py:1047:7:cond:if-False",
+   "analyst_iv_diagnose/verify_binding.py:1067:83:boolop:Or->And",
+   "analyst_iv_diagnose/verify_binding.py:1109:8:call:pass",
+   "analyst_iv_diagnose/verify_binding.py:1134:28:elem:delete-0",
+   "analyst_iv_diagnose/verify_binding.py:1134:52:elem:delete-1",
+   "analyst_iv_diagnose/verify_binding.py:1134:64:cond:comp-True",
+   "analyst_iv_diagnose/verify_binding.py:1139:15:cond:ifexp-False",
+   "analyst_iv_diagnose/verify_binding.py:1182:44:elem:delete-1",
+   "analyst_iv_diagnose/verify_binding.py:1188:51:cond:ifexp-True",
+   "analyst_iv_diagnose/verify_binding.py:1200:20:cond:ifexp-False"
+  ]
+ },
+ {
+  "name": "t8-verify-binding-5",
+  "module": "analyst_iv_diagnose/verify_binding.py",
+  "functions": [
+   "_frames",
+   "_installs"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_binding.py:1233:25:elem:delete-0",
+   "analyst_iv_diagnose/verify_binding.py:1233:48:str:append-X",
+   "analyst_iv_diagnose/verify_binding.py:1238:89:boolop:Or->And",
+   "analyst_iv_diagnose/verify_binding.py:1264:58:int:30->31",
+   "analyst_iv_diagnose/verify_binding.py:1272:29:cond:ifexp-False",
+   "analyst_iv_diagnose/verify_binding.py:1272:35:cmp:Lt->LtE",
+   "analyst_iv_diagnose/verify_binding.py:1272:37:int:0->1",
+   "analyst_iv_diagnose/verify_binding.py:1273:41:int:1->0",
+   "analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-False",
+   "analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-True",
+   "analyst_iv_diagnose/verify_binding.py:1288:37:cmp:Lt->LtE",
+   "analyst_iv_diagnose/verify_binding.py:1292:70:arith:Add->Sub",
+   "analyst_iv_diagnose/verify_binding.py:1292:72:int:30->31",
+   "analyst_iv_diagnose/verify_binding.py:1305:38:cmp:GtE->Gt",
+   "analyst_iv_diagnose/verify_binding.py:1309:46:arith:Add->Sub",
+   "analyst_iv_diagnose/verify_binding.py:1309:48:int:30->31"
+  ]
+ },
+ {
+  "name": "t8-verify-binding-6",
+  "module": "analyst_iv_diagnose/verify_binding.py",
+  "functions": [
+   "check_binding"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_binding.py:1328:83:cmp:Eq->NotEq",
+   "analyst_iv_diagnose/verify_binding.py:1337:55:boolop:And->Or",
+   "analyst_iv_diagnose/verify_binding.py:1357:30:arith:Sub->Add",
+   "analyst_iv_diagnose/verify_binding.py:1358:75:int:0->1"
+  ]
+ }
+]

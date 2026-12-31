@@ -1,0 +1,30 @@
+Problem.hash = 'int'
+Problem.set = 1
+Problem.dictkey = 1
+Problem.assign = FrozenInstanceError
+Problem.positional = TypeError
+Problem.copy = True
+Problem.deepcopy = True
+Problem.pickle = True
+Problem.asdict = '{"code": "V1", "where": "S1", "message": "a\\nb", "repairable": true}'
+Problem.repr = "Problem(code='V1', where='S1', message='a\\nb', repairable=True)"
+Problem.line = '[V1] S1: a b'
+Problem.replace = Problem(code='V1', where='S1', message='a\nb', repairable=True)
+Problem.sig = "(*, code: 'str', where: 'str', message: 'str', repairable: 'bool' = True) -> None"
+Problem.match_args = ()
+Problem.fields = [('code', True), ('where', True), ('message', True), ('repairable', True)]
+Question.hash = 'int'
+Question.set = 1
+Question.dictkey = 1
+Question.assign = FrozenInstanceError
+Question.positional = TypeError
+Question.copy = True
+Question.deepcopy = True
+Question.pickle = True
+Question.asdict = '{"kind": "data", "path": "p", "text": "x\\ny"}'
+Question.repr = "Question(kind='data', path='p', text='x\\ny')"
+Question.line = 'p: x y'
+Question.replace = Question(kind='data', path='p', text='q')
+Question.sig = "(*, kind: 'QuestionKind', path: 'str', text: 'str') -> None"
+Question.match_args = ()
+Question.fields = [('kind', True), ('path', True), ('text', True)]
