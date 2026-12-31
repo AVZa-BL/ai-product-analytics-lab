@@ -15,7 +15,7 @@ A header is compared with case, spaces and punctuation ignored, so `Event Name`,
 | --- | --- | --- |
 | `event` | The event name. Required. | `event`, `eventname`, `eventnames`, `trackingevent`, `trackingcall`, `trackcall`, `call`, `calls`, `eventtitle` |
 | `property` | The property name. Empty on a row that describes the event only. | `property`, `propertyname`, `parameter`, `parametername`, `param`, `paramname`, `attribute`, `attributename`, `field`, `fieldname`, `eventproperty`, `eventparameter`, `propertykey`, `key` |
-| `type` | The property's data type (see the words below). Empty means `string`. | `type`, `datatype`, `propertytype`, `parametertype`, `paramtype`, `valuetype`, `fieldtype`, `attributetype`, `dtype` |
+| `type` | The property's data type (see the words below). Empty means `string`. | `type`, `datatype`, `datatypes`, `propertytype`, `parametertype`, `paramtype`, `valuetype`, `fieldtype`, `attributetype`, `dtype` |
 | `required` | Whether the property is always sent (yes/no, true/false, 1/0, a tick). | `required`, `mandatory`, `isrequired`, `requiredfield` |
 | `pii` | Whether the property is personal data (same spellings). | `pii`, `personaldata`, `containspii`, `ispii`, `sensitive` |
 | `allowed_values` | For an `enum`: the permitted values (a bar, semicolon, comma or newline between). | `allowedvalues`, `values`, `possiblevalues`, `enumvalues`, `validvalues`, `valuelist`, `options` |

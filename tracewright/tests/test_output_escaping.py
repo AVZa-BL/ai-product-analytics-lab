@@ -48,8 +48,34 @@ def _type_cell_hint(tmp_path, capsys):
     return _import(tmp_path, capsys, type_="x<>'; id #" + ORDINARY + ESC + LINES)
 
 
+def _tab_banner(tmp_path, capsys):
+    """A banner shown in a mapping line (the dry run), then two like it refused."""
+    outputs = []
+    banners = (
+        f"lvl - {ORDINARY}{LINES}",  # read: the title has line breaks
+        f"lvl - {ESC}\u202e{LINES}",  # refused for its control characters
+        f"l{LINES} - x",  # refused: line breaks are no part of an event name
+    )
+    for banner in banners:
+        path = tmp_path / "tab.csv"
+        with open(path, "w", newline="", encoding="utf-8") as file:
+            csv.writer(file).writerows(
+                [[banner, "", ""], ["property", "type", "status"],
+                 [ORDINARY, "string", "Blocked" + ESC + LINES]]
+            )
+        main(["import-plan", str(path), "--id", "p", "--title", "P", "--identity-key", "u",
+              "--event-per-tab", "--header-row", "2", "--dry-run"])
+        captured = capsys.readouterr()
+        outputs.append(captured.out + captured.err)
+    text = "\n".join(outputs)
+    assert text.count("tracewright: error:") == 2 and "\u202e" not in text
+    return text
+
+
 @pytest.mark.parametrize(
-    "shown", [_review_text, _yaml_key, _dry_run_preview, _type_cell_hint], ids=lambda f: f.__name__
+    "shown",
+    [_review_text, _yaml_key, _dry_run_preview, _type_cell_hint, _tab_banner],
+    ids=lambda f: f.__name__,
 )
 def test_text_from_a_file_is_shown_escaped_not_raw(shown, tmp_path, capsys):
     text = shown(tmp_path, capsys)
