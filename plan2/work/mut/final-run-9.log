@@ -1,0 +1,322 @@
+baseline: reusing /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/run-final/baseline/meta.json (made 2026-12-30 20:49:30; sources and tests unchanged)
+baseline: reusing the alone-runs of all 728 test functions (/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/mut/run-final/baseline/alone.jsonl)
+baseline: 4487 tests in 728 test functions; coverage pass 398.4 s, plain pass 195.2 s, fixed cost of one pytest run 0.31 s (the quickest alone-run)
+baseline: 450 test functions pay a one-time cost of 5 s or more when run alone (largest 28.7 s); the timeouts and the estimate count it
+baseline: 0 test functions fail when run alone on the unmutated code: they are left out of the mutant runs and a mutant they might notice is 'unjudged'
+baseline: 43 test functions execute no src line in process: only the name rule (tests of files named like the module) and --confirm can reach them
+12380 mutants generated, 1245 dropped by the caps (dropped.jsonl), 0 stillborn, 0 uncovered (not run), 10863 already in results.jsonl (skipped), 272 to run (272 by line coverage, 0 by file-wide selection), 4 workers
+[1/272] killed      15.4s  analyst_iv_diagnose/verify_reasons.py:308:11:return:return-None  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-without-an-instrumentation-word-does-not]
+[2/272] killed      15.6s  analyst_iv_diagnose/verify_reasons.py:314:34:int:2->3  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[3/272] killed      17.7s  analyst_iv_diagnose/verify_reasons.py:308:13:elem:delete-0  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-without-an-instrumentation-word-does-not]
+[4/272] killed      18.0s  analyst_iv_diagnose/verify_reasons.py:308:18:elem:delete-1  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-without-an-instrumentation-word-does-not]
+[5/272] killed      15.5s  analyst_iv_diagnose/verify_reasons.py:314:58:boolop:Or->And  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[holdout-of-a-release]
+[6/272] killed      18.2s  analyst_iv_diagnose/verify_reasons.py:315:11:return:return-None  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[7/272] killed      18.6s  analyst_iv_diagnose/verify_reasons.py:314:83:cmp:In->NotIn  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[holdout-of-a-release]
+[8/272] killed      17.4s  analyst_iv_diagnose/verify_reasons.py:315:21:elem:delete-0  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[holdout-of-a-release]
+[9/272] killed      17.9s  analyst_iv_diagnose/verify_reasons.py:315:28:elem:delete-1  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[holdout-of-a-release]
+[10/272] killed      18.1s  analyst_iv_diagnose/verify_reasons.py:315:35:elem:delete-2  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[holdout-of-a-release]
+[11/272] killed      19.1s  analyst_iv_diagnose/verify_reasons.py:322:18:elem:delete-0  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[12/272] killed      16.4s  analyst_iv_diagnose/verify_reasons.py:322:24:elem:delete-1  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[13/272] survived    64.8s  analyst_iv_diagnose/verify_reasons.py:314:79:cond:comp-True
+[14/272] killed      15.4s  analyst_iv_diagnose/verify_reasons.py:325:14:arith:Add->Sub  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[15/272] killed      19.6s  analyst_iv_diagnose/verify_reasons.py:327:8:return:return-None  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[16/272] killed      28.1s  analyst_iv_diagnose/verify_reasons.py:328:8:boolop:And->Or  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:18:C6-fail]
+[17/272] survived    67.9s  analyst_iv_diagnose/verify_reasons.py:322:26:int:0->1
+[18/272] killed      16.7s  analyst_iv_diagnose/verify_reasons.py:328:35:cmp:Eq->NotEq  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[19/272] killed      15.9s  analyst_iv_diagnose/verify_reasons.py:328:38:int:1->0  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[20/272] survived    70.4s  analyst_iv_diagnose/verify_reasons.py:327:14:cmp:Gt->GtE
+[21/272] killed      17.5s  analyst_iv_diagnose/verify_reasons.py:329:59:cmp:IsNot->Is  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[22/272] survived    79.5s  analyst_iv_diagnose/verify_reasons.py:327:16:int:0->1
+[23/272] killed      15.5s  analyst_iv_diagnose/verify_reasons.py:337:54:cond:comp-True  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[24/272] killed      28.4s  analyst_iv_diagnose/verify_reasons.py:337:54:cond:comp-False  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:41:D16-installs-pass]
+[25/272] killed      16.4s  analyst_iv_diagnose/verify_reasons.py:337:76:cmp:Eq->NotEq  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]  (eta 28 min)
+[26/272] killed      30.4s  analyst_iv_diagnose/verify_reasons.py:337:88:str:append-X  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:41:D16-installs-pass]
+[27/272] killed      28.9s  analyst_iv_diagnose/verify_reasons.py:338:46:cond:comp-False  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:41:D16-installs-pass]
+[28/272] killed      29.8s  analyst_iv_diagnose/verify_reasons.py:339:7:cond:if-True  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:41:D16-installs-pass]
+[29/272] survived    68.5s  analyst_iv_diagnose/verify_reasons.py:338:46:cond:comp-True
+[30/272] survived    69.2s  analyst_iv_diagnose/verify_reasons.py:338:58:cmp:Eq->NotEq
+[31/272] survived    68.3s  analyst_iv_diagnose/verify_reasons.py:339:7:cond:if-False
+[32/272] killed      30.8s  analyst_iv_diagnose/verify_reasons.py:341:11:return:return-None  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:41:D16-installs-pass]
+[33/272] survived    68.0s  analyst_iv_diagnose/verify_reasons.py:339:16:elem:delete-0
+[34/272] survived    67.8s  analyst_iv_diagnose/verify_reasons.py:339:38:elem:delete-1
+[35/272] survived    66.0s  analyst_iv_diagnose/verify_reasons.py:340:15:return:return-None
+[36/272] killed      17.7s  analyst_iv_diagnose/verify_reasons.py:357:44:int:2->3  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[37/272] killed      32.7s  analyst_iv_diagnose/verify_reasons.py:341:22:cond:ifexp-False  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:41:D16-installs-pass]
+[38/272] killed      20.6s  analyst_iv_diagnose/verify_reasons.py:363:11:cond:if-False  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+[39/272] killed      32.9s  analyst_iv_diagnose/verify_reasons.py:341:22:cond:ifexp-True  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:44:D16-installs-pass]
+[40/272] killed      19.9s  analyst_iv_diagnose/verify_reasons.py:363:11:cond:if-True  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[41/272] killed      16.9s  analyst_iv_diagnose/verify_reasons.py:364:18:arith:Add->Sub  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+[42/272] killed      18.2s  analyst_iv_diagnose/verify_reasons.py:363:15:cmp:IsNot->Is  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[43/272] killed      24.4s  analyst_iv_diagnose/verify_reasons.py:365:15:cond:if-False  <- tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[the-lag-is-not-cited]
+[44/272] killed      17.6s  analyst_iv_diagnose/verify_reasons.py:365:67:cmp:Is->IsNot  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+[45/272] killed      22.4s  analyst_iv_diagnose/verify_reasons.py:365:15:cond:if-True  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+[46/272] killed      22.4s  analyst_iv_diagnose/verify_reasons.py:367:16:call:pass  <- tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[the-lag-is-not-cited]
+[47/272] killed      17.3s  analyst_iv_diagnose/verify_reasons.py:367:30:elem:delete-0  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[no-entry-of-the-relation]
+[48/272] killed      17.9s  analyst_iv_diagnose/verify_reasons.py:367:35:elem:delete-1  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[no-entry-of-the-relation]
+[49/272] killed      17.3s  analyst_iv_diagnose/verify_reasons.py:368:13:cond:if-False  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-clause-that-is-no-statement]
+[50/272] killed      17.1s  analyst_iv_diagnose/verify_reasons.py:368:13:cond:if-True  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]  (eta 28 min)
+[51/272] killed      17.6s  analyst_iv_diagnose/verify_reasons.py:368:13:not:remove-not  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[52/272] killed      15.4s  analyst_iv_diagnose/verify_reasons.py:370:12:boolop:Or->And  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[53/272] killed      17.4s  analyst_iv_diagnose/verify_reasons.py:370:20:cmp:Eq->NotEq  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[54/272] killed      16.7s  analyst_iv_diagnose/verify_reasons.py:371:42:boolop:And->Or  <- tests/test_event_frames.py::test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape[a-story-after-the-installs]
+[55/272] killed      18.9s  analyst_iv_diagnose/verify_reasons.py:372:20:cmp:Eq->NotEq  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-clause-that-is-no-statement]
+[56/272] killed      15.7s  analyst_iv_diagnose/verify_reasons.py:375:12:call:pass  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-clause-that-is-no-statement]
+[57/272] killed      17.1s  analyst_iv_diagnose/verify_reasons.py:375:26:elem:delete-0  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-clause-that-is-no-statement]
+[58/272] killed      16.1s  analyst_iv_diagnose/verify_reasons.py:375:31:elem:delete-1  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-clause-that-is-no-statement]
+[59/272] killed      16.3s  analyst_iv_diagnose/verify_reasons.py:376:11:return:return-None  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[60/272] killed      14.2s  analyst_iv_diagnose/verify_reasons.py:395:7:cond:if-False  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[holdout-of-a-release]
+[61/272] killed      19.9s  analyst_iv_diagnose/verify_reasons.py:395:7:cond:if-True  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[62/272] killed      20.6s  analyst_iv_diagnose/verify_reasons.py:395:13:cmp:In->NotIn  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[63/272] killed      15.8s  analyst_iv_diagnose/verify_reasons.py:399:25:elem:delete-0  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[64/272] killed      14.2s  analyst_iv_diagnose/verify_reasons.py:399:26:elem:delete-0  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[holdout-of-a-release]
+[65/272] killed      14.5s  analyst_iv_diagnose/verify_reasons.py:403:41:elem:delete-1  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[66/272] killed      16.7s  analyst_iv_diagnose/verify_reasons.py:399:41:elem:delete-1  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[holdout-of-a-release]
+[67/272] killed      16.5s  analyst_iv_diagnose/verify_reasons.py:399:60:elem:delete-1  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[68/272] killed      16.8s  analyst_iv_diagnose/verify_reasons.py:403:25:elem:delete-0  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[69/272] killed      15.0s  analyst_iv_diagnose/verify_reasons.py:405:7:cond:if-False  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[another-event-than-the-declared-one]
+[70/272] killed      16.2s  analyst_iv_diagnose/verify_reasons.py:405:7:cond:if-True  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[71/272] killed      15.9s  analyst_iv_diagnose/verify_reasons.py:405:7:not:remove-not  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[72/272] killed      15.8s  analyst_iv_diagnose/verify_reasons.py:406:15:return:return-None  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[another-event-than-the-declared-one]
+[73/272] killed      16.4s  analyst_iv_diagnose/verify_reasons.py:406:17:elem:delete-0  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[another-event-than-the-declared-one]
+[74/272] killed      16.2s  analyst_iv_diagnose/verify_reasons.py:406:22:elem:delete-1  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[another-event-than-the-declared-one]
+[75/272] killed      16.7s  analyst_iv_diagnose/verify_reasons.py:408:15:str:append-X  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]  (eta 21 min)
+[76/272] killed      17.3s  analyst_iv_diagnose/verify_reasons.py:408:34:boolop:Or->And  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[77/272] killed      16.3s  analyst_iv_diagnose/verify_reasons.py:409:16:str:append-X  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[78/272] killed      15.7s  analyst_iv_diagnose/verify_reasons.py:410:17:str:append-X  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[79/272] killed      16.6s  analyst_iv_diagnose/verify_reasons.py:409:36:boolop:Or->And  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[80/272] killed      17.2s  analyst_iv_diagnose/verify_reasons.py:411:50:cond:comp-False  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-holdout-reads-no-days]
+[81/272] killed      16.1s  analyst_iv_diagnose/verify_reasons.py:411:50:cond:comp-True  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[82/272] killed      16.5s  analyst_iv_diagnose/verify_reasons.py:411:56:cmp:NotIn->In  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[83/272] killed      16.6s  analyst_iv_diagnose/verify_reasons.py:413:24:elem:delete-0  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[84/272] killed      16.6s  analyst_iv_diagnose/verify_reasons.py:413:38:elem:delete-1  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[85/272] killed      15.9s  analyst_iv_diagnose/verify_reasons.py:415:7:cond:if-False  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-window-the-support-line-lacks]
+[86/272] killed      15.7s  analyst_iv_diagnose/verify_reasons.py:415:7:cond:if-True  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[87/272] killed      15.9s  analyst_iv_diagnose/verify_reasons.py:415:15:cmp:NotEq->Eq  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[88/272] killed      16.2s  analyst_iv_diagnose/verify_reasons.py:416:8:call:pass  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-window-the-support-line-lacks]
+[89/272] killed      16.0s  analyst_iv_diagnose/verify_reasons.py:416:22:elem:delete-0  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-window-the-support-line-lacks]
+[90/272] killed      15.0s  analyst_iv_diagnose/verify_reasons.py:416:27:elem:delete-1  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-window-the-support-line-lacks]
+[91/272] killed      16.0s  analyst_iv_diagnose/verify_reasons.py:417:10:arith:Add->Sub  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[92/272] killed      16.7s  analyst_iv_diagnose/verify_reasons.py:418:9:elem:delete-0  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[an-expectation-of-no-metric]
+[93/272] killed      16.4s  analyst_iv_diagnose/verify_reasons.py:418:14:elem:delete-1  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[an-expectation-of-no-metric]
+[94/272] killed      14.9s  analyst_iv_diagnose/verify_reasons.py:420:11:cond:comp-True  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[95/272] killed      16.4s  analyst_iv_diagnose/verify_reasons.py:420:11:cond:comp-False  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[an-expectation-of-no-metric]
+[96/272] killed      15.8s  analyst_iv_diagnose/verify_reasons.py:420:34:cmp:NotEq->Eq  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[97/272] killed      14.8s  analyst_iv_diagnose/verify_reasons.py:422:75:int:1->0  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[98/272] killed      15.7s  analyst_iv_diagnose/verify_reasons.py:423:12:elem:delete-0  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-window-the-support-line-lacks]
+[99/272] killed      16.1s  analyst_iv_diagnose/verify_reasons.py:423:11:return:return-None  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[100/272] killed      16.4s  analyst_iv_diagnose/verify_reasons.py:423:18:elem:delete-1  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-clause-that-is-no-statement]  (eta 17 min)
+[101/272] killed      15.3s  analyst_iv_diagnose/verify_reasons.py:439:7:cond:if-False  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[102/272] killed      16.0s  analyst_iv_diagnose/verify_reasons.py:439:16:elem:delete-0  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[103/272] killed      16.7s  analyst_iv_diagnose/verify_reasons.py:439:42:boolop:Or->And  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[104/272] killed      17.0s  analyst_iv_diagnose/verify_reasons.py:439:82:cmp:Is->IsNot  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-caveat]
+[105/272] killed      16.3s  analyst_iv_diagnose/verify_reasons.py:441:8:call:pass  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[106/272] killed      16.2s  analyst_iv_diagnose/verify_reasons.py:441:22:elem:delete-0  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[107/272] killed      16.1s  analyst_iv_diagnose/verify_reasons.py:441:27:elem:delete-1  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[108/272] killed      16.9s  analyst_iv_diagnose/verify_reasons.py:441:34:arith:Add->Sub  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[109/272] killed      19.1s  analyst_iv_diagnose/verify_reasons.py:444:11:cond:if-False  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[counts-that-the-cited-entries-do-not-print]
+[110/272] killed      17.4s  analyst_iv_diagnose/verify_reasons.py:444:11:cond:if-True  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[111/272] killed      17.9s  analyst_iv_diagnose/verify_reasons.py:444:18:cmp:NotIn->In  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[counts-that-the-cited-entries-do-not-print]
+[112/272] survived    73.3s  analyst_iv_diagnose/verify_reasons.py:437:89:int:1->0
+[113/272] killed      17.4s  analyst_iv_diagnose/verify_reasons.py:445:12:call:pass  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[counts-that-the-cited-entries-do-not-print]
+[114/272] killed      18.7s  analyst_iv_diagnose/verify_reasons.py:445:31:elem:delete-1  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[counts-that-the-cited-entries-do-not-print]
+[115/272] killed      22.9s  analyst_iv_diagnose/verify_reasons.py:445:26:elem:delete-0  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[counts-that-the-cited-entries-do-not-print]
+[116/272] killed      17.4s  analyst_iv_diagnose/verify_reasons.py:446:7:cond:if-True  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[117/272] killed      28.1s  analyst_iv_diagnose/verify_reasons.py:446:7:cond:if-False  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:13:D16-free-fail]
+[118/272] killed      16.4s  analyst_iv_diagnose/verify_reasons.py:446:19:cmp:NotIn->In  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[119/272] killed      21.7s  analyst_iv_diagnose/verify_reasons.py:447:8:call:pass  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:13:D16-free-fail]
+[120/272] killed      19.0s  analyst_iv_diagnose/verify_reasons.py:447:22:elem:delete-0  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:13:D16-free-fail]
+[121/272] killed      20.2s  analyst_iv_diagnose/verify_reasons.py:447:27:elem:delete-1  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:13:D16-free-fail]
+[122/272] killed      21.7s  analyst_iv_diagnose/verify_reasons.py:448:7:cond:if-False  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-unstated]
+[123/272] killed      15.6s  analyst_iv_diagnose/verify_reasons.py:448:7:cond:if-True  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[124/272] killed      17.5s  analyst_iv_diagnose/verify_reasons.py:448:27:cmp:Eq->NotEq  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[125/272] killed      19.2s  analyst_iv_diagnose/verify_reasons.py:448:35:str:append-X  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-unstated]  (eta 14 min)
+[126/272] killed      15.5s  analyst_iv_diagnose/verify_reasons.py:449:44:int:2->3  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-unstated]
+[127/272] killed      16.2s  analyst_iv_diagnose/verify_reasons.py:451:11:cond:if-False  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-unstated]
+[128/272] killed      16.5s  analyst_iv_diagnose/verify_reasons.py:451:11:cond:if-True  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated]
+[129/272] killed      15.2s  analyst_iv_diagnose/verify_reasons.py:451:11:not:remove-not  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-unstated]
+[130/272] killed      17.2s  analyst_iv_diagnose/verify_reasons.py:452:19:cmp:Eq->NotEq  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-unstated]
+[131/272] killed      19.4s  analyst_iv_diagnose/verify_reasons.py:453:12:boolop:Or->And  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated]
+[132/272] survived    26.9s  analyst_iv_diagnose/verify_reasons.py:456:51:cond:ifexp-False
+[133/272] survived    26.2s  analyst_iv_diagnose/verify_reasons.py:456:51:cond:ifexp-True
+[134/272] survived    28.3s  analyst_iv_diagnose/verify_reasons.py:456:60:cmp:Is->IsNot
+[135/272] killed      16.8s  analyst_iv_diagnose/verify_reasons.py:457:12:call:pass  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-unstated]
+[136/272] killed      16.1s  analyst_iv_diagnose/verify_reasons.py:457:26:elem:delete-0  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-unstated]
+[137/272] killed      16.2s  analyst_iv_diagnose/verify_reasons.py:457:31:elem:delete-1  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-unstated]
+[138/272] survived    65.7s  analyst_iv_diagnose/verify_reasons.py:453:58:boolop:And->Or
+[139/272] killed      16.1s  analyst_iv_diagnose/verify_reasons.py:458:49:cond:comp-False  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[140/272] killed      15.2s  analyst_iv_diagnose/verify_reasons.py:459:10:arith:Add->Sub  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[141/272] killed      15.3s  analyst_iv_diagnose/verify_reasons.py:460:9:elem:delete-0  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[the-first-unread-phrase-left-out]
+[142/272] killed      16.6s  analyst_iv_diagnose/verify_reasons.py:460:14:elem:delete-1  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[the-first-unread-phrase-left-out]
+[143/272] killed      16.4s  analyst_iv_diagnose/verify_reasons.py:462:11:cond:comp-False  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[the-first-unread-phrase-left-out]
+[144/272] killed      16.3s  analyst_iv_diagnose/verify_reasons.py:462:11:cond:comp-True  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[145/272] killed      16.7s  analyst_iv_diagnose/verify_reasons.py:462:11:not:remove-not  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[146/272] killed      16.0s  analyst_iv_diagnose/verify_reasons.py:462:26:cmp:In->NotIn  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[147/272] killed      16.2s  analyst_iv_diagnose/verify_reasons.py:464:11:return:return-None  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[148/272] killed      15.6s  analyst_iv_diagnose/verify_reasons.py:474:11:cond:if-False  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[does-not-fit-needs-nothing]
+[149/272] survived    65.7s  analyst_iv_diagnose/verify_reasons.py:458:49:cond:comp-True
+[150/272] killed      17.1s  analyst_iv_diagnose/verify_reasons.py:474:11:cond:if-True  <- tests/test_reasons_step5.py::test_a_dropped_investigation_takes_the_action_that_rests_on_it_with_it  (eta 12 min)
+[151/272] killed      16.3s  analyst_iv_diagnose/verify_reasons.py:474:27:cmp:Eq->NotEq  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[does-not-fit-needs-nothing]
+[152/272] killed      15.8s  analyst_iv_diagnose/verify_reasons.py:474:43:str:append-X  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[does-not-fit-needs-nothing]
+[153/272] killed      16.2s  analyst_iv_diagnose/verify_reasons.py:478:25:cmp:Eq->NotEq  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[154/272] killed      16.0s  analyst_iv_diagnose/verify_reasons.py:478:40:str:append-X  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[155/272] killed      15.8s  analyst_iv_diagnose/verify_reasons.py:479:12:boolop:And->Or  <- tests/test_reasons_step5.py::test_a_dropped_investigation_takes_the_action_that_rests_on_it_with_it
+[156/272] killed      16.0s  analyst_iv_diagnose/verify_reasons.py:479:33:cmp:Eq->NotEq  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[157/272] killed      15.8s  analyst_iv_diagnose/verify_reasons.py:480:30:cmp:Eq->NotEq  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[158/272] killed      16.3s  analyst_iv_diagnose/verify_reasons.py:481:28:cmp:In->NotIn  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[159/272] killed      16.1s  analyst_iv_diagnose/verify_reasons.py:482:16:not:remove-not  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[160/272] killed      17.1s  analyst_iv_diagnose/verify_reasons.py:485:11:cond:if-False  <- tests/test_reasons_step5.py::test_a_dropped_investigation_takes_the_action_that_rests_on_it_with_it
+[161/272] killed      16.1s  analyst_iv_diagnose/verify_reasons.py:485:11:cond:if-True  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[162/272] killed      16.4s  analyst_iv_diagnose/verify_reasons.py:485:11:not:remove-not  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[163/272] killed      16.5s  analyst_iv_diagnose/verify_reasons.py:487:12:call:pass  <- tests/test_reasons_step5.py::test_a_dropped_investigation_takes_the_action_that_rests_on_it_with_it
+[164/272] killed      16.6s  analyst_iv_diagnose/verify_reasons.py:487:26:elem:delete-0  <- tests/test_reasons_step5.py::test_a_dropped_investigation_takes_the_action_that_rests_on_it_with_it
+[165/272] killed      15.6s  analyst_iv_diagnose/verify_reasons.py:487:31:elem:delete-1  <- tests/test_reasons_step5.py::test_a_dropped_investigation_takes_the_action_that_rests_on_it_with_it
+[166/272] killed      17.6s  analyst_iv_diagnose/verify_reasons.py:487:38:arith:Add->Sub  <- tests/test_reasons_step5.py::test_a_dropped_investigation_takes_the_action_that_rests_on_it_with_it
+[167/272] killed      18.8s  analyst_iv_diagnose/verify_reasons.py:488:11:return:return-None  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[168/272] killed      15.1s  analyst_iv_diagnose/verify_reasons.py:497:7:cond:if-True  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+[169/272] killed      17.9s  analyst_iv_diagnose/verify_reasons.py:497:7:cond:if-False  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[check]
+[170/272] killed      16.6s  analyst_iv_diagnose/verify_reasons.py:497:22:boolop:Or->And  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[check]
+[171/272] killed      15.1s  analyst_iv_diagnose/verify_reasons.py:498:22:elem:delete-0  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[check]
+[172/272] killed      19.6s  analyst_iv_diagnose/verify_reasons.py:498:8:call:pass  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[check]
+[173/272] killed      17.5s  analyst_iv_diagnose/verify_reasons.py:498:27:elem:delete-1  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[check]
+[174/272] killed      17.0s  analyst_iv_diagnose/verify_reasons.py:500:7:cond:if-False  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[the-first-clause-leaves-the-event-out]
+[175/272] killed      15.8s  analyst_iv_diagnose/verify_reasons.py:500:7:cond:if-True  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]  (eta 9 min)
+[176/272] killed      15.7s  analyst_iv_diagnose/verify_reasons.py:500:30:cmp:NotEq->Eq  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+[177/272] killed      17.3s  analyst_iv_diagnose/verify_reasons.py:500:33:int:1->0  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+[178/272] killed      15.5s  analyst_iv_diagnose/verify_reasons.py:501:8:call:pass  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[the-first-clause-leaves-the-event-out]
+[179/272] killed      14.9s  analyst_iv_diagnose/verify_reasons.py:501:22:elem:delete-0  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[the-first-clause-leaves-the-event-out]
+[180/272] killed      16.7s  analyst_iv_diagnose/verify_reasons.py:501:27:elem:delete-1  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[the-first-clause-leaves-the-event-out]
+[181/272] killed      14.6s  analyst_iv_diagnose/verify_reasons.py:503:10:arith:Add->Sub  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+[182/272] killed      15.1s  analyst_iv_diagnose/verify_reasons.py:504:9:elem:delete-0  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-marker-at-the-start-of-a-sentence]
+[183/272] killed      17.0s  analyst_iv_diagnose/verify_reasons.py:504:14:elem:delete-1  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-marker-at-the-start-of-a-sentence]
+[184/272] killed      17.7s  analyst_iv_diagnose/verify_reasons.py:506:11:cond:comp-False  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-marker-at-the-start-of-a-sentence]
+[185/272] killed      17.2s  analyst_iv_diagnose/verify_reasons.py:506:11:cond:comp-True  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+[186/272] killed      15.8s  analyst_iv_diagnose/verify_reasons.py:508:11:return:return-None  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+[187/272] killed      15.2s  analyst_iv_diagnose/verify_reasons.py:508:12:elem:delete-0  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[check]
+[188/272] killed      17.1s  analyst_iv_diagnose/verify_reasons.py:508:18:elem:delete-1  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-clause-that-is-no-frame]
+[189/272] killed      17.6s  analyst_iv_diagnose/verify_reasons.py:516:7:cond:if-False  <- tests/test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[a-cause-kind-in-an-action]
+[190/272] killed      19.0s  analyst_iv_diagnose/verify_reasons.py:516:7:cond:if-True  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[191/272] killed      17.9s  analyst_iv_diagnose/verify_reasons.py:516:22:cmp:Is->IsNot  <- tests/test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[a-cause-kind-in-an-action]
+[192/272] killed      18.6s  analyst_iv_diagnose/verify_reasons.py:517:15:return:return-None  <- tests/test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[a-cause-kind-in-an-action]
+[193/272] killed      19.1s  analyst_iv_diagnose/verify_reasons.py:517:17:elem:delete-0  <- tests/test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[a-cause-kind-in-an-action]
+[194/272] killed      23.2s  analyst_iv_diagnose/verify_reasons.py:517:22:elem:delete-1  <- tests/test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[a-cause-kind-in-an-action]
+[195/272] killed      22.3s  analyst_iv_diagnose/verify_reasons.py:518:49:cond:comp-False  <- tests/test_verify_reasons.py::test_only_the_actions_that_the_gates_allow_are_taken[no-product-test-while-no-event-is-open]
+[196/272] killed      16.8s  analyst_iv_diagnose/verify_reasons.py:518:57:cmp:Eq->NotEq  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[197/272] killed      21.7s  analyst_iv_diagnose/verify_reasons.py:518:49:cond:comp-True  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[198/272] killed      19.7s  analyst_iv_diagnose/verify_reasons.py:519:7:cond:if-True  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[199/272] killed      18.1s  analyst_iv_diagnose/verify_reasons.py:519:7:not:remove-not  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[200/272] killed      26.2s  analyst_iv_diagnose/verify_reasons.py:519:7:cond:if-False  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:7:D16-free-fail]  (eta 6 min)
+[201/272] killed      23.7s  analyst_iv_diagnose/verify_reasons.py:520:15:return:return-None  <- tests/test_verify_reasons.py::test_only_the_actions_that_the_gates_allow_are_taken[no-product-test-while-no-event-is-open]
+[202/272] killed      18.7s  analyst_iv_diagnose/verify_reasons.py:520:17:elem:delete-0  <- tests/test_verify_reasons.py::test_only_the_actions_that_the_gates_allow_are_taken[no-product-test-while-no-event-is-open]
+[203/272] killed      19.0s  analyst_iv_diagnose/verify_reasons.py:525:7:cond:if-False  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-cause-of-another-kind]
+[204/272] killed      22.9s  analyst_iv_diagnose/verify_reasons.py:520:22:elem:delete-1  <- tests/test_verify_reasons.py::test_only_the_actions_that_the_gates_allow_are_taken[no-product-test-while-no-event-is-open]
+[205/272] killed      18.9s  analyst_iv_diagnose/verify_reasons.py:525:7:cond:if-True  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[206/272] killed      17.9s  analyst_iv_diagnose/verify_reasons.py:525:27:cmp:NotEq->Eq  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[207/272] killed      17.3s  analyst_iv_diagnose/verify_reasons.py:527:8:call:pass  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-cause-of-another-kind]
+[208/272] killed      19.8s  analyst_iv_diagnose/verify_reasons.py:527:22:elem:delete-0  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-cause-of-another-kind]
+[209/272] killed      18.9s  analyst_iv_diagnose/verify_reasons.py:527:27:elem:delete-1  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-cause-of-another-kind]
+[210/272] killed      17.9s  analyst_iv_diagnose/verify_reasons.py:528:7:cond:if-False  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-gate-unread]
+[211/272] killed      15.9s  analyst_iv_diagnose/verify_reasons.py:528:7:cond:if-True  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[212/272] killed      16.9s  analyst_iv_diagnose/verify_reasons.py:528:7:not:remove-not  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-gate-unread]
+[213/272] killed      16.4s  analyst_iv_diagnose/verify_reasons.py:530:8:call:pass  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-gate-unread]
+[214/272] killed      15.4s  analyst_iv_diagnose/verify_reasons.py:530:22:elem:delete-0  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-gate-unread]
+[215/272] killed      16.4s  analyst_iv_diagnose/verify_reasons.py:530:27:elem:delete-1  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-gate-unread]
+[216/272] killed      30.1s  analyst_iv_diagnose/verify_reasons.py:528:69:elem:delete-0  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:7:D16-fail]
+[217/272] killed      16.7s  analyst_iv_diagnose/verify_reasons.py:531:7:cond:if-False  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[218/272] killed      16.2s  analyst_iv_diagnose/verify_reasons.py:531:7:cond:if-True  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+[219/272] killed      16.6s  analyst_iv_diagnose/verify_reasons.py:531:36:str:append-X  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[220/272] killed      16.9s  analyst_iv_diagnose/verify_reasons.py:531:23:cmp:Eq->NotEq  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[221/272] killed      14.4s  analyst_iv_diagnose/verify_reasons.py:532:38:elem:delete-1  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[222/272] killed      16.3s  analyst_iv_diagnose/verify_reasons.py:532:24:elem:delete-0  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[223/272] killed      16.0s  analyst_iv_diagnose/verify_reasons.py:533:25:cmp:Eq->NotEq  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[224/272] killed      17.2s  analyst_iv_diagnose/verify_reasons.py:533:11:cond:if-True  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-run-check-is-a-hypothesis]
+[225/272] killed      18.0s  analyst_iv_diagnose/verify_reasons.py:533:39:str:append-X  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]  (eta 4 min)
+[226/272] killed      17.2s  analyst_iv_diagnose/verify_reasons.py:533:41:boolop:And->Or  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-run-check-is-a-hypothesis]
+[227/272] killed      16.9s  analyst_iv_diagnose/verify_reasons.py:534:15:cond:if-True  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[228/272] killed      20.8s  analyst_iv_diagnose/verify_reasons.py:534:15:cond:if-False  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[pause-of-a-experiment_ramp]
+[229/272] killed      15.7s  analyst_iv_diagnose/verify_reasons.py:535:16:call:pass  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[pause-of-a-experiment_ramp]
+[230/272] killed      17.3s  analyst_iv_diagnose/verify_reasons.py:534:26:cmp:NotIn->In  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[rollback-of-a-release]
+[231/272] killed      17.0s  analyst_iv_diagnose/verify_reasons.py:535:30:elem:delete-0  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[pause-of-a-experiment_ramp]
+[232/272] killed      16.4s  analyst_iv_diagnose/verify_reasons.py:535:35:elem:delete-1  <- tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[pause-of-a-experiment_ramp]
+[233/272] killed      14.1s  analyst_iv_diagnose/verify_reasons.py:536:18:arith:Add->Sub  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[234/272] killed      16.9s  analyst_iv_diagnose/verify_reasons.py:538:12:call:pass  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-run-check-is-a-hypothesis]
+[235/272] killed      16.0s  analyst_iv_diagnose/verify_reasons.py:538:26:elem:delete-0  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-run-check-is-a-hypothesis]
+[236/272] killed      14.3s  analyst_iv_diagnose/verify_reasons.py:538:31:elem:delete-1  <- tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-run-check-is-a-hypothesis]
+[237/272] killed      16.1s  analyst_iv_diagnose/verify_reasons.py:539:9:cond:if-True  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+[238/272] killed      16.6s  analyst_iv_diagnose/verify_reasons.py:539:23:cmp:NotEq->Eq  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+[239/272] killed      28.4s  analyst_iv_diagnose/verify_reasons.py:539:9:cond:if-False  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:23:D16-free-fail]
+[240/272] killed      16.7s  analyst_iv_diagnose/verify_reasons.py:539:31:str:append-X  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+[241/272] killed      24.0s  analyst_iv_diagnose/verify_reasons.py:540:8:call:pass  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:23:D16-free-fail]
+[242/272] killed      17.0s  analyst_iv_diagnose/verify_reasons.py:542:14:arith:Add->Sub  <- tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+[243/272] killed      25.3s  analyst_iv_diagnose/verify_reasons.py:540:22:elem:delete-0  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:23:D16-free-fail]
+[244/272] killed      26.1s  analyst_iv_diagnose/verify_reasons.py:540:27:elem:delete-1  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:23:D16-free-fail]
+[245/272] killed      16.9s  analyst_iv_diagnose/verify_reasons.py:543:11:return:return-None  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[246/272] killed      16.6s  analyst_iv_diagnose/verify_reasons.py:543:12:elem:delete-0  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-gate-unread]
+[247/272] killed      15.6s  analyst_iv_diagnose/verify_reasons.py:543:20:elem:delete-1  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[248/272] killed      17.1s  analyst_iv_diagnose/verify_reasons.py:543:58:elem:delete-2  <- tests/test_reasons_step5.py::test_a_dropped_investigation_takes_the_action_that_rests_on_it_with_it
+[249/272] killed      20.3s  analyst_iv_diagnose/verify_reasons.py:558:11:cond:comp-False  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[no-entry-of-the-relation]
+[250/272] killed      19.3s  analyst_iv_diagnose/verify_reasons.py:558:11:cond:comp-True  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-declares-no-event]  (eta 2 min)
+[251/272] killed      19.8s  analyst_iv_diagnose/verify_reasons.py:558:37:cmp:Eq->NotEq  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-declares-no-event]
+[252/272] killed      20.0s  analyst_iv_diagnose/verify_reasons.py:558:49:str:append-X  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[no-entry-of-the-relation]
+[253/272] killed      18.0s  analyst_iv_diagnose/verify_reasons.py:562:48:str:append-X  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-without-an-instrumentation-word-does-not]
+[254/272] killed      21.3s  analyst_iv_diagnose/verify_reasons.py:562:34:cmp:Eq->NotEq  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-without-an-instrumentation-word-does-not]
+[255/272] killed      18.2s  analyst_iv_diagnose/verify_reasons.py:562:50:boolop:And->Or  <- tests/test_verify_reasons.py::test_a_problem_names_the_sentence_that_has_it
+[256/272] killed      20.8s  analyst_iv_diagnose/verify_reasons.py:562:78:elem:delete-1  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-product-test-is-no-investigation]
+[257/272] killed      19.4s  analyst_iv_diagnose/verify_reasons.py:564:12:elem:delete-0  <- tests/test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[a-product-test-in-an-investigation]
+[258/272] killed      19.6s  analyst_iv_diagnose/verify_reasons.py:565:12:elem:delete-1  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-without-an-instrumentation-word-does-not]
+[259/272] killed      21.1s  analyst_iv_diagnose/verify_reasons.py:565:40:cond:ifexp-False  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-without-an-instrumentation-word-does-not]
+[260/272] killed      17.8s  analyst_iv_diagnose/verify_reasons.py:565:40:cond:ifexp-True  <- tests/test_verify_reasons.py::test_a_problem_names_the_sentence_that_has_it
+[261/272] killed      20.1s  analyst_iv_diagnose/verify_reasons.py:566:12:elem:delete-2  <- tests/test_verify_reasons.py::test_only_the_actions_that_the_gates_allow_are_taken[no-monitor-beyond-all]
+[262/272] killed      17.4s  analyst_iv_diagnose/verify_reasons.py:567:42:cond:ifexp-True  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-declares-no-event]
+[263/272] killed      18.1s  analyst_iv_diagnose/verify_reasons.py:567:58:cmp:Eq->NotEq  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-declares-no-event]
+[264/272] killed      35.4s  analyst_iv_diagnose/verify_reasons.py:567:12:elem:delete-3  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:24:D16-investigate-fail]
+[265/272] killed      22.8s  analyst_iv_diagnose/verify_reasons.py:568:67:elem:delete-5  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[266/272] killed      27.4s  analyst_iv_diagnose/verify_reasons.py:568:12:elem:delete-4  <- tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[no-entry-of-the-relation]
+[267/272] killed      17.8s  analyst_iv_diagnose/verify_reasons.py:571:19:cond:ifexp-False  <- tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-overlaps]
+[268/272] killed      38.5s  analyst_iv_diagnose/verify_reasons.py:567:73:str:append-X  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:24:D16-investigate-fail]
+[269/272] killed      19.1s  analyst_iv_diagnose/verify_reasons.py:571:19:cond:ifexp-True  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-declares-no-event]
+[270/272] killed      17.8s  analyst_iv_diagnose/verify_reasons.py:571:35:cmp:In->NotIn  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-declares-no-event]
+[271/272] killed      17.5s  analyst_iv_diagnose/verify_reasons.py:575:17:arith:Add->Sub  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-declares-no-event]
+[272/272] killed      23.0s  analyst_iv_diagnose/verify_reasons.py:578:11:return:return-None  <- tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-declares-no-event]
+results: 11135 mutants recorded: killed 10321, survived 711, timeout 3, error 81, stillborn 0, uncovered 19; score 0.936
+  analyst_iv_diagnose/cli.py                       mutants    86 killed    84 survived    2 timeout   0 error   0 stillborn   0 uncovered    0 score 0.977
+  analyst_iv_diagnose/cohorts.py                   mutants   388 killed   351 survived   32 timeout   0 error   0 stillborn   0 uncovered    5 score 0.916
+  analyst_iv_diagnose/computed_table.py            mutants   633 killed   611 survived   22 timeout   0 error   0 stillborn   0 uncovered    0 score 0.965
+  analyst_iv_diagnose/decompose.py                 mutants   359 killed   335 survived   24 timeout   0 error   0 stillborn   0 uncovered    0 score 0.933
+  analyst_iv_diagnose/diagnose.py                  mutants   364 killed   321 survived   43 timeout   0 error   0 stillborn   0 uncovered    0 score 0.882
+  analyst_iv_diagnose/draft.py                     mutants   394 killed   377 survived   15 timeout   0 error   2 stillborn   0 uncovered    0 score 0.962
+  analyst_iv_diagnose/errors.py                    mutants     1 killed     0 survived    1 timeout   0 error   0 stillborn   0 uncovered    0 score 0.000
+  analyst_iv_diagnose/events.py                    mutants   116 killed   108 survived    8 timeout   0 error   0 stillborn   0 uncovered    0 score 0.931
+  analyst_iv_diagnose/fence.py                     mutants     2 killed     2 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/figures.py                   mutants   368 killed   310 survived   33 timeout   0 error  25 stillborn   0 uncovered    0 score 0.904
+  analyst_iv_diagnose/gates.py                     mutants   747 killed   695 survived   52 timeout   0 error   0 stillborn   0 uncovered    0 score 0.930
+  analyst_iv_diagnose/header.py                    mutants   170 killed   160 survived   10 timeout   0 error   0 stillborn   0 uncovered    0 score 0.941
+  analyst_iv_diagnose/hypotheses.py                mutants   465 killed   422 survived   39 timeout   0 error   4 stillborn   0 uncovered    0 score 0.915
+  analyst_iv_diagnose/inputs.py                    mutants    89 killed    85 survived    4 timeout   0 error   0 stillborn   0 uncovered    0 score 0.955
+  analyst_iv_diagnose/ledger.py                    mutants    59 killed    54 survived    5 timeout   0 error   0 stillborn   0 uncovered    0 score 0.915
+  analyst_iv_diagnose/lifecycle.py                 mutants    41 killed    39 survived    2 timeout   0 error   0 stillborn   0 uncovered    0 score 0.951
+  analyst_iv_diagnose/locations.py                 mutants   321 killed   313 survived    8 timeout   0 error   0 stillborn   0 uncovered    0 score 0.975
+  analyst_iv_diagnose/parameters.py                mutants   108 killed   106 survived    2 timeout   0 error   0 stillborn   0 uncovered    0 score 0.981
+  analyst_iv_diagnose/periods.py                   mutants    68 killed    64 survived    4 timeout   0 error   0 stillborn   0 uncovered    0 score 0.941
+  analyst_iv_diagnose/premise.py                   mutants   137 killed   127 survived    9 timeout   0 error   1 stillborn   0 uncovered    0 score 0.934
+  analyst_iv_diagnose/problems.py                  mutants     7 killed     3 survived    4 timeout   0 error   0 stillborn   0 uncovered    0 score 0.429
+  analyst_iv_diagnose/quality.py                   mutants   530 killed   490 survived   37 timeout   0 error   0 stillborn   0 uncovered    3 score 0.930
+  analyst_iv_diagnose/quotes.py                    mutants    26 killed    15 survived    7 timeout   0 error   4 stillborn   0 uncovered    0 score 0.682
+  analyst_iv_diagnose/rank.py                      mutants   134 killed   124 survived   10 timeout   0 error   0 stillborn   0 uncovered    0 score 0.925
+  analyst_iv_diagnose/readers/breakdown.py         mutants   135 killed   130 survived    5 timeout   0 error   0 stillborn   0 uncovered    0 score 0.963
+  analyst_iv_diagnose/readers/changelog.py         mutants   124 killed   118 survived    6 timeout   0 error   0 stillborn   0 uncovered    0 score 0.952
+  analyst_iv_diagnose/readers/docx.py              mutants    75 killed    67 survived    8 timeout   0 error   0 stillborn   0 uncovered    0 score 0.893
+  analyst_iv_diagnose/readers/players.py           mutants    62 killed    61 survived    1 timeout   0 error   0 stillborn   0 uncovered    0 score 0.984
+  analyst_iv_diagnose/readers/retention.py         mutants   135 killed   128 survived    7 timeout   0 error   0 stillborn   0 uncovered    0 score 0.948
+  analyst_iv_diagnose/readers/table.py             mutants    75 killed    69 survived    5 timeout   1 error   0 stillborn   0 uncovered    0 score 0.932
+  analyst_iv_diagnose/readers/text.py              mutants    19 killed    16 survived    1 timeout   0 error   2 stillborn   0 uncovered    0 score 0.941
+  analyst_iv_diagnose/repair.py                    mutants    43 killed    35 survived    8 timeout   0 error   0 stillborn   0 uncovered    0 score 0.814
+  analyst_iv_diagnose/report.py                    mutants   396 killed   377 survived   17 timeout   0 error   0 stillborn   0 uncovered    2 score 0.957
+  analyst_iv_diagnose/tables.py                    mutants   781 killed   751 survived   29 timeout   0 error   1 stillborn   0 uncovered    0 score 0.963
+  analyst_iv_diagnose/verify.py                    mutants    26 killed    22 survived    2 timeout   2 error   0 stillborn   0 uncovered    0 score 0.917
+  analyst_iv_diagnose/verify_binding.py            mutants  1128 killed  1037 survived   75 timeout   0 error  14 stillborn   0 uncovered    2 score 0.933
+  analyst_iv_diagnose/verify_claims.py             mutants  1317 killed  1182 survived  107 timeout   0 error  28 stillborn   0 uncovered    0 score 0.917
+  analyst_iv_diagnose/verify_evidence.py           mutants    82 killed    82 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/verify_figures.py            mutants   399 killed   367 survived   32 timeout   0 error   0 stillborn   0 uncovered    0 score 0.920
+  analyst_iv_diagnose/verify_gates.py              mutants   161 killed   150 survived   11 timeout   0 error   0 stillborn   0 uncovered    0 score 0.932
+  analyst_iv_diagnose/verify_reasons.py            mutants   557 killed   533 survived   24 timeout   0 error   0 stillborn   0 uncovered    0 score 0.957
+  analyst_iv_diagnose/vocab.py                     mutants     7 killed     0 survived    0 timeout   0 error   0 stillborn   0 uncovered    7 score -

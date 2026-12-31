@@ -1,0 +1,583 @@
+{
+  "project": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose",
+  "python": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/.venv/bin/python",
+  "seed": 0,
+  "per_line": 4,
+  "max_per_module": null,
+  "modules_filter": null,
+  "workers": 4,
+  "timeout_factor": 5.0,
+  "timeout_min": 20.0,
+  "to_run": 272,
+  "recorded_by_this_run": 272,
+  "not_run_because_stopped": 0,
+  "faults": [],
+  "wall_seconds": 1414.4,
+  "baseline": {
+    "seconds_coverage": 398.4,
+    "seconds_plain": 195.2,
+    "made": "2026-12-30 20:49:30",
+    "overhead_seconds": 0.31,
+    "tests_collected": 4487,
+    "test_functions": 728,
+    "fail_alone": 0,
+    "run_no_src_line": 43
+  },
+  "tests_failing_alone_unmutated": [],
+  "unmapped_contexts": 0,
+  "mode": "run",
+  "generated": 12380,
+  "dropped": 1245,
+  "dropped_file": "dropped.jsonl",
+  "total": {
+    "mutants": 11135,
+    "killed": 10321,
+    "survived": 711,
+    "timeout": 3,
+    "error": 81,
+    "stillborn": 0,
+    "uncovered": 19,
+    "score": 0.9355511240029006
+  },
+  "killed_outside_the_call_phase": 51,
+  "confirm": {
+    "survivors_confirmed_by_the_whole_suite": 0,
+    "survivors_not_confirmed": 711,
+    "killed_by_the_whole_suite_only": 0,
+    "unjudged_not_confirmed": 0
+  },
+  "per_module": {
+    "analyst_iv_diagnose/cli.py": {
+      "mutants": 86,
+      "killed": 84,
+      "survived": 2,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9767441860465116
+    },
+    "analyst_iv_diagnose/cohorts.py": {
+      "mutants": 388,
+      "killed": 351,
+      "survived": 32,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 5,
+      "score": 0.9164490861618799
+    },
+    "analyst_iv_diagnose/computed_table.py": {
+      "mutants": 633,
+      "killed": 611,
+      "survived": 22,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9652448657187994
+    },
+    "analyst_iv_diagnose/decompose.py": {
+      "mutants": 359,
+      "killed": 335,
+      "survived": 24,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9331476323119777
+    },
+    "analyst_iv_diagnose/diagnose.py": {
+      "mutants": 364,
+      "killed": 321,
+      "survived": 43,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.8818681318681318
+    },
+    "analyst_iv_diagnose/draft.py": {
+      "mutants": 394,
+      "killed": 377,
+      "survived": 15,
+      "timeout": 0,
+      "error": 2,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9617346938775511
+    },
+    "analyst_iv_diagnose/errors.py": {
+      "mutants": 1,
+      "killed": 0,
+      "survived": 1,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.0
+    },
+    "analyst_iv_diagnose/events.py": {
+      "mutants": 116,
+      "killed": 108,
+      "survived": 8,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9310344827586207
+    },
+    "analyst_iv_diagnose/fence.py": {
+      "mutants": 2,
+      "killed": 2,
+      "survived": 0,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 1.0
+    },
+    "analyst_iv_diagnose/figures.py": {
+      "mutants": 368,
+      "killed": 310,
+      "survived": 33,
+      "timeout": 0,
+      "error": 25,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9037900874635568
+    },
+    "analyst_iv_diagnose/gates.py": {
+      "mutants": 747,
+      "killed": 695,
+      "survived": 52,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9303882195448461
+    },
+    "analyst_iv_diagnose/header.py": {
+      "mutants": 170,
+      "killed": 160,
+      "survived": 10,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9411764705882353
+    },
+    "analyst_iv_diagnose/hypotheses.py": {
+      "mutants": 465,
+      "killed": 422,
+      "survived": 39,
+      "timeout": 0,
+      "error": 4,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9154013015184381
+    },
+    "analyst_iv_diagnose/inputs.py": {
+      "mutants": 89,
+      "killed": 85,
+      "survived": 4,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9550561797752809
+    },
+    "analyst_iv_diagnose/ledger.py": {
+      "mutants": 59,
+      "killed": 54,
+      "survived": 5,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9152542372881356
+    },
+    "analyst_iv_diagnose/lifecycle.py": {
+      "mutants": 41,
+      "killed": 39,
+      "survived": 2,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9512195121951219
+    },
+    "analyst_iv_diagnose/locations.py": {
+      "mutants": 321,
+      "killed": 313,
+      "survived": 8,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9750778816199377
+    },
+    "analyst_iv_diagnose/parameters.py": {
+      "mutants": 108,
+      "killed": 106,
+      "survived": 2,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9814814814814815
+    },
+    "analyst_iv_diagnose/periods.py": {
+      "mutants": 68,
+      "killed": 64,
+      "survived": 4,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9411764705882353
+    },
+    "analyst_iv_diagnose/premise.py": {
+      "mutants": 137,
+      "killed": 127,
+      "survived": 9,
+      "timeout": 0,
+      "error": 1,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9338235294117647
+    },
+    "analyst_iv_diagnose/problems.py": {
+      "mutants": 7,
+      "killed": 3,
+      "survived": 4,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.42857142857142855
+    },
+    "analyst_iv_diagnose/quality.py": {
+      "mutants": 530,
+      "killed": 490,
+      "survived": 37,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 3,
+      "score": 0.9297912713472486
+    },
+    "analyst_iv_diagnose/quotes.py": {
+      "mutants": 26,
+      "killed": 15,
+      "survived": 7,
+      "timeout": 0,
+      "error": 4,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.6818181818181818
+    },
+    "analyst_iv_diagnose/rank.py": {
+      "mutants": 134,
+      "killed": 124,
+      "survived": 10,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9253731343283582
+    },
+    "analyst_iv_diagnose/readers/breakdown.py": {
+      "mutants": 135,
+      "killed": 130,
+      "survived": 5,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9629629629629629
+    },
+    "analyst_iv_diagnose/readers/changelog.py": {
+      "mutants": 124,
+      "killed": 118,
+      "survived": 6,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9516129032258065
+    },
+    "analyst_iv_diagnose/readers/docx.py": {
+      "mutants": 75,
+      "killed": 67,
+      "survived": 8,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.8933333333333333
+    },
+    "analyst_iv_diagnose/readers/players.py": {
+      "mutants": 62,
+      "killed": 61,
+      "survived": 1,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9838709677419355
+    },
+    "analyst_iv_diagnose/readers/retention.py": {
+      "mutants": 135,
+      "killed": 128,
+      "survived": 7,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9481481481481482
+    },
+    "analyst_iv_diagnose/readers/table.py": {
+      "mutants": 75,
+      "killed": 69,
+      "survived": 5,
+      "timeout": 1,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9324324324324325
+    },
+    "analyst_iv_diagnose/readers/text.py": {
+      "mutants": 19,
+      "killed": 16,
+      "survived": 1,
+      "timeout": 0,
+      "error": 2,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9411764705882353
+    },
+    "analyst_iv_diagnose/repair.py": {
+      "mutants": 43,
+      "killed": 35,
+      "survived": 8,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.813953488372093
+    },
+    "analyst_iv_diagnose/report.py": {
+      "mutants": 396,
+      "killed": 377,
+      "survived": 17,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 2,
+      "score": 0.9568527918781726
+    },
+    "analyst_iv_diagnose/tables.py": {
+      "mutants": 781,
+      "killed": 751,
+      "survived": 29,
+      "timeout": 0,
+      "error": 1,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9628205128205128
+    },
+    "analyst_iv_diagnose/verify.py": {
+      "mutants": 26,
+      "killed": 22,
+      "survived": 2,
+      "timeout": 2,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9166666666666666
+    },
+    "analyst_iv_diagnose/verify_binding.py": {
+      "mutants": 1128,
+      "killed": 1037,
+      "survived": 75,
+      "timeout": 0,
+      "error": 14,
+      "stillborn": 0,
+      "uncovered": 2,
+      "score": 0.9325539568345323
+    },
+    "analyst_iv_diagnose/verify_claims.py": {
+      "mutants": 1317,
+      "killed": 1182,
+      "survived": 107,
+      "timeout": 0,
+      "error": 28,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9169899146625291
+    },
+    "analyst_iv_diagnose/verify_evidence.py": {
+      "mutants": 82,
+      "killed": 82,
+      "survived": 0,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 1.0
+    },
+    "analyst_iv_diagnose/verify_figures.py": {
+      "mutants": 399,
+      "killed": 367,
+      "survived": 32,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9197994987468672
+    },
+    "analyst_iv_diagnose/verify_gates.py": {
+      "mutants": 161,
+      "killed": 150,
+      "survived": 11,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9316770186335404
+    },
+    "analyst_iv_diagnose/verify_reasons.py": {
+      "mutants": 557,
+      "killed": 533,
+      "survived": 24,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9569120287253142
+    },
+    "analyst_iv_diagnose/vocab.py": {
+      "mutants": 7,
+      "killed": 0,
+      "survived": 0,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 7,
+      "score": null
+    }
+  },
+  "per_operator": {
+    "arith": {
+      "mutants": 458,
+      "killed": 436,
+      "survived": 12,
+      "timeout": 0,
+      "error": 10,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9732142857142857
+    },
+    "bool": {
+      "mutants": 256,
+      "killed": 81,
+      "survived": 173,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 2,
+      "score": 0.3188976377952756
+    },
+    "boolop": {
+      "mutants": 467,
+      "killed": 431,
+      "survived": 36,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9229122055674518
+    },
+    "call": {
+      "mutants": 350,
+      "killed": 338,
+      "survived": 10,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 2,
+      "score": 0.9712643678160919
+    },
+    "cmp": {
+      "mutants": 1260,
+      "killed": 1203,
+      "survived": 57,
+      "timeout": 0,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9547619047619048
+    },
+    "cond": {
+      "mutants": 2631,
+      "killed": 2491,
+      "survived": 136,
+      "timeout": 2,
+      "error": 2,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.948229920060906
+    },
+    "elem": {
+      "mutants": 2657,
+      "killed": 2512,
+      "survived": 95,
+      "timeout": 0,
+      "error": 39,
+      "stillborn": 0,
+      "uncovered": 11,
+      "score": 0.9635596471039509
+    },
+    "int": {
+      "mutants": 681,
+      "killed": 579,
+      "survived": 101,
+      "timeout": 0,
+      "error": 1,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.8514705882352941
+    },
+    "not": {
+      "mutants": 163,
+      "killed": 162,
+      "survived": 0,
+      "timeout": 1,
+      "error": 0,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 1.0
+    },
+    "return": {
+      "mutants": 837,
+      "killed": 815,
+      "survived": 16,
+      "timeout": 0,
+      "error": 2,
+      "stillborn": 0,
+      "uncovered": 4,
+      "score": 0.9807460890493381
+    },
+    "str": {
+      "mutants": 1375,
+      "killed": 1273,
+      "survived": 75,
+      "timeout": 0,
+      "error": 27,
+      "stillborn": 0,
+      "uncovered": 0,
+      "score": 0.9443620178041543
+    }
+  }
+}

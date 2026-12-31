@@ -229,3 +229,47 @@ LAYER 31 (T37): run wf_b3e15941-15b, task wkfgkp5t2 (args {layers:[31]}). Resume
 
 2026-12-30 21:02 UTC: review.json DONE (wf_80bb078f-ca5: 7 finding writers + lens writer + 3 verifiers, 11 agents, ~2.1 M tokens; I fixed one process-wording hit 'task entry' in out-03.json (before-copy work/patches/review/) and the duplicated first sentence of the summary (before-copy out-lenses.before-summary.json), then read all 38 non-fixed findings against the triage: dispositions and built/recommended options match Q31..Q39, Q4, Q6, Q23; GATE-07's 'looks' fix confirmed in tests/test_retention_words.py and verify_claims.py). assembly/data/review.json = 147 findings (109 fixed, 18 left on purpose, 2 refuted, 18 for the owner; blocker 1, major 26, minor 87, nit 33), 19 lenses, date 2026-12-29. Merger: python3 -I work/make_review_json.py --write (reads work/review/inputs.json + out-NN.json + out-lenses.json). assemble x2: exit 0, lint PASS (39 task sections, 389 headings, 1508 links), sha256 43bba2a1b10b306c, 6,498,335 bytes, 126,035 lines (work/assemble-c11-{1,2}.out). Part 62 is now built; review.json must be kept. Still to do: mutation run (chunk 1 running since 20:37, baseline alone-runs stage), --confirm, classify survivors, tests-only gap fixes if any, final whole-plan replay (replay.json), reassemble x2, backup, R5.
 2026-12-30 21:10 UTC: Dependabot notice checked read-only (gh api repos/.../dependabot/alerts): ONE open alert, #1 critical, package pyarrow, manifest analytics-lab/pyproject.toml (the lab's other project, pin "pyarrow>=18,<22"), advisory GHSA-9v8h-qqgm-4m35 (Brotli decoder out-of-bounds write, CVE-2026-111497), first patched version 26.0.1, which the pin excludes. Not slice 2 and not touched. Report in the final report; no action unasked.
+2026-12-30 21:04 UTC: backup fcc37d9 (R4d review.json done), pushed to slice2-build-backup-2 (git ls-remote shows it; main-88v6ax still 0f35ba6). Mutation run chunk 1 still in the baseline alone-runs stage (250/728 at 21:04).
+
+## 2026-12-30 22:40 UTC - mutation run chunk 1 done, chunk 2 started
+- Chunk 1 (20:38 to 22:36 UTC, `final-run-1.log`): baseline (coverage 398 s, plain 195 s, 728 alone-runs) then 883 mutants run, stopped by the 7,000 s INT (exit 124 = the timeout wrapper; the tool restored its files). Recorded 902 of 11,116: killed 834, survived 49, timeout 0, error 0, uncovered 19 (score 0.945; unjudged until `--confirm`).
+- Sandbox verified intact after the stop: `diff -r` of src and tests against the backup copy shows only the egg-info build folder.
+- Chunk 2 = same command with `--resume`, log `final-run-2.log`, exit file `final-run-chunk2.exit`, start `final-run-chunk2.start`. Rate in chunk 1: about 13 mutants/min, so about 12 h more (about 6 chunks).
+
+## 2026-12-31 00:33 UTC - chunk 2 done, chunk 3 started
+- Chunk 2 (22:36 to 00:32 UTC, `final-run-2.log`): exit 124 (the 7,000 s INT, files restored). Recorded 2,106 of 11,116: killed 1,952, survived 135, timeout 0, error 0, uncovered 19 (score 0.935, unjudged). Per-module scores so far: cli .977, cohorts .916, computed_table .965, decompose .933, diagnose .882, draft .954.
+- Sandbox src/tests identical to the backup copy after the stop (diff -r, egg-info excluded). No stray pytest processes. Watchdog fired 00:32 UTC, one-line status given.
+- Chunk 3 started 00:33 UTC (same command, `--resume`, `final-run-3.log`, `final-run-chunk3.exit`). Rate about 12 mutants/min in chunk 2; 9,029 remain, about 12 h, about 6 chunks.
+
+## 2026-12-31 02:31 UTC - chunk 3 done, chunk 4 started
+- Chunk 3 (00:33 to 02:29 UTC, `final-run-3.log`): exit 124 (7,000 s INT, files restored). 1,212 mutants run; recorded total 3,318 of 11,116: killed 3,059, survived 213, timeout 0, error 27, uncovered 19 (score 0.935, unjudged).
+- The 27 `error` rows are "collection-only" (README step 5a): a module-level mutant in `figures.py` (25) or `draft.py` (2) crashes the import, pytest cannot collect the selected test file, and the rest passes. They are noticed only by an import error, not survivors. Report them as such (count them apart from killed). Example: `figures.py:265` `(0x00AD, 0x00AD)` -> `(0x00AD,)` fails with "not enough values to unpack".
+- Sandbox src/tests identical to the backup copy after the stop; no stray pytest. Rate fell to about 10 mutants/min (later modules have slower tests): 7,817 remain, about 13 h, about 7 chunks including chunk 4.
+- Chunk 4 started 02:31 UTC (`final-run-4.log`, `final-run-chunk4.exit`).
+
+## 2026-12-31 04:27 UTC - chunk 4 done, chunk 5 started
+- Chunk 4 (02:31 to 04:26 UTC, `final-run-4.log`): exit 124 (INT limit, files restored). 1,573 mutants run; recorded 4,891 of 11,116: killed 4,529, survived 311, timeout 0, error 32 (collection-only), uncovered 19 (score 0.936, unjudged). Sandbox src/tests identical to the backup copy; no stray pytest.
+- 6,244 remain; chunk 5 started 04:27 UTC (`final-run-5.log`, `final-run-chunk5.exit`).
+
+## 2026-12-31 06:24 UTC - chunk 5 done, chunk 6 started
+- Chunk 5 (04:27 to 06:23 UTC, `final-run-5.log`): exit 124 (INT limit, files restored). 1,818 mutants run; recorded 6,709 of 11,116: killed 6,220, survived 431, timeout 1, error 38 (collection-only), uncovered 19 (score 0.935, unjudged). Sandbox src/tests identical to the backup copy; no stray pytest.
+- The one timeout is `readers/table.py:119:10` `while-True index -> True` (an infinite loop; 20.35 s against a 20 s limit; the unmutated control took 0.3 s, so it is a real timeout).
+- 4,426 remain; chunk 6 started 06:24 UTC (`final-run-6.log`, `final-run-chunk6.exit`). Estimate: about 5.5 h, three more chunks.
+
+## 2026-12-31 08:21 UTC - chunk 6 done, chunk 7 started
+- Chunk 6 (06:24 to 08:20 UTC, `final-run-6.log`): exit 124 (INT limit, files restored). 1,492 mutants run; recorded 8,201 of 11,116: killed 7,622, survived 504, timeout 3, error 53 (collection-only), uncovered 19 (score 0.938, unjudged). Sandbox src/tests identical to the backup copy; no stray pytest.
+- 2,934 remain; chunk 7 started 08:21 UTC (`final-run-7.log`, `final-run-chunk7.exit`). Estimate about 4 h, two more chunks.
+
+## 2026-12-31 10:17 UTC - chunk 7 done, chunk 8 started
+- Chunk 7 (08:21 to 10:16 UTC, `final-run-7.log`): exit 124 (INT limit, files restored). 1,202 mutants run (about 10 per minute); recorded 9,403 of 11,116: killed 8,693, survived 607, timeout 3, error 81 (collection-only), uncovered 19 (score 0.935, unjudged). Sandbox src/tests identical to the backup copy; no stray pytest.
+- 1,732 remain; chunk 8 started 10:17 UTC (`final-run-8.log`, `final-run-chunk8.exit`). At 10 per minute it needs about 2.9 h, so a chunk 9 is likely.
+
+## 2026-12-31 12:15 UTC - chunk 8 done, chunk 9 (last) started
+- Chunk 8 (10:17 to 12:13 UTC, `final-run-8.log`): exit 124 (INT limit, files restored). 1,460 mutants run; recorded 10,863 of 11,116: killed 10,065, survived 695, timeout 3, error 81, uncovered 19 (score 0.935, unjudged). Sandbox src/tests identical to the backup copy; no stray pytest.
+- 272 remain (the rest of verify_reasons.py and later modules); chunk 9 started 12:15 UTC (`final-run-9.log`, `final-run-chunk9.exit`); expected to finish in about 25 to 30 minutes, with a normal exit (not 124).
+
+## 2026-12-31 12:42 UTC - the first-pass mutation run is COMPLETE; `--confirm` started
+- Chunk 9 ended with exit 0 (12:15 to 12:38 UTC). The whole run: 9 chunks, 20:38 on 12-30 to 12:38 on 12-31 (about 16 h wall, of which about 50 min baseline). Final first-pass result (`work/mut/first-pass-final/`, a copy of results.jsonl, summary.json, survivors.md, dropped.jsonl, the nine chunk logs and the start/exit files; `results.jsonl.gz` is the part the backup carries): 11,135 mutants recorded (11,116 run + 19 uncovered): killed 10,321, survived 711, timeout 3, error 81 (all collection-only, 0 unjudged), uncovered 19; score 0.936 (upper end: survivors not yet confirmed). Generated 12,380 mutants, 1,245 dropped by the per-line cap of 4 (dropped.jsonl).
+- Lowest module scores: problems.py 0.429 (7 mutants), quotes.py 0.682 (26; 4 error), repair.py 0.814 (43), diagnose.py 0.882 (364), docx.py 0.893 (75), figures.py 0.904 (368; 25 error); the large verify_claims.py (1,317) 0.917 and verify_binding.py (1,128) 0.933.
+- Sandbox src/tests identical to the backup copy after the last stop. No stray pytest.
+- `--confirm`: the whole suite (about 195 s alone) against each of the 711 survivors, 4 workers, expected about 9-11 h (about 5 chunks of 7,000 s). Command: `$PY mutate_run.py --work run-final --confirm --workers 4` under `timeout -s INT 7000`, logs `confirm-run-N.log`, exit files `confirm-chunkN.exit`; it skips what is confirmed. Do NOT classify any survivor before the confirm is complete.
