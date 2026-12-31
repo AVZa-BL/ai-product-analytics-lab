@@ -1,0 +1,43 @@
+{
+ "mode": "live",
+ "model": "claude-opus-5-5",
+ "stopped_at_budget": false,
+ "summary": {
+  "cases": 1,
+  "cases_with_a_reference": 1,
+  "status_matches": 1,
+  "quotes_not_found_left": 0,
+  "repairs": 1,
+  "input_tokens": 11368,
+  "output_tokens": 8014,
+  "values_agreed": 25,
+  "values_compared": 25,
+  "gaps_kept": 0,
+  "gaps": 0,
+  "values_invented_for_a_gap": 0
+ },
+ "cases": [
+  {
+   "id": "01-shop-banner",
+   "status": "ok",
+   "expected_status": "ok",
+   "status_matches": true,
+   "attempts": 2,
+   "repairs": 1,
+   "tokens": {
+    "input_tokens": 11368,
+    "output_tokens": 8014
+   },
+   "quotes_not_found_left": 0,
+   "blockers_left": [],
+   "inferred_numbers": 0,
+   "reference": true,
+   "values_compared": 25,
+   "values_agreed": 25,
+   "mismatches": [],
+   "gaps": 0,
+   "gaps_kept": 0,
+   "invented": []
+  }
+ ]
+}
