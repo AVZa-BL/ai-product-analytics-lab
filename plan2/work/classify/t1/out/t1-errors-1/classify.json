@@ -1,0 +1,15 @@
+{
+  "batch": "t1-errors-1",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/errors.py:20:8:call:pass",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "Replacing super().__init__(message) by pass changes nothing, because BaseException.__new__ already stores the positional constructor arguments in .args, so str(e), e.args, repr, pickle and copy are the same. The mutant differs only for InputError(message=...) (keyword), and none of the 54 construction sites in src and tests does that (all pass exactly one positional message, 5 of them also problems=). There is no subclass and no star-args call.",
+      "evidence": "Differential run on the original and on the mutant (apply, run, reset): for InputError('a b', problems=['x','y']) and InputError('only') the output is identical in both: str, args=('a b',), repr, problems, pickle and copy round-trips. The only difference came from InputError(message='kw'): original args=('kw',); mutant args=() and pickle raises TypeError. An AST survey of src/ and tests/ found 54 InputError(...) calls, all of shape (1 positional arg, no keyword) or (1 positional, problems=...), no Starred, no subclass. cli.py:214 reads only str(error) and error.problems, which the mutant leaves unchanged. No test written, since no call site can tell the two apart.",
+      "test": ""
+    }
+  ],
+  "test_file": "",
+  "notes": "Verdict rests on CPython BaseException.__new__ setting args; checked on the sandbox interpreter. Unverified: a future caller using the keyword form message=..., which would get an empty str and args. Helper scripts used: diff_errors.py and ast_errors.py in this folder (run with the cls.py run command and an absolute DEST path; a relative DEST makes PYTHONPATH wrong and imports the sandbox copy)."
+}

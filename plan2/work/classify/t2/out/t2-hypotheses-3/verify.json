@@ -1,0 +1,124 @@
+{
+ "batch": "t2-hypotheses-3",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t2/out/t2-hypotheses-3/test_gap_t2_hypotheses_3_v.py",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:636:8:elem:delete-0",
+   "final_verdict": "unreachable",
+   "severity": "none",
+   "changed": false,
+   "reason": "Confirmed. The guard only differs for a contrast that holds the other six stats and not rate_before; computed_table._contrasts writes all seven stats of a ContrastResult (no None, number_fact never gives an empty text) and withheld_ids/_held_back withhold the contrast family whole (no window, same family for every stat; only retention/split/relation/lifecycle shares are single-stat under-floor), and the ledger is only built by prepare (no ledger is read from disk). I could not find any route to a partial set.",
+   "evidence": "Differential on the real six-week ledger (ev4 and ev5 contrasts, 14 entries): the unmutated ledger and the whole-withheld ledger give identical fits for the original and this mutant; only a synthetic ledger with one stat withheld raises KeyError on the mutant where the original is cannot_say. Not killed by any test; none can be written through a public entry point.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:637:8:elem:delete-1",
+   "final_verdict": "unreachable",
+   "severity": "none",
+   "changed": false,
+   "reason": "Confirmed. The guard only differs for a contrast that holds the other six stats and not rate_from; computed_table._contrasts writes all seven stats of a ContrastResult (no None, number_fact never gives an empty text) and withheld_ids/_held_back withhold the contrast family whole (no window, same family for every stat; only retention/split/relation/lifecycle shares are single-stat under-floor), and the ledger is only built by prepare (no ledger is read from disk). I could not find any route to a partial set.",
+   "evidence": "Differential on the real six-week ledger (ev4 and ev5 contrasts, 14 entries): the unmutated ledger and the whole-withheld ledger give identical fits for the original and this mutant; only a synthetic ledger with one stat withheld raises KeyError on the mutant where the original is cannot_say. Not killed by any test; none can be written through a public entry point.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:638:8:elem:delete-2",
+   "final_verdict": "unreachable",
+   "severity": "none",
+   "changed": false,
+   "reason": "Confirmed. The guard only differs for a contrast that holds the other six stats and not change_pp; computed_table._contrasts writes all seven stats of a ContrastResult (no None, number_fact never gives an empty text) and withheld_ids/_held_back withhold the contrast family whole (no window, same family for every stat; only retention/split/relation/lifecycle shares are single-stat under-floor), and the ledger is only built by prepare (no ledger is read from disk). I could not find any route to a partial set.",
+   "evidence": "Differential on the real six-week ledger (ev4 and ev5 contrasts, 14 entries): the unmutated ledger and the whole-withheld ledger give identical fits for the original and this mutant; only a synthetic ledger with one stat withheld raises KeyError on the mutant where the original is cannot_say. Not killed by any test; none can be written through a public entry point.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:639:8:elem:delete-3",
+   "final_verdict": "unreachable",
+   "severity": "none",
+   "changed": false,
+   "reason": "Confirmed. The guard only differs for a contrast that holds the other six stats and not low; computed_table._contrasts writes all seven stats of a ContrastResult (no None, number_fact never gives an empty text) and withheld_ids/_held_back withhold the contrast family whole (no window, same family for every stat; only retention/split/relation/lifecycle shares are single-stat under-floor), and the ledger is only built by prepare (no ledger is read from disk). I could not find any route to a partial set.",
+   "evidence": "Differential on the real six-week ledger (ev4 and ev5 contrasts, 14 entries): the unmutated ledger and the whole-withheld ledger give identical fits for the original and this mutant; only a synthetic ledger with one stat withheld raises KeyError on the mutant where the original is cannot_say. Not killed by any test; none can be written through a public entry point.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:640:8:elem:delete-4",
+   "final_verdict": "unreachable",
+   "severity": "none",
+   "changed": false,
+   "reason": "Confirmed. The guard only differs for a contrast that holds the other six stats and not high; computed_table._contrasts writes all seven stats of a ContrastResult (no None, number_fact never gives an empty text) and withheld_ids/_held_back withhold the contrast family whole (no window, same family for every stat; only retention/split/relation/lifecycle shares are single-stat under-floor), and the ledger is only built by prepare (no ledger is read from disk). I could not find any route to a partial set.",
+   "evidence": "Differential on the real six-week ledger (ev4 and ev5 contrasts, 14 entries): the unmutated ledger and the whole-withheld ledger give identical fits for the original and this mutant; only a synthetic ledger with one stat withheld raises KeyError on the mutant where the original is cannot_say. Not killed by any test; none can be written through a public entry point.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:641:8:elem:delete-5",
+   "final_verdict": "unreachable",
+   "severity": "none",
+   "changed": false,
+   "reason": "Confirmed. The guard only differs for a contrast that holds the other six stats and not interval_level; computed_table._contrasts writes all seven stats of a ContrastResult (no None, number_fact never gives an empty text) and withheld_ids/_held_back withhold the contrast family whole (no window, same family for every stat; only retention/split/relation/lifecycle shares are single-stat under-floor), and the ledger is only built by prepare (no ledger is read from disk). I could not find any route to a partial set.",
+   "evidence": "Differential on the real six-week ledger (ev4 and ev5 contrasts, 14 entries): the unmutated ledger and the whole-withheld ledger give identical fits for the original and this mutant; only a synthetic ledger with one stat withheld raises KeyError on the mutant where the original is cannot_say. Not killed by any test; none can be written through a public entry point.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:641:24:elem:delete-6",
+   "final_verdict": "unreachable",
+   "severity": "none",
+   "changed": false,
+   "reason": "Confirmed. The guard only differs for a contrast that holds the other six stats and not days_each_side; computed_table._contrasts writes all seven stats of a ContrastResult (no None, number_fact never gives an empty text) and withheld_ids/_held_back withhold the contrast family whole (no window, same family for every stat; only retention/split/relation/lifecycle shares are single-stat under-floor), and the ledger is only built by prepare (no ledger is read from disk). I could not find any route to a partial set.",
+   "evidence": "Differential on the real six-week ledger (ev4 and ev5 contrasts, 14 entries): the unmutated ledger and the whole-withheld ledger give identical fits for the original and this mutant; only a synthetic ledger with one stat withheld raises KeyError on the mutant where the original is cannot_say. Not killed by any test; none can be written through a public entry point.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:664:7:cond:if-False",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "reason": "Confirmed. With age None the mutant continues, but every retention entry has an age key (required by FAMILIES['retention'], enforced by make and parse), so _find(..., 'retention', age=None, ...) never matches, state is None and the same _cannot_say(predicts, scope, contrast_unread(ledger, scope)) is returned; the earlier lookups have no side effects and cannot raise. I tried to break it with ledgers that have age-less movement change_pp, split entries without age and retention rows.",
+   "evidence": "Differential through prepare on file sets A (no retention), B, C and B with as_of 2026-11-30 and 2026-11-26 (first age None), five scopes each: 25 fit results, original and mutant output files identical (diff empty).",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:675:22:boolop:Or->And",
+   "final_verdict": "gap",
+   "severity": "result",
+   "changed": false,
+   "reason": "Confirmed as a gap, and reachable end to end: a segment with installs in the current window only (no base installs) has a rate change of 0 and an observable cell but no Newcombe interval, so the original refuses (cannot_say) and the mutant crashes on None.text. The first agent test had five cases of which three (one of low, high or level alone) are states the writer never produces; I replaced it with one case, the realistic one (state and rate change present, the whole interval absent).",
+   "evidence": "Through prepare on the case with the iOS base rows set to 0/0 (all row = Android): original iOS fit is cannot_say 'too few comparable cohort days', mutant raises AttributeError. The test passes twice on the original; on the mutant it fails with AttributeError 'NoneType' object has no attribute 'text' at hypotheses.py:678 (the mutant raises where the original refuses, so it cannot be an assertion). The first agent file (5 cases) also fails 5 of 5 on the mutant.",
+   "test": "tests/test_gap_t2_hypotheses_3_v.py::test_a_segment_with_a_rate_change_and_a_state_but_no_interval_is_cannot_say"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:691:13:elem:delete-0",
+   "final_verdict": "gap",
+   "severity": "format",
+   "changed": false,
+   "reason": "Confirmed: Fit.reads is printed only in tables.fit_line ('entries read: ...') and the mutant drops the movement id. The first agent test repeats three state cases that test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor already holds, only to add the reads assertion; one case with the reads assertion is enough, so I kept only the flat-headline case, which also pins the 698 mutants.",
+   "evidence": "My test passes twice on the original; on the mutant it fails with AssertionError assert ('E2',) == ('E1', 'E2') (test_gap_t2_hypotheses_3_v.py:44). The first agent test fails 4 of 4 cases with the same assertion.",
+   "test": "tests/test_gap_t2_hypotheses_3_v.py::test_the_rate_term_of_a_headline_that_did_not_move_is_not_of_its_sign_and_names_what_it_read"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:691:19:elem:delete-1",
+   "final_verdict": "gap",
+   "severity": "format",
+   "changed": false,
+   "reason": "Confirmed: same reads tuple, the mutant drops the term id so the printed 'entries read' names only the movement. Killed by the same single case as 691:13.",
+   "evidence": "My test passes twice on the original; on the mutant it fails with AssertionError assert ('E1',) == ('E1', 'E2') (test_gap_t2_hypotheses_3_v.py:44). The first agent test fails 4 of 4 cases.",
+   "test": "tests/test_gap_t2_hypotheses_3_v.py::test_the_rate_term_of_a_headline_that_did_not_move_is_not_of_its_sign_and_names_what_it_read"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:698:49:arith:Mult->Div",
+   "final_verdict": "gap",
+   "severity": "result",
+   "changed": false,
+   "reason": "Confirmed, and reachable end to end (the first agent left this unverified): a ratio table whose overall rate is flat while its segments move (iOS 50->60 of 100, Android 50->40 of 100) goes through prepare with no question and writes a movement change_pp of 0.000000, and the original reads each segment as does_not_fit. With the mutant the same real ledger raises ZeroDivisionError, so a flat headline crashes the fit.",
+   "evidence": "Through prepare on that table: original iOS and Android does_not_fit with 2 reads; mutant ZeroDivisionError Fraction(1, 0) for both. My test passes twice on the original; on the mutant it fails with ZeroDivisionError: Fraction(1, 0) (the mutant raises, so no assertion is possible).",
+   "test": "tests/test_gap_t2_hypotheses_3_v.py::test_the_rate_term_of_a_headline_that_did_not_move_is_not_of_its_sign_and_names_what_it_read"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:698:70:cmp:Gt->GtE",
+   "final_verdict": "gap",
+   "severity": "result",
+   "changed": false,
+   "reason": "Confirmed, same flat-headline case: a net change of 0 gives a product of 0, which the original does not call the movement's sign (does_not_fit) and the mutant reads as 'same sign, size not read' for any term. Reached end to end through prepare on the flat ratio table above; the contract is silent on a zero movement, so the test pins the present reading and the absence of a crash.",
+   "evidence": "Through prepare on the flat ratio table: original does_not_fit for iOS (+5.00 pp term) and Android (-5.00 pp), mutant 'same sign, size not read' for both. My test passes twice on the original; on the mutant it fails with AssertionError assert 'same sign, size not read' == 'does_not_fit' (test_gap_t2_hypotheses_3_v.py:43).",
+   "test": "tests/test_gap_t2_hypotheses_3_v.py::test_the_rate_term_of_a_headline_that_did_not_move_is_not_of_its_sign_and_names_what_it_read"
+  }
+ ],
+ "notes": "No verdict changed. Replaced the first agent test (9 cases) by a smaller file of 2 tests (one case each) that kills the same 5 gap mutants: 4 of the 5 unread-figure cases and 3 of the 4 rate-term cases were states that the writer never produces or that test_gate_states_retention already pins. Unverified: the 7 unreachable verdicts rest on code reading of computed_table._contrasts/withheld_ids and differential runs on the six-week case, not on an exhaustive pipeline run; the zero-movement reading (does_not_fit) is not fixed by the contract, only pinned as present behaviour."
+}

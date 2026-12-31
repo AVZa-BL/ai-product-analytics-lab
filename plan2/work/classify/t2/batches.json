@@ -1,0 +1,155 @@
+[
+ {
+  "name": "t2-gates-1",
+  "module": "analyst_iv_diagnose/gates.py",
+  "functions": [
+   "Blocker",
+   "Condition",
+   "EventGate",
+   "Gates",
+   "RangeView",
+   "_headline_kind",
+   "_range",
+   "allowed_actions",
+   "product_test_state"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/gates.py:268:18:bool:True->False",
+   "analyst_iv_diagnose/gates.py:268:32:bool:True->False",
+   "analyst_iv_diagnose/gates.py:278:18:bool:True->False",
+   "analyst_iv_diagnose/gates.py:278:32:bool:True->False",
+   "analyst_iv_diagnose/gates.py:289:18:bool:True->False",
+   "analyst_iv_diagnose/gates.py:289:32:bool:True->False",
+   "analyst_iv_diagnose/gates.py:298:18:bool:True->False",
+   "analyst_iv_diagnose/gates.py:298:32:bool:True->False",
+   "analyst_iv_diagnose/gates.py:318:18:bool:True->False",
+   "analyst_iv_diagnose/gates.py:318:32:bool:True->False",
+   "analyst_iv_diagnose/gates.py:382:70:cond:comp-True",
+   "analyst_iv_diagnose/gates.py:590:31:int:0->1",
+   "analyst_iv_diagnose/gates.py:590:88:bool:False->True",
+   "analyst_iv_diagnose/gates.py:621:34:cond:comp-True",
+   "analyst_iv_diagnose/gates.py:633:15:return:return-None",
+   "analyst_iv_diagnose/gates.py:639:19:return:return-None"
+  ]
+ },
+ {
+  "name": "t2-gates-2",
+  "module": "analyst_iv_diagnose/gates.py",
+  "functions": [
+   "_alternatives",
+   "_checks_read",
+   "_order_read",
+   "_range_read"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/gates.py:743:72:cond:ifexp-True",
+   "analyst_iv_diagnose/gates.py:761:40:cond:ifexp-False",
+   "analyst_iv_diagnose/gates.py:817:7:cond:if-False",
+   "analyst_iv_diagnose/gates.py:824:11:cond:if-True",
+   "analyst_iv_diagnose/gates.py:824:43:str:append-X",
+   "analyst_iv_diagnose/gates.py:849:74:cmp:Gt->GtE"
+  ]
+ },
+ {
+  "name": "t2-header-1",
+  "module": "analyst_iv_diagnose/header.py",
+  "functions": [
+   "Header",
+   "HeaderRead",
+   "PlayersSpec",
+   "RetentionSpec",
+   "_Rule",
+   "_is_asked"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/header.py:52:18:bool:True->False",
+   "analyst_iv_diagnose/header.py:52:32:bool:True->False",
+   "analyst_iv_diagnose/header.py:66:18:bool:True->False",
+   "analyst_iv_diagnose/header.py:66:32:bool:True->False",
+   "analyst_iv_diagnose/header.py:74:18:bool:True->False",
+   "analyst_iv_diagnose/header.py:74:32:bool:True->False",
+   "analyst_iv_diagnose/header.py:94:18:bool:True->False",
+   "analyst_iv_diagnose/header.py:94:32:bool:True->False",
+   "analyst_iv_diagnose/header.py:103:18:bool:True->False",
+   "analyst_iv_diagnose/header.py:331:15:return:return-None"
+  ]
+ },
+ {
+  "name": "t2-hypotheses-1",
+  "module": "analyst_iv_diagnose/hypotheses.py",
+  "functions": [
+   "<module>",
+   "CauseRow",
+   "Fit",
+   "Rival",
+   "_fit_of",
+   "_read_new_players",
+   "fit_reading",
+   "fit_words",
+   "rivals"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/hypotheses.py:102:18:bool:True->False",
+   "analyst_iv_diagnose/hypotheses.py:102:32:bool:True->False",
+   "analyst_iv_diagnose/hypotheses.py:198:18:bool:True->False",
+   "analyst_iv_diagnose/hypotheses.py:198:32:bool:True->False",
+   "analyst_iv_diagnose/hypotheses.py:210:18:bool:True->False",
+   "analyst_iv_diagnose/hypotheses.py:210:32:bool:True->False",
+   "analyst_iv_diagnose/hypotheses.py:270:42:cond:ifexp-True",
+   "analyst_iv_diagnose/hypotheses.py:276:69:cond:ifexp-True",
+   "analyst_iv_diagnose/hypotheses.py:338:67:bool:True->False",
+   "analyst_iv_diagnose/hypotheses.py:384:22:cond:ifexp-False",
+   "analyst_iv_diagnose/hypotheses.py:443:36:elem:delete-1",
+   "analyst_iv_diagnose/hypotheses.py:513:60:int:0->1"
+  ]
+ },
+ {
+  "name": "t2-hypotheses-2",
+  "module": "analyst_iv_diagnose/hypotheses.py",
+  "functions": [
+   "_decide",
+   "_read_installs",
+   "_read_rate"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/hypotheses.py:529:13:elem:delete-0",
+   "analyst_iv_diagnose/hypotheses.py:529:19:elem:delete-1",
+   "analyst_iv_diagnose/hypotheses.py:532:30:cmp:Lt->LtE",
+   "analyst_iv_diagnose/hypotheses.py:532:32:int:0->1",
+   "analyst_iv_diagnose/hypotheses.py:538:18:elem:delete-0",
+   "analyst_iv_diagnose/hypotheses.py:538:28:elem:delete-1",
+   "analyst_iv_diagnose/hypotheses.py:538:35:elem:delete-2",
+   "analyst_iv_diagnose/hypotheses.py:543:32:arith:Mult->Div",
+   "analyst_iv_diagnose/hypotheses.py:543:53:cmp:Gt->GtE",
+   "analyst_iv_diagnose/hypotheses.py:543:55:int:0->1",
+   "analyst_iv_diagnose/hypotheses.py:595:7:cond:if-False",
+   "analyst_iv_diagnose/hypotheses.py:613:33:arith:Mult->Div",
+   "analyst_iv_diagnose/hypotheses.py:615:12:cmp:Gt->GtE",
+   "analyst_iv_diagnose/hypotheses.py:617:14:cmp:Lt->LtE"
+  ]
+ },
+ {
+  "name": "t2-hypotheses-3",
+  "module": "analyst_iv_diagnose/hypotheses.py",
+  "functions": [
+   "_read_contrast",
+   "_read_rate_term",
+   "_read_segment_rate"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/hypotheses.py:636:8:elem:delete-0",
+   "analyst_iv_diagnose/hypotheses.py:637:8:elem:delete-1",
+   "analyst_iv_diagnose/hypotheses.py:638:8:elem:delete-2",
+   "analyst_iv_diagnose/hypotheses.py:639:8:elem:delete-3",
+   "analyst_iv_diagnose/hypotheses.py:640:8:elem:delete-4",
+   "analyst_iv_diagnose/hypotheses.py:641:8:elem:delete-5",
+   "analyst_iv_diagnose/hypotheses.py:641:24:elem:delete-6",
+   "analyst_iv_diagnose/hypotheses.py:664:7:cond:if-False",
+   "analyst_iv_diagnose/hypotheses.py:675:22:boolop:Or->And",
+   "analyst_iv_diagnose/hypotheses.py:691:13:elem:delete-0",
+   "analyst_iv_diagnose/hypotheses.py:691:19:elem:delete-1",
+   "analyst_iv_diagnose/hypotheses.py:698:49:arith:Mult->Div",
+   "analyst_iv_diagnose/hypotheses.py:698:70:cmp:Gt->GtE"
+  ]
+ }
+]

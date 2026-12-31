@@ -1,0 +1,151 @@
+{
+ "batch": "t2-gates-1",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/gates.py:268:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Refutation tried on Blocker: an AST scan of every src module finds no attribute store outside self, no setattr, hash(), vars(), __dict__ or match statement, and no set, dict key or cache over a gate object (asdict, replace, eq and repr are identical with or without frozen). The only changes are that assignment stops raising FrozenInstanceError and __hash__ becomes None, and no path assigns or hashes. The docs state no immutability for gates (only Fact and the shallow Diagnosis have a FrozenInstanceError test), so I keep equivalent.",
+   "evidence": "__hash__ of the five classes wrapped to count calls over test_report, test_report_sections, test_cli, test_diagnose, test_draft, test_verify_gates, test_verify_reasons, test_end_to_end, test_tamper: 0 calls; AST scan of src: 0 attribute stores outside self, 0 setattr/hash/vars/match; 18 constructions of the five classes in src and tests, all by keyword.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:268:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Refutation tried on Blocker: an AST scan of src and tests finds 18 constructions of the five gate classes, none with a positional or ** argument, and src has no match statement or __match_args__ use. kw_only=False only permits positional calls and adds __match_args__; the field order puts defaults last in Blocker and EventGate, so no ordering error appears at class creation. asdict, replace, eq and repr are the same, so no output, entry, file or error can change.",
+   "evidence": "AST scan of src and tests: 18 calls of Blocker, RangeView, Condition, EventGate, Gates, 0 positional, 0 starred; grep of src and tests for __match_args__, kw_only, inspect.signature on these classes: none.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:278:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Refutation tried on RangeView: an AST scan of every src module finds no attribute store outside self, no setattr, hash(), vars(), __dict__ or match statement, and no set, dict key or cache over a gate object (asdict, replace, eq and repr are identical with or without frozen). The only changes are that assignment stops raising FrozenInstanceError and __hash__ becomes None, and no path assigns or hashes. The docs state no immutability for gates (only Fact and the shallow Diagnosis have a FrozenInstanceError test), so I keep equivalent.",
+   "evidence": "__hash__ of the five classes wrapped to count calls over test_report, test_report_sections, test_cli, test_diagnose, test_draft, test_verify_gates, test_verify_reasons, test_end_to_end, test_tamper: 0 calls; AST scan of src: 0 attribute stores outside self, 0 setattr/hash/vars/match; 18 constructions of the five classes in src and tests, all by keyword.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:278:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Refutation tried on RangeView: an AST scan of src and tests finds 18 constructions of the five gate classes, none with a positional or ** argument, and src has no match statement or __match_args__ use. kw_only=False only permits positional calls and adds __match_args__; the field order puts defaults last in Blocker and EventGate, so no ordering error appears at class creation. asdict, replace, eq and repr are the same, so no output, entry, file or error can change.",
+   "evidence": "AST scan of src and tests: 18 calls of Blocker, RangeView, Condition, EventGate, Gates, 0 positional, 0 starred; grep of src and tests for __match_args__, kw_only, inspect.signature on these classes: none.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:289:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Refutation tried on Condition: an AST scan of every src module finds no attribute store outside self, no setattr, hash(), vars(), __dict__ or match statement, and no set, dict key or cache over a gate object (asdict, replace, eq and repr are identical with or without frozen). The only changes are that assignment stops raising FrozenInstanceError and __hash__ becomes None, and no path assigns or hashes. The docs state no immutability for gates (only Fact and the shallow Diagnosis have a FrozenInstanceError test), so I keep equivalent.",
+   "evidence": "__hash__ of the five classes wrapped to count calls over test_report, test_report_sections, test_cli, test_diagnose, test_draft, test_verify_gates, test_verify_reasons, test_end_to_end, test_tamper: 0 calls; AST scan of src: 0 attribute stores outside self, 0 setattr/hash/vars/match; 18 constructions of the five classes in src and tests, all by keyword.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:289:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Refutation tried on Condition: an AST scan of src and tests finds 18 constructions of the five gate classes, none with a positional or ** argument, and src has no match statement or __match_args__ use. kw_only=False only permits positional calls and adds __match_args__; the field order puts defaults last in Blocker and EventGate, so no ordering error appears at class creation. asdict, replace, eq and repr are the same, so no output, entry, file or error can change.",
+   "evidence": "AST scan of src and tests: 18 calls of Blocker, RangeView, Condition, EventGate, Gates, 0 positional, 0 starred; grep of src and tests for __match_args__, kw_only, inspect.signature on these classes: none.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:298:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Refutation tried on EventGate: an AST scan of every src module finds no attribute store outside self, no setattr, hash(), vars(), __dict__ or match statement, and no set, dict key or cache over a gate object (asdict, replace, eq and repr are identical with or without frozen). The only changes are that assignment stops raising FrozenInstanceError and __hash__ becomes None, and no path assigns or hashes. The docs state no immutability for gates (only Fact and the shallow Diagnosis have a FrozenInstanceError test), so I keep equivalent.",
+   "evidence": "__hash__ of the five classes wrapped to count calls over test_report, test_report_sections, test_cli, test_diagnose, test_draft, test_verify_gates, test_verify_reasons, test_end_to_end, test_tamper: 0 calls; AST scan of src: 0 attribute stores outside self, 0 setattr/hash/vars/match; 18 constructions of the five classes in src and tests, all by keyword.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:298:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Refutation tried on EventGate: an AST scan of src and tests finds 18 constructions of the five gate classes, none with a positional or ** argument, and src has no match statement or __match_args__ use. kw_only=False only permits positional calls and adds __match_args__; the field order puts defaults last in Blocker and EventGate, so no ordering error appears at class creation. asdict, replace, eq and repr are the same, so no output, entry, file or error can change.",
+   "evidence": "AST scan of src and tests: 18 calls of Blocker, RangeView, Condition, EventGate, Gates, 0 positional, 0 starred; grep of src and tests for __match_args__, kw_only, inspect.signature on these classes: none.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:318:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Refutation tried on Gates: an AST scan of every src module finds no attribute store outside self, no setattr, hash(), vars(), __dict__ or match statement, and no set, dict key or cache over a gate object (asdict, replace, eq and repr are identical with or without frozen). The only changes are that assignment stops raising FrozenInstanceError and __hash__ becomes None, and no path assigns or hashes. The docs state no immutability for gates (only Fact and the shallow Diagnosis have a FrozenInstanceError test), so I keep equivalent.",
+   "evidence": "__hash__ of the five classes wrapped to count calls over test_report, test_report_sections, test_cli, test_diagnose, test_draft, test_verify_gates, test_verify_reasons, test_end_to_end, test_tamper: 0 calls; AST scan of src: 0 attribute stores outside self, 0 setattr/hash/vars/match; 18 constructions of the five classes in src and tests, all by keyword.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:318:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Refutation tried on Gates: an AST scan of src and tests finds 18 constructions of the five gate classes, none with a positional or ** argument, and src has no match statement or __match_args__ use. kw_only=False only permits positional calls and adds __match_args__; the field order puts defaults last in Blocker and EventGate, so no ordering error appears at class creation. asdict, replace, eq and repr are the same, so no output, entry, file or error can change.",
+   "evidence": "AST scan of src and tests: 18 calls of Blocker, RangeView, Condition, EventGate, Gates, 0 positional, 0 starred; grep of src and tests for __match_args__, kw_only, inspect.signature on these classes: none.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:382:70:cond:comp-True",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Check.action is None (passed, not_checkable) or a non-empty action word, so the filter only drops None; the set is read only by `action in allowed` inside the final `tuple(a for a in ACTIONS if a in allowed)`, and None is not in ACTIONS, so it never reaches a result. I tried to refute it with a side-by-side run of the original and the mutated function inside the real pipeline: no difference. No other reader of `allowed` exists and no sort or format touches it.",
+   "evidence": "Differential probe over 21 gate, pipeline, report and CLI test files (original and mutated allowed_actions called side by side on every gates object, each compute_gates run twice): 581 calls, 0 mismatches; check.action values seen: None 3976, fix_tracking 65, rerun_when_complete 25, provide_data 1, never a falsy value but None.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:590:31:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed: with no readable W1 position entry (a withheld range) the view says n 0, and that n is printed in condition 2 of every gate line ('cannot_be_judged, n 0, p_min not read (...)') and written to diagnosis.json range.n; the mutant prints n 1, a history that was never read. The first agent test passes twice on the original and fails on the mutant with `{'n': 1} != {'n': 0}`, an assertion about the view itself. It is one test for two mutants and repeats no existing test (the neighbour test pins only the actions).",
+   "evidence": "original: 1 passed, run twice; mutant: 1 failed, assert {'n': 1} != {'n': 0}. Printed gate line of ev1 with the range withheld: original '2 FAIL; cannot_be_judged, n 0, p_min not read (needs beyond_all, n of at least 4, p_min of at most 0.1)', mutant 'n 1'.",
+   "severity": "result",
+   "test": "tests/test_gap_t2_gates_1.py::test_a_range_that_no_entry_says_has_no_history_and_no_unusual_base"
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:590:88:bool:False->True",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed: the unread view must say base_window_unusual False, because no base window was read; the mutant writes True into diagnosis.json range.base_window_unusual (the blocker is not raised and condition 2 does not read it for cannot_be_judged, so the field is its only trace). The same first agent test fails on the mutant with `{'base_window_unusual': True} != {'base_window_unusual': False}` and passes twice on the original. Severity format (a written boolean field), not result.",
+   "evidence": "original: 1 passed, run twice; mutant: 1 failed, assert {'base_window_unusual': True} != {'base_window_unusual': False}.",
+   "severity": "format",
+   "test": "tests/test_gap_t2_gates_1.py::test_a_range_that_no_entry_says_has_no_history_and_no_unusual_base"
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:621:34:cond:comp-True",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Only the predicts filter of `own` is dropped and the sole reader is `any(fit.state == 'fits' ...)`. Every Fit constructor in src (hypotheses.py 392, 424, 511, 541, 621, 696) was read: state 'fits' comes only from _read_new_players and _read_installs, both with predicts new_players_move_with_movement, and the contract reserves 'fits' for a prediction that reads a size; the fits given to product_test_state come only from fits_of_event. A difference needs a hand-built Fit of another prediction with state 'fits', which no input produces (the one direct test builds only new-players fits).",
+   "evidence": "Differential probe (original and mutated product_test_state called side by side from _state, each compute_gates run twice) over 12 pipeline and gate test files: 1498 calls (296 closed, 1202 not closed), 0 mismatches; state 'fits' seen 50 times, always with predicts new_players_move_with_movement; segment_holds_movement only cannot_say, does_not_fit, same sign, size not read; rate_moves_with_movement only cannot_say, does_not_fit.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:633:15:return:return-None",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "_headline_kind has five readers (_event_gates to _event_gate and _state, _contrast_blockers, lifecycle_offered via _lifecycle_blockers, hypotheses.fit via fits_of_event) and each only tests `== 'additive'` or `!= 'additive'`; the value is never printed, stored, indexed or compared with another word. None and 'retention' are both not 'additive', so no state, blocker, fit, rival or text changes. I tried to refute it with a side-by-side compute_gates run that maps every non-additive kind to None and compares the whole Gates objects with ==.",
+   "evidence": "Differential probe over 21 gate, pipeline, report and CLI test files: 228 compute_gates runs compared with == on the whole Gates object (checks, range, blockers, actions, events with conditions, rivals, fits, lines) against a run where every non-additive headline kind is None, 0 mismatches; kinds seen additive 585, ratio 60, retention 39 (several calls of _headline_kind per run).",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:639:19:return:return-None",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "_headline_kind has five readers (_event_gates to _event_gate and _state, _contrast_blockers, lifecycle_offered via _lifecycle_blockers, hypotheses.fit via fits_of_event) and each only tests `== 'additive'` or `!= 'additive'`; the value is never printed, stored, indexed or compared with another word. None and 'ratio' are both not 'additive', so no state, blocker, fit, rival or text changes. I tried to refute it with a side-by-side compute_gates run that maps every non-additive kind to None and compares the whole Gates objects with ==.",
+   "evidence": "Differential probe over 21 gate, pipeline, report and CLI test files: 228 compute_gates runs compared with == on the whole Gates object (checks, range, blockers, actions, events with conditions, rivals, fits, lines) against a run where every non-additive headline kind is None, 0 mismatches; kinds seen additive 585, ratio 60, retention 39 (several calls of _headline_kind per run).",
+   "severity": "none",
+   "test": ""
+  }
+ ],
+ "test_file": "",
+ "notes": "The two gaps (590:31 n and 590:88 base_window_unusual) stay killed by the one first agent test, tests/test_gap_t2_gates_1.py::test_a_range_that_no_entry_says_has_no_history_and_no_unusual_base, in /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t2/out/t2-gates-1/test_gap_t2_gates_1.py (proved here: pass twice on the original, fail on each mutant on the asserted field). No new test was needed, so test_file is empty to avoid a duplicate. All 16 verdicts agree with the first agent; the ten dataclass-flag mutants rest on the absence of any assignment, hash or positional call, and the doc and test base state no immutability of gate objects."
+}

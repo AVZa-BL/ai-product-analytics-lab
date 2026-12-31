@@ -1,0 +1,102 @@
+{
+ "batch": "t1-cohorts-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:32:15:int:0->1",
+   "verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t1_cohorts_1.py::test_a_window_with_a_missing_cell_after_one_not_yet_observable_is_missing",
+   "why": "A window's state is the weakest cell's (min by _STRENGTH); this mutant ties missing with not_yet_observable, and min keeps the first of a tie. With one age unit per age a missing (due) cell always comes before a not-yet-observable one (cohort_end grows along the window, and base is the earlier window), so the tie is hidden; the reader accepts a file whose rows of one age mix `day` and `week` units and no check refuses it, and then the window reads not_yet_observable instead of missing.",
+   "evidence": "original: 3 passed (run twice); mutant: 1 failed, AssertionError {'all': 'not_yet_observable'} != {'all': 'missing'}; also killed by this test: the other state-order mutant (33:26). Differential on the full pipeline: with a mixed-unit age the markdown report and ledger differ (diagnose.py:454 skips an age whose total reads not_yet_observable as early, so the D1 movement rows and entries vanish instead of being withheld)."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:33:26:int:1->0",
+   "verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t1_cohorts_1.py::test_a_window_with_a_missing_cell_after_one_not_yet_observable_is_missing",
+   "why": "A window's state is the weakest cell's (min by _STRENGTH); this mutant ties missing with not_yet_observable, and min keeps the first of a tie. With one age unit per age a missing (due) cell always comes before a not-yet-observable one (cohort_end grows along the window, and base is the earlier window), so the tie is hidden; the reader accepts a file whose rows of one age mix `day` and `week` units and no check refuses it, and then the window reads not_yet_observable instead of missing.",
+   "evidence": "original: 3 passed (run twice); mutant: 1 failed, AssertionError {'all': 'not_yet_observable'} != {'all': 'missing'}; also killed by this test: the other state-order mutant (32:15). Differential on the full pipeline: with a mixed-unit age the markdown report and ledger differ (diagnose.py:454 skips an age whose total reads not_yet_observable as early, so the D1 movement rows and entries vanish instead of being withheld)."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:35:18:int:3->4",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "_STRENGTH is read only as the key of min() at lines 189 and 438 (grep), so only the order of its values counts; observable stays the strongest (4 > 2 > 1 > 0) and no two states tie, so every min returns the same state.",
+   "evidence": "Differential run of retention_cells on a mixed-unit table (the input that separates the neighbouring mutants): states identical to the original; new tests and all of tests/test_cohorts.py pass with the mutant applied."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:42:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Interval: frozen=True->False. The decorator flags change behaviour only for attribute assignment, hash() and positional construction of this record; no code does any of them, and none depends on an input. Every constructor call (cohorts.py, tests) uses keywords, nothing assigns to or hashes these records, and every dataclass in src is frozen by convention.",
+   "evidence": "Instrumented original (hash and __setattr__ recorders on Interval, RetentionCell, ContrastResult, InstallsResult) over tests/test_cohorts.py, test_retention_pipeline.py, test_computed_table.py: 229 passed, 0 hash calls, 0 assignment attempts; grep of src finds no hash( and no positional construction; the whole 4487-test suite passed with the mutant applied."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:42:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Interval: kw_only=True->False. The decorator flags change behaviour only for attribute assignment, hash() and positional construction of this record; no code does any of them, and none depends on an input. Every constructor call (cohorts.py, tests) uses keywords, nothing assigns to or hashes these records, and every dataclass in src is frozen by convention.",
+   "evidence": "Instrumented original (hash and __setattr__ recorders on Interval, RetentionCell, ContrastResult, InstallsResult) over tests/test_cohorts.py, test_retention_pipeline.py, test_computed_table.py: 229 passed, 0 hash calls, 0 assignment attempts; grep of src finds no hash( and no positional construction; the whole 4487-test suite passed with the mutant applied."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:51:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "RetentionCell: frozen=True->False. The decorator flags change behaviour only for attribute assignment, hash() and positional construction of this record; no code does any of them, and none depends on an input. Every constructor call (cohorts.py, tests) uses keywords, nothing assigns to or hashes these records, and every dataclass in src is frozen by convention.",
+   "evidence": "Instrumented original (hash and __setattr__ recorders on Interval, RetentionCell, ContrastResult, InstallsResult) over tests/test_cohorts.py, test_retention_pipeline.py, test_computed_table.py: 229 passed, 0 hash calls, 0 assignment attempts; grep of src finds no hash( and no positional construction; the whole 4487-test suite passed with the mutant applied."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:51:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "RetentionCell: kw_only=True->False. The decorator flags change behaviour only for attribute assignment, hash() and positional construction of this record; no code does any of them, and none depends on an input. Every constructor call (cohorts.py, tests) uses keywords, nothing assigns to or hashes these records, and every dataclass in src is frozen by convention.",
+   "evidence": "Instrumented original (hash and __setattr__ recorders on Interval, RetentionCell, ContrastResult, InstallsResult) over tests/test_cohorts.py, test_retention_pipeline.py, test_computed_table.py: 229 passed, 0 hash calls, 0 assignment attempts; grep of src finds no hash( and no positional construction; the whole 4487-test suite passed with the mutant applied."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:77:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "ContrastResult: frozen=True->False. The decorator flags change behaviour only for attribute assignment, hash() and positional construction of this record; no code does any of them, and none depends on an input. Every constructor call (cohorts.py, tests) uses keywords, nothing assigns to or hashes these records, and every dataclass in src is frozen by convention.",
+   "evidence": "Instrumented original (hash and __setattr__ recorders on Interval, RetentionCell, ContrastResult, InstallsResult) over tests/test_cohorts.py, test_retention_pipeline.py, test_computed_table.py: 229 passed, 0 hash calls, 0 assignment attempts; grep of src finds no hash( and no positional construction; the whole 4487-test suite passed with the mutant applied."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:77:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "ContrastResult: kw_only=True->False. The decorator flags change behaviour only for attribute assignment, hash() and positional construction of this record; no code does any of them, and none depends on an input. Every constructor call (cohorts.py, tests) uses keywords, nothing assigns to or hashes these records, and every dataclass in src is frozen by convention.",
+   "evidence": "Instrumented original (hash and __setattr__ recorders on Interval, RetentionCell, ContrastResult, InstallsResult) over tests/test_cohorts.py, test_retention_pipeline.py, test_computed_table.py: 229 passed, 0 hash calls, 0 assignment attempts; grep of src finds no hash( and no positional construction; the whole 4487-test suite passed with the mutant applied."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:93:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "InstallsResult: frozen=True->False. The decorator flags change behaviour only for attribute assignment, hash() and positional construction of this record; no code does any of them, and none depends on an input. Every constructor call (cohorts.py, tests) uses keywords, nothing assigns to or hashes these records, and every dataclass in src is frozen by convention.",
+   "evidence": "Instrumented original (hash and __setattr__ recorders on Interval, RetentionCell, ContrastResult, InstallsResult) over tests/test_cohorts.py, test_retention_pipeline.py, test_computed_table.py: 229 passed, 0 hash calls, 0 assignment attempts; grep of src finds no hash( and no positional construction; the whole 4487-test suite passed with the mutant applied."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:93:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "InstallsResult: kw_only=True->False. The decorator flags change behaviour only for attribute assignment, hash() and positional construction of this record; no code does any of them, and none depends on an input. Every constructor call (cohorts.py, tests) uses keywords, nothing assigns to or hashes these records, and every dataclass in src is frozen by convention.",
+   "evidence": "Instrumented original (hash and __setattr__ recorders on Interval, RetentionCell, ContrastResult, InstallsResult) over tests/test_cohorts.py, test_retention_pipeline.py, test_computed_table.py: 229 passed, 0 hash calls, 0 assignment attempts; grep of src finds no hash( and no positional construction; the whole 4487-test suite passed with the mutant applied."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:127:12:int:0->1",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t1_cohorts_1.py::test_wilson_of_a_cohort_of_one_is_an_interval_and_not_a_refusal",
+   "why": "`n <= 1` refuses a cohort of one, which is a valid size: retention_cells calls wilson for any window with size > 0, so a window holding a single install ends the run with ValueError. The tests give wilson only n of 0, 10, 13, 20 and 263.",
+   "evidence": "original: 3 passed (run twice); mutant: 1 failed, ValueError 'a cohort of no one has no interval' raised by wilson(1, 1) (the refusal the test says must not happen). Reference 0.2065 to 1.0 worked out apart from the code (Decimal). Reachable: retention_cells on a table whose base window holds one install raises the same ValueError under the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:170:33:cmp:LtE->Lt",
+   "verdict": "gap",
+   "severity": "format",
+   "test": "tests/test_gap_t1_cohorts_1.py::test_the_older_pair_is_made_when_the_table_starts_on_the_last_day_of_the_window_before",
+   "why": "The older pair is made when the table holds a cohort starting on or before the last day of the window before (`<=`); the mutant needs one strictly before, so a table whose first cohort is that last day (11-15) gets no W0 cells at all. The tests start the table at 11-12 and at 11-16 but never on 11-15.",
+   "evidence": "original: 3 passed (run twice); mutant: 1 failed, AssertionError assert [] == [('all', 'missing', False, None), ...]."
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-cohorts-1/test_gap_t1_cohorts_1.py",
+ "notes": "One test file, three tests: killed 32:15 and 33:26 (one test), 127:12, 170:33. The wilson test fails on the mutant with the ValueError the mutant raises, not with an assert statement. The mixed-unit test uses an input (one age with day and week rows) that no check refuses; for files with one unit per age the two state-order mutants are equivalent. 35:18 and the eight dataclass-flag mutants are equivalent."
+}

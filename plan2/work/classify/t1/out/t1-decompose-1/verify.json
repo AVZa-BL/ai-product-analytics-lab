@@ -1,0 +1,151 @@
+{
+ "batch": "t1-decompose-1",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/decompose.py:35:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed equivalent. frozen=True on AdditiveRow changes only setattr/delattr (FrozenInstanceError) and the generated __hash__; src has no attribute store outside self (AST scan), no setattr/hash/lru_cache/deepcopy, no set, dict key or Counter holding these objects, no subclass, and replace() behaves the same on a non-frozen class. My own probe (wrapped __hash__/__setattr__/__delattr__/__init__ over 8 test files, about 600 tests) saw 0 hash, 0 setattr, 0 delattr events over thousands of constructions. Design and contract do not fix immutability of these types, and no public entry point exposes them.",
+   "evidence": "ver_probe.py: mutant 101:18 gives hash TypeError and setattr ok where the original gives a hash and FrozenInstanceError (direct misuse only); ver_scan.py: 0 stores, 0 subclasses, 0 match statements; probe1.json and probe2.json: no hash/setattr/delattr events."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:35:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed equivalent. kw_only=True on AdditiveRow changes only whether positional construction is rejected and __match_args__; all 14 constructor calls in src (AST scan, ver_scan.py) pass keywords only, replace() uses **changes, no match statement, no subclass, no inspect or signature use, and the default on RatioSplit.age is last so the class stays valid. My probe recorded 0 positional constructions over thousands of constructions. The contract and design do not fix keyword-only construction.",
+   "evidence": "ver_probe.py: mutant 101:32 accepts FunnelStep(*values) where the original raises TypeError (direct misuse only); ver_scan.py: positional=0 in all 14 calls; probe1.json and probe2.json: only init_kw events."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:51:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed equivalent. frozen=True on AdditiveSplit changes only setattr/delattr (FrozenInstanceError) and the generated __hash__; src has no attribute store outside self (AST scan), no setattr/hash/lru_cache/deepcopy, no set, dict key or Counter holding these objects, no subclass, and replace() behaves the same on a non-frozen class. My own probe (wrapped __hash__/__setattr__/__delattr__/__init__ over 8 test files, about 600 tests) saw 0 hash, 0 setattr, 0 delattr events over thousands of constructions. Design and contract do not fix immutability of these types, and no public entry point exposes them.",
+   "evidence": "ver_probe.py: mutant 101:18 gives hash TypeError and setattr ok where the original gives a hash and FrozenInstanceError (direct misuse only); ver_scan.py: 0 stores, 0 subclasses, 0 match statements; probe1.json and probe2.json: no hash/setattr/delattr events."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:51:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed equivalent. kw_only=True on AdditiveSplit changes only whether positional construction is rejected and __match_args__; all 14 constructor calls in src (AST scan, ver_scan.py) pass keywords only, replace() uses **changes, no match statement, no subclass, no inspect or signature use, and the default on RatioSplit.age is last so the class stays valid. My probe recorded 0 positional constructions over thousands of constructions. The contract and design do not fix keyword-only construction.",
+   "evidence": "ver_probe.py: mutant 101:32 accepts FunnelStep(*values) where the original raises TypeError (direct misuse only); ver_scan.py: positional=0 in all 14 calls; probe1.json and probe2.json: only init_kw events."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:62:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed equivalent. frozen=True on RatioRow changes only setattr/delattr (FrozenInstanceError) and the generated __hash__; src has no attribute store outside self (AST scan), no setattr/hash/lru_cache/deepcopy, no set, dict key or Counter holding these objects, no subclass, and replace() behaves the same on a non-frozen class. My own probe (wrapped __hash__/__setattr__/__delattr__/__init__ over 8 test files, about 600 tests) saw 0 hash, 0 setattr, 0 delattr events over thousands of constructions. Design and contract do not fix immutability of these types, and no public entry point exposes them.",
+   "evidence": "ver_probe.py: mutant 101:18 gives hash TypeError and setattr ok where the original gives a hash and FrozenInstanceError (direct misuse only); ver_scan.py: 0 stores, 0 subclasses, 0 match statements; probe1.json and probe2.json: no hash/setattr/delattr events."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:62:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed equivalent. kw_only=True on RatioRow changes only whether positional construction is rejected and __match_args__; all 14 constructor calls in src (AST scan, ver_scan.py) pass keywords only, replace() uses **changes, no match statement, no subclass, no inspect or signature use, and the default on RatioSplit.age is last so the class stays valid. My probe recorded 0 positional constructions over thousands of constructions. The contract and design do not fix keyword-only construction.",
+   "evidence": "ver_probe.py: mutant 101:32 accepts FunnelStep(*values) where the original raises TypeError (direct misuse only); ver_scan.py: positional=0 in all 14 calls; probe1.json and probe2.json: only init_kw events."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:80:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed equivalent. frozen=True on RatioSplit changes only setattr/delattr (FrozenInstanceError) and the generated __hash__; src has no attribute store outside self (AST scan), no setattr/hash/lru_cache/deepcopy, no set, dict key or Counter holding these objects, no subclass, and replace() behaves the same on a non-frozen class. My own probe (wrapped __hash__/__setattr__/__delattr__/__init__ over 8 test files, about 600 tests) saw 0 hash, 0 setattr, 0 delattr events over thousands of constructions. Design and contract do not fix immutability of these types, and no public entry point exposes them.",
+   "evidence": "ver_probe.py: mutant 101:18 gives hash TypeError and setattr ok where the original gives a hash and FrozenInstanceError (direct misuse only); ver_scan.py: 0 stores, 0 subclasses, 0 match statements; probe1.json and probe2.json: no hash/setattr/delattr events."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:80:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed equivalent. kw_only=True on RatioSplit changes only whether positional construction is rejected and __match_args__; all 14 constructor calls in src (AST scan, ver_scan.py) pass keywords only, replace() uses **changes, no match statement, no subclass, no inspect or signature use, and the default on RatioSplit.age is last so the class stays valid. My probe recorded 0 positional constructions over thousands of constructions. The contract and design do not fix keyword-only construction.",
+   "evidence": "ver_probe.py: mutant 101:32 accepts FunnelStep(*values) where the original raises TypeError (direct misuse only); ver_scan.py: positional=0 in all 14 calls; probe1.json and probe2.json: only init_kw events."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:93:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed equivalent. frozen=True on TotalEffects changes only setattr/delattr (FrozenInstanceError) and the generated __hash__; src has no attribute store outside self (AST scan), no setattr/hash/lru_cache/deepcopy, no set, dict key or Counter holding these objects, no subclass, and replace() behaves the same on a non-frozen class. My own probe (wrapped __hash__/__setattr__/__delattr__/__init__ over 8 test files, about 600 tests) saw 0 hash, 0 setattr, 0 delattr events over thousands of constructions. Design and contract do not fix immutability of these types, and no public entry point exposes them.",
+   "evidence": "ver_probe.py: mutant 101:18 gives hash TypeError and setattr ok where the original gives a hash and FrozenInstanceError (direct misuse only); ver_scan.py: 0 stores, 0 subclasses, 0 match statements; probe1.json and probe2.json: no hash/setattr/delattr events."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:93:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed equivalent. kw_only=True on TotalEffects changes only whether positional construction is rejected and __match_args__; all 14 constructor calls in src (AST scan, ver_scan.py) pass keywords only, replace() uses **changes, no match statement, no subclass, no inspect or signature use, and the default on RatioSplit.age is last so the class stays valid. My probe recorded 0 positional constructions over thousands of constructions. The contract and design do not fix keyword-only construction.",
+   "evidence": "ver_probe.py: mutant 101:32 accepts FunnelStep(*values) where the original raises TypeError (direct misuse only); ver_scan.py: positional=0 in all 14 calls; probe1.json and probe2.json: only init_kw events."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:101:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed equivalent. frozen=True on FunnelStep changes only setattr/delattr (FrozenInstanceError) and the generated __hash__; src has no attribute store outside self (AST scan), no setattr/hash/lru_cache/deepcopy, no set, dict key or Counter holding these objects, no subclass, and replace() behaves the same on a non-frozen class. My own probe (wrapped __hash__/__setattr__/__delattr__/__init__ over 8 test files, about 600 tests) saw 0 hash, 0 setattr, 0 delattr events over thousands of constructions. Design and contract do not fix immutability of these types, and no public entry point exposes them.",
+   "evidence": "ver_probe.py: mutant 101:18 gives hash TypeError and setattr ok where the original gives a hash and FrozenInstanceError (direct misuse only); ver_scan.py: 0 stores, 0 subclasses, 0 match statements; probe1.json and probe2.json: no hash/setattr/delattr events."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:101:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed equivalent. kw_only=True on FunnelStep changes only whether positional construction is rejected and __match_args__; all 14 constructor calls in src (AST scan, ver_scan.py) pass keywords only, replace() uses **changes, no match statement, no subclass, no inspect or signature use, and the default on RatioSplit.age is last so the class stays valid. My probe recorded 0 positional constructions over thousands of constructions. The contract and design do not fix keyword-only construction.",
+   "evidence": "ver_probe.py: mutant 101:32 accepts FunnelStep(*values) where the original raises TypeError (direct misuse only); ver_scan.py: positional=0 in all 14 calls; probe1.json and probe2.json: only init_kw events."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:111:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed equivalent. frozen=True on Movement changes only setattr/delattr (FrozenInstanceError) and the generated __hash__; src has no attribute store outside self (AST scan), no setattr/hash/lru_cache/deepcopy, no set, dict key or Counter holding these objects, no subclass, and replace() behaves the same on a non-frozen class. My own probe (wrapped __hash__/__setattr__/__delattr__/__init__ over 8 test files, about 600 tests) saw 0 hash, 0 setattr, 0 delattr events over thousands of constructions. Design and contract do not fix immutability of these types, and no public entry point exposes them.",
+   "evidence": "ver_probe.py: mutant 101:18 gives hash TypeError and setattr ok where the original gives a hash and FrozenInstanceError (direct misuse only); ver_scan.py: 0 stores, 0 subclasses, 0 match statements; probe1.json and probe2.json: no hash/setattr/delattr events."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:111:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed equivalent. kw_only=True on Movement changes only whether positional construction is rejected and __match_args__; all 14 constructor calls in src (AST scan, ver_scan.py) pass keywords only, replace() uses **changes, no match statement, no subclass, no inspect or signature use, and the default on RatioSplit.age is last so the class stays valid. My probe recorded 0 positional constructions over thousands of constructions. The contract and design do not fix keyword-only construction.",
+   "evidence": "ver_probe.py: mutant 101:32 accepts FunnelStep(*values) where the original raises TypeError (direct misuse only); ver_scan.py: positional=0 in all 14 calls; probe1.json and probe2.json: only init_kw events."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:125:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed equivalent. frozen=True on Analysis changes only setattr/delattr (FrozenInstanceError) and the generated __hash__; src has no attribute store outside self (AST scan), no setattr/hash/lru_cache/deepcopy, no set, dict key or Counter holding these objects, no subclass, and replace() behaves the same on a non-frozen class. My own probe (wrapped __hash__/__setattr__/__delattr__/__init__ over 8 test files, about 600 tests) saw 0 hash, 0 setattr, 0 delattr events over thousands of constructions. Design and contract do not fix immutability of these types, and no public entry point exposes them.",
+   "evidence": "ver_probe.py: mutant 101:18 gives hash TypeError and setattr ok where the original gives a hash and FrozenInstanceError (direct misuse only); ver_scan.py: 0 stores, 0 subclasses, 0 match statements; probe1.json and probe2.json: no hash/setattr/delattr events."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:125:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed equivalent. kw_only=True on Analysis changes only whether positional construction is rejected and __match_args__; all 14 constructor calls in src (AST scan, ver_scan.py) pass keywords only, replace() uses **changes, no match statement, no subclass, no inspect or signature use, and the default on RatioSplit.age is last so the class stays valid. My probe recorded 0 positional constructions over thousands of constructions. The contract and design do not fix keyword-only construction.",
+   "evidence": "ver_probe.py: mutant 101:32 accepts FunnelStep(*values) where the original raises TypeError (direct misuse only); ver_scan.py: positional=0 in all 14 calls; probe1.json and probe2.json: only init_kw events."
+  }
+ ],
+ "notes": "Agree with the first agent on all 16 ids (equivalent, no test). I tried to refute by an independent AST scan of src, a grep for hashing, copying, setattr and introspection, a read of every consumer (computed_table, tables, events, diagnose), a read of docs/design for any statement of immutability or keyword-only construction (none), and an instrumented run (probe1.json: decompose, ratio, funnel, computed_table, tables, events, retention pipeline; probe2.json: diagnose, end_to_end, ratio pipeline, planted ratio, hypotheses, each_form, lifecycle pipeline, report), all passing, with no hash, setattr, delattr or positional construction of the 8 types. Unverified: future code that would mutate, hash or positionally build these objects, and external library users of the package (it has no documented library API and __init__ exports nothing). Scratch copy removed."
+}

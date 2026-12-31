@@ -1,0 +1,39 @@
+{
+ "batch": "t3-inputs-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/inputs.py:86:18:bool:True->False",
+   "verdict": "unreachable",
+   "severity": "none",
+   "test": "",
+   "why": "frozen=False on Inputs only removes the generated __setattr__/__delattr__ guard (FrozenInstanceError) and replaces the generated __hash__ by None; that guard is purely defensive and fires only if some code assigns to an Inputs field or hashes it, and no code does either. Neither contract nor design states that the door's result is immutable, and the flag is not even deep (tables and texts are plain dicts).",
+   "evidence": "Inputs (inputs.py:86) is built in one place, read_inputs (line 127), and only read afterwards: diagnose.prepare and its helpers take inputs.ledger, .tables, .texts, .records, .notes, never assign them (grep of src and tests for an assignment to any of the six fields, and for __setattr__, finds none; dataclasses.replace is applied to Prepared and Diagnosis, never to Inputs). hash(Inputs) already raises TypeError on the original (unhashable type: 'dict'), on the mutant TypeError (unhashable type: 'Inputs'): same type, nobody calls it. Differential run (original vs mutant): the only differences are setattr(inputs, 'notes', ...) raising FrozenInstanceError vs succeeding, and that hash message. Unverified: code outside this repository that rebinds fields of an Inputs it received from read_inputs/prepare (the package exports nothing from __init__)."
+  },
+  {
+   "id": "analyst_iv_diagnose/inputs.py:86:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "kw_only=False on Inputs only lets the generated __init__ also accept positional arguments, and gives __match_args__ the field names. The only constructor call is read_inputs (line 127), which passes every field by keyword, so all inputs behave identically.",
+   "evidence": "Differential run: Inputs(records, facts, ledger, tables, texts, notes) positional raises TypeError on the original and builds an Inputs on the mutant; keyword construction, setattr, hash, eq and repr are identical. grep of src and tests: Inputs( appears only at inputs.py:127, with keywords; no match statement or dataclasses.fields use anywhere in src. Unverified: external callers constructing Inputs positionally (would work on the mutant, fail on the original)."
+  },
+  {
+   "id": "analyst_iv_diagnose/inputs.py:100:18:bool:True->False",
+   "verdict": "unreachable",
+   "severity": "none",
+   "test": "",
+   "why": "_File is a private carrier built by _load_one (line 196) and only read in read_inputs (file.kind, file.name, file.data); it never leaves the module, is never hashed, assigned to, or put in a set or dict key (files is keyed by role). The generated __setattr__ guard and __hash__ that frozen=True adds therefore never run.",
+   "evidence": "grep of src and tests: _File appears only in inputs.py (lines 100 and 196); no assignment to file.name/kind/data. Differential run: on the mutant setattr(_File(...), 'name', 'b') succeeds and hash(_File(...)) raises TypeError (unhashable type: '_File'), on the original FrozenInstanceError and an int; read_inputs output is identical. Unverified: nothing reachable from the CLI or from read_inputs."
+  },
+  {
+   "id": "analyst_iv_diagnose/inputs.py:100:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "kw_only=False on _File only lets _File(...) be called positionally; the single call site (inputs.py:196) uses name=, kind=, data= keywords and _File is private to this module, so behaviour is identical for every input.",
+   "evidence": "Differential run: _File('a.csv','csv',b'x') raises TypeError on the original and works on the mutant; the keyword call and everything read_inputs returns are identical. grep: _File( occurs once in src, with keywords, and not in tests."
+  }
+ ],
+ "test_file": "",
+ "notes": "All four are dataclass flags (frozen, kw_only) on Inputs and on the private _File. Differential probe (original vs each mutant) shows the only differences are Python-level: assigning to a field, hashing, and positional construction; none of these is done by any code path of the package or reachable from files or the command line. No test written: a test for a frozen/kw_only flag would pin a language feature that no behaviour, contract line or design line asks for (project precedent tests frozenness only for Fact, whose validation it protects, and for Diagnosis, whose text is checked before it is written). Suite-level evidence was not rerun (the 4,487-test suite already passes on each mutant)."
+}

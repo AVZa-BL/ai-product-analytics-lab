@@ -1,0 +1,43 @@
+{
+ "batch": "t3-periods-1",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/periods.py:25:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Agree. frozen=True->False on DateRange only drops FrozenInstanceError on assignment and makes the type unhashable (eq without frozen sets __hash__ None). I tried to refute it by looking for any assignment to a range, any hash, set member, dict key, cache or pickle of DateRange or of a type holding one, and found none in src; docs say nothing on immutability, unlike Fact and Diagnosis whose FrozenInstanceError tests guard a stated check-then-write property.",
+   "evidence": "Differential run of the dataclass on original and mutant (signature, __match_args__, fields, repr, eq, replace, asdict, pickle, hash, __setattr__): only hashability and attribute assignment differ; repr, eq, replace, asdict and pickle are identical. Source scan: no attribute assignment to a range or windows object, no set/dict key/cache/hash of DateRange, Windows, Header, Prepared or Computed (the span set at diagnose.py:410 holds (first, last) date tuples; cohorts._View keys are tuples of dates). test_periods and test_header pass on the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/periods.py:25:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Agree. kw_only=True->False on DateRange only lets a positional call build one (and fills __match_args__); no src call is positional and DateRange is not reachable from the CLI with positional arguments, so no output, error or ledger entry can differ. A test would only check Python's constructor rules.",
+   "evidence": "Differential run: only the signature (positional arguments accepted), __match_args__ and the fields' kw_only flag differ; repr, eq, replace, asdict, pickle are identical. Source scan: every DateRange( and Windows( call in src is keyword-only (rank.py, cohorts.py, events.py, periods.py); no match/case, inspect or fields() use; the package exports nothing (only the analyst-iv-diagnose CLI entry point). test_periods and test_header pass on the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/periods.py:63:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Agree. frozen=True->False on Windows only drops FrozenInstanceError on assignment and hashability; Windows is passed by reference (cohorts.py uses `window is windows.base`, an identity test) and never assigned to or hashed in src. Same refutation attempts as for DateRange found no input that makes original and mutant differ.",
+   "evidence": "Differential run of the dataclass on original and mutant (signature, __match_args__, fields, repr, eq, replace, asdict, pickle, hash, __setattr__): only hashability and attribute assignment differ; repr, eq, replace, asdict and pickle are identical. Source scan: no attribute assignment to a range or windows object, no set/dict key/cache/hash of DateRange, Windows, Header, Prepared or Computed (the span set at diagnose.py:410 holds (first, last) date tuples; cohorts._View keys are tuples of dates). test_periods and test_header pass on the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/periods.py:63:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Agree. kw_only=True->False on Windows only lets a positional call build one; its only construction is build_windows (periods.py:120) with keywords, and tests construct it with keywords as well. No reachable input differs.",
+   "evidence": "Differential run: only the signature (positional arguments accepted), __match_args__ and the fields' kw_only flag differ; repr, eq, replace, asdict, pickle are identical. Source scan: every DateRange( and Windows( call in src is keyword-only (rank.py, cohorts.py, events.py, periods.py); no match/case, inspect or fields() use; the package exports nothing (only the analyst-iv-diagnose CLI entry point). test_periods and test_header pass on the mutant."
+  }
+ ],
+ "test_file": "",
+ "notes": "All four verdicts confirmed equivalent; no test written. Unverified: behaviour for code that does not exist yet (a future positional call or assignment), which these flags guard defensively; if the owners want immutability kept as a guard, one pytest.raises(FrozenInstanceError) per class would kill ids :25:18 and :63:18, but nothing breaks today without it, so CLAUDE.md says leave it out."
+}

@@ -1,0 +1,139 @@
+{
+ "batch": "t1-figures-1",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/figures.py:67:8:int:40->41",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Confirmed: the hedge window is _NEAR characters and _HEDGE_BEFORE accepts a long run of blanks after the hedge, so a hedge 41 characters away is attached by the mutant and not by the original. Neither the contract (D4 only says a figure carries the hedge of the figure it quotes) nor the design fixes 40, and no existing test sits on the edge. The test passes on the original twice and fails on the mutant with an assertion on the hedge; it pins both sides (35 sees it, 36 does not), so it is a boundary test, not prose. Severity stays minor because the window is a tuning constant and a padded hedge 40 characters away already escapes in the original.",
+   "evidence": "original: 9 passed twice (whole file); mutant: FAILED [36-None], assert ['about'] == [None].",
+   "test": "tests/test_gap_t1_figures_1.py::test_a_hedge_is_looked_for_in_the_40_characters_before_a_figure"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:68:18:int:80->81",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Confirmed: read_figure parses a cell as a number only up to _LONGEST_NUMBER characters; test_figures.py:813-814 pins 80 digits (a number) and 1 followed by 400 zeros (text) but nothing between, so 81 digits read as 1.11e80 on the mutant and as text on the original. Not fixed by the contract, so a boundary test is right. The test is one line and passes on the original twice; it fails on the mutant with (1.1111111111111111e+80, None) == (None, None). It could be smaller still as one more row at test_figures.py:814.",
+   "evidence": "original: 9 passed twice; mutant: FAILED test_a_cell_of_81_digits_is_text_not_a_number, assert (1.1111111111111111e+80, None) == (None, None).",
+   "test": "tests/test_gap_t1_figures_1.py::test_a_cell_of_81_digits_is_text_not_a_number"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:265:9:int:173->174",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "_IGNORABLE is read only by is_blank (figures.py:292), `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`, and no other src, test or doc file touches it. U+00AD (soft hyphen) is category Cf in Unicode 15.0 (pyproject pins Python >=3.12,<3.13, so the table cannot change), so the category test returns the same value. I tried to refute it with my own differential over all 0x110000 code points on the mutant: the set of blank code points is identical (4207) and only _IGNORABLE differs, in ['U+00AD/Cf'].",
+   "evidence": "Own differential of is_blank over all code points, original vs mutant: blank-diff [], _IGNORABLE-diff ['U+00AD/Cf'], all category Cf; 4207 blank code points on both."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:267:9:int:1564->1565",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "_IGNORABLE is read only by is_blank (figures.py:292), `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`, and no other src, test or doc file touches it. U+061C (Arabic letter mark) is category Cf in Unicode 15.0 (pyproject pins Python >=3.12,<3.13, so the table cannot change), so the category test returns the same value. I tried to refute it with my own differential over all 0x110000 code points on the mutant: the set of blank code points is identical (4207) and only _IGNORABLE differs, in ['U+061C/Cf'].",
+   "evidence": "Own differential of is_blank over all code points, original vs mutant: blank-diff [], _IGNORABLE-diff ['U+061C/Cf'], all category Cf; 4207 blank code points on both."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:271:8:elem:delete-6",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "_IGNORABLE is read only by is_blank (figures.py:292), `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`, and no other src, test or doc file touches it. U+200B..U+200F is category Cf in Unicode 15.0 (pyproject pins Python >=3.12,<3.13, so the table cannot change), so the category test returns the same value. I tried to refute it with my own differential over all 0x110000 code points on the mutant: the set of blank code points is identical (4207) and only _IGNORABLE differs, in ['U+200B', 'U+200C', 'U+200D', 'U+200E', 'U+200F'], all Cf.",
+   "evidence": "Own differential of is_blank over all code points, original vs mutant: blank-diff [], _IGNORABLE-diff ['U+200B', 'U+200C', 'U+200D', 'U+200E', 'U+200F'], all Cf, all category Cf; 4207 blank code points on both."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:271:9:int:8203->8204",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "_IGNORABLE is read only by is_blank (figures.py:292), `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`, and no other src, test or doc file touches it. U+200B (zero-width space) is category Cf in Unicode 15.0 (pyproject pins Python >=3.12,<3.13, so the table cannot change), so the category test returns the same value. I tried to refute it with my own differential over all 0x110000 code points on the mutant: the set of blank code points is identical (4207) and only _IGNORABLE differs, in ['U+200B/Cf'].",
+   "evidence": "Own differential of is_blank over all code points, original vs mutant: blank-diff [], _IGNORABLE-diff ['U+200B/Cf'], all category Cf; 4207 blank code points on both."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:272:8:elem:delete-7",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "_IGNORABLE is read only by is_blank (figures.py:292), `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`, and no other src, test or doc file touches it. U+202A..U+202E is category Cf in Unicode 15.0 (pyproject pins Python >=3.12,<3.13, so the table cannot change), so the category test returns the same value. I tried to refute it with my own differential over all 0x110000 code points on the mutant: the set of blank code points is identical (4207) and only _IGNORABLE differs, in ['U+202A'..'U+202E'], all Cf.",
+   "evidence": "Own differential of is_blank over all code points, original vs mutant: blank-diff [], _IGNORABLE-diff ['U+202A'..'U+202E'], all Cf, all category Cf; 4207 blank code points on both."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:272:9:int:8234->8235",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "_IGNORABLE is read only by is_blank (figures.py:292), `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`, and no other src, test or doc file touches it. U+202A is category Cf in Unicode 15.0 (pyproject pins Python >=3.12,<3.13, so the table cannot change), so the category test returns the same value. I tried to refute it with my own differential over all 0x110000 code points on the mutant: the set of blank code points is identical (4207) and only _IGNORABLE differs, in ['U+202A/Cf'].",
+   "evidence": "Own differential of is_blank over all code points, original vs mutant: blank-diff [], _IGNORABLE-diff ['U+202A/Cf'], all category Cf; 4207 blank code points on both."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:273:9:int:8288->8289",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "_IGNORABLE is read only by is_blank (figures.py:292), `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`, and no other src, test or doc file touches it. U+2060 (word joiner) is category Cf in Unicode 15.0 (pyproject pins Python >=3.12,<3.13, so the table cannot change), so the category test returns the same value. I tried to refute it with my own differential over all 0x110000 code points on the mutant: the set of blank code points is identical (4207) and only _IGNORABLE differs, in ['U+2060/Cf'].",
+   "evidence": "Own differential of is_blank over all code points, original vs mutant: blank-diff [], _IGNORABLE-diff ['U+2060/Cf'], all category Cf; 4207 blank code points on both."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:276:8:elem:delete-11",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "_IGNORABLE is read only by is_blank (figures.py:292), `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`, and no other src, test or doc file touches it. U+FEFF is category Cf in Unicode 15.0 (pyproject pins Python >=3.12,<3.13, so the table cannot change), so the category test returns the same value. I tried to refute it with my own differential over all 0x110000 code points on the mutant: the set of blank code points is identical (4207) and only _IGNORABLE differs, in ['U+FEFF/Cf'].",
+   "evidence": "Own differential of is_blank over all code points, original vs mutant: blank-diff [], _IGNORABLE-diff ['U+FEFF/Cf'], all category Cf; 4207 blank code points on both."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:276:9:int:65279->65280",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "_IGNORABLE is read only by is_blank (figures.py:292), `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`, and no other src, test or doc file touches it. U+FEFF (the range becomes empty) is category Cf in Unicode 15.0 (pyproject pins Python >=3.12,<3.13, so the table cannot change), so the category test returns the same value. I tried to refute it with my own differential over all 0x110000 code points on the mutant: the set of blank code points is identical (4207) and only _IGNORABLE differs, in ['U+FEFF/Cf'].",
+   "evidence": "Own differential of is_blank over all code points, original vs mutant: blank-diff [], _IGNORABLE-diff ['U+FEFF/Cf'], all category Cf; 4207 blank code points on both."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:276:17:int:65279->65280",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Confirmed: the mutant makes range(0xFEFF, 65281) and adds U+FF00, unassigned (Cn) and no format character, to the blank set (my differential: blank-diff ['U+FF00/Cn']). test_figures.py:519-521 leaves Cn neighbours out of its next-to-a-range rows, so nothing sees it; D14 and the table escape read is_blank. The parametrized test passes on the original twice and fails on the mutant with assert True is False on is_blank('\\uff00'). The Cn set is derived from RANGES at collection time, so it adapts if Unicode assigns a point; four of its six rows (U+FEFE, U+FFEF, U+DFFFF, U+E1000) kill nothing in this batch but are the same boundary class.",
+   "evidence": "original: 9 passed twice; mutant: FAILED [U+FF00], assert True is False, where True = is_blank('\\uff00').",
+   "test": "tests/test_gap_t1_figures_1.py::test_an_unassigned_code_point_next_to_a_range_of_blanks_is_no_blank[U+FF00]"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:278:17:int:65528->65529",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "_IGNORABLE is read only by is_blank (figures.py:292), `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`, and no other src, test or doc file touches it. U+FFF9 (interlinear annotation anchor; the mutant adds it, is_blank was already True through its category) is category Cf in Unicode 15.0 (pyproject pins Python >=3.12,<3.13, so the table cannot change), so the category test returns the same value. I tried to refute it with my own differential over all 0x110000 code points on the mutant: the set of blank code points is identical (4207) and only _IGNORABLE differs, in ['U+FFF9/Cf'] (added).",
+   "evidence": "Own differential of is_blank over all code points, original vs mutant: blank-diff [], _IGNORABLE-diff ['U+FFF9/Cf'] (added), all category Cf; 4207 blank code points on both."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:279:8:elem:delete-14",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "_IGNORABLE is read only by is_blank (figures.py:292), `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`, and no other src, test or doc file touches it. U+1BCA0..U+1BCA3 is category Cf in Unicode 15.0 (pyproject pins Python >=3.12,<3.13, so the table cannot change), so the category test returns the same value. I tried to refute it with my own differential over all 0x110000 code points on the mutant: the set of blank code points is identical (4207) and only _IGNORABLE differs, in ['U+1BCA0'..'U+1BCA3'], all Cf.",
+   "evidence": "Own differential of is_blank over all code points, original vs mutant: blank-diff [], _IGNORABLE-diff ['U+1BCA0'..'U+1BCA3'], all Cf, all category Cf; 4207 blank code points on both."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:279:9:int:113824->113825",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "_IGNORABLE is read only by is_blank (figures.py:292), `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`, and no other src, test or doc file touches it. U+1BCA0 is category Cf in Unicode 15.0 (pyproject pins Python >=3.12,<3.13, so the table cannot change), so the category test returns the same value. I tried to refute it with my own differential over all 0x110000 code points on the mutant: the set of blank code points is identical (4207) and only _IGNORABLE differs, in ['U+1BCA0/Cf'].",
+   "evidence": "Own differential of is_blank over all code points, original vs mutant: blank-diff [], _IGNORABLE-diff ['U+1BCA0/Cf'], all category Cf; 4207 blank code points on both."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:279:18:int:113827->113828",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "reason": "Confirmed: the mutant adds U+1BCA4, unassigned (Cn), to the blank set (my differential: blank-diff ['U+1BCA4/Cn']), which no existing next-to-a-range row checks. The same parametrized test as for 276:17 kills it: passes on the original twice, fails on the mutant with assert True is False on is_blank('\\U0001bca4').",
+   "evidence": "original: 9 passed twice; mutant: FAILED [U+1BCA4], assert True is False, where True = is_blank('\\U0001bca4').",
+   "test": "tests/test_gap_t1_figures_1.py::test_an_unassigned_code_point_next_to_a_range_of_blanks_is_no_blank[U+1BCA4]"
+  }
+ ],
+ "notes": "No verdict changed. The gap tests stay in the first agent file (unchanged, proven: 9 passed twice on the original, each of the 4 gap mutants fails its node on an assertion about the behaviour), so test_file is empty (no new test of my own). The 12 equivalents were refuted without success by my own differential over all 0x110000 code points per mutant; Python is pinned to 3.12 (Unicode 15.0). Smaller alternative the owner may prefer: add the 81-digit row to test_figures.py:813-814 and drop the Cn exclusion in test_figures.py:519-521 instead of the new test functions. Unverified: behaviour on another Unicode version (pyproject forbids it) and the 40/41 window against the verifier end to end (only scan was exercised)."
+}

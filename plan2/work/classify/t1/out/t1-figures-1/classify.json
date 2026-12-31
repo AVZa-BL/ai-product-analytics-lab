@@ -1,0 +1,135 @@
+{
+ "batch": "t1-figures-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/figures.py:67:8:int:40->41",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "scan looks for a hedge in the last _NEAR characters before a figure; _HEDGE_BEFORE accepts any run of blanks and marks after the hedge word, so a hedge 41 characters away is seen by the mutant and not by the original. No test puts a hedge near the 40-character edge.",
+   "evidence": "original: 2 passed (gap 35 about, gap 36 None), run twice; mutant: 1 failed, [36-None], assert ['about'] == [None].",
+   "test": "tests/test_gap_t1_figures_1.py::test_a_hedge_is_looked_for_in_the_40_characters_before_a_figure"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:68:18:int:80->81",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "read_figure parses a cell only when len(text) <= _LONGEST_NUMBER; test_figures pins 80 characters as a number and 1+400 zeros as text, but nothing between, so 81 characters read as a number under the mutant (value 1.11e80) and as text (None, None) in the original.",
+   "evidence": "original: 1 passed, run twice; mutant: 1 failed, assert (1.1111111111111111e+80, None) == (None, None).",
+   "test": "tests/test_gap_t1_figures_1.py::test_a_cell_of_81_digits_is_text_not_a_number"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:265:9:int:173->174",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_IGNORABLE is read only by is_blank (figures.py:292), which is `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`. The code point(s) the mutant drops or adds (U+00AD) are category Cf, so is_blank returns the same value for them.",
+   "evidence": "Differential run: is_blank over all 0x110000 code points gives 4207 blank code points, hash a3bea66ec2c9, on the original and on this mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:267:9:int:1564->1565",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_IGNORABLE is read only by is_blank (figures.py:292), which is `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`. The code point(s) the mutant drops or adds (U+061C) are category Cf, so is_blank returns the same value for them.",
+   "evidence": "Differential run: is_blank over all 0x110000 code points gives 4207 blank code points, hash a3bea66ec2c9, on the original and on this mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:271:8:elem:delete-6",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_IGNORABLE is read only by is_blank (figures.py:292), which is `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`. The code point(s) the mutant drops or adds (U+200B..U+200F) are category Cf, so is_blank returns the same value for them.",
+   "evidence": "Differential run: is_blank over all 0x110000 code points gives 4207 blank code points, hash a3bea66ec2c9, on the original and on this mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:271:9:int:8203->8204",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_IGNORABLE is read only by is_blank (figures.py:292), which is `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`. The code point(s) the mutant drops or adds (U+200B) are category Cf, so is_blank returns the same value for them.",
+   "evidence": "Differential run: is_blank over all 0x110000 code points gives 4207 blank code points, hash a3bea66ec2c9, on the original and on this mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:272:8:elem:delete-7",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_IGNORABLE is read only by is_blank (figures.py:292), which is `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`. The code point(s) the mutant drops or adds (U+202A..U+202E) are category Cf, so is_blank returns the same value for them.",
+   "evidence": "Differential run: is_blank over all 0x110000 code points gives 4207 blank code points, hash a3bea66ec2c9, on the original and on this mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:272:9:int:8234->8235",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_IGNORABLE is read only by is_blank (figures.py:292), which is `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`. The code point(s) the mutant drops or adds (U+202A) are category Cf, so is_blank returns the same value for them.",
+   "evidence": "Differential run: is_blank over all 0x110000 code points gives 4207 blank code points, hash a3bea66ec2c9, on the original and on this mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:273:9:int:8288->8289",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_IGNORABLE is read only by is_blank (figures.py:292), which is `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`. The code point(s) the mutant drops or adds (U+2060) are category Cf, so is_blank returns the same value for them.",
+   "evidence": "Differential run: is_blank over all 0x110000 code points gives 4207 blank code points, hash a3bea66ec2c9, on the original and on this mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:276:8:elem:delete-11",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_IGNORABLE is read only by is_blank (figures.py:292), which is `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`. The code point(s) the mutant drops or adds (U+FEFF) are category Cf, so is_blank returns the same value for them.",
+   "evidence": "Differential run: is_blank over all 0x110000 code points gives 4207 blank code points, hash a3bea66ec2c9, on the original and on this mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:276:9:int:65279->65280",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_IGNORABLE is read only by is_blank (figures.py:292), which is `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`. The code point(s) the mutant drops or adds (U+FEFF (range(65280, 65280) is empty)) are category Cf, so is_blank returns the same value for them.",
+   "evidence": "Differential run: is_blank over all 0x110000 code points gives 4207 blank code points, hash a3bea66ec2c9, on the original and on this mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:276:17:int:65279->65280",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "The mutant makes range(0xFEFF, 65281) and so adds U+FF00, an unassigned code point (Cn, not a format character), to the blanks: is_blank turns True, so a text holding it is read with a blank and refused by D14 or escaped in a table. test_figures leaves Cn neighbours out of its next-to-a-range rows, so no test sees it.",
+   "evidence": "original: 6 passed (the parametrized test), run twice; mutant: 1 failed [U+FF00], assert True is False, is_blank('\\uff00'). Same test kills 279:18.",
+   "test": "tests/test_gap_t1_figures_1.py::test_an_unassigned_code_point_next_to_a_range_of_blanks_is_no_blank[U+FF00]"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:278:17:int:65528->65529",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_IGNORABLE is read only by is_blank (figures.py:292), which is `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`. The code point(s) the mutant drops or adds (U+FFF9 (added)) are category Cf, so is_blank returns the same value for them. U+FFF9 is INTERLINEAR ANNOTATION ANCHOR.",
+   "evidence": "Differential run: is_blank over all 0x110000 code points gives 4207 blank code points, hash a3bea66ec2c9, on the original and on this mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:279:8:elem:delete-14",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_IGNORABLE is read only by is_blank (figures.py:292), which is `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`. The code point(s) the mutant drops or adds (U+1BCA0..U+1BCA3) are category Cf, so is_blank returns the same value for them.",
+   "evidence": "Differential run: is_blank over all 0x110000 code points gives 4207 blank code points, hash a3bea66ec2c9, on the original and on this mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:279:9:int:113824->113825",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_IGNORABLE is read only by is_blank (figures.py:292), which is `ord(char) in _IGNORABLE or char == BRAILLE or category(char) == 'Cf'`. The code point(s) the mutant drops or adds (U+1BCA0) are category Cf, so is_blank returns the same value for them.",
+   "evidence": "Differential run: is_blank over all 0x110000 code points gives 4207 blank code points, hash a3bea66ec2c9, on the original and on this mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:279:18:int:113827->113828",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "The mutant extends the range to U+1BCA4, an unassigned code point (Cn) that the original does not treat as blank, so is_blank flips to True and a text holding it is read with a blank. The existing next-to-a-range test skips Cn neighbours.",
+   "evidence": "original: 6 passed, run twice; mutant: 1 failed [U+1BCA4], assert True is False, is_blank('\\U0001bca4'). Same test kills 276:17.",
+   "test": "tests/test_gap_t1_figures_1.py::test_an_unassigned_code_point_next_to_a_range_of_blanks_is_no_blank[U+1BCA4]"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-figures-1/test_gap_t1_figures_1.py",
+ "notes": "Python is pinned to 3.12 (Unicode 15.0). _NEAR and _LONGEST_NUMBER are not fixed by contract or design (no hit in docs/design). One test file with 3 tests (9 cases) kills 4 mutants; the 12 equivalent ones are proved by a whole-range differential of is_blank."
+}

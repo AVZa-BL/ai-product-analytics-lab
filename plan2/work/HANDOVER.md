@@ -273,3 +273,34 @@ LAYER 31 (T37): run wf_b3e15941-15b, task wkfgkp5t2 (args {layers:[31]}). Resume
 - Lowest module scores: problems.py 0.429 (7 mutants), quotes.py 0.682 (26; 4 error), repair.py 0.814 (43), diagnose.py 0.882 (364), docx.py 0.893 (75), figures.py 0.904 (368; 25 error); the large verify_claims.py (1,317) 0.917 and verify_binding.py (1,128) 0.933.
 - Sandbox src/tests identical to the backup copy after the last stop. No stray pytest.
 - `--confirm`: the whole suite (about 195 s alone) against each of the 711 survivors, 4 workers, expected about 9-11 h (about 5 chunks of 7,000 s). Command: `$PY mutate_run.py --work run-final --confirm --workers 4` under `timeout -s INT 7000`, logs `confirm-run-N.log`, exit files `confirm-chunkN.exit`; it skips what is confirmed. Do NOT classify any survivor before the confirm is complete.
+- 12:43 UTC: backup `a80a8b38aecaa97aa62f0cf0f7bd34decf55dc1f` pushed to `slice2-build-backup-2` (label "R4c mutation first pass complete", carries `first-pass-final/results.jsonl.gz`); `git ls-remote` confirmed it. `main-88v6ax` still `0f35ba6`. Confirm chunk 1 running since 12:38 (`confirm-run-1.log`, exit file `confirm-chunk1.exit`); first 5 of 711 done (1 killed by the whole suite, survivors cost about 166 s each).
+
+## 2026-12-31 14:36 UTC - confirm chunk 1 done, chunk 2 started
+- confirm chunk 1 (12:38-14:35, exit 124 = INT by the timeout wrapper): 181 of 711 survivors confirmed: 12 turned into kills (whole suite), 169 stay survivors. 530 left.
+- results.jsonl now: killed 10,333, survived 699 (of which 169 confirmed), timeout 3, error 81, uncovered 19 (score 0.937, provisional).
+- Sandbox src/tests identical to the backup copy; no stray pytest. Chunk 2 launched 14:35:53 UTC (harness task bj6zkyh30; log work/mut/confirm-run-2.log, exit file confirm-chunk2.exit). Rate about 90 survivors/hour -> about 3 more chunks.
+- Do not classify any survivor before the confirm is complete. Do not edit the sandbox meanwhile.
+
+## 2026-12-31 14:47 UTC - classification tranche 1 launched (parallel to confirm chunk 2)
+- The confirm goes through modules in alphabetical order. Modules cli..figures are fully confirmed (169 confirmed survivors); gates.py is partly done (excluded from tranche 1).
+- Tools: work/classify/cls.py (prep/show/apply/reset/test/run in a private scratch copy; never writes the sandbox), work/classify/make_batches.py (freezes confirmed survivors; latest row per id), wf-classify.js (classify, then an independent verifier per batch).
+- Tranche 1 = work/classify/t1 (results.jsonl frozen, batches.json 17 batches), workflow run wf_143028d6-4f1 (task wioy5btbf). Agents write work/classify/t1/out/<batch>/{classify.json,verify.json,test_gap_*.py}; scratch copies in t1/w/<batch>.
+- Tranche 2 after the confirm ends: all other confirmed survivors (make_batches.py --skip <ids of t1>; pass earlier candidate test files per module in args.candidates).
+- Rule kept: only rows with confirm == survived are classified; sandbox untouched.
+
+## 2026-12-31 16:30 UTC - classification tranche 1 done, tranche 2 launched
+- Tranche 1 (workflow wf_143028d6-4f1): 169 of 169 survivors judged, every id has a final verdict. Final: 88 equivalent, 70 gap (37 result, 8 format, 25 minor), 9 unreachable, 2 unpinned-text. The verifier changed 0 verdicts.
+- My own re-check (work/classify/chk_gaps.py, chk-gaps-t1.out): all 70 gap mutants make the named test fail in a scratch copy (53 on an assertion; 17 by "DID NOT RAISE" (12 frozen/kw_only records) or by a crash of the mutant); all 67 gap tests (15 files) pass together on the original (26 s).
+- Gap tests: work/classify/t1/out/*/test_gap_*.py (928 lines). Policy: only result/format gaps and boundary/reference-value minors become tests; frozen/kw_only record gaps and wording-only gaps are recorded as evidence. Decide at the merge. NOTHING is added to the sandbox before the confirm and all tranches end.
+- Confirm chunk 2 ends about 16:35 UTC (exit file work/mut/confirm-chunk2.exit). Hypotheses, gates, header fully confirmed (gates: 30 of 52 became kills, 22 survived; hypotheses 39 survived).
+- Tranche 2 (gates, header, hypotheses; 71 survivors, 6 batches): workflow wf_96881472-87a (task w00b36ykg), dir work/classify/t2, frozen results = work/classify/snap-t2.jsonl.
+- Tools: make_batches.py now has --only-modules; chk_gaps.py TRANCHE_DIR ABS_DEST re-checks gaps (DEST must be absolute).
+
+## 2026-12-31 17:12 UTC - tranche 2 done, tranche 3 running
+- Tranche 2 (wf_96881472-87a): 71 of 71 judged: 34 equivalent, 27 gap (14 result, 13 format), 10 unreachable; the verifier changed 1 verdict (gates.py:743:72 gap -> unreachable). chk_gaps t2: all 27 gap mutants make the named test fail (22 on an assertion, 5 by a crash of the mutant).
+- Tranche 3 (wf_54ccb209-e87, task w0u8t1iqn): inputs, ledger, lifecycle, locations, parameters, periods, premise: 34 survivors, 7 batches, dir work/classify/t3, frozen results snap-t3.jsonl.
+- Confirm chunk 3 (task b2cc9mnyd, log work/mut/confirm-run-3.log, exit file confirm-chunk3.exit) started 16:32:44 UTC; the harness will notify at its real end (about 18:29 UTC). 26 of 421 done at 17:04 (slowed by the agents).
+
+## 2026-12-31 17:35 UTC - tranche 3 done
+- Tranche 3 (wf_54ccb209-e87): 34 of 34 judged: 18 equivalent, 11 unreachable, 5 gap (1 result, 1 format, 3 minor). chk_gaps t3: all 5 gap mutants make the named test fail (3 on an assertion, 2 "DID NOT RAISE" frozen records of ledger.py).
+- Totals so far: t1 169 + t2 71 + t3 34 = 274 judged. Remaining: modules the confirm has not finished (problems onward).

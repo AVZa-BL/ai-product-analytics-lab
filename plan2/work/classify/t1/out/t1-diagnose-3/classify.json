@@ -1,0 +1,132 @@
+{
+ "batch": "t1-diagnose-3",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:410:14:elem:delete-0",
+   "verdict": "gap",
+   "why": "_retention_breakdown keeps a 7-day-cohort cell only when its (cohort_start, cohort_end) is one of the three window spans; with this span set no 7-day cohort matches any window, so every cell is dropped, movement() finds no denominator and the retention movement of that age silently disappears (DAU run) or the run is refused (retention headline). No test ran a 7-day-cohort retention table through the pipeline.",
+   "severity": "result",
+   "evidence": "tests/test_gap_t1_diagnose_3.py::test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_windows: original: all 7 tests of the file pass (run 4 times); mutant: 1 failed, assert {} == {1: (Fraction(3, 10), Fraction(1, 4))} (the retention movement at D1 is gone). Also killed: 410:21, 410:69, 418:38, 418:62.",
+   "test": "tests/test_gap_t1_diagnose_3.py::test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_windows"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:410:21:elem:delete-1",
+   "verdict": "gap",
+   "why": "_retention_breakdown keeps a 7-day-cohort cell only when its (cohort_start, cohort_end) is one of the three window spans; with the span reduced to (first,) no 7-day cohort matches any window, so every cell is dropped, movement() finds no denominator and the retention movement of that age silently disappears (DAU run) or the run is refused (retention headline). No test ran a 7-day-cohort retention table through the pipeline.",
+   "severity": "result",
+   "evidence": "tests/test_gap_t1_diagnose_3.py::test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_windows: original: all 7 tests of the file pass (run 4 times); mutant: 1 failed, assert {} == {1: (Fraction(3, 10), Fraction(1, 4))}. Same test kills 410:14, 410:69, 418:38, 418:62.",
+   "test": "tests/test_gap_t1_diagnose_3.py::test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_windows"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:410:41:elem:delete-0",
+   "verdict": "equivalent",
+   "why": "The `before` span only admits week cohorts of the window before the base; their rows get period = before.first, which is in neither base.dates() nor current.dates(), and movement() and ratio_splits() (the only readers of this Breakdown, built per call in _retention_reads) sum only rows whose period lies in the base or the current window (_periods/_sum_rows). has_total_row and the dedupe key (cohort_start, dim, seg) cannot be changed by such rows either, and no 7-day cohort can equal a 1-day window's span.",
+   "severity": "none",
+   "evidence": "Differential run (30 scenarios: week cohorts with and without a before-week, segment rows, a before-week holding only total rows, stray week, zero-size cohorts, early as_of, rise/zero/fall): hash of the ledger render and of repr(computed) and all questions identical on original and mutant; the 7 new tests also pass on the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:410:69:elem:delete-2",
+   "verdict": "gap",
+   "why": "Without the current window's span, the current week cohort is dropped, movement() raises ValueError (denominator 0) and the retention movement of the age is left out (or the retention headline is refused). No test ran a 7-day-cohort table through the pipeline.",
+   "severity": "result",
+   "evidence": "tests/test_gap_t1_diagnose_3.py::test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_windows: original: all 7 tests of the file pass (run 4 times); mutant: 1 failed, assert {} == {1: (Fraction(3, 10), Fraction(1, 4))}.",
+   "test": "tests/test_gap_t1_diagnose_3.py::test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_windows"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:418:38:str:append-X",
+   "verdict": "gap",
+   "why": "With the grain test never true, the window filter is off for 7-day cohorts, and a 7-day cohort that is none of the windows but starts inside one (period = its start date, which lies in window.dates()) is summed into that window's counts. No test had such a cohort.",
+   "severity": "result",
+   "evidence": "tests/test_gap_t1_diagnose_3.py::test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_windows: original: all 7 tests of the file pass (run 4 times); mutant: 1 failed, {1: (Fraction(8, 15), Fraction(1, 4))} != {1: (Fraction(3, 10), Fraction(1, 4))} (the stray cohort 11-18..11-24, 500 of 500, inflates the base rate).",
+   "test": "tests/test_gap_t1_diagnose_3.py::test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_windows"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:418:62:elem:delete-1",
+   "verdict": "gap",
+   "why": "Testing (cohort_start,) against a set of 2-tuples is never a member, so every 7-day-cohort cell is skipped and the retention movement of the age disappears (or the headline is refused). No test ran a 7-day-cohort table through the pipeline.",
+   "severity": "result",
+   "evidence": "tests/test_gap_t1_diagnose_3.py::test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_windows: original: all 7 tests of the file pass (run 4 times); mutant: 1 failed, assert {} == {1: (Fraction(3, 10), Fraction(1, 4))}.",
+   "test": "tests/test_gap_t1_diagnose_3.py::test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_windows"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:428:27:cond:ifexp-False",
+   "verdict": "equivalent",
+   "why": "The condition only matters for column None, where only total rows pass (any cell with dim not None is skipped) and Breakdown.dimensions is (), so has_total_row() is False and _sum_rows puts every row into cells; _pick(seg='all') returns sum(cells.values()), which does not depend on the key, (TOTAL,) or (). That total breakdown is read only by movement(); with a column the branch is unchanged.",
+   "severity": "none",
+   "evidence": "Differential run (30 scenarios incl. segment and total-only tables, zero-size cohorts, 7-day cohorts): ledger hash, repr(computed) hash and questions identical on original and mutant; the 7 new tests pass on the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:429:67:cond:ifexp-False",
+   "verdict": "equivalent",
+   "why": "Row.value of this ratio Breakdown is never read: its only consumers are movement() (window_value ratio branch) and ratio_splits(), which use numerator and denominator; attrgetter('value') is used only for additive tables and funnel steps.",
+   "severity": "none",
+   "evidence": "Differential run (30 scenarios incl. zero-size cohorts in a segment and in the total): ledger hash, repr(computed) hash and questions identical on original and mutant; the 7 new tests pass on the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:429:67:cond:ifexp-True",
+   "verdict": "gap",
+   "why": "With the guard always true, an observable or provisional cell of cohort_size 0 (a segment or day with no installs, which the reader accepts with retained 0) makes Fraction(0, 0) raise ZeroDivisionError, which nothing catches (only ValueError is), so the whole run crashes; the original stores value None.",
+   "severity": "result",
+   "evidence": "tests/test_gap_t1_diagnose_3.py::test_a_cohort_of_no_installs_counts_nothing_and_does_not_stop_the_run: original: all 7 tests of the file pass (run 4 times); mutant: 1 failed, ZeroDivisionError: Fraction(0, 0) raised at diagnose.py:429 from _retention_breakdown (called at line 472); a crash, not an assertion, because the behaviour guarded is 'no crash'.",
+   "test": "tests/test_gap_t1_diagnose_3.py::test_a_cohort_of_no_installs_counts_nothing_and_does_not_stop_the_run"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:481:19:elem:delete-0",
+   "verdict": "gap",
+   "why": "The base window is checked first so that, when neither window has a cohort that reached the age (as_of before the base cohorts aged), the refusal names the base window; the mutant checks only the current window and names that one instead. Only a current-window case was pinned.",
+   "severity": "minor",
+   "evidence": "tests/test_gap_t1_diagnose_3.py::test_an_age_that_no_cohort_has_reached_names_the_first_window_with_none_of_its_cohorts[the-base-window-when-neither-has-reached-the-age]: original: all 7 tests of the file pass (run 4 times); mutant: 1 failed, 'no cohort of 2026-11-16..2026-11-22 has reached D1 by as_of 2026-11-17' not in '... no cohort of 2026-11-23..2026-11-29 has reached D1 ...'.",
+   "test": "tests/test_gap_t1_diagnose_3.py::test_an_age_that_no_cohort_has_reached_names_the_first_window_with_none_of_its_cohorts[the-base-window-when-neither-has-reached-the-age]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:485:24:cmp:Is->IsNot",
+   "verdict": "gap",
+   "why": "The states are read from the total rows (dim None); with `is not None` they are read from segment rows, so for a retention table that holds total rows only the set is empty, _unreached returns None and the refusal gives the generic 'denominator is 0' cause instead of 'no cohort ... has reached D1'. Cell states do not depend on dim, so only a table without segment rows tells the two apart.",
+   "severity": "minor",
+   "evidence": "tests/test_gap_t1_diagnose_3.py::test_an_age_that_no_cohort_has_reached_names_the_first_window_with_none_of_its_cohorts[a-table-of-total-rows-only]: original: all 7 tests of the file pass (run 4 times); mutant: 1 failed, 'no cohort of 2026-11-23..2026-11-29 has reached D1 by as_of 2026-11-24' not in 'the retention at D1 cannot be taken: the denominator of 2026-11-23..2026-11-29 is 0, so no rate is defined'.",
+   "test": "tests/test_gap_t1_diagnose_3.py::test_an_age_that_no_cohort_has_reached_names_the_first_window_with_none_of_its_cohorts[a-table-of-total-rows-only]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:488:32:cmp:LtE->Lt",
+   "verdict": "gap",
+   "why": "A 7-day cohort ends exactly on its window's last day, so with `<` its cell is never counted for the window; the set is empty, _unreached returns None and the refusal loses the 'not reached' cause (generic 'denominator is 0' instead). Day cohorts hide this because the other days of the window still count.",
+   "severity": "minor",
+   "evidence": "tests/test_gap_t1_diagnose_3.py::test_an_age_that_no_cohort_has_reached_names_the_first_window_with_none_of_its_cohorts[seven-day-cohorts]: original: all 7 tests of the file pass (run 4 times); mutant: 1 failed, 'no cohort of 2026-11-23..2026-11-29 has reached D1 by as_of 2026-12-01' not in '... the denominator of 2026-11-23..2026-11-29 is 0, so no rate is defined'.",
+   "test": "tests/test_gap_t1_diagnose_3.py::test_an_age_that_no_cohort_has_reached_names_the_first_window_with_none_of_its_cohorts[seven-day-cohorts]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:511:31:cond:ifexp-True",
+   "verdict": "gap",
+   "why": "`way` is the direction in which the installs of each row are read (below the base week for a fall, above for a rise) and their onset is searched; it is passed to installs(), which writes first_day_above_base/days_above_base or the below pair. No pipeline test ran a headline that rose; the only rise test edits the computed object by hand. The mutant always reads 'fall'.",
+   "severity": "result",
+   "evidence": "tests/test_gap_t1_diagnose_3.py::test_installs_are_read_above_the_base_week_unless_the_headline_fell[a-rise] and [no-change]: original: all 7 tests of the file pass (run 4 times); mutant: both failed, assert {'days_above_base', 'first_day_above_base'} <= {... 'days_below_base', 'first_day_below_base'}. Also kills 511:50, 511:63 ([no-change] alone kills 511:61).",
+   "test": "tests/test_gap_t1_diagnose_3.py::test_installs_are_read_above_the_base_week_unless_the_headline_fell[a-rise]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:511:50:boolop:And->Or",
+   "verdict": "gap",
+   "why": "change is never None here (additive movements set change, ratio movements set change_pp), so `change is not None` is always true and with `or` the condition is always true: the mutant always reads 'fall' and a rising headline gets the below-base entries. `way` is the direction in which the installs of each row are read (below the base week for a fall, above for a rise) and their onset is searched; it is passed to installs(), which writes first_day_above_base/days_above_base or the below pair. No pipeline test ran a headline that rose; the only rise test edits the computed object by hand.",
+   "severity": "result",
+   "evidence": "tests/test_gap_t1_diagnose_3.py::test_installs_are_read_above_the_base_week_unless_the_headline_fell[a-rise] and [no-change]: original: all 7 tests of the file pass (run 4 times); mutant: both failed, assert {'days_above_base', 'first_day_above_base'} <= {... 'days_below_base', 'first_day_below_base'}.",
+   "test": "tests/test_gap_t1_diagnose_3.py::test_installs_are_read_above_the_base_week_unless_the_headline_fell[a-rise]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:511:61:cmp:Lt->LtE",
+   "verdict": "gap",
+   "why": "At a change of exactly 0 (equal retention in the two windows) the original reads 'rise' and the mutant 'fall', which swaps the written first_day/days entries between the above and below names. A boundary of the direction rule that no test sits on.",
+   "severity": "format",
+   "evidence": "tests/test_gap_t1_diagnose_3.py::test_installs_are_read_above_the_base_week_unless_the_headline_fell[no-change]: original: all 7 tests of the file pass (run 4 times); mutant: 1 failed ([no-change] only; [a-rise] passes), assert {'days_above_base', 'first_day_above_base'} <= {... 'days_below_base', 'first_day_below_base'}.",
+   "test": "tests/test_gap_t1_diagnose_3.py::test_installs_are_read_above_the_base_week_unless_the_headline_fell[no-change]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:511:63:int:0->1",
+   "verdict": "gap",
+   "why": "For a retention headline change_pp is a fraction of at most 1, so `change < 1` is true for any rise and the mutant reads every retention headline as a fall; for an additive headline it differs only for changes between 0 and 1.",
+   "severity": "result",
+   "evidence": "tests/test_gap_t1_diagnose_3.py::test_installs_are_read_above_the_base_week_unless_the_headline_fell[a-rise] and [no-change]: original: all 7 tests of the file pass (run 4 times); mutant: both failed, assert {'days_above_base', 'first_day_above_base'} <= {... 'days_below_base', 'first_day_below_base'}.",
+   "test": "tests/test_gap_t1_diagnose_3.py::test_installs_are_read_above_the_base_week_unless_the_headline_fell[a-rise]"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-diagnose-3/test_gap_t1_diagnose_3.py",
+ "notes": "7 tests in one file (4 test functions, 2 parametrized) kill the 12 gap mutants; 3 mutants are equivalent (410:41, 428:27, 429:67 False) proved by argument and by a 30-scenario differential run (ledger hash, computed hash, questions all identical). Experiments first ran against the sandbox package because of a relative DEST path; all mutant runs used absolute paths and the helper checked the import."
+}

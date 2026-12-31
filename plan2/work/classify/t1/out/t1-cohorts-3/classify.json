@@ -1,0 +1,20 @@
+{
+  "batch": "t1-cohorts-3",
+  "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-cohorts-3/test_gap_t1_cohorts_3.py",
+  "notes": "One new test (tests/test_gap_t1_cohorts_3.py::test_a_row_the_base_window_lacks_fails_the_sum_and_is_named) kills mutant 466. The existing absent-row cases of test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row all remove a row of the current week; no test removes a due row of the base week for the W1 cells (the older-pair test with the same row reads it as the older pair's current window). Unverified: nothing beyond the one test file; the whole suite was not run.",
+  "verdicts": [
+    {"id": "analyst_iv_diagnose/cohorts.py:460:88:bool:False->True", "verdict": "unreachable", "severity": "none",
+     "why": "The mutant flips the default of the keyword `older` of _View.first_absent. Every call site passes it explicitly (cohorts.py:226 and :231 as older=older from _cells, :486 as older=older from segment_sum), and _View is private with no test or other module calling it, so the default is never used.",
+     "evidence": "grep of src and tests: only those three calls, all with older=older. Differential: with the default used by a direct call of the private method, original gives 'first_absent=2026-11-18 D1 platform=Android' and mutant gives None, so the default is observable only through a direct call that no public entry point makes. New gap test passes on this mutant (1 passed)."},
+    {"id": "analyst_iv_diagnose/cohorts.py:466:23:elem:delete-0", "verdict": "gap", "severity": "result",
+     "why": "The mutant drops the base window from the loop of first_absent, so a due row that the base week lacks no longer fails the segment sum and no longer fills absent_row (for the older pair the base window was skipped anyway, so only the W1 cells change). The sum becomes None (unsaid) instead of False, which removes the segment_sum_failed refusal for a table with a missing base-week row.",
+     "evidence": "tests/test_gap_t1_cohorts_3.py::test_a_row_the_base_window_lacks_fails_the_sum_and_is_named. original: 1 passed (run twice); mutant: 1 failed, AssertionError assert [None, None] == [False, False] (original gives [False, False] and absent_row '2026-11-18 D1 platform=Android').",
+     "test": "tests/test_gap_t1_cohorts_3.py::test_a_row_the_base_window_lacks_fails_the_sum_and_is_named"},
+    {"id": "analyst_iv_diagnose/cohorts.py:479:88:bool:False->True", "verdict": "unreachable", "severity": "none",
+     "why": "The mutant flips the default of the keyword `older` of _View.segment_sum. The only call site is cohorts.py:226 in _cells, which passes older=older, and _View is private with no direct caller in tests, so the default is never used.",
+     "evidence": "grep of src and tests: a single call, with older=older. Differential: a direct default call of the private method gives segment_sum False on the original and None on the mutant, so the default is observable only through a direct call that no public entry point makes. New gap test passes on this mutant (1 passed)."},
+    {"id": "analyst_iv_diagnose/cohorts.py:496:50:cond:comp-True", "verdict": "equivalent", "severity": "none",
+     "why": "`rows = [part for part in parts if part is not None]` filters out None, but line 493 (`if total is None or any(part is None for part in parts): ... continue`) already skips every cohort in which any part is None. At line 496 `parts` holds no None, so the filter keeps every element and the mutant builds the same list in the same order.",
+     "evidence": "Line 493 guard dominates line 496 (no other path reaches it). Tried to break it with a direct call on the original and the mutant with a missing Android row: identical output (first_absent=2026-11-18 D1 platform=Android, segment_sum=False). The new test also passes on this mutant."}
+  ]
+}

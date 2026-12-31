@@ -1,0 +1,79 @@
+{
+ "batch": "t3-premise-1",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t3/out/t3-premise-1/test_gap_t3_premise_1.py",
+ "notes": "One new test file with two tests (three cases) kills three mutants: the positive-sign direction test kills 274:22; the instruction-fragment test (2 parametrized cases) kills 46:8 and 57:8. Equivalent or unreachable: 172:15 (_paragraph is only read for truthiness), 251:21 (quantize reads only the exponent of its argument), and the four dataclass flags (defensive, never exercised by any caller). Unverified: the two prompt tests pin sentence fragments of the system prompt, so a rewording of those two sentences needs the test edited; the model's behaviour with or without them was not run.",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/premise.py:46:8:elem:delete-0",
+   "verdict": "gap",
+   "severity": "format",
+   "test": "tests/test_gap_t3_premise_1.py::test_the_instructions_tell_the_model_it_returns_quotations_in_one_object[never-a-judgement]",
+   "why": "The deleted paragraph is the first sentence of the model's system prompt: it says the model returns quotations and never judgements (design: the model returns five quotations and never a judgement). Wording that goes to the model prompt is a gap; the existing test pins only DATA_HANDLING, the 8-character rule and the five field lines.",
+   "evidence": "original: 3 passed (run twice); mutant: 1 failed, the case never-a-judgement: assert 'You return quotations from it and never judgements' in request.system. Same file kills 57:8 and 274:22 with their own cases."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:57:8:elem:delete-3",
+   "verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t3_premise_1.py::test_the_instructions_tell_the_model_it_returns_quotations_in_one_object[one-object]",
+   "why": "The deleted line tells the model to return one JSON object with exactly the five fields; it goes to the model prompt, so it is a gap, not unpinned text. The schema, _parse and the repair loop still enforce the shape, so a run is protected and only the instruction is lost.",
+   "evidence": "original: 3 passed (run twice); mutant: 1 failed, the case one-object: assert 'Return one JSON object with exactly these five fields.' in request.system."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:84:18:bool:True->False",
+   "verdict": "unreachable",
+   "severity": "none",
+   "test": "",
+   "why": "Frozen/kw_only only change what happens on misuse: assigning an attribute, building the class positionally or hashing it. Nothing in the package does any of these: PremiseQuotes is built at premise.py:142 and Premise at premise.py:221, both by keyword, no code assigns, setattr's or hashes them, and the tests build them by keyword too.",
+   "evidence": "Differential run: original raises FrozenInstanceError on assignment and TypeError on positional construction; the mutant differs only in those direct-misuse calls (and hash(Premise) for 96:18: ok vs TypeError). The whole 4,487-test suite passes on the mutant, and grep of src and tests finds no assignment, setattr, hash, set/dict-key use or positional construction of either class."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:84:32:bool:True->False",
+   "verdict": "unreachable",
+   "severity": "none",
+   "test": "",
+   "why": "Frozen/kw_only only change what happens on misuse: assigning an attribute, building the class positionally or hashing it. Nothing in the package does any of these: PremiseQuotes is built at premise.py:142 and Premise at premise.py:221, both by keyword, no code assigns, setattr's or hashes them, and the tests build them by keyword too.",
+   "evidence": "Differential run: original raises FrozenInstanceError on assignment and TypeError on positional construction; the mutant differs only in those direct-misuse calls (and hash(Premise) for 96:18: ok vs TypeError). The whole 4,487-test suite passes on the mutant, and grep of src and tests finds no assignment, setattr, hash, set/dict-key use or positional construction of either class."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:96:18:bool:True->False",
+   "verdict": "unreachable",
+   "severity": "none",
+   "test": "",
+   "why": "Frozen/kw_only only change what happens on misuse: assigning an attribute, building the class positionally or hashing it. Nothing in the package does any of these: PremiseQuotes is built at premise.py:142 and Premise at premise.py:221, both by keyword, no code assigns, setattr's or hashes them, and the tests build them by keyword too.",
+   "evidence": "Differential run: original raises FrozenInstanceError on assignment and TypeError on positional construction; the mutant differs only in those direct-misuse calls (and hash(Premise) for 96:18: ok vs TypeError). The whole 4,487-test suite passes on the mutant, and grep of src and tests finds no assignment, setattr, hash, set/dict-key use or positional construction of either class."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:96:32:bool:True->False",
+   "verdict": "unreachable",
+   "severity": "none",
+   "test": "",
+   "why": "Frozen/kw_only only change what happens on misuse: assigning an attribute, building the class positionally or hashing it. Nothing in the package does any of these: PremiseQuotes is built at premise.py:142 and Premise at premise.py:221, both by keyword, no code assigns, setattr's or hashes them, and the tests build them by keyword too.",
+   "evidence": "Differential run: original raises FrozenInstanceError on assignment and TypeError on positional construction; the mutant differs only in those direct-misuse calls (and hash(Premise) for 96:18: ok vs TypeError). The whole 4,487-test suite passes on the mutant, and grep of src and tests finds no assignment, setattr, hash, set/dict-key use or positional construction of either class."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:172:15:return:return-None",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_paragraph is private and has one caller, accept_quotes (premise.py:138), which reads the result only by truthiness (`quote if number else ''`, `if number:`); 0 and None are both false, so a short quote is dropped either way. The annotation says int, but no value, type or message that leaves accept_quotes changes.",
+   "evidence": "Differential run: accept_quotes over 10 quotes (empty, blank, 7 and 8 characters, padded, present, absent) gives identical PremiseQuotes on original and mutant (same digest); only a direct call of _paragraph differs ([0,0,0,0] against [None,None,None,0]), and no test or code outside accept_quotes calls it."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:251:21:int:1->0",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "`places` is used only as the argument of quantize, which takes the exponent of its argument and ignores its coefficient: Decimal(1).scaleb(-n) is 1E-n and Decimal(0).scaleb(-n) is 0E-n, the same exponent -n. The decimals come from the quote and are capped by the guard at line 249 to the decimals of the computed entry (at most 2), so no extreme exponent is reachable either.",
+   "evidence": "Differential run of _size on 4,000 random (quote, change_pct, change) triples (units %, percent, per cent, none; 0 to 12 decimals; 46 exceptions, 44 yes, 1091 no): identical digest on original and mutant. Also the exponent of Decimal(1).scaleb(-n) equals that of Decimal(0).scaleb(-n) for every n in 0..4999."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:274:22:str:append-X",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t3_premise_1.py::test_a_direction_word_that_rose_agrees_with_a_positive_change",
+   "why": "With the key `positiveX` the sign `positive` finds no word list, so every direction word against a positive change reads `no`, even `rose` against a rise. The existing DIRECTIONS and OTHER_METRICS cases use a positive sign only with `fell` (expected no), so the `yes` of a positive sign is never pinned.",
+   "evidence": "original: 3 passed (run twice); mutant: 1 failed, assert 'no: the brief says rose; the computed change is positive' == 'yes: the brief says rose; the computed change is positive'."
+  }
+ ]
+}

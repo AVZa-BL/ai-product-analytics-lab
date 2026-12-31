@@ -1,0 +1,15 @@
+{
+  "batch": "t1-cli-1",
+  "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-cli-1/test_gap_t1_cli_1.py",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/cli.py:223:7:cond:if-True",
+      "verdict": "gap",
+      "severity": "format",
+      "why": "The guard `args.replay is not None` makes diagnosis.replay_origin \"hand-written\" only for a --replay run; the mutant sets it for every run, so a --no-model run or a live run writes \"replay_origin\": \"hand-written\" in diagnosis.json instead of null, and a live run's report headline reads \"replayed from hand-written answers\" instead of \"with a model\". Replay runs are pinned (test_end_to_end, test_retention_replay) and the report layer is pinned with a hand-built Diagnosis (test_report), but no CLI test reads replay_origin of a run that is not a replay, so the wiring in _diagnose was unpinned.",
+      "evidence": "Original: 2 passed (run twice; also green together with tests/test_cli.py, 32 passed). Mutant applied: 2 failed, both 'AssertionError: assert 'hand-written' is None' at the replay_origin assertion (rows no-model and live-model). Reset done.",
+      "test": "tests/test_gap_t1_cli_1.py::test_a_run_that_is_not_a_replay_has_no_replay_origin"
+    }
+  ],
+  "notes": "One parametrized test (no-model run, and a live-model run that stops for answers before any model step, so no key or model is needed) kills the single mutant of the batch. Severity format rather than result: no number, verdict or exit code changes, but a written-out provenance field and the headline/Provenance wording of a live run become false. Unverified: the live row stops for answers (status 5), so the markdown headline of a completed live run is not exercised through the command; only the JSON field is."
+}

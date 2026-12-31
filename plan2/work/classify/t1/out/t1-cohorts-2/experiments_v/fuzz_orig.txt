@@ -1,0 +1,265 @@
+breakdown rows 490 retention rows 84 player-days 116229 -> /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/w/t1-cohorts-2-v/.mut_tmp/case-hu0cpq0i
+rows 126 case rows compared 42 differences 0
+B 0.0 {} 2026-12-01 7b2c1a3957a3
+B 0.0 {} 2026-12-01 7b2c1a3957a3
+B 0.0 {} 2026-11-30 914c0df069a6
+B 0.0 {} 2026-11-30 914c0df069a6
+B 0.0 {} 2026-12-10 7b2c1a3957a3
+B 0.0 {} 2026-12-10 7b2c1a3957a3
+B 0.0 {'ages': (1, 7)} 2026-12-01 c81255189f45
+B 0.0 {'ages': (1, 7)} 2026-12-01 c81255189f45
+B 0.0 {'ages': (1, 7)} 2026-11-30 a26bc8ac396c
+B 0.0 {'ages': (1, 7)} 2026-11-30 a26bc8ac396c
+B 0.0 {'ages': (1, 7)} 2026-12-10 9d0b8869d294
+B 0.0 {'ages': (1, 7)} 2026-12-10 9d0b8869d294
+B 0.0 {'lag_days': 2} 2026-12-01 1d41b3647e11
+B 0.0 {'lag_days': 2} 2026-12-01 1d41b3647e11
+B 0.0 {'lag_days': 2} 2026-11-30 914c0df069a6
+B 0.0 {'lag_days': 2} 2026-11-30 914c0df069a6
+B 0.0 {'lag_days': 2} 2026-12-10 7b2c1a3957a3
+B 0.0 {'lag_days': 2} 2026-12-10 7b2c1a3957a3
+B 0.0 {'window_model': '24h'} 2026-12-01 914c0df069a6
+B 0.0 {'window_model': '24h'} 2026-12-01 914c0df069a6
+B 0.0 {'window_model': '24h'} 2026-11-30 914c0df069a6
+B 0.0 {'window_model': '24h'} 2026-11-30 914c0df069a6
+B 0.0 {'window_model': '24h'} 2026-12-10 7b2c1a3957a3
+B 0.0 {'window_model': '24h'} 2026-12-10 7b2c1a3957a3
+B 0.0 {'ages': (1, 7), 'lag_days': 1} 2026-12-01 9db379b1d8b1
+B 0.0 {'ages': (1, 7), 'lag_days': 1} 2026-12-01 9db379b1d8b1
+B 0.0 {'ages': (1, 7), 'lag_days': 1} 2026-11-30 a26bc8ac396c
+B 0.0 {'ages': (1, 7), 'lag_days': 1} 2026-11-30 a26bc8ac396c
+B 0.0 {'ages': (1, 7), 'lag_days': 1} 2026-12-10 9d0b8869d294
+B 0.0 {'ages': (1, 7), 'lag_days': 1} 2026-12-10 9d0b8869d294
+B 0.03 {} 2026-12-01 a13682eb3fb5
+B 0.03 {} 2026-12-01 06fd824c4818
+B 0.03 {} 2026-11-30 9bb892715bee
+B 0.03 {} 2026-11-30 d08f7a3f1fec
+B 0.03 {} 2026-12-10 7e6e4bb7ccd1
+B 0.03 {} 2026-12-10 66f88d101047
+B 0.03 {'ages': (1, 7)} 2026-12-01 e82767854d26
+B 0.03 {'ages': (1, 7)} 2026-12-01 dbbeb0b940fd
+B 0.03 {'ages': (1, 7)} 2026-11-30 e42aeb1337d1
+B 0.03 {'ages': (1, 7)} 2026-11-30 b726d51c6fb5
+B 0.03 {'ages': (1, 7)} 2026-12-10 e0eedd25403e
+B 0.03 {'ages': (1, 7)} 2026-12-10 1af6be0a0ced
+B 0.03 {'lag_days': 2} 2026-12-01 1d41b3647e11
+B 0.03 {'lag_days': 2} 2026-12-01 5c728121fb1f
+B 0.03 {'lag_days': 2} 2026-11-30 37cb75ccda79
+B 0.03 {'lag_days': 2} 2026-11-30 21992bc4d020
+B 0.03 {'lag_days': 2} 2026-12-10 104779f6e724
+B 0.03 {'lag_days': 2} 2026-12-10 ecf5a594c90f
+B 0.03 {'window_model': '24h'} 2026-12-01 809507631683
+B 0.03 {'window_model': '24h'} 2026-12-01 5e6733d6c70e
+B 0.03 {'window_model': '24h'} 2026-11-30 206d11ee1dc9
+B 0.03 {'window_model': '24h'} 2026-11-30 a4324c99e841
+B 0.03 {'window_model': '24h'} 2026-12-10 1c8000c774e2
+B 0.03 {'window_model': '24h'} 2026-12-10 7b2c1a3957a3
+B 0.03 {'ages': (1, 7), 'lag_days': 1} 2026-12-01 8b8201f1f52b
+B 0.03 {'ages': (1, 7), 'lag_days': 1} 2026-12-01 902a92805d32
+B 0.03 {'ages': (1, 7), 'lag_days': 1} 2026-11-30 872f642fbc6c
+B 0.03 {'ages': (1, 7), 'lag_days': 1} 2026-11-30 5080dab8a2e4
+B 0.03 {'ages': (1, 7), 'lag_days': 1} 2026-12-10 4f5ec39ac93e
+B 0.03 {'ages': (1, 7), 'lag_days': 1} 2026-12-10 ee085fa0ab36
+B 0.1 {} 2026-12-01 f6a76a631688
+B 0.1 {} 2026-12-01 112ccb3357fe
+B 0.1 {} 2026-11-30 9e741d0ea9e6
+B 0.1 {} 2026-11-30 ce2d503d85ed
+B 0.1 {} 2026-12-10 93e9020ebc86
+B 0.1 {} 2026-12-10 236492fc968c
+B 0.1 {'ages': (1, 7)} 2026-12-01 a41e8463388e
+B 0.1 {'ages': (1, 7)} 2026-12-01 e835f0487cb3
+B 0.1 {'ages': (1, 7)} 2026-11-30 1b144b094eee
+B 0.1 {'ages': (1, 7)} 2026-11-30 74282de74a99
+B 0.1 {'ages': (1, 7)} 2026-12-10 ced21460573b
+B 0.1 {'ages': (1, 7)} 2026-12-10 460ef324a814
+B 0.1 {'lag_days': 2} 2026-12-01 c1d3f9ea8523
+B 0.1 {'lag_days': 2} 2026-12-01 44079b6bf652
+B 0.1 {'lag_days': 2} 2026-11-30 865f6965d0b0
+B 0.1 {'lag_days': 2} 2026-11-30 d888a851bacf
+B 0.1 {'lag_days': 2} 2026-12-10 0ccb3b26cfaa
+B 0.1 {'lag_days': 2} 2026-12-10 3f6cb8ade6f9
+B 0.1 {'window_model': '24h'} 2026-12-01 cdfa2b99d3d3
+B 0.1 {'window_model': '24h'} 2026-12-01 ee89821d907e
+B 0.1 {'window_model': '24h'} 2026-11-30 9e1bc66e789b
+B 0.1 {'window_model': '24h'} 2026-11-30 7ff3797d0471
+B 0.1 {'window_model': '24h'} 2026-12-10 124708744fcd
+B 0.1 {'window_model': '24h'} 2026-12-10 05981142acc0
+B 0.1 {'ages': (1, 7), 'lag_days': 1} 2026-12-01 0fdeccb23f74
+B 0.1 {'ages': (1, 7), 'lag_days': 1} 2026-12-01 9fd3f1b19b59
+B 0.1 {'ages': (1, 7), 'lag_days': 1} 2026-11-30 a1d43b6f5fb1
+B 0.1 {'ages': (1, 7), 'lag_days': 1} 2026-11-30 afeaff213cb1
+B 0.1 {'ages': (1, 7), 'lag_days': 1} 2026-12-10 9c914d0405b4
+B 0.1 {'ages': (1, 7), 'lag_days': 1} 2026-12-10 524b537d8477
+B 0.3 {} 2026-12-01 1df44c941aea
+B 0.3 {} 2026-12-01 d737d4f6e138
+B 0.3 {} 2026-11-30 d24fdecabf3d
+B 0.3 {} 2026-11-30 db21429f7e47
+B 0.3 {} 2026-12-10 d89ec50e3d88
+B 0.3 {} 2026-12-10 fa9095171ee3
+B 0.3 {'ages': (1, 7)} 2026-12-01 e8e90b573140
+B 0.3 {'ages': (1, 7)} 2026-12-01 3cf79d4e7d14
+B 0.3 {'ages': (1, 7)} 2026-11-30 6234fb9abf02
+B 0.3 {'ages': (1, 7)} 2026-11-30 947e69049892
+B 0.3 {'ages': (1, 7)} 2026-12-10 70d0ddb1da41
+B 0.3 {'ages': (1, 7)} 2026-12-10 3bb3bf86884f
+B 0.3 {'lag_days': 2} 2026-12-01 81ae03c3bd35
+B 0.3 {'lag_days': 2} 2026-12-01 a130a91e1d6e
+B 0.3 {'lag_days': 2} 2026-11-30 67e51584a439
+B 0.3 {'lag_days': 2} 2026-11-30 bc7035961ee6
+B 0.3 {'lag_days': 2} 2026-12-10 d60ff1e53d1d
+B 0.3 {'lag_days': 2} 2026-12-10 ec480af1f6f8
+B 0.3 {'window_model': '24h'} 2026-12-01 83edacc7c18c
+B 0.3 {'window_model': '24h'} 2026-12-01 0676797cf993
+B 0.3 {'window_model': '24h'} 2026-11-30 d0d42c70fcb1
+B 0.3 {'window_model': '24h'} 2026-11-30 6eb29d96903d
+B 0.3 {'window_model': '24h'} 2026-12-10 73c01544ab4a
+B 0.3 {'window_model': '24h'} 2026-12-10 32c3e6eff462
+B 0.3 {'ages': (1, 7), 'lag_days': 1} 2026-12-01 0085d1f96cc6
+B 0.3 {'ages': (1, 7), 'lag_days': 1} 2026-12-01 7dbc5f8e0791
+B 0.3 {'ages': (1, 7), 'lag_days': 1} 2026-11-30 f93431aeb203
+B 0.3 {'ages': (1, 7), 'lag_days': 1} 2026-11-30 d3fe15c8c067
+B 0.3 {'ages': (1, 7), 'lag_days': 1} 2026-12-10 28f7cd6a4891
+B 0.3 {'ages': (1, 7), 'lag_days': 1} 2026-12-10 b3f70756ea5c
+C 0.0 {} 2026-12-01 c2c2ccad0013
+C 0.0 {} 2026-12-01 c2c2ccad0013
+C 0.0 {} 2026-11-30 3b7a2780dfc7
+C 0.0 {} 2026-11-30 3b7a2780dfc7
+C 0.0 {} 2026-12-10 c2c2ccad0013
+C 0.0 {} 2026-12-10 c2c2ccad0013
+C 0.0 {'ages': (1, 7)} 2026-12-01 9826b57db904
+C 0.0 {'ages': (1, 7)} 2026-12-01 9826b57db904
+C 0.0 {'ages': (1, 7)} 2026-11-30 ab529439d4da
+C 0.0 {'ages': (1, 7)} 2026-11-30 ab529439d4da
+C 0.0 {'ages': (1, 7)} 2026-12-10 9826b57db904
+C 0.0 {'ages': (1, 7)} 2026-12-10 9826b57db904
+C 0.0 {'lag_days': 2} 2026-12-01 551a6a785345
+C 0.0 {'lag_days': 2} 2026-12-01 551a6a785345
+C 0.0 {'lag_days': 2} 2026-11-30 c36f35772f3d
+C 0.0 {'lag_days': 2} 2026-11-30 c36f35772f3d
+C 0.0 {'lag_days': 2} 2026-12-10 c2c2ccad0013
+C 0.0 {'lag_days': 2} 2026-12-10 c2c2ccad0013
+C 0.0 {'window_model': '24h'} 2026-12-01 3b7a2780dfc7
+C 0.0 {'window_model': '24h'} 2026-12-01 3b7a2780dfc7
+C 0.0 {'window_model': '24h'} 2026-11-30 3b7a2780dfc7
+C 0.0 {'window_model': '24h'} 2026-11-30 3b7a2780dfc7
+C 0.0 {'window_model': '24h'} 2026-12-10 c2c2ccad0013
+C 0.0 {'window_model': '24h'} 2026-12-10 c2c2ccad0013
+C 0.0 {'ages': (1, 7), 'lag_days': 1} 2026-12-01 68c975918fce
+C 0.0 {'ages': (1, 7), 'lag_days': 1} 2026-12-01 68c975918fce
+C 0.0 {'ages': (1, 7), 'lag_days': 1} 2026-11-30 ab529439d4da
+C 0.0 {'ages': (1, 7), 'lag_days': 1} 2026-11-30 ab529439d4da
+C 0.0 {'ages': (1, 7), 'lag_days': 1} 2026-12-10 9826b57db904
+C 0.0 {'ages': (1, 7), 'lag_days': 1} 2026-12-10 9826b57db904
+C 0.03 {} 2026-12-01 0cfd2a7dbdc1
+C 0.03 {} 2026-12-01 c3b5bb99947a
+C 0.03 {} 2026-11-30 0b5a9cfdc294
+C 0.03 {} 2026-11-30 39a7b5e5baec
+C 0.03 {} 2026-12-10 d1ac1b4ada33
+C 0.03 {} 2026-12-10 6c3e8b53f823
+C 0.03 {'ages': (1, 7)} 2026-12-01 3bc617112c63
+C 0.03 {'ages': (1, 7)} 2026-12-01 f9b973b7a41b
+C 0.03 {'ages': (1, 7)} 2026-11-30 fdaa13725695
+C 0.03 {'ages': (1, 7)} 2026-11-30 f5a64111fbba
+C 0.03 {'ages': (1, 7)} 2026-12-10 75c8a4d5eba3
+C 0.03 {'ages': (1, 7)} 2026-12-10 bd693a8754bd
+C 0.03 {'lag_days': 2} 2026-12-01 6d248ae3b04c
+C 0.03 {'lag_days': 2} 2026-12-01 62ec639951aa
+C 0.03 {'lag_days': 2} 2026-11-30 d76088ebee11
+C 0.03 {'lag_days': 2} 2026-11-30 df25f57a4774
+C 0.03 {'lag_days': 2} 2026-12-10 7a307142770b
+C 0.03 {'lag_days': 2} 2026-12-10 6f47ddfa67fd
+C 0.03 {'window_model': '24h'} 2026-12-01 4eeafed678a2
+C 0.03 {'window_model': '24h'} 2026-12-01 de8c7bf66182
+C 0.03 {'window_model': '24h'} 2026-11-30 c9016536778b
+C 0.03 {'window_model': '24h'} 2026-11-30 0d79264c0bd4
+C 0.03 {'window_model': '24h'} 2026-12-10 ac5ae69e3fb0
+C 0.03 {'window_model': '24h'} 2026-12-10 18843b7f038f
+C 0.03 {'ages': (1, 7), 'lag_days': 1} 2026-12-01 d05613ee7c7d
+C 0.03 {'ages': (1, 7), 'lag_days': 1} 2026-12-01 bf3b0b2c242c
+C 0.03 {'ages': (1, 7), 'lag_days': 1} 2026-11-30 d9ef932543fe
+C 0.03 {'ages': (1, 7), 'lag_days': 1} 2026-11-30 37de6c26810d
+C 0.03 {'ages': (1, 7), 'lag_days': 1} 2026-12-10 53c76de4fffb
+C 0.03 {'ages': (1, 7), 'lag_days': 1} 2026-12-10 b54826a86491
+C 0.1 {} 2026-12-01 cdfb1a5531cb
+C 0.1 {} 2026-12-01 3e8c041abc7f
+C 0.1 {} 2026-11-30 7a85d9374317
+C 0.1 {} 2026-11-30 3efe27bf5cd3
+C 0.1 {} 2026-12-10 6e612b0e0ad1
+C 0.1 {} 2026-12-10 ee1afc191f30
+C 0.1 {'ages': (1, 7)} 2026-12-01 32fa0402aef8
+C 0.1 {'ages': (1, 7)} 2026-12-01 b25e559ffb6c
+C 0.1 {'ages': (1, 7)} 2026-11-30 83f949ccbcdf
+C 0.1 {'ages': (1, 7)} 2026-11-30 65797da6f9b8
+C 0.1 {'ages': (1, 7)} 2026-12-10 1e71cbaa6fe7
+C 0.1 {'ages': (1, 7)} 2026-12-10 614c8fde6c70
+C 0.1 {'lag_days': 2} 2026-12-01 b6767ec33a74
+C 0.1 {'lag_days': 2} 2026-12-01 847f6bc17bf1
+C 0.1 {'lag_days': 2} 2026-11-30 5d9dbc79d31a
+C 0.1 {'lag_days': 2} 2026-11-30 7111a411552f
+C 0.1 {'lag_days': 2} 2026-12-10 c9aaae229a1d
+C 0.1 {'lag_days': 2} 2026-12-10 8daa0be47098
+C 0.1 {'window_model': '24h'} 2026-12-01 ac6a61dab745
+C 0.1 {'window_model': '24h'} 2026-12-01 175e745b077a
+C 0.1 {'window_model': '24h'} 2026-11-30 00adf5bfd3a1
+C 0.1 {'window_model': '24h'} 2026-11-30 5d4c44750761
+C 0.1 {'window_model': '24h'} 2026-12-10 adf5ee45caf8
+C 0.1 {'window_model': '24h'} 2026-12-10 f82f9481aa12
+C 0.1 {'ages': (1, 7), 'lag_days': 1} 2026-12-01 250e4a397377
+C 0.1 {'ages': (1, 7), 'lag_days': 1} 2026-12-01 37b878e2fcf0
+C 0.1 {'ages': (1, 7), 'lag_days': 1} 2026-11-30 68a9b1cc4743
+C 0.1 {'ages': (1, 7), 'lag_days': 1} 2026-11-30 9f66ce57eb8b
+C 0.1 {'ages': (1, 7), 'lag_days': 1} 2026-12-10 204716e6c9ec
+C 0.1 {'ages': (1, 7), 'lag_days': 1} 2026-12-10 8afbd6d5b122
+C 0.3 {} 2026-12-01 8200b1ede1e6
+C 0.3 {} 2026-12-01 48fb552dc040
+C 0.3 {} 2026-11-30 3b6945431362
+C 0.3 {} 2026-11-30 9534306391c7
+C 0.3 {} 2026-12-10 5bd5e6d67b30
+C 0.3 {} 2026-12-10 ad46f1b53205
+C 0.3 {'ages': (1, 7)} 2026-12-01 33c15a592a22
+C 0.3 {'ages': (1, 7)} 2026-12-01 3559ccfaff9f
+C 0.3 {'ages': (1, 7)} 2026-11-30 8083d03eb21c
+C 0.3 {'ages': (1, 7)} 2026-11-30 21fc1acbe1d1
+C 0.3 {'ages': (1, 7)} 2026-12-10 89cbdf22ab74
+C 0.3 {'ages': (1, 7)} 2026-12-10 23a85cf1ac91
+C 0.3 {'lag_days': 2} 2026-12-01 7a60791c0bc3
+C 0.3 {'lag_days': 2} 2026-12-01 de5da193a4fc
+C 0.3 {'lag_days': 2} 2026-11-30 be2c614a565a
+C 0.3 {'lag_days': 2} 2026-11-30 364ef40b8f98
+C 0.3 {'lag_days': 2} 2026-12-10 02fff77749bc
+C 0.3 {'lag_days': 2} 2026-12-10 638015abdc34
+C 0.3 {'window_model': '24h'} 2026-12-01 a8d3d7858d03
+C 0.3 {'window_model': '24h'} 2026-12-01 24fb26b69ae8
+C 0.3 {'window_model': '24h'} 2026-11-30 a275b7fd9450
+C 0.3 {'window_model': '24h'} 2026-11-30 5aeefe6fd892
+C 0.3 {'window_model': '24h'} 2026-12-10 61aaeb34edb2
+C 0.3 {'window_model': '24h'} 2026-12-10 fa5bf1b1fbf8
+C 0.3 {'ages': (1, 7), 'lag_days': 1} 2026-12-01 023205b8a3c1
+C 0.3 {'ages': (1, 7), 'lag_days': 1} 2026-12-01 472ec257b422
+C 0.3 {'ages': (1, 7), 'lag_days': 1} 2026-11-30 07cfdac81dde
+C 0.3 {'ages': (1, 7), 'lag_days': 1} 2026-11-30 10bac05bbacd
+C 0.3 {'ages': (1, 7), 'lag_days': 1} 2026-12-10 650c27a6ccaf
+C 0.3 {'ages': (1, 7), 'lag_days': 1} 2026-12-10 c06a39d25140
+daypair B 0.0 2026-11-29 eeffcbc57eab
+daypair B 0.0 2026-11-25 b76d0c3311a8
+daypair B 0.1 2026-11-29 619d93e1f617
+daypair B 0.1 2026-11-25 dc52c436a56e
+daypair C 0.0 2026-11-29 1015308fb3df
+daypair C 0.0 2026-11-25 374744516d49
+daypair C 0.1 2026-11-29 02953c4ccc82
+daypair C 0.1 2026-11-25 948e95e3e312
+week None 2026-12-10 week 7df17b0a0c9a
+week None 2026-12-10 day 6f19e370461e
+week None 2026-12-31 week 7df17b0a0c9a
+week None 2026-12-31 day 6f19e370461e
+week 1 2026-12-10 week 52fbc6925f9c
+week 1 2026-12-10 day 0155ca9dea87
+week 1 2026-12-31 week 52fbc6925f9c
+week 1 2026-12-31 day 0155ca9dea87
+week 3 2026-12-10 week 047a82acb19d
+week 3 2026-12-10 day 8754eaa5a7cf
+week 3 2026-12-31 week 047a82acb19d
+week 3 2026-12-31 day 8754eaa5a7cf
+grid 0.0 ef12f47605c9
+grid 0.05 34c43e41737a
+grid 0.2 689263a75a32

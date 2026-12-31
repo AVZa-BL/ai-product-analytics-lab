@@ -1,0 +1,23 @@
+{
+  "batch": "t3-parameters-1",
+  "test_file": "",
+  "notes": "Both mutants flip a flag of the @dataclass decorator on Parameter. The flags change only operations that no code path performs (write to a Parameter attribute, hash a Parameter, build one positionally). No test written: such a test would only exercise a language feature and nothing in the package would break or be missed without it (CLAUDE.md rule). Unverified: untested future code that hashes or mutates Parameter, or constructs it positionally; the probe covered 268 end-to-end tests, not the whole suite.",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/parameters.py:35:18:bool:True->False",
+      "verdict": "unreachable",
+      "severity": "none",
+      "test": "",
+      "why": "frozen=True only adds a FrozenInstanceError on attribute write and a generated __hash__. No src code writes to a Parameter or hashes one: the only users are report.py, tables.py and computed_table.py, which read p.name, p.stat, p.text, p.klass, p.value, p.used_by and p.note. The 20 rows in the PARAMETERS literal are the only instances, built once at import.",
+      "evidence": "Differential on original vs mutant: rows, repr and asdict of PARAMETERS are byte-identical (same sha256 prefixes); only `PARAMETERS[0].note = 'x'` (FrozenInstanceError vs accepted) and `hash(PARAMETERS[0])` (works vs TypeError unhashable) differ. Probe on the original that counted calls to Parameter.__hash__, __setattr__ and __delattr__ while tests/test_parameters.py, test_report.py, test_diagnose.py, test_cli.py, test_tables.py, test_computed_table.py and test_end_to_end.py ran (268 passed): hash 0, setattr 0, delattr 0. grep of src finds no hash(), lru_cache, cache, setattr or attribute assignment on a Parameter; dataclasses.replace is used only on Diagnosis and other holders, which works on non-frozen classes too."
+    },
+    {
+      "id": "analyst_iv_diagnose/parameters.py:35:32:bool:True->False",
+      "verdict": "equivalent",
+      "severity": "none",
+      "test": "",
+      "why": "kw_only=True only makes the generated __init__ refuse positional arguments and empties __match_args__. All 20 constructions (the PARAMETERS literal) pass every field by keyword, and the fields have no defaults and keep their order, so the mutant builds identical objects. Nothing else calls Parameter(...) (report.py imports it for a type annotation only) and no code does `match`/`case` on it.",
+      "evidence": "Differential on original vs mutant: astuple rows, repr and asdict of PARAMETERS are byte-identical (same sha256 prefixes), copy/pickle/replace behave the same. Only introspection differs: __match_args__ () vs ('name', ...), inspect.signature, and a positional call `Parameter('n_min', 4, ...)` (TypeError vs accepted). grep: `Parameter(` appears only 20 times, all keyword-style, in src/analyst_iv_diagnose/parameters.py; no test or src module constructs one; no `match`/`case` in src."
+    }
+  ]
+}

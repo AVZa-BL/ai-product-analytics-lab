@@ -1,0 +1,127 @@
+{
+ "batch": "t1-draft-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/draft.py:123:18:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "frozen=True -> False on SectionRule: assigning to a field of a parsed/checked SectionRule no longer raises FrozenInstanceError (and the dataclass becomes unhashable). Nothing in src assigns or hashes these objects, so no input reaches it, but the repo pins the same property for Fact (test_ledger) and Diagnosis (test_report, 'cannot change between the check of its text and the write'), and a mutable Sentence/DraftReport/Dropped/ClosedSets/Expect/SectionRule would let verified text or the verifier's rules change after the check.",
+   "evidence": "tests/test_gap_t1_draft_1.py::test_what_was_parsed_and_checked_cannot_be_changed_in_place[SectionRule]: original 8 passed (twice, and again after ruff format); mutant: 1 failed, 'Failed: DID NOT RAISE FrozenInstanceError'. The one parametrized test kills the six frozen mutants (ids at lines 123, 179, 191, 220, 235, 243, col 18), one param each.",
+   "test": "tests/test_gap_t1_draft_1.py::test_what_was_parsed_and_checked_cannot_be_changed_in_place[SectionRule]"
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:123:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "kw_only=True -> False on SectionRule: the only difference is that a positional call SectionRule(...) is accepted instead of raising TypeError (and __match_args__ is filled). AST scan of src and tests: no positional construction of any of the six classes; every build site is keyword-only (Sentence(id=...), Expect(**given), replace(...), DraftReport(sentences=...)); no match statement, no signature introspection.",
+   "evidence": "Differential run (original vs mutant on SectionRule): repr, asdict, ==, replace, hash, FrozenInstanceError all identical; only 'positional TypeError' -> 'positional ok' and __match_args__ differ. The 8 new tests also pass on this mutant, and the whole suite passed on it (4487 passed). Unverified: external code that builds these types positionally (none exists in the repository).",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:179:18:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "frozen=True -> False on Expect: assigning to a field of a parsed/checked Expect no longer raises FrozenInstanceError (and the dataclass becomes unhashable). Nothing in src assigns or hashes these objects, so no input reaches it, but the repo pins the same property for Fact (test_ledger) and Diagnosis (test_report, 'cannot change between the check of its text and the write'), and a mutable Sentence/DraftReport/Dropped/ClosedSets/Expect/SectionRule would let verified text or the verifier's rules change after the check.",
+   "evidence": "tests/test_gap_t1_draft_1.py::test_what_was_parsed_and_checked_cannot_be_changed_in_place[Expect]: original 8 passed (twice, and again after ruff format); mutant: 1 failed, 'Failed: DID NOT RAISE FrozenInstanceError'. The one parametrized test kills the six frozen mutants (ids at lines 123, 179, 191, 220, 235, 243, col 18), one param each.",
+   "test": "tests/test_gap_t1_draft_1.py::test_what_was_parsed_and_checked_cannot_be_changed_in_place[Expect]"
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:179:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "kw_only=True -> False on Expect: the only difference is that a positional call Expect(...) is accepted instead of raising TypeError (and __match_args__ is filled). AST scan of src and tests: no positional construction of any of the six classes; every build site is keyword-only (Sentence(id=...), Expect(**given), replace(...), DraftReport(sentences=...)); no match statement, no signature introspection.",
+   "evidence": "Differential run (original vs mutant on SectionRule): repr, asdict, ==, replace, hash, FrozenInstanceError all identical; only 'positional TypeError' -> 'positional ok' and __match_args__ differ. The 8 new tests also pass on this mutant, and the whole suite passed on it (4487 passed). Unverified: external code that builds these types positionally (none exists in the repository).",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:191:18:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "frozen=True -> False on Sentence: assigning to a field of a parsed/checked Sentence no longer raises FrozenInstanceError (and the dataclass becomes unhashable). Nothing in src assigns or hashes these objects, so no input reaches it, but the repo pins the same property for Fact (test_ledger) and Diagnosis (test_report, 'cannot change between the check of its text and the write'), and a mutable Sentence/DraftReport/Dropped/ClosedSets/Expect/SectionRule would let verified text or the verifier's rules change after the check.",
+   "evidence": "tests/test_gap_t1_draft_1.py::test_what_was_parsed_and_checked_cannot_be_changed_in_place[Sentence]: original 8 passed (twice, and again after ruff format); mutant: 1 failed, 'Failed: DID NOT RAISE FrozenInstanceError'. The one parametrized test kills the six frozen mutants (ids at lines 123, 179, 191, 220, 235, 243, col 18), one param each.",
+   "test": "tests/test_gap_t1_draft_1.py::test_what_was_parsed_and_checked_cannot_be_changed_in_place[Sentence]"
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:191:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "kw_only=True -> False on Sentence: the only difference is that a positional call Sentence(...) is accepted instead of raising TypeError (and __match_args__ is filled). AST scan of src and tests: no positional construction of any of the six classes; every build site is keyword-only (Sentence(id=...), Expect(**given), replace(...), DraftReport(sentences=...)); no match statement, no signature introspection.",
+   "evidence": "Differential run (original vs mutant on SectionRule): repr, asdict, ==, replace, hash, FrozenInstanceError all identical; only 'positional TypeError' -> 'positional ok' and __match_args__ differ. The 8 new tests also pass on this mutant, and the whole suite passed on it (4487 passed). Unverified: external code that builds these types positionally (none exists in the repository).",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:220:18:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "frozen=True -> False on DraftReport: assigning to a field of a parsed/checked DraftReport no longer raises FrozenInstanceError (and the dataclass becomes unhashable). Nothing in src assigns or hashes these objects, so no input reaches it, but the repo pins the same property for Fact (test_ledger) and Diagnosis (test_report, 'cannot change between the check of its text and the write'), and a mutable Sentence/DraftReport/Dropped/ClosedSets/Expect/SectionRule would let verified text or the verifier's rules change after the check.",
+   "evidence": "tests/test_gap_t1_draft_1.py::test_what_was_parsed_and_checked_cannot_be_changed_in_place[DraftReport]: original 8 passed (twice, and again after ruff format); mutant: 1 failed, 'Failed: DID NOT RAISE FrozenInstanceError'. The one parametrized test kills the six frozen mutants (ids at lines 123, 179, 191, 220, 235, 243, col 18), one param each.",
+   "test": "tests/test_gap_t1_draft_1.py::test_what_was_parsed_and_checked_cannot_be_changed_in_place[DraftReport]"
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:220:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "kw_only=True -> False on DraftReport: the only difference is that a positional call DraftReport(...) is accepted instead of raising TypeError (and __match_args__ is filled). AST scan of src and tests: no positional construction of any of the six classes; every build site is keyword-only (Sentence(id=...), Expect(**given), replace(...), DraftReport(sentences=...)); no match statement, no signature introspection.",
+   "evidence": "Differential run (original vs mutant on SectionRule): repr, asdict, ==, replace, hash, FrozenInstanceError all identical; only 'positional TypeError' -> 'positional ok' and __match_args__ differ. The 8 new tests also pass on this mutant, and the whole suite passed on it (4487 passed). Unverified: external code that builds these types positionally (none exists in the repository).",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:235:18:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "frozen=True -> False on Dropped: assigning to a field of a parsed/checked Dropped no longer raises FrozenInstanceError (and the dataclass becomes unhashable). Nothing in src assigns or hashes these objects, so no input reaches it, but the repo pins the same property for Fact (test_ledger) and Diagnosis (test_report, 'cannot change between the check of its text and the write'), and a mutable Sentence/DraftReport/Dropped/ClosedSets/Expect/SectionRule would let verified text or the verifier's rules change after the check.",
+   "evidence": "tests/test_gap_t1_draft_1.py::test_what_was_parsed_and_checked_cannot_be_changed_in_place[Dropped]: original 8 passed (twice, and again after ruff format); mutant: 1 failed, 'Failed: DID NOT RAISE FrozenInstanceError'. The one parametrized test kills the six frozen mutants (ids at lines 123, 179, 191, 220, 235, 243, col 18), one param each.",
+   "test": "tests/test_gap_t1_draft_1.py::test_what_was_parsed_and_checked_cannot_be_changed_in_place[Dropped]"
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:235:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "kw_only=True -> False on Dropped: the only difference is that a positional call Dropped(...) is accepted instead of raising TypeError (and __match_args__ is filled). AST scan of src and tests: no positional construction of any of the six classes; every build site is keyword-only (Sentence(id=...), Expect(**given), replace(...), DraftReport(sentences=...)); no match statement, no signature introspection.",
+   "evidence": "Differential run (original vs mutant on SectionRule): repr, asdict, ==, replace, hash, FrozenInstanceError all identical; only 'positional TypeError' -> 'positional ok' and __match_args__ differ. The 8 new tests also pass on this mutant, and the whole suite passed on it (4487 passed). Unverified: external code that builds these types positionally (none exists in the repository).",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:243:18:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "frozen=True -> False on ClosedSets: assigning to a field of a parsed/checked ClosedSets no longer raises FrozenInstanceError (and the dataclass becomes unhashable). Nothing in src assigns or hashes these objects, so no input reaches it, but the repo pins the same property for Fact (test_ledger) and Diagnosis (test_report, 'cannot change between the check of its text and the write'), and a mutable Sentence/DraftReport/Dropped/ClosedSets/Expect/SectionRule would let verified text or the verifier's rules change after the check.",
+   "evidence": "tests/test_gap_t1_draft_1.py::test_what_was_parsed_and_checked_cannot_be_changed_in_place[ClosedSets]: original 8 passed (twice, and again after ruff format); mutant: 1 failed, 'Failed: DID NOT RAISE FrozenInstanceError'. The one parametrized test kills the six frozen mutants (ids at lines 123, 179, 191, 220, 235, 243, col 18), one param each.",
+   "test": "tests/test_gap_t1_draft_1.py::test_what_was_parsed_and_checked_cannot_be_changed_in_place[ClosedSets]"
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:243:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "kw_only=True -> False on ClosedSets: the only difference is that a positional call ClosedSets(...) is accepted instead of raising TypeError (and __match_args__ is filled). AST scan of src and tests: no positional construction of any of the six classes; every build site is keyword-only (Sentence(id=...), Expect(**given), replace(...), DraftReport(sentences=...)); no match statement, no signature introspection.",
+   "evidence": "Differential run (original vs mutant on SectionRule): repr, asdict, ==, replace, hash, FrozenInstanceError all identical; only 'positional TypeError' -> 'positional ok' and __match_args__ differ. The 8 new tests also pass on this mutant, and the whole suite passed on it (4487 passed). Unverified: external code that builds these types positionally (none exists in the repository).",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:415:7:cond:if-True",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "`if \"expect\" in item` -> `if True`: when the model leaves out the top-level key `expect`, the original lists \"S<n>: missing key 'expect'\" and sends it to repair; the mutant reaches item[\"expect\"] and raises KeyError out of parse_report, a crash of the draft step instead of a repairable AnswerError. Existing tests only drop `action` or a key inside `expect`, never `expect` itself.",
+   "evidence": "tests/test_gap_t1_draft_1.py::test_an_answer_without_the_expect_key_is_listed_as_a_violation_and_is_no_crash: original 8 passed; mutant: 1 failed, KeyError: 'expect' at draft.py:416 inside pytest.raises(AnswerError).",
+   "test": "tests/test_gap_t1_draft_1.py::test_an_answer_without_the_expect_key_is_listed_as_a_violation_and_is_no_crash"
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:614:27:elem:delete-0",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "build_request: the heading line 'What this diagnosis may say' is deleted from the statement block that is sent to the model after the ledger. It is model-prompt wording (the system prompt calls it 'the statement after the ledger'), not unpinned text; the existing test only checks that the gate lines occur somewhere in the block and that it ends with 'Return only the JSON object.'.",
+   "evidence": "tests/test_gap_t1_draft_1.py::test_the_statement_block_is_a_heading_the_gate_lines_and_a_blank_line_before_the_ask: original 8 passed; mutant: 1 failed, AssertionError: assert block.startswith('What this diagnosis may say\\n<gate lines>\\n\\n') is False. Kills both ids of line 614.",
+   "test": "tests/test_gap_t1_draft_1.py::test_the_statement_block_is_a_heading_the_gate_lines_and_a_blank_line_before_the_ask"
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:614:77:elem:delete-2",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "build_request: the blank line between the gate lines and the ask is deleted from the statement block that is sent to the model after the ledger. It is model-prompt wording (the system prompt calls it 'the statement after the ledger'), not unpinned text; the existing test only checks that the gate lines occur somewhere in the block and that it ends with 'Return only the JSON object.'.",
+   "evidence": "tests/test_gap_t1_draft_1.py::test_the_statement_block_is_a_heading_the_gate_lines_and_a_blank_line_before_the_ask: original 8 passed; mutant: 1 failed, AssertionError: assert block.startswith('What this diagnosis may say\\n<gate lines>\\n\\n') is False. Kills both ids of line 614.",
+   "test": "tests/test_gap_t1_draft_1.py::test_the_statement_block_is_a_heading_the_gate_lines_and_a_blank_line_before_the_ask"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-draft-1/test_gap_t1_draft_1.py",
+ "notes": "Test file: 8 test cases (6 parametrized frozen checks, 1 missing-expect, 1 statement-block); it imports CLOSED, NO_EXPECT, SENTENCE, answer from tests/test_draft.py and the cached case_run from tests/test_end_to_end.py (no extra case build). Frozen verdict is a judgement: no input path exists, so a reviewer who reads 'equivalent' strictly could drop that one test; I kept it because the repo pins the same property for Fact and Diagnosis. Lesson for the helper: pass an absolute DEST to 'run', a relative one makes PYTHONPATH relative to cwd=DEST and the sandbox package is imported silently."
+}

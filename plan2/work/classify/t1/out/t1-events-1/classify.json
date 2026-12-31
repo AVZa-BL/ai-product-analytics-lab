@@ -1,0 +1,64 @@
+{
+ "batch": "t1-events-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/events.py:29:75:int:0->1",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "_NO_ONSET is only a default for a series that has no entry in `onsets`; it ends up as Relation.onset, and the only reader of Relation.onset (computed_table._relations, line 683) writes `found.onset.onset`, which stays \"none\". `days_checked` of a Relation.onset is never read anywhere in src (cohorts.py:341 reads the days_checked of a find_onset result, not this one), the contract's relation family has no such stat, and the installs use of _NO_ONSET reads `.onset` only.",
+   "evidence": "Differential run (case A with its log, ledger of 264 entries, plus direct probes) on original and mutant: ledger identical; the only difference is relations(...)[i].onset.days_checked 0 -> 1 for an event whose series has no onset entry, a field no code path reads. Suite had no failing test; grep of src for days_checked/onset_days shows no consumer."
+  },
+  {
+   "id": "analyst_iv_diagnose/events.py:33:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "frozen only forbids attribute assignment on a Relation and keeps it hashable; Relation is built once in relations() (events.py:119) with keywords and handed to computed_table._relations, which only reads it. No code in src assigns an attribute of a Relation, calls setattr, or puts a Relation in a set, dict key or cache (Computed is itself unhashable: it holds dicts), so no input reaches the difference.",
+   "evidence": "Differential run (case A with its log, ledger of 264 entries, plus direct probes) on original and mutant: ledger identical; only Relation.hash ok -> TypeError and Relation.set Frozen -> ok, both reached only by code that hashes or mutates a Relation; grep of src finds none."
+  },
+  {
+   "id": "analyst_iv_diagnose/events.py:33:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "kw_only only makes a positional Relation(...) call raise TypeError; the single construction site (events.py:119-133) passes every field by keyword, and no test or other module constructs a Relation. Field order, equality, repr and the ledger are the same either way (no match statements use __match_args__).",
+   "evidence": "Differential run (case A with its log, ledger of 264 entries, plus direct probes) on original and mutant: ledger identical; only Relation.positional TypeError -> ok, reached by no caller; grep of src and tests for Relation( finds the one keyword call."
+  },
+  {
+   "id": "analyst_iv_diagnose/events.py:52:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Same as Relation.frozen: a Candidates is built once in candidates() (events.py:158) and only read by computed_table._candidates and by tests that compare it with ==; equality is unchanged by frozen. Nothing assigns to it or hashes it.",
+   "evidence": "Differential run (case A with its log, ledger of 264 entries, plus direct probes) on original and mutant: ledger identical; only Candidates.hash ok -> TypeError and Candidates.set Frozen -> ok; no src code hashes or mutates a Candidates."
+  },
+  {
+   "id": "analyst_iv_diagnose/events.py:52:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "kw_only only rejects positional Candidates(...) calls. Its one construction site (events.py:158-167) and the one test construction (tests/test_events.py:404) use keywords, so no reachable call differs.",
+   "evidence": "Differential run (case A with its log, ledger of 264 entries, plus direct probes) on original and mutant: ledger identical; only Candidates.positional TypeError -> ok, reached by no caller."
+  },
+  {
+   "id": "analyst_iv_diagnose/events.py:64:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Same as Relation.frozen: a Coverage is built once in coverage() (events.py:181), read by computed_table._coverage and gates.py (which reads the returned caveat), never assigned to or hashed.",
+   "evidence": "Differential run (case A with its log, ledger of 264 entries, plus direct probes) on original and mutant: ledger identical; only Coverage.hash ok -> TypeError and Coverage.set Frozen -> ok; no src code hashes or mutates a Coverage."
+  },
+  {
+   "id": "analyst_iv_diagnose/events.py:64:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "kw_only only rejects positional Coverage(...) calls; its single construction (events.py:181) uses keywords and no test builds one.",
+   "evidence": "Differential run (case A with its log, ledger of 264 entries, plus direct probes) on original and mutant: ledger identical; only Coverage.positional TypeError -> ok, reached by no caller."
+  },
+  {
+   "id": "analyst_iv_diagnose/events.py:149:71:cmp:Eq->NotEq",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t1_events_1.py::test_n_window_scope_counts_the_listed_events_whose_scope_moved_with_the_net_change",
+   "why": "`moved` feeds n_window_scope (a ledger count the verifier checks in frame F4 slot K2); the mutant counts the listed events whose scope did NOT move. The case's tests cannot see it because ev4 (no) and ev5 (yes) are both in L, so original and mutant both give 1.",
+   "evidence": "original: 1 passed (run twice); mutant: 1 failed, assert (3, 1) == (3, 2) (n_in_L, n_window_scope); reset: 1 passed. Test uses two iOS events (moved yes) and one Android event (no) in the candidate window."
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-events-1/test_gap_t1_events_1.py",
+ "notes": "The six dataclass-flag survivors (frozen, kw_only on Relation, Candidates, Coverage) and the _NO_ONSET days_checked survivor differ only in behaviour that no src path or ledger entry reaches (hashing, attribute assignment, positional construction, an unread field); I called them equivalent at every public output and wrote no test, per the repository rule. If the project wants immutability pinned like test_a_fact_cannot_be_changed, one parametrized FrozenInstanceError test would kill the three frozen mutants; I judged it not to guard behaviour. Only n_window_scope was a real gap: one test kills it."
+}

@@ -1,0 +1,52 @@
+{
+ "batch": "t3-ledger-1",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/ledger.py:33:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Agreed. I tried to refute it through every route that could tell kw_only apart: positional or incomplete construction, __match_args__, signature introspection, subclassing, **kwargs construction from file or model data, replace/asdict/pickle/copy, and the design and contract text; none is reached by any input of the program. Fact is built only by keyword with all required fields (readers/docx.py:80, readers/text.py:65, computed_table.py:149, header.py:234), so even the one observable difference (TypeError wording on a bad call) never occurs.",
+   "evidence": "Own differential script (original vs mutant, same process): to_json, render, asdict, repr, replace, deepcopy, pickle, eq and field order are identical; the only differences are the signature (no leading '*'), __match_args__ (empty tuple vs the field names) and the TypeError wording for an incomplete call ('keyword-only' vs 'positional'). A grep of src finds Fact built only with all fields by keyword at readers/docx.py:80, readers/text.py:65, computed_table.py:149, header.py:234; no subclass, no match statement, no partial/map/type(x)(...) construction, no introspection."
+  },
+  {
+   "id": "analyst_iv_diagnose/ledger.py:63:18:bool:True->False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "test": "tests/test_gap_t3_ledger_1_v.py::test_a_ledger_entry_and_an_input_record_cannot_be_changed[entry]",
+   "reason": "Agreed. frozen=False lets an Entry be assigned to (and makes it unhashable); Ledger.extended and Ledger.withhold share Entry objects between ledgers and the class docstring says entries never change, yet only Fact and the run had their immutability pinned. I re-ran the test on the original twice (2 passed each time) and applied the mutant: the [entry] case fails with 'DID NOT RAISE FrozenInstanceError', the other case passes. I trimmed the first agent test by one dead line (the assert after pytest.raises cannot fail on any mutant) and re-proved it; ruff check and format pass.",
+   "evidence": "Own file test_gap_t3_ledger_1_v.py: original 2 passed, twice; mutant 63:18: 1 failed (tests/test_gap_t3_ledger_1_v.py::...[entry]) with 'Failed: DID NOT RAISE <class dataclasses.FrozenInstanceError>'. No current code mutates an Entry, so the severity stays minor (a lost guard, no changed output)."
+  },
+  {
+   "id": "analyst_iv_diagnose/ledger.py:63:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Agreed. Same argument as for Fact: Entry is built only at ledger.py:121 as Entry(id=..., **asdict(fact)), which always supplies all eight required fields by keyword, so the signature, __match_args__ and the TypeError wording of a bad call are never reached. The tests build Entry by keyword too (tests/recipes.py, tests/test_table_72.py), and the 728 selected tests plus the full differential show no other change.",
+   "evidence": "Own differential script (original vs mutant, same process): to_json, render, asdict, repr, replace, deepcopy, pickle, eq and field order are identical; the only differences are the signature (no leading '*'), __match_args__ (empty tuple vs the field names) and the TypeError wording for an incomplete call ('keyword-only' vs 'positional'). A grep of src finds Entry built only with all fields by keyword at ledger.py:121 (Entry(id=..., **asdict(fact))); no subclass, no match statement, no partial/map/type(x)(...) construction, no introspection."
+  },
+  {
+   "id": "analyst_iv_diagnose/ledger.py:80:18:bool:True->False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "test": "tests/test_gap_t3_ledger_1_v.py::test_a_ledger_entry_and_an_input_record_cannot_be_changed[input-record]",
+   "reason": "Agreed. frozen=False lets an InputRecord (file name, sha256, size, kind written to diagnosis.json) be assigned to and makes it unhashable; nothing pinned its immutability. Re-run: original passes twice, the mutant fails the [input-record] case with 'DID NOT RAISE FrozenInstanceError' (the [entry] case passes); this is the same parametrized test as for 63:18, so one test kills both. Severity minor: no current code assigns to a record or hashes it.",
+   "evidence": "Own file test_gap_t3_ledger_1_v.py: original 2 passed, twice; mutant 80:18: 1 failed (...[input-record]) with 'Failed: DID NOT RAISE <class dataclasses.FrozenInstanceError>'."
+  },
+  {
+   "id": "analyst_iv_diagnose/ledger.py:80:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Agreed. InputRecord is built only at inputs.py:129 by keyword with all four fields, and tests/test_report.py builds it by keyword as well, so nothing can observe that a positional call would now be accepted. I found no way to reach the differing signature, __match_args__ or TypeError wording from the CLI, run_diagnosis, the readers or the verifier.",
+   "evidence": "Own differential script (original vs mutant, same process): to_json, render, asdict, repr, replace, deepcopy, pickle, eq and field order are identical; the only differences are the signature (no leading '*'), __match_args__ (empty tuple vs the field names) and the TypeError wording for an incomplete call ('keyword-only' vs 'positional'). A grep of src finds InputRecord built only with all fields by keyword at inputs.py:129; no subclass, no match statement, no partial/map/type(x)(...) construction, no introspection."
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t3/out/t3-ledger-1/test_gap_t3_ledger_1_v.py",
+ "notes": "Three kw_only mutants stay equivalent (only a positional or incomplete constructor call differs, which no caller makes); the two frozen mutants stay gaps, killed by one parametrized 2-case test (trimmed by one dead assertion; could be folded into test_a_fact_cannot_be_changed in tests/test_ledger.py). Unverified: a future positional call (four adjacent str fields in Fact and Entry) would be accepted, since the repo configures no type checker; I wrote no test for it because it guards no output. Scratch copy removed."
+}

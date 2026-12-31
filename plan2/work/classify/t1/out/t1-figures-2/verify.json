@@ -1,0 +1,138 @@
+{
+ "batch": "t1-figures-2",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-figures-2/test_gap_t1_figures_2_v.py",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/figures.py:280:8:elem:delete-15",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Read _IGNORABLE: it is read only by is_blank, whose third clause is category Cf, and U+1D173..U+1D17A are all Cf (stable since Unicode 3.1). Tried to refute it by comparing is_blank over every code point: no difference.",
+   "evidence": "Own differential over all 0x110000 code points: 4207 blank characters, same digest a3bea66ec2c9dfca on original and mutant; unicodedata.category is Cf for all eight code points.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:280:9:int:119155->119156",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "The range then starts at U+1D174; the only code point it loses, U+1D173, is Cf and so still blank through the category clause of is_blank. _IGNORABLE has no other reader in src or tests.",
+   "evidence": "Same differential: 4207 blank characters, digest a3bea66ec2c9dfca, identical to the original.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:281:18:int:921599->921600",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed: the mutant makes U+E1000, an unassigned code point that is not default-ignorable, a blank; the existing neighbour test deliberately skips Cn code points, so the end of this range is pinned only from inside. The test is one line, passes twice on the original and fails on the mutant with an assertion about the behaviour.",
+   "evidence": "original: 4 passed (twice, own copy of the file); mutant: assert True is False for is_blank('\\U000e1000').",
+   "severity": "minor",
+   "test": "tests/test_gap_t1_figures_2_v.py::test_the_code_point_after_the_tags_block_is_no_blank"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:75:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "frozen=False changes only assignment (FrozenInstanceError) and hash(); I grepped src for assignments to a Figure field (none), for Figure in a set, dict key, dict.fromkeys, cache or asdict (none; every set or dict key in verify_*.py is a str, an int or a tuple of str) and for immutability in docs and README (not a rule). Figures change only through dataclasses.replace.",
+   "evidence": "grep results above; the 6,000-sentence fuzz through check_figures (see 394) never hashes or assigns; the whole suite passed on the mutant.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:75:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "kw_only=False only allows positional construction; the only Figure( in src is keyword (figures.py:426), dataclasses.replace builds by keyword, there is no match statement on Figure and __match_args__ is not read.",
+   "evidence": "grep for Figure( and case Figure/__match_args__ in src and tests: only keyword constructions; suite passes on the mutant.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:304:37:int:7->8",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "An 8-digit decimal reference is above U+10FFFF; with the mutant it is left as &#N; for html.unescape, which writes U+FFFD for every number above 0x10FFFF and takes the optional semicolon too, so the text is the same. Tried 8-digit references with leading zeros, with and without a semicolon, followed by letters, digits or other references, in the fallback path next to a 5,000-digit reference.",
+   "evidence": "Own differential: unescaped() over 7,569 texts (1 to 12 digits, zeros, tails, hex and surrogate neighbours): same digest b82b0cfd4e95386f on original and mutant.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:381:32:cond:ifexp-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed and reached end to end: Decimal(repr(inf)) and Decimal(repr(nan)) have the exponents 'F' and 'n', the isinstance guard returns 0, and the mutant raises TypeError. A brief sentence holding 1000...0/3 (400 zeros) makes check_figures crash, which cli.py:247 turns into the internal-error path instead of one D2 refusal. The test pins decimals == 0 for both documented cases (infinity and nan).",
+   "evidence": "original: 4 passed twice; mutant: both parametrized rows fail with TypeError: bad operand type for unary -: 'str' raised in figures.py:381 (a crash out of the code under test, not a test error); lines(sentence(text='... 1e400-digit/3 ...')) returns one D2 line on the original and raises TypeError on the mutant.",
+   "severity": "result",
+   "test": "tests/test_gap_t1_figures_2_v.py::test_a_fraction_that_no_float_holds_is_one_figure_without_decimals"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:394:36:int:0->1",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Only the decimals field of a chain figure (value nan) changes. No code outside figures.py reads Figure.decimals (grep), and inside it only _places reads it, in agrees, which is False for any nan side (the places test or Decimal NaN == x). Tried to refute it with chains as sentence and as source figure, in all units.",
+   "evidence": "6,000-sentence fuzz through check_figures (253 with chains, 1,227 with nan values, 5,524 with problem lines) plus scan fields: digest d87cc9cf8c378896 identical on original and mutant, while the control mutants 381 and 654 give different digests.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:419:58:int:1->0",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "_CURRENCY_BEFORE ends in \\Z and needs a currency sign or code, so a second non-overlapping match cannot exist after the first one reached the end of the string; count=1 and count=0 remove the same single match.",
+   "evidence": "Same 6,000-sentence fuzz (currency signs, codes and hedges among the fragments): identical digest d87cc9cf8c378896.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:454:19:int:1->0",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "At i=0 the pair is (found[-1], found[0]); found[-1] ends after found[0] starts, so the slice between them is the empty string, which neither _BETWEEN_AND (needs 'and') nor _RANGE_DASH (needs a dash) fullmatches; with no figure the range is empty in both.",
+   "evidence": "Same fuzz (ranges, between...and, dashes among the fragments): identical digest d87cc9cf8c378896.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:465:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Same argument as for Figure: Stamp is never assigned to or hashed in src (held lists, dicts keyed by entry id, sorted by an int key only); immutability is no rule of the contract or design.",
+   "evidence": "grep of src for Stamp use and for hashing; suite passes on the mutant.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:465:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "All four constructions of Stamp in src (figures.py:487, 497, 499, 514) use keywords; field order, eq and repr are the same and nothing reads __match_args__.",
+   "evidence": "grep of src and tests for Stamp( and __match_args__; suite passes on the mutant.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:572:29:int:40->41",
+   "final_verdict": "unpinned-text",
+   "changed": false,
+   "reason": "Only the width of the quoted excerpt of a long cell in an error message changes; the contract, design and README do not fix it, the existing test uses cells of at most 40 characters, and read_figure has no caller in src (only tests), so no other code or model prompt reads the message. Checked docs for the text and the number 40: not there.",
+   "evidence": "grep of docs, README, src for the message, 40 and read_figure; a test could only match the width of a prose excerpt.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:577:25:int:40->41",
+   "final_verdict": "unpinned-text",
+   "changed": false,
+   "reason": "Same as 572: the width of the excerpt in the 'format this tool does not read' message is no documented rule, and read_figure is called from no src module.",
+   "evidence": "as for 572:29.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:603:7:cond:if-False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "For a nan or inf value the mutant computes Decimal(repr(value)).scaleb(-2) (still nan or inf) and returns a copy with decimals + 2; only the decimals of that entry figure differ, which agrees() cannot turn into a result because a non-finite source never agrees (quantize on infinity raises InvalidOperation, caught; NaN == x is False).",
+   "evidence": "Same 6,000-sentence fuzz including (0.4 pp), (0.3 pp) entries, 1e999 pp and unsigned points in brackets: identical digest d87cc9cf8c378896.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:654:41:int:1->0",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed: quantize uses only the exponent of its argument, so Decimal(1) and Decimal(0) give the same result except when the scale leaves the decimal range; for 0e1000000 Decimal(1).scaleb overflows (refused, agrees returns False), while Decimal(0).scaleb is clamped, so the mutant lets that figure agree with 3.7. It is the boundary next to the existing 0e99999999 'hostile literal' row, which stays False in both. The test is correct and minimal; it could equally be one more row of that existing parametrized test.",
+   "evidence": "original: 4 passed twice; mutant: assert True is False for agree('0e1000000','3.7',3.7,None); in the fuzz the digest differs on this mutant (03b77a5722525598).",
+   "severity": "minor",
+   "test": "tests/test_gap_t1_figures_2_v.py::test_a_figure_that_overflows_the_decimal_scale_agrees_with_nothing"
+  }
+ ],
+ "notes": "No verdict changed. Gaps 281:18, 381:32, 654:41 re-proven with an identical copy of the first agent file (test_gap_t1_figures_2_v.py): 4 passed twice on the original, each mutant fails with the stated message. Equivalents re-tested with my own differentials (blank set over all code points, unescaped over 7,569 texts, a 6,000-sentence fuzz through check_figures, scan and agrees that detects the control mutants). Unverified: Figure.decimals of a chain and of a non-finite entry figure is a public field that nothing in src reads; 572/577 are also unreachable from the CLI because read_figure has no src caller."
+}

@@ -1,0 +1,25 @@
+{
+ "batch": "t3-lifecycle-1",
+ "test_file": "",
+ "notes": "Verified: no test is needed for either survivor. Both change only dataclass flags of Transition. Differential on original vs mutant (direct API): the only differences are writing an attribute (FrozenInstanceError vs allowed), hash() (int vs TypeError) and positional construction (TypeError vs allowed, plus __match_args__). Nothing in src writes to, hashes, positionally builds or pattern-matches a Transition: the only constructor call is _flows (all keywords), computed_table._lifecycle only reads fields, and there is no asdict/copy/pickle/cache/hash use on it. Independent runtime probe (wrapping Transition __init__, __setattr__, __delattr__, __hash__ via a scratch pytest plugin) over 18 test files incl. report, cli, end_to_end, draft, gates, verify_gates, hypotheses: 32 constructions, 0 positional, 0 writes, 0 deletes, 0 hashes (CLI tests that run in a subprocess were not instrumented, but run the same src, which has no such use). Both mutants pass test_lifecycle, test_lifecycle_pipeline, test_computed_table, test_diagnose. The repo pins FrozenInstanceError only for Fact (ledger) and Diagnosis (check-to-write integrity); Transition is an internal result that is read after the ledger is built, and neither design nor contract states immutability or construction style. Unverified: a future caller that mutates, hashes or positionally builds a Transition.",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/lifecycle.py:25:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "I re-did the differential and a broader runtime probe: frozen=False only removes FrozenInstanceError on attribute writes and the generated __hash__ (eq=True with frozen=False sets it to None), and nothing in src writes, deletes, hashes or caches a Transition (the only constructor call is _flows; computed_table._lifecycle only reads via getattr; Computed holds dicts and is never hashed). Probe over 18 test files: 32 constructions, 0 setattr, 0 delattr, 0 hash. Equality, repr, field values and every ledger entry are identical, so no input through a public entry point reaches the difference; the repo's frozen-ness tests cover Fact and Diagnosis, not this internal result.",
+   "evidence": "Differential (diff_v.py): original write -> FrozenInstanceError, hash -> int; mutant write -> allowed, hash -> TypeError; eq/repr same. Probe counts: init 30+2, positional 0, setattr 0, delattr 0, hash 0. grep of src: no setattr, hash(, cache, copy, pickle, asdict on Transition. test_lifecycle, test_lifecycle_pipeline, test_computed_table, test_diagnose pass on the mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/lifecycle.py:25:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "kw_only=False only makes Transition(...) accept positional arguments (the original raises TypeError) and gives __match_args__ the field names; the fields have no defaults so field order and everything else is unchanged. src builds a Transition once, in _flows, with every field by keyword, and has no match/case on it; tests build it by keyword. Since a positional call fails on the original, no test passing on the original can use one, and no test expects the TypeError, so nothing observable depends on the flag.",
+   "evidence": "Differential: original positional -> TypeError, __match_args__ == (); mutant positional builds the object, __match_args__ lists the nine fields; keyword construction, write guard, hash, eq identical. Probe: 0 positional constructions in 32 instrumented constructions. grep of src: no match/case, no __match_args__ use. Mutant passes the four lifecycle-related test files.",
+   "test": ""
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+[
+ {
+  "name": "t3-inputs-1",
+  "module": "analyst_iv_diagnose/inputs.py",
+  "functions": [
+   "Inputs",
+   "_File"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/inputs.py:86:18:bool:True->False",
+   "analyst_iv_diagnose/inputs.py:86:32:bool:True->False",
+   "analyst_iv_diagnose/inputs.py:100:18:bool:True->False",
+   "analyst_iv_diagnose/inputs.py:100:32:bool:True->False"
+  ]
+ },
+ {
+  "name": "t3-ledger-1",
+  "module": "analyst_iv_diagnose/ledger.py",
+  "functions": [
+   "Entry",
+   "Fact",
+   "InputRecord"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/ledger.py:33:32:bool:True->False",
+   "analyst_iv_diagnose/ledger.py:63:18:bool:True->False",
+   "analyst_iv_diagnose/ledger.py:63:32:bool:True->False",
+   "analyst_iv_diagnose/ledger.py:80:18:bool:True->False",
+   "analyst_iv_diagnose/ledger.py:80:32:bool:True->False"
+  ]
+ },
+ {
+  "name": "t3-lifecycle-1",
+  "module": "analyst_iv_diagnose/lifecycle.py",
+  "functions": [
+   "Transition"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/lifecycle.py:25:18:bool:True->False",
+   "analyst_iv_diagnose/lifecycle.py:25:32:bool:True->False"
+  ]
+ },
+ {
+  "name": "t3-locations-1",
+  "module": "analyst_iv_diagnose/locations.py",
+  "functions": [
+   "FamilySpec",
+   "Location",
+   "parse"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/locations.py:57:18:bool:True->False",
+   "analyst_iv_diagnose/locations.py:57:32:bool:True->False",
+   "analyst_iv_diagnose/locations.py:65:18:bool:True->False",
+   "analyst_iv_diagnose/locations.py:65:32:bool:True->False",
+   "analyst_iv_diagnose/locations.py:368:12:int:1->0",
+   "analyst_iv_diagnose/locations.py:373:18:cmp:Lt->LtE",
+   "analyst_iv_diagnose/locations.py:373:20:int:0->1",
+   "analyst_iv_diagnose/locations.py:379:16:cmp:Lt->LtE"
+  ]
+ },
+ {
+  "name": "t3-parameters-1",
+  "module": "analyst_iv_diagnose/parameters.py",
+  "functions": [
+   "Parameter"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/parameters.py:35:18:bool:True->False",
+   "analyst_iv_diagnose/parameters.py:35:32:bool:True->False"
+  ]
+ },
+ {
+  "name": "t3-periods-1",
+  "module": "analyst_iv_diagnose/periods.py",
+  "functions": [
+   "DateRange",
+   "Windows"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/periods.py:25:18:bool:True->False",
+   "analyst_iv_diagnose/periods.py:25:32:bool:True->False",
+   "analyst_iv_diagnose/periods.py:63:18:bool:True->False",
+   "analyst_iv_diagnose/periods.py:63:32:bool:True->False"
+  ]
+ },
+ {
+  "name": "t3-premise-1",
+  "module": "analyst_iv_diagnose/premise.py",
+  "functions": [
+   "<module>",
+   "Premise",
+   "PremiseQuotes",
+   "_paragraph",
+   "_size",
+   "_verdict"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/premise.py:46:8:elem:delete-0",
+   "analyst_iv_diagnose/premise.py:57:8:elem:delete-3",
+   "analyst_iv_diagnose/premise.py:84:18:bool:True->False",
+   "analyst_iv_diagnose/premise.py:84:32:bool:True->False",
+   "analyst_iv_diagnose/premise.py:96:18:bool:True->False",
+   "analyst_iv_diagnose/premise.py:96:32:bool:True->False",
+   "analyst_iv_diagnose/premise.py:172:15:return:return-None",
+   "analyst_iv_diagnose/premise.py:251:21:int:1->0",
+   "analyst_iv_diagnose/premise.py:274:22:str:append-X"
+  ]
+ }
+]

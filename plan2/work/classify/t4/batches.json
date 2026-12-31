@@ -1,0 +1,93 @@
+[
+ {
+  "name": "t4-problems-1",
+  "module": "analyst_iv_diagnose/problems.py",
+  "functions": [
+   "Problem",
+   "Question"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/problems.py:23:18:bool:True->False",
+   "analyst_iv_diagnose/problems.py:23:32:bool:True->False",
+   "analyst_iv_diagnose/problems.py:42:18:bool:True->False",
+   "analyst_iv_diagnose/problems.py:42:32:bool:True->False"
+  ]
+ },
+ {
+  "name": "t4-quality-1",
+  "module": "analyst_iv_diagnose/quality.py",
+  "functions": [
+   "Check",
+   "Withhold",
+   "_cells_complete",
+   "_cohorts",
+   "_other_letters",
+   "_rows_complete"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/quality.py:60:18:bool:True->False",
+   "analyst_iv_diagnose/quality.py:60:32:bool:True->False",
+   "analyst_iv_diagnose/quality.py:72:18:bool:True->False",
+   "analyst_iv_diagnose/quality.py:72:32:bool:True->False",
+   "analyst_iv_diagnose/quality.py:249:38:cond:ifexp-True",
+   "analyst_iv_diagnose/quality.py:249:60:int:1->0",
+   "analyst_iv_diagnose/quality.py:251:30:elem:delete-0",
+   "analyst_iv_diagnose/quality.py:256:11:cond:comp-False",
+   "analyst_iv_diagnose/quality.py:256:70:elem:delete-1",
+   "analyst_iv_diagnose/quality.py:285:7:cond:if-False",
+   "analyst_iv_diagnose/quality.py:285:34:str:append-X",
+   "analyst_iv_diagnose/quality.py:305:50:elem:delete-1",
+   "analyst_iv_diagnose/quality.py:321:52:cond:comp-True"
+  ]
+ },
+ {
+  "name": "t4-quality-2",
+  "module": "analyst_iv_diagnose/quality.py",
+  "functions": [
+   "_blank",
+   "_cell",
+   "_holes",
+   "_retention_faults",
+   "_row_name"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/quality.py:344:59:elem:delete-0",
+   "analyst_iv_diagnose/quality.py:344:59:int:1->0",
+   "analyst_iv_diagnose/quality.py:344:63:elem:delete-2",
+   "analyst_iv_diagnose/quality.py:356:35:elem:delete-0",
+   "analyst_iv_diagnose/quality.py:357:23:elem:delete-0",
+   "analyst_iv_diagnose/quality.py:387:36:cond:ifexp-False",
+   "analyst_iv_diagnose/quality.py:387:36:cond:ifexp-True",
+   "analyst_iv_diagnose/quality.py:387:55:cmp:Eq->NotEq",
+   "analyst_iv_diagnose/quality.py:387:63:str:append-X",
+   "analyst_iv_diagnose/quality.py:390:20:int:0->1",
+   "analyst_iv_diagnose/quality.py:390:61:int:0->1",
+   "analyst_iv_diagnose/quality.py:395:20:cond:ifexp-False",
+   "analyst_iv_diagnose/quality.py:428:63:int:0->1",
+   "analyst_iv_diagnose/quality.py:431:19:cmp:Gt->GtE",
+   "analyst_iv_diagnose/quality.py:508:93:bool:True->False"
+  ]
+ },
+ {
+  "name": "t4-quality-3",
+  "module": "analyst_iv_diagnose/quality.py",
+  "functions": [
+   "_breakdown_parts",
+   "_counts",
+   "_label_of",
+   "_parts_sum_to_total",
+   "_players_tie_out"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/quality.py:516:33:boolop:And->Or",
+   "analyst_iv_diagnose/quality.py:517:26:str:append-X",
+   "analyst_iv_diagnose/quality.py:517:56:str:append-X",
+   "analyst_iv_diagnose/quality.py:537:58:int:0->1",
+   "analyst_iv_diagnose/quality.py:542:29:str:append-X",
+   "analyst_iv_diagnose/quality.py:543:61:int:0->1",
+   "analyst_iv_diagnose/quality.py:576:89:int:0->1",
+   "analyst_iv_diagnose/quality.py:646:17:arith:Add->Sub",
+   "analyst_iv_diagnose/quality.py:664:33:cond:ifexp-False"
+  ]
+ }
+]

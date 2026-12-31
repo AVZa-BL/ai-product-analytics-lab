@@ -1,0 +1,72 @@
+{
+ "batch": "t1-events-1",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-events-1/test_gap_t1_events_1.py",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/events.py:29:75:int:0->1",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Refutation attempted and failed: _NO_ONSET is only the default of a series absent from `onsets`, it becomes Relation.onset, and the only reads of it are `.onset` (events.py:113, 114 and computed_table.py:683, which writes 'none'); days_checked of that object is read nowhere in src (cohorts.py:341 reads the days_checked of a find_onset result) and no contract family has such a stat. Candidates iterate `onsets` itself, never the default.",
+   "evidence": "Differential run on original and mutant (case A plus 4 extra events, diagnosis.json hash and all Relation fields except the unread days_checked): identical; grep -rn days_checked src shows no consumer of Relation.onset.days_checked."
+  },
+  {
+   "id": "analyst_iv_diagnose/events.py:33:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Refutation attempted and failed: a frozen flag only changes attribute assignment and hashing of a Relation. Relation is built once (events.py:119) and only read by computed_table._relations and candidates(). No src code assigns to it, hashes it, puts it in a set, dict key or cache (grep of src; the owning Computed holds dict fields, so it is itself unhashable), no design text fixes immutability for it, and unlike Fact there is no test or contract rule about it.",
+   "evidence": "Differential run (case A with its log plus 4 extra events, full run_diagnosis, diagnosis.json hash and every Relation, Candidates and Coverage field) on original and mutant: identical. grep of src for hash, set, cache, setattr and attribute assignment on these objects: none."
+  },
+  {
+   "id": "analyst_iv_diagnose/events.py:33:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Refutation attempted and failed: kw_only only makes a positional Relation(...) call raise TypeError, and no match statement or reflective use of fields exists. Its only construction in src is by keyword (events.py:119-133); tests build only Candidates, by keyword.",
+   "evidence": "Same differential run, identical. grep of src and tests for Relation( finds only the keyword construction sites."
+  },
+  {
+   "id": "analyst_iv_diagnose/events.py:52:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Refutation attempted and failed: a frozen flag only changes attribute assignment and hashing of a Candidates. Candidates is built once (events.py:158) and only read by computed_table._candidates; test_events compares it with ==, which frozen does not affect. No src code assigns to it, hashes it, puts it in a set, dict key or cache (grep of src; the owning Computed holds dict fields, so it is itself unhashable), no design text fixes immutability for it, and unlike Fact there is no test or contract rule about it.",
+   "evidence": "Differential run (case A with its log plus 4 extra events, full run_diagnosis, diagnosis.json hash and every Relation, Candidates and Coverage field) on original and mutant: identical. grep of src for hash, set, cache, setattr and attribute assignment on these objects: none."
+  },
+  {
+   "id": "analyst_iv_diagnose/events.py:52:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Refutation attempted and failed: kw_only only makes a positional Candidates(...) call raise TypeError, and no match statement or reflective use of fields exists. Its only construction in src is by keyword (events.py:158-167 and tests/test_events.py:404); tests build only Candidates, by keyword.",
+   "evidence": "Same differential run, identical. grep of src and tests for Candidates( finds only the keyword construction sites."
+  },
+  {
+   "id": "analyst_iv_diagnose/events.py:64:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Refutation attempted and failed: a frozen flag only changes attribute assignment and hashing of a Coverage. Coverage is built once (events.py:181) and only read (computed_table._coverage, gates._log_blockers read its attributes). No src code assigns to it, hashes it, puts it in a set, dict key or cache (grep of src; the owning Computed holds dict fields, so it is itself unhashable), no design text fixes immutability for it, and unlike Fact there is no test or contract rule about it.",
+   "evidence": "Differential run (case A with its log plus 4 extra events, full run_diagnosis, diagnosis.json hash and every Relation, Candidates and Coverage field) on original and mutant: identical. grep of src for hash, set, cache, setattr and attribute assignment on these objects: none."
+  },
+  {
+   "id": "analyst_iv_diagnose/events.py:64:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Refutation attempted and failed: kw_only only makes a positional Coverage(...) call raise TypeError, and no match statement or reflective use of fields exists. Its only construction in src is by keyword (events.py:181); tests build only Candidates, by keyword.",
+   "evidence": "Same differential run, identical. grep of src and tests for Coverage( finds only the keyword construction sites."
+  },
+  {
+   "id": "analyst_iv_diagnose/events.py:149:71:cmp:Eq->NotEq",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t1_events_1.py::test_n_window_scope_counts_the_listed_events_whose_scope_moved_with_the_net_change",
+   "reason": "Confirmed. `moved` feeds n_window_scope, which the contract fixes ('those among them whose own scope moved with the net change', 1 on the case) and the verifier reads in frame F4 slot K2 (D13); the case log cannot see it because ev4 (no) and ev5 (yes) are both listed. The test (two iOS events that moved, one Android that did not, all in the window) is minimal, uses the existing helpers and checks n_in_L as well to show the window holds all three.",
+   "evidence": "Original: 1 passed, run twice (and a third time after reset). Mutant applied: 1 failed with assert (3, 1) == (3, 2) on (n_in_L, n_window_scope), an assertion about the behaviour. After reset: 1 passed."
+  }
+ ],
+ "notes": "No verdict changed. test_file is the first agent file, unchanged and re-proved here (I wrote no file of my own). The six frozen and kw_only survivors are called equivalent because nothing in src or the contract observes immutability, hashing or positional construction of Relation, Candidates and Coverage; if the owner wants immutability pinned like test_a_fact_cannot_be_changed, one parametrized FrozenInstanceError test over the three classes kills the three frozen mutants (not the kw_only ones), but I judge it does not guard behaviour. Whole suite not run (rule); the survivors were already shown to pass it. Chat not renamed: this is one verifier step of a larger workflow, not the finished task."
+}

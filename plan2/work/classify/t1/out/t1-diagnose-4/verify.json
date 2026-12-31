@@ -1,0 +1,32 @@
+{
+ "batch": "t1-diagnose-4",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-diagnose-4/test_gap_t1_diagnose_4.py",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:589:19:elem:delete-0",
+   "final_verdict": "gap",
+   "severity": "result",
+   "changed": false,
+   "reason": "Cell.dim is the one non-all segment column of a row and cohorts.py writes ledger rows per (dim, seg) pair, so counting seg alone understates the question's 'N segment values' when two columns share a value name. I re-ran the first agent test twice on the original (pass both times) and on the mutant (fails with an assertion: text ends 'it holds 30 segment values and 1 age' instead of '60 ... and 1 age'); it also passes on the other two mutants, as expected. The test is honest and pins a count, not prose; it could be one more param of the existing sixty_countries parametrized test, which would save its boilerplate.",
+   "evidence": "original: 1 passed, twice; mutant 589: AssertionError endswith(': it holds 60 segment values and 1 age; list fewer'), actual text '... it holds 30 segment values and 1 age; list fewer'",
+   "test": "tests/test_gap_t1_diagnose_4.py::test_a_segment_value_of_two_columns_is_counted_once_for_each_column_in_what_the_table_holds"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:600:71:bool:True->False",
+   "final_verdict": "unreachable",
+   "severity": "none",
+   "changed": false,
+   "reason": "strict only matters when zip gets entries and rendered lines of different count; render() joins one _line per entry, and _line sends label, text, file and location through one_line (splitlines, so no newline survives), while id is E{n} and trust is checked by Fact.__post_init__ (Entry is built only from Fact via Ledger.extended; report.py and the rest also use extended). I tried to refute it: checked all 1,114,112 code points (none leaves a newline after one_line) and built a ledger whose facts hold every line separator in every field (10 entries, 10 lines, no error). The ledger is also never empty there (size > 400,000).",
+   "evidence": "probe on scratch copy: one_line leaves '\n' for 0 of 0x110000 code points; 10 entries with all separators give 10 rendered lines and _too_large returns normally"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:603:48:int:0->1",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "reason": "The default is used once per family (first line), so every family total is the original plus exactly 1; families is read only by max(families, key=...) == 'retention', and a constant shift keeps the order, the ties (max keeps the first in the same insertion order) and the empty-dict ValueError. I tried to refute it with a differential run of _too_large over 4,000 random ledgers (all families and None, ties, empty and long fields) with retention None and set: original and mutant give identical output hashes (277 of 8,000 texts name the retention table).",
+   "evidence": "sha256 535f2fd6b9a9a087e57bf4d150c4f368d7d5e52cf5fa747563ead47f6d6686c9 on original and on mutant, 8000 Question texts"
+  }
+ ],
+ "notes": "No verdict changed. The proven gap test is the first agent file itself (unedited, not copied), so test_file points there; no extra test file was needed, since no verdict was refuted. Scratch copy and probe scripts removed."
+}

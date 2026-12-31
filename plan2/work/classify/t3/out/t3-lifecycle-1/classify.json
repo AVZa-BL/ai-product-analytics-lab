@@ -1,0 +1,23 @@
+{
+ "batch": "t3-lifecycle-1",
+ "test_file": "",
+ "notes": "No test written: both survivors change only the @dataclass flags of Transition (frozen, kw_only), which affect only what happens when a caller mutates, hashes or positionally constructs a Transition. src has exactly one constructor call (_flows, all keywords) and only reads attributes elsewhere (computed_table._lifecycle). Instrumented original run of test_lifecycle.py, test_lifecycle_pipeline.py, test_computed_table.py, test_diagnose.py (170 passed, 30 constructions): 0 hashes, 0 attribute writes, 0 deletes, 0 positional constructions. Unverified: a future caller that mutates, hashes or positionally builds a Transition would behave differently; neither design doc nor contract mentions immutability or construction style.",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/lifecycle.py:25:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "frozen=True -> False on Transition only removes the FrozenInstanceError guard on attribute writes and the generated __hash__ (eq=True with frozen=False sets __hash__ to None). Nothing in src writes to, deletes from, hashes, caches or set-/dict-keys a Transition: transitions() builds it in _flows and computed_table._lifecycle only reads fields via getattr; the enclosing Computed holds a dict field so it is unhashable regardless. Equality, repr, field values and every ledger entry are identical.",
+   "evidence": "Differential on original vs mutant (direct API only): assign t.new=5 -> FrozenInstanceError vs allowed; hash(t) -> ok vs TypeError; eq identical. Probe on the original wrapping Transition.__hash__/__setattr__/__delattr__ over test_lifecycle.py, test_lifecycle_pipeline.py, test_computed_table.py, test_diagnose.py: 170 passed, hash=0, setattr=0, delattr=0, so no entry point reaches the differing behaviour. grep of src for lru_cache/cache/hash( finds no use on lifecycle data; docs/design has no statement on immutability.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/lifecycle.py:25:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "kw_only=True -> False only lets Transition(...) accept positional arguments (and gives __match_args__ the field names); the fields have no defaults so nothing else changes. The only constructor call in src is _flows, which passes every field by keyword, and no code in src pattern-matches on Transition, so the generated __init__ behaves identically for every call the program makes.",
+   "evidence": "Differential on original vs mutant: Transition(*positional) -> TypeError vs ok; keyword construction, eq, hash, assignment guard identical. Probe on the original over the same 170 tests: 30 constructions, 0 with positional arguments. grep of src finds no 'match'/'case Transition' and no use of __match_args__; tests also construct it by keyword only.",
+   "test": ""
+  }
+ ]
+}

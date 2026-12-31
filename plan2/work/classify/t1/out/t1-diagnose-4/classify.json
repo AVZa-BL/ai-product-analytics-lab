@@ -1,0 +1,28 @@
+{
+  "batch": "t1-diagnose-4",
+  "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-diagnose-4/test_gap_t1_diagnose_4.py",
+  "notes": "One test kills 1 of 3. Mutants 600 and 603 need no test. Probes: random ledgers (3000 x 2) give identical output on original and on 603 mutant; adversarial line breaks never make render() and the entries differ in length.",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/diagnose.py:589:19:elem:delete-0",
+      "verdict": "gap",
+      "severity": "result",
+      "why": "_what_it_holds counts (dim, seg) pairs, one per row the ledger writes; the mutant counts only seg, so when two segment columns of the retention table hold the same value name (the reader allows several columns, one dimension per row) the question tells the sender a smaller number of segment values than the table holds. Existing tests use one column (country) where dim is constant, so pairs and values coincide.",
+      "evidence": "original: 2 passed (run twice, plus once after the docstring edit); mutant: 1 failed, AssertionError: question text ends with 'it holds 30 segment values and 1 age; list fewer' instead of '60 segment values and 1 age'. Kills only this id.",
+      "test": "tests/test_gap_t1_diagnose_4.py::test_a_segment_value_of_two_columns_is_counted_once_for_each_column_in_what_the_table_holds"
+    },
+    {
+      "id": "analyst_iv_diagnose/diagnose.py:600:71:bool:True->False",
+      "verdict": "unreachable",
+      "severity": "none",
+      "why": "strict=True on zip(ledger, ledger.render().split('\\n')) only raises when the entries and the rendered lines differ in number. render() is '\\n'.join(_line(e)) and _line passes label, text, file and location through one_line (splitlines, so no break survives); id is E{n} (Ledger.__init__) and trust is checked by Fact.__post_init__, and every Entry is made from a Fact (Ledger.extended); _too_large is entered only when size > 400,000, so the ledger is never empty ('' would split to one line, zero entries).",
+      "evidence": "Probe on the original: 14 facts whose label/text/file/location hold \\n, \\r\\n, \\r, \\x0b, \\x0c, \\x1c-\\x1e, \\x85, \\u2028, \\u2029: 14 entries, 14 lines, _too_large raises nothing. Only a hand-made Entry with a newline in trust (which Fact refuses) makes the original raise ValueError 'zip() argument 2 is longer' and the mutant pass; no public entry point can build one."
+    },
+    {
+      "id": "analyst_iv_diagnose/diagnose.py:603:48:int:0->1",
+      "verdict": "equivalent",
+      "why": "Every family's total starts from 1 instead of 0, so every total in `families` is the original plus exactly 1, whichever lines it holds. `families` is read only by max(families, key=...) == 'retention', and adding the same constant to all values keeps the order, the ties (max keeps the first in the same insertion order) and so the argmax; the totals are not used elsewhere.",
+      "evidence": "Differential run: 3000 random ledgers (families, None-family parsed entries, empty and long texts, ties) x retention None and set, 6000 Questions: identical sha256 of the outputs on original and mutant (194 with the retention clause, the rest without)."
+    }
+  ]
+}

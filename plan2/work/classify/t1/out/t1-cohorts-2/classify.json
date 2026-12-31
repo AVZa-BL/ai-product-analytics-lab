@@ -1,0 +1,120 @@
+{
+  "batch": "t1-cohorts-2",
+  "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-cohorts-2/test_gap_t1_cohorts_2.py",
+  "notes": "One new file, 8 test cases (5 test functions), kills 8 of the 15 mutants; ruff check and ruff format --check pass on it. Original: 8 passed, run twice. Mutants 330:11 and 415:15 make the code under test crash (ZeroDivisionError: Fraction(2400, 0); ValueError: min() iterable argument is empty) where the original returns a value, so they fail with that exception, not an assert; 330:28 also fails an assert. The 7 non-gap verdicts were checked with a differential fuzz (case tables B and C with random absent and blank rows, ages 1 and 7, lag 0-3, 24h model, three as_of dates, 7-day cohorts, a day pair, 28-day grids; retention_cells, older_cells, installs fall and rise, retention_range, event_contrast): 0 differing digests for 276, 362 (both), 381, 415:21, 452, 456, and 12 differing for 415:15 as a sanity check of the harness. 415:15 was also reproduced end to end: run_diagnosis on the day_pair set with a 7-day-cohort retention file gives status ok on the original and ValueError on the mutant. Not verified end to end: 330 (a segment with cohort rows of size 0 in the base week) was shown at function level only. Helper note: cls.py run/test need an ABSOLUTE DEST, a relative one silently imports the sandbox package.",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:182:58:cond:comp-True",
+      "verdict": "gap",
+      "severity": "result",
+      "why": "The dimension filter `if d == dim` in segment_values is the only thing that keeps a dimension's sum from reading the values of the other dimensions; the retention reader allows several segment columns (one non-all per row). With the filter gone, a table split by platform and by country makes every segment_sum False with an absent_row such as `2026-11-16 D1 platform=DE`, a spurious segment_sum_failed verdict. Every existing test has one segment column, where the filter selects everything.",
+      "evidence": "test_the_rows_of_a_table_split_two_ways_follow_its_columns_and_add_up_per_dimension. original: 8 passed (twice); mutant: failed, assert ('platform','Android',False,'2026-11-16 D1 platform=DE') != ('platform','Android',True,None). Also killed with it: 378:49.",
+      "test": "tests/test_gap_t1_cohorts_2.py::test_the_rows_of_a_table_split_two_ways_follow_its_columns_and_add_up_per_dimension"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:196:32:int:0->1",
+      "verdict": "gap",
+      "severity": "result",
+      "why": "`base.size > 0` decides whether the Wilson and Newcombe intervals are made; with `> 1` a base window of exactly one install loses all three intervals. The only test of a window of nobody uses size 0, which both versions refuse, so size 1 was never pinned.",
+      "evidence": "test_a_window_of_one_install_has_its_intervals[one-install-in-the-base-week]. original: 8 passed (twice); mutant: that case failed, assert wilson_base (None) where the cell has cohort_size_base=1; the current-week case passes.",
+      "test": "tests/test_gap_t1_cohorts_2.py::test_a_window_of_one_install_has_its_intervals[one-install-in-the-base-week]"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:197:35:int:0->1",
+      "verdict": "gap",
+      "severity": "result",
+      "why": "Same boundary for the current window: `current.size > 0` becomes `> 1`, so a current window of one install gets no intervals. Only size 0 was tested.",
+      "evidence": "test_a_window_of_one_install_has_its_intervals[one-install-in-the-current-week]. original: 8 passed (twice); mutant: that case failed, assert wilson_current (None) where the cell has cohort_size_current=1; the base-week case passes.",
+      "test": "tests/test_gap_t1_cohorts_2.py::test_a_window_of_one_install_has_its_intervals[one-install-in-the-current-week]"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:212:24:boolop:Or->And",
+      "verdict": "gap",
+      "severity": "result",
+      "why": "cohort_size_base is None when the base window lacks a cohort row (`not sized`) OR, for the older pair, when it has no row at this age; with `and` neither case gives None, so a partial 0-filled sum is printed as the cohort size (the field's comment says it must be None). The existing size test only removes a cohort of the current window, and the older-pair tests have a single age, where `holds` and `sized` agree.",
+      "evidence": "test_the_size_of_the_base_window_is_not_said_when_a_cohort_of_it_lacks_its_row (2 cases). original: passed; mutant: both failed, assert [(1, True), (7, True)] == [(1, False), (7, False)] and [(1, True), (7, True)] == [(1, True), (7, False)]. Also failed with it: test_a_day_pair_over_7_day_cohorts_finds_no_cohort_of_its_days (('missing', 0, None, None) != ('missing', None, None, None)).",
+      "test": "tests/test_gap_t1_cohorts_2.py::test_the_size_of_the_base_window_is_not_said_when_a_cohort_of_it_lacks_its_row"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:276:42:int:7->8",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "least = ceil(CONTRAST_MIN_DAYS / 7) = ceil(1.0) = 1 and ceil(7 / 8) = ceil(0.875) = 1, so the loop range(most, least - 1, -1) is the same. CONTRAST_MIN_DAYS is a Final constant (parameters.py:257 = 7), not an input, and no test or code patches it.",
+      "evidence": "parameters.py:257 `CONTRAST_MIN_DAYS: Final[int] = 7`; differential fuzz (event_contrast over case tables with holes, 7-day cohorts, grids, many event starts): 0 differences against the original."
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:330:11:cond:if-False",
+      "verdict": "gap",
+      "severity": "result",
+      "why": "The `total[\"base\"] == 0` skip is what leaves out a row whose base-week cohorts are all there but hold no installs (a segment that starts in the current week); without it the next line divides by zero and the whole installs family crashes. The existing test removes the Android base rows (skipped earlier by `sized`), so this line was never executed with a zero total.",
+      "evidence": "test_a_row_is_left_out_of_the_installs_only_when_its_base_week_is_of_nobody[no-installs-in-the-base-week]. original: 8 passed (twice); mutant: that case failed with ZeroDivisionError: Fraction(2400, 0) (a crash in place of the row being left out, not an assert). Also killed with it: 330:28.",
+      "test": "tests/test_gap_t1_cohorts_2.py::test_a_row_is_left_out_of_the_installs_only_when_its_base_week_is_of_nobody[no-installs-in-the-base-week]"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:330:28:int:0->1",
+      "verdict": "gap",
+      "severity": "result",
+      "why": "With `== 1` a base total of exactly 1 install drops the row (the change from 1 is a real change) and a base total of 0 is no longer skipped, so it divides by zero. Neither the zero nor the one boundary was tested.",
+      "evidence": "test_a_row_is_left_out_of_the_installs_only_when_its_base_week_is_of_nobody (2 cases). original: passed; mutant: [one-install] failed, assert [('all',6438),('iOS',3974)] == [('all',6438),('Android',1),('iOS',3974)]; [no-installs-in-the-base-week] failed with ZeroDivisionError: Fraction(2400, 0).",
+      "test": "tests/test_gap_t1_cohorts_2.py::test_a_row_is_left_out_of_the_installs_only_when_its_base_week_is_of_nobody[one-install]"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:362:7:cond:if-False",
+      "verdict": "unreachable",
+      "severity": "none",
+      "why": "The only caller is installs(), and only for day-grain tables and the days of windows.current. installs() has already skipped every row for which `sized` fails for the base or the current window, so every day of both windows has a size in `daily`; build_windows (the only constructor of Windows) fixes base = current shifted back 7 days, so `day - 7` is a day of the base window. Hence `now` and `week_earlier` are never None and the guard (and the TypeError that its removal would raise) cannot be reached.",
+      "evidence": "cohorts.py:319 `if not (view.sized(base) and view.sized(current)): continue`; periods.py:111-120 build_windows requires base == current.shifted(-7); `grep Windows(` in src finds only periods.py:120. Differential fuzz (random absent/blank rows, 24h and lag variants, day pair, rise and fall): 0 differences."
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:362:19:boolop:Or->And",
+      "verdict": "unreachable",
+      "severity": "none",
+      "why": "`or` and `and` differ only when exactly one of `now` and `week_earlier` is None. As for 362:7, installs() guarantees (by the `sized` skip and build_windows' 7-day shift) that both are present for every day it asks about, so the two operators give the same result.",
+      "evidence": "same guards as 362:7 (cohorts.py:319, periods.py:111-120); differential fuzz: 0 differences."
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:378:49:elem:delete-0",
+      "verdict": "gap",
+      "severity": "format",
+      "why": "The sort key `(column index, value)` puts the segment rows in the order of the file's columns and only then by value; the mutant sorts by value alone, so in a table with two segment columns the rows interleave (Android, DE, US, iOS instead of Android, iOS, DE, US). That order is the order of the cells and so of the retention and installs entries and their E-ids; with one segment column the two keys give the same order, which is all the tests used.",
+      "evidence": "test_the_rows_of_a_table_split_two_ways_follow_its_columns_and_add_up_per_dimension. original: 8 passed (twice); mutant: failed, At index 2 diff: ('country','DE',True,None) != ('platform','iOS',True,None). Also killed with it: 182:58.",
+      "test": "tests/test_gap_t1_cohorts_2.py::test_the_rows_of_a_table_split_two_ways_follow_its_columns_and_add_up_per_dimension"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:381:18:bool:True->False",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "_Window is a private dataclass built only in _View.window and only read by attribute (state, size, kept, whole); nothing assigns to its fields, hashes it, uses it as a key or compares it. `frozen` changes only assignment and __hash__, neither of which is ever used, so no output, ledger entry or error can differ.",
+      "evidence": "grep for _Window/_View outside cohorts.py: no use; inside, uses are `found.state`, `.size`, `.kept`, `base.whole`, `current.whole`, `min(..., key=...)` on state strings; differential fuzz: 0 differences."
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:415:15:cond:if-True",
+      "verdict": "gap",
+      "severity": "result",
+      "why": "For 7-day cohorts, a window that is not whole weeks (a 1-day window of a day pair, weeks=0) must fall back to the window itself as one cohort; with `if True` the generator over range(0) gives no cohort and _View.window crashes on min() of an empty list. A day pair over a retention file of 7-day cohorts is accepted by the pipeline (run_diagnosis returns status ok with a `missing` retention cell), and no test combined the two.",
+      "evidence": "test_a_day_pair_over_7_day_cohorts_finds_no_cohort_of_its_days. original: 8 passed (twice); mutant: failed with ValueError: min() iterable argument is empty (a crash in place of the missing cell, not an assert). End to end: run_diagnosis(day_pair set + 7-day-cohort retention file) is status ok on the original and raises the same ValueError on the mutant.",
+      "test": "tests/test_gap_t1_cohorts_2.py::test_a_day_pair_over_7_day_cohorts_finds_no_cohort_of_its_days"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:415:21:boolop:And->Or",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "`weeks and not rest` and `weeks or not rest` differ only for a window of 7k+r days with k >= 1 and r > 0 (or of 0 days). The windows that reach cohorts() are current, base and before (1 or 7 days: build_windows checks current.days == 1 or 7 and builds base and before by a 7-day shift), the contrast windows (7 * weeks days) and the 7-day tiles of retention_range, so (weeks, rest) is only (0, 1) or (k, 0), where both forms agree.",
+      "evidence": "periods.py:118 `current.days != _WINDOW_DAYS[basis]` returns None; cohorts.py:279-282 windows of 7 * weeks days; cohorts.py:246 7-day tiles. Differential fuzz over week-grain tables with 7-day windows and a 1-day day pair: 0 differences."
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:452:63:int:0->1",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "The default size is used only for a blank cell of a cohort that has no row of any age, which makes `sized()` false for its window, so retention_cells prints None for that window's cohort size whatever the sum. The window's size is otherwise read only after a `whole` test (intervals) or an `observable` test (retention_range, event_contrast), and a window that holds a blank cell is neither whole nor observable.",
+      "evidence": "cohorts.py:209-217 (sized masks cohort_size_*), 194-197 (whole), 249 and 289-292 (observable), cell_state lines 118-122: a blank (retained None) is `missing` at best, `provisional` or `not_yet_observable` otherwise. Differential fuzz with absent cohorts and blank cells over ages 1 and 7: 0 differences."
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:456:17:int:0->1",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "`line` of a blank Cell is never read: _blank's result goes only to cell_state (cohort_end, age, age_unit, retained), to window() (cohort_size, retained) and is dropped; it is never returned, stored or printed.",
+      "evidence": "no `.line` access in cohorts.py; _blank is called from window() (line 433) and first_absent() (line 473), both of which discard the Cell after reading those fields; differential fuzz: 0 differences."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+ "batch": "t3-premise-1",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t3/out/t3-premise-1/test_gap_t3_premise_1_v.py",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/premise.py:46:8:elem:delete-0",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "test": "tests/test_gap_t3_premise_1_v.py::test_the_instructions_tell_the_model_it_returns_quotations_in_one_object[never-a-judgement]",
+   "reason": "Confirmed: the deleted paragraph is the model's role and its never-a-judgement rule, text that goes to the model prompt, so a gap and not unpinned text; the existing test pins only DATA_HANDLING, the 8-character rule and the field lines. The first agent's file had two E501 ruff errors (101 characters), so I re-proved a lint-clean copy (same assertions). Code still keeps only verbatim quotes, so the loss is the instruction, not a checked property.",
+   "evidence": "Own file on the original: 3 passed twice, ruff clean. On the mutant: 1 failed, case never-a-judgement: assert 'You return quotations from it and never judgements' in request.system. The other two cases pass on this mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:57:8:elem:delete-3",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "test": "tests/test_gap_t3_premise_1_v.py::test_the_instructions_tell_the_model_it_returns_quotations_in_one_object[one-object]",
+   "reason": "Confirmed: the deleted sentence is part of the model prompt, so a gap. Severity minor is right: AnthropicProposer sends the schema as a json_schema output format (analyst_iv/proposers.py line 103), and _parse plus the repair loop enforce the five keys, so only the instruction is lost.",
+   "evidence": "Own file on the original: 3 passed twice. On the mutant: 1 failed, case one-object: assert 'Return one JSON object with exactly these five fields.' in request.system."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:84:18:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Looked for a difference through every public path: no code or test assigns a field of Premise or PremiseQuotes, hashes them, uses them as a set or dict key or lru_cache argument, builds them positionally, matches on them, or reads dataclass params; Computed (frozen, with dict fields) is unhashable anyway and is rebuilt with dataclasses.replace. A differential run shows the flags change only misuse: assigning an attribute (FrozenInstanceError against ok), hash(Premise) (ok against TypeError, PremiseQuotes holds a dict and is unhashable either way) and positional construction. Purely defensive, no behaviour of any entry point or ledger entry changes, so no test is needed.",
+   "evidence": "Misuse-only differential on the original and on each of the four flag mutants (flags_v.py): the sole differences are attribute assignment, hash(Premise) and positional construction; grep of src and tests finds none of them in use; the whole suite passes on the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:84:32:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Looked for a difference through every public path: no code or test assigns a field of Premise or PremiseQuotes, hashes them, uses them as a set or dict key or lru_cache argument, builds them positionally, matches on them, or reads dataclass params; Computed (frozen, with dict fields) is unhashable anyway and is rebuilt with dataclasses.replace. A differential run shows the flags change only misuse: assigning an attribute (FrozenInstanceError against ok), hash(Premise) (ok against TypeError, PremiseQuotes holds a dict and is unhashable either way) and positional construction. Purely defensive, no behaviour of any entry point or ledger entry changes, so no test is needed.",
+   "evidence": "Misuse-only differential on the original and on each of the four flag mutants (flags_v.py): the sole differences are attribute assignment, hash(Premise) and positional construction; grep of src and tests finds none of them in use; the whole suite passes on the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:96:18:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Looked for a difference through every public path: no code or test assigns a field of Premise or PremiseQuotes, hashes them, uses them as a set or dict key or lru_cache argument, builds them positionally, matches on them, or reads dataclass params; Computed (frozen, with dict fields) is unhashable anyway and is rebuilt with dataclasses.replace. A differential run shows the flags change only misuse: assigning an attribute (FrozenInstanceError against ok), hash(Premise) (ok against TypeError, PremiseQuotes holds a dict and is unhashable either way) and positional construction. Purely defensive, no behaviour of any entry point or ledger entry changes, so no test is needed.",
+   "evidence": "Misuse-only differential on the original and on each of the four flag mutants (flags_v.py): the sole differences are attribute assignment, hash(Premise) and positional construction; grep of src and tests finds none of them in use; the whole suite passes on the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:96:32:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Looked for a difference through every public path: no code or test assigns a field of Premise or PremiseQuotes, hashes them, uses them as a set or dict key or lru_cache argument, builds them positionally, matches on them, or reads dataclass params; Computed (frozen, with dict fields) is unhashable anyway and is rebuilt with dataclasses.replace. A differential run shows the flags change only misuse: assigning an attribute (FrozenInstanceError against ok), hash(Premise) (ok against TypeError, PremiseQuotes holds a dict and is unhashable either way) and positional construction. Purely defensive, no behaviour of any entry point or ledger entry changes, so no test is needed.",
+   "evidence": "Misuse-only differential on the original and on each of the four flag mutants (flags_v.py): the sole differences are attribute assignment, hash(Premise) and positional construction; grep of src and tests finds none of them in use; the whole suite passes on the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:172:15:return:return-None",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Tried to refute: _paragraph has one caller (accept_quotes, line 138), which reads the result only as `quote if number else ''` and `if number:`; 0 and None are both false, and the entry stored in paragraph_of is only set inside `if number:`, so nothing leaks. Tests and other modules never call _paragraph. Only the int annotation is broken, which no test reads.",
+   "evidence": "Differential (diff_v.py): accept_quotes over 10 quotes at the 7/8-character boundary, padded, blank, absent and non-ASCII gives the same PremiseQuotes repr on original and mutant (identical sha256 of 23,850 results together with the _size cases)."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:251:21:int:1->0",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Tried to refute with exceptions and extremes: quantize takes only the exponent of its second operand, and Decimal(1).scaleb(-n) and Decimal(0).scaleb(-n) both have exponent -n (zero is clamped to Etiny the same way); n is capped by the guard at line 249 to the decimals of the entry. The raised InvalidOperation (coefficient over 28 digits) is the same on both, as is NaN and Infinity input.",
+   "evidence": "Differential (diff_v.py) of _size on 16x16x15 edge triples (NaN, sNaN, Infinity, 1e30, 40-digit and 60-decimal numbers, half-up ties) plus 20,000 random triples: identical sha256 on original and mutant, including 704 identical InvalidOperation results."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:274:22:str:append-X",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t3_premise_1_v.py::test_a_direction_word_that_rose_agrees_with_a_positive_change",
+   "reason": "Confirmed: with the key positiveX every word against a positive change reads no, so direction_agrees and other_metric_agrees can never say yes for a rise, which changes the verdict word that the D18 agreement rules read. The existing DIRECTIONS and OTHER_METRICS rows use a positive sign only with `fell`. The test is one case, reuses read/quotes_of/way, and pins one behaviour.",
+   "evidence": "Own file on the original: 3 passed twice. On the mutant: 1 failed, assert 'no: the brief says rose; the computed change is positive' == 'yes: the brief says rose; the computed change is positive'."
+  }
+ ],
+ "notes": "No verdict changed. The first agent's test file had two E501 ruff errors (docstring lines of 101 characters); test_gap_t3_premise_1_v.py holds the same three cases with shorter docstrings, ruff check and format clean, 3 passed twice on the original, and each of the three gap mutants fails exactly its own case with an assertion about the behaviour. Unverified: the two prompt cases pin sentence fragments of the system prompt (as the existing test does for DATA_HANDLING and the 8-character rule), so rewording those sentences needs the test edited, and the model's own behaviour with or without them was not run. Scratch differential scripts diff_v.py and flags_v.py are in the scratch subfolder."
+}

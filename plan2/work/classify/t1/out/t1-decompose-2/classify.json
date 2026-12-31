@@ -1,0 +1,67 @@
+{
+  "batch": "t1-decompose-2",
+  "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-decompose-2/test_gap_t1_decompose_2.py",
+  "notes": "Three tests in test_gap_t1_decompose_2.py (3 tests, run 3 times on the original: 3 passed each time; each kills exactly one mutant; the other 5 mutants are equivalent or unreachable and are not killed). The file reuses HEADER, WINDOWS, day_table, table, LATER, NESTED, STEPS from tests/test_funnel.py and platforms, WINDOWS from tests/test_decompose_ratio.py; ruff check and format pass. Unverified: the 350 gap has no consumer outside analyse() (diagnose.py reads denominators only for segs that are in daily), so it is a minor gap on the typed result, not a change of any ledger entry or output file.",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/decompose.py:215:44:cmp:In->NotIn",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "The mutant evaluates each product on the complement of the moved subset (others minus moved). The weight w(s) = s!(n-s-1)!/n! is symmetric under s -> n-1-s, and complementing is a bijection between the subsets of size s and of size n-1-s, so the weighted sum over all subsets is the same term by term. The arithmetic is exact Fraction, so there is no rounding or summation-order effect, and the result type is Fraction either way.",
+      "evidence": "Differential run: shapley() on 240 random Fraction pairs (n = 1..6, negative values, zeros, values above 1) gives the same sha256 of the repr output on the original and on the mutant (e946b866...). The new test file (3 tests) still passes on this mutant, as it should.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/decompose.py:234:78:bool:True->False",
+      "verdict": "unreachable",
+      "why": "strict=True on zip(steps[1:], base, current, shares) is a pure length guard: base and current come from _step_rates, which returns pairwise(users) with len(steps)-1 items, shares = shapley(base, current) returns len(base) values, and steps[1:] has len(steps)-1. The four are always equal (for 1 step all are empty; for 0 steps _step_rates raises IndexError on users[0] before the zip), so the ValueError of strict=True can never fire.",
+      "evidence": "Differential run of funnel() on 0, 1, 2 and 6 steps, a 3-dimension ratio split, and the day-table funnel analysis: identical sha256 (33ce0fc3...) on the original and on the mutant.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/decompose.py:350:66:cond:comp-True",
+      "verdict": "gap",
+      "severity": "minor",
+      "why": "A funnel table with dimension columns makes _daily_sums give keys like platform=iOS next to all, and the filter key == \"all\" keeps denominators to the same keys as daily (Analysis says the same keys and days; funnel is all only). The mutant lets the other keys through, and no test reads denominators of a funnel. No consumer outside analyse() reads them (diagnose.py only looks up segs that are in daily), so only the typed result changes.",
+      "evidence": "tests/test_gap_t1_decompose_2.py::test_a_funnel_is_over_its_users_at_the_first_step_for_the_total_only_like_its_series. original: 3 passed (run 3 times); mutant: 1 failed, assert dict_keys(['platform=iOS', 'platform=Android', 'all']) == dict_keys(['all']). The test also pins the values of denominators['all'] (users at the first step per day, 1000 for 14 days).",
+      "test": "tests/test_gap_t1_decompose_2.py::test_a_funnel_is_over_its_users_at_the_first_step_for_the_total_only_like_its_series"
+    },
+    {
+      "id": "analyst_iv_diagnose/decompose.py:474:84:bool:True->False",
+      "verdict": "unreachable",
+      "why": "strict=True in _cell_name zips data.dimensions with a cell, and a cell is a Row.dims, which read_breakdown builds as one value per dimension column (tuple(record[name] for name in dimensions)); the only other Breakdown builder (diagnose._retention_breakdown) has dims of length 0 or 1 to match dimensions of length 0 or 1. _cell_name is called only when len(dimensions) > 1, so the lengths always match and the strict ValueError cannot fire.",
+      "evidence": "Differential run on a 3-dimension crossed ratio split plus the funnel and day-table cases: identical sha256 (33ce0fc3...) on the original and on the mutant; no reader path builds a Row whose dims differ in length from the dimensions.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/decompose.py:546:63:int:1->0",
+      "verdict": "gap",
+      "severity": "result",
+      "why": "The filter keeps a segment that has a denominator in either window (pair[0][1] or pair[1][1]); the mutant reads the base numerator instead (pair[0][0]), so a segment that leaves the table with base denominator > 0 and base numerator 0 is dropped from the split. Dropping it changes base_total, the weights, both effects and the rows and entry_exit of the result. The existing entry/exit test only uses a leaving segment with a nonzero numerator.",
+      "evidence": "tests/test_gap_t1_decompose_2.py::test_a_segment_that_leaves_with_a_zero_numerator_is_still_a_segment_of_the_split. original: 3 passed (run 3 times); mutant: 1 failed, assert ['platform=A'] == ['platform=A', 'platform=Y'].",
+      "test": "tests/test_gap_t1_decompose_2.py::test_a_segment_that_leaves_with_a_zero_numerator_is_still_a_segment_of_the_split"
+    },
+    {
+      "id": "analyst_iv_diagnose/decompose.py:571:21:int:0->1",
+      "verdict": "equivalent",
+      "why": "rank=0 is a placeholder: the rows list is sorted and then every row is rebuilt with replace(row, rank=rank) for rank 1..n in the next two lines, and rows is not read again. The entry_exit and both lists are taken from the rebuilt ranked list, so the placeholder never reaches a result.",
+      "evidence": "Differential run of ratio_splits on the entry/exit case, the day-one retention case and a case with leaving and entering segments: identical sha256 (e182910a...) on the original and on the mutant; the new test file still passes on the mutant.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/decompose.py:616:81:bool:True->False",
+      "verdict": "unreachable",
+      "why": "strict=True in _daily_sums zips data.dimensions with row.dims, and a Row's dims always has one value per dimension column (read_breakdown line 111; the retention breakdown builds dims of length 0 or 1 with dimensions of length 0 or 1). The strict ValueError is a guard for a mismatch that no reader can produce.",
+      "evidence": "Differential run of analyse() on the day-table funnel and the ratio/funnel cases: identical sha256 (33ce0fc3...) on the original and on the mutant.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/decompose.py:632:55:int:0->1",
+      "verdict": "gap",
+      "severity": "result",
+      "why": "In _daily_rates the numerator of a day defaults to 0 when the series has no top for that day. This happens for a funnel day that has first-step users but no row at the last step: the table is read, rows_complete only reports it, and diagnose goes on to analyse(). The rate of that day must be 0; the mutant makes it 1/users, which feeds daily series, ranges and onsets. For a ratio table tops and bottoms always have the same keys and days, so only the funnel reaches the default.",
+      "evidence": "tests/test_gap_t1_decompose_2.py::test_a_funnel_day_with_no_row_at_the_last_step_has_the_rate_0. original: 3 passed (run 3 times); mutant: 1 failed, assert (Fraction(1, 1000), Fraction(1000, 1)) == (0, 1000), at index 0 Fraction(1, 1000) != 0.",
+      "test": "tests/test_gap_t1_decompose_2.py::test_a_funnel_day_with_no_row_at_the_last_step_has_the_rate_0"
+    }
+  ]
+}

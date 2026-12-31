@@ -1,0 +1,39 @@
+{
+  "batch": "t3-periods-1",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/periods.py:25:18:bool:True->False",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "frozen=True->False on DateRange changes only two language-level behaviours: attribute assignment stops raising FrozenInstanceError and the object becomes unhashable (eq=True without frozen sets __hash__ to None). No src code assigns to a DateRange field (grep for attribute assignment and setattr finds none; the cohorts.py window-is-base test is identity only) and none hashes one (the span set in diagnose.py:410 holds (first, last) date tuples; no cache, set or dict key holds a DateRange or a Header or Prepared that contains one). equality, repr, field order and every output are unchanged, and no document specifies immutability of the type.",
+      "evidence": "Differential on mutant vs original: hash(DateRange) / hash(Windows) ok on original, TypeError on the respective mutant; assignment raises FrozenInstanceError on original, succeeds on mutant. Hash trap (wrapped DateRange.__hash__ and Windows.__hash__) over 860 tests (test_periods, test_header, test_cohorts, test_quality, test_rank, test_events, test_lifecycle, test_diagnose, test_end_to_end, test_retention_pipeline, test_ratio_pipeline, test_lifecycle_pipeline, test_computed_table, test_tables, test_decompose, test_onset, test_inputs, test_gates, test_funnel): 0 hash calls. The whole suite also passes with the mutant.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/periods.py:25:32:bool:True->False",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "kw_only=True->False on DateRange changes only the generated __init__ (positional arguments accepted) and __match_args__. Every construction in src passes keywords (DateRange(first=, last=) in periods, rank, cohorts, events; Windows(current=, base=, before=, basis=) in build_windows), dataclasses.replace is keyword-only, and no match statement or inspect.signature use touches the type. No input can reach a positional call, so no output, error or ledger entry changes.",
+      "evidence": "Differential: DateRange(date, date) / Windows(r, b, b, basis) raise TypeError on original and succeed on the respective mutant; equality, repr and keyword construction are identical. All src constructors are keyword calls (grep DateRange( / Windows( in src), no match statement in src.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/periods.py:63:18:bool:True->False",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "frozen=True->False on Windows changes only two language-level behaviours: attribute assignment stops raising FrozenInstanceError and the object becomes unhashable (eq=True without frozen sets __hash__ to None). No src code assigns to a Windows field (grep for attribute assignment and setattr finds none; the cohorts.py window-is-base test is identity only) and none hashes one (the span set in diagnose.py:410 holds (first, last) date tuples; no cache, set or dict key holds a Windows or a Header or Prepared that contains one). equality, repr, field order and every output are unchanged, and no document specifies immutability of the type.",
+      "evidence": "Differential on mutant vs original: hash(DateRange) / hash(Windows) ok on original, TypeError on the respective mutant; assignment raises FrozenInstanceError on original, succeeds on mutant. Hash trap (wrapped DateRange.__hash__ and Windows.__hash__) over 860 tests (test_periods, test_header, test_cohorts, test_quality, test_rank, test_events, test_lifecycle, test_diagnose, test_end_to_end, test_retention_pipeline, test_ratio_pipeline, test_lifecycle_pipeline, test_computed_table, test_tables, test_decompose, test_onset, test_inputs, test_gates, test_funnel): 0 hash calls. The whole suite also passes with the mutant.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/periods.py:63:32:bool:True->False",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "kw_only=True->False on Windows changes only the generated __init__ (positional arguments accepted) and __match_args__. Every construction in src passes keywords (DateRange(first=, last=) in periods, rank, cohorts, events; Windows(current=, base=, before=, basis=) in build_windows), dataclasses.replace is keyword-only, and no match statement or inspect.signature use touches the type. No input can reach a positional call, so no output, error or ledger entry changes.",
+      "evidence": "Differential: DateRange(date, date) / Windows(r, b, b, basis) raise TypeError on original and succeed on the respective mutant; equality, repr and keyword construction are identical. All src constructors are keyword calls (grep DateRange( / Windows( in src), no match statement in src.",
+      "test": ""
+    }
+  ],
+  "test_file": "",
+  "notes": "No test written: the only differences (hashability, assignment, positional construction) are reachable by no caller; CLAUDE.md says leave out a test that guards nothing a caller can hit. If the owners want immutability kept as a design guard, a one-line pytest.raises(FrozenInstanceError) per class would kill ids :25:18 and :63:18 (not written or run here)."
+}

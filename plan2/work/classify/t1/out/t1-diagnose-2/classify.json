@@ -1,0 +1,92 @@
+{
+ "batch": "t1-diagnose-2",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:364:50:cond:ifexp-True",
+   "verdict": "equivalent",
+   "why": "The mutant fetches `computed.denominators.get(seg)` also for an additive headline, but there `analyse` builds the Analysis with `denominators={}` (decompose.py:319), so `.get(seg)` is None, as in the original. And `series_range` for kind additive never reads `denominators` (the checks sit under `if kind == \"rate\"`, `_window_values` takes the additive branch).",
+   "evidence": "Computed with an additive movements[0] is made only at diagnose.py:207 from that Analysis (denominators {}); instrumented run asserted `not computed.denominators` at every one of 7 additive `_with_log` calls (case A, B, six-week, 4 synthetic series). Differential ledger run of the mutant on case A, B, six-week and the ratio case: 0 differences.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:364:50:cond:ifexp-False",
+   "verdict": "gap",
+   "why": "For a rate headline the range of an event's segment is no longer computed: rates=None makes `series_range` raise ValueError (\"needs its daily denominators\"), which `_with_log` swallows, so the entry set and the looks count lose the series. No test read the range of a segment on a rate headline.",
+   "evidence": "original: 5 passed (run twice); mutant: 1 failed, assert None == '-0.200000' (range entry of platform=iOS missing). Differential run of the mutant also shows looks m 3 -> 2 and k 2 -> 1, so the chance count changes. Same test kills 364:55 and 364:63.",
+   "severity": "result",
+   "test": "tests/test_gap_t1_diagnose_2.py::test_a_rate_headline_ranks_the_series_of_a_segment_that_an_event_names"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:364:55:cmp:Eq->NotEq",
+   "verdict": "gap",
+   "why": "With `kind != \"rate\"` a rate headline gets rates=None and every segment range of a rate is dropped (the ValueError is swallowed); an additive one gets a mapping that is ignored.",
+   "evidence": "original: 5 passed (run twice); mutant: 1 failed, assert None == '-0.200000'. Killed by the same test as 364:50 ifexp-False.",
+   "severity": "result",
+   "test": "tests/test_gap_t1_diagnose_2.py::test_a_rate_headline_ranks_the_series_of_a_segment_that_an_event_names"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:364:63:str:append-X",
+   "verdict": "gap",
+   "why": "`kind == \"rateX\"` is never true, so it behaves like `if False`: no rate headline has the range of an event's segment.",
+   "evidence": "original: 5 passed (run twice); mutant: 1 failed, assert None == '-0.200000'. Killed by the same test as 364:50 ifexp-False.",
+   "severity": "result",
+   "test": "tests/test_gap_t1_diagnose_2.py::test_a_rate_headline_ranks_the_series_of_a_segment_that_an_event_names"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:381:68:elem:delete-0",
+   "verdict": "equivalent",
+   "why": "`computed.ranges` is always () when `_with_log` runs, so `(*computed.ranges, *ranges)` equals `(*ranges,)`. `_with_log` has one call site (diagnose.py:237); before it, Computed is built with the default ranges=() (207, 226) and the only `replace` calls (230, `_with_retention`) do not set ranges; the only other setter, `_with_retention_ranges`, runs after it (239).",
+   "evidence": "grep `ranges=` in src: only diagnose.py:381 and :542 (542 is after the call at 237). Instrumented run asserted `computed.ranges == ()` at entry of all 9 `_with_log` calls (case A, B, six-week, ratio, funnel, 4 synthetic series). Differential ledger run of the mutant: 0 differences.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:383:54:cond:comp-True",
+   "verdict": "gap",
+   "why": "The head of the relations must be the total's W1 range (contract: the relation family exists only for W1 at beyond_all). When the current window has a day missing the total has only the W0 range; without the W1 filter that range becomes the head, and if it is beyond_all the relations are computed from it.",
+   "evidence": "original: 5 passed (run twice); mutant: 1 failed, assert not ({... 'range', ...} & {'candidates', 'relation'}) (12 relation entries appear, and the events table prints 'withheld (check failed...)' instead of 'scope not checkable | n/a'). The test also asserts that the fixture gives W0 beyond_all as the only total range.",
+   "severity": "format",
+   "test": "tests/test_gap_t1_diagnose_2.py::test_a_total_with_no_range_for_the_current_window_has_no_relation_whatever_its_base_does"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:386:31:cond:ifexp-True",
+   "verdict": "gap",
+   "why": "The direction of the onsets of the event series is fixed to `fall`: a headline that rises (or does not move) beyond all earlier changes has its series' onsets searched the wrong way, so relations and candidates lose their onsets. Contract: an event series' onset is read in the direction of the headline's movement. The total's own onset is computed elsewhere, only the series of the events use `way`.",
+   "evidence": "original: 5 passed (run twice); mutant: 2 failed: [a-rise] assert 'none' == '2026-11-25', [no-change-is-read-as-a-rise] assert 'none' == 'not_located'. Same test kills 386:51.",
+   "severity": "result",
+   "test": "tests/test_gap_t1_diagnose_2.py::test_the_onset_of_an_events_series_is_searched_in_the_direction_of_the_headline"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:386:49:cmp:Lt->LtE",
+   "verdict": "gap",
+   "why": "A total that is beyond all earlier changes with a change of exactly 0 is a `rise` in the original (series_range uses the same `< 0`); with `<=` it is searched as a fall. Only an exact zero separates the two.",
+   "evidence": "original: 5 passed (run twice); mutant: 1 failed [no-change-is-read-as-a-rise], assert 'none' == 'not_located' (the [a-rise] case still passes, so the boundary case is needed).",
+   "severity": "minor",
+   "test": "tests/test_gap_t1_diagnose_2.py::test_the_onset_of_an_events_series_is_searched_in_the_direction_of_the_headline"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:386:51:int:0->1",
+   "verdict": "gap",
+   "why": "With `< 1` every rise of less than 100% is read as a fall, so the onsets of the event series of an ordinary rising headline are searched the wrong way.",
+   "evidence": "original: 5 passed (run twice); mutant: 2 failed: [a-rise] assert 'none' == '2026-11-25', [no-change-is-read-as-a-rise] assert 'none' == 'not_located'.",
+   "severity": "result",
+   "test": "tests/test_gap_t1_diagnose_2.py::test_the_onset_of_an_events_series_is_searched_in_the_direction_of_the_headline"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:387:60:cond:ifexp-True",
+   "verdict": "equivalent",
+   "why": "`head.onset` is never None where this line is reached: the guard on line 384 needs day_grain and `head.rank.position == \"beyond_all\"`, `head` is a W1 range, `total_ranges` gives it `with_onset=day_grain` and keeps the onset when beyond_all, and `series_range` always sets `onset = find_onset(...)` for W1 with with_onset. So the condition is always true and the else branch `{}` is dead.",
+   "evidence": "Instrumented run asserted `r.onset is not None` for all 7 W1 beyond_all heads on 7-day windows (case A, B, six-week, synthetic rise, no-change and others). Differential ledger run of the mutant: 0 differences.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:391:17:cond:ifexp-False",
+   "verdict": "gap",
+   "why": "The key of the installs timing of the total becomes `None=all` instead of `all`, so the relations of events read on the total lose their installs lag (the lag entry is only written when the installs onset is a date).",
+   "evidence": "original: 5 passed (run twice); mutant: 1 failed, assert None == '2' (relation ev3 seg all installs_lag). Differential run: the six-week case loses installs_lag of ev3 and ev6, 2 entries.",
+   "severity": "format",
+   "test": "tests/test_gap_t1_diagnose_2.py::test_the_total_has_an_installs_lag_for_the_events_read_on_the_total"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-diagnose-2/test_gap_t1_diagnose_2.py",
+ "notes": "One new test file with 5 tests (2 parametrized cases + 3): onset direction of an event's series, no relations without the total's W1 range, segment range of a rate headline, installs lag of the total. All pass on the original twice; each killed mutant fails with an assertion about the behaviour. 364:50 True, 381 delete-0 and 387:60 True are equivalent by the guards named. src was reset after every mutant."
+}

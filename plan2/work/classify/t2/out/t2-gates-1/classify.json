@@ -1,0 +1,135 @@
+{
+ "batch": "t2-gates-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/gates.py:268:18:bool:True->False",
+   "verdict": "equivalent",
+   "why": "frozen=True->False on Blocker: the only differences are that attribute assignment stops raising FrozenInstanceError and that the instance loses its generated __hash__. No code assigns to or hashes these objects (every one is built once with keywords in gates.py and only read afterwards, replace() builds a new Gates), so no output, entry, file or error can change.",
+   "evidence": "grep of src: no assignment to a field of a gate object, no set/dict key or cache over one (tables.py:960 and gates.py dict.fromkeys key on strings). Run: __hash__ of Blocker, RangeView, Condition, EventGate and Gates wrapped to count calls over case A with and without a log, a ratio run, a day-pair run, a retention-headline run and render_markdown plus render_json of run_diagnosis: 0 calls. The original is frozen, so any assignment on those paths would already have raised.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:268:32:bool:True->False",
+   "verdict": "equivalent",
+   "why": "kw_only=True->False on Blocker: it only lets the class be built with positional arguments (and adds __match_args__). Every construction in src is by keyword, so a positional call never happens and the mutant cannot change any output, entry, file or error.",
+   "evidence": "Constructions of this class in gates.py are all keyword calls (lines 355, 478, 589, 593, 689, 697, 699, 700); no code matches it positionally (no match statement, no __match_args__ use), and asdict, replace, eq and repr are the same either way.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:278:18:bool:True->False",
+   "verdict": "equivalent",
+   "why": "frozen=True->False on RangeView: the only differences are that attribute assignment stops raising FrozenInstanceError and that the instance loses its generated __hash__. No code assigns to or hashes these objects (every one is built once with keywords in gates.py and only read afterwards, replace() builds a new Gates), so no output, entry, file or error can change.",
+   "evidence": "grep of src: no assignment to a field of a gate object, no set/dict key or cache over one (tables.py:960 and gates.py dict.fromkeys key on strings). Run: __hash__ of Blocker, RangeView, Condition, EventGate and Gates wrapped to count calls over case A with and without a log, a ratio run, a day-pair run, a retention-headline run and render_markdown plus render_json of run_diagnosis: 0 calls. The original is frozen, so any assignment on those paths would already have raised.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:278:32:bool:True->False",
+   "verdict": "equivalent",
+   "why": "kw_only=True->False on RangeView: it only lets the class be built with positional arguments (and adds __match_args__). Every construction in src is by keyword, so a positional call never happens and the mutant cannot change any output, entry, file or error.",
+   "evidence": "Constructions of this class in gates.py are all keyword calls (lines 355, 478, 589, 593, 689, 697, 699, 700); no code matches it positionally (no match statement, no __match_args__ use), and asdict, replace, eq and repr are the same either way.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:289:18:bool:True->False",
+   "verdict": "equivalent",
+   "why": "frozen=True->False on Condition: the only differences are that attribute assignment stops raising FrozenInstanceError and that the instance loses its generated __hash__. No code assigns to or hashes these objects (every one is built once with keywords in gates.py and only read afterwards, replace() builds a new Gates), so no output, entry, file or error can change.",
+   "evidence": "grep of src: no assignment to a field of a gate object, no set/dict key or cache over one (tables.py:960 and gates.py dict.fromkeys key on strings). Run: __hash__ of Blocker, RangeView, Condition, EventGate and Gates wrapped to count calls over case A with and without a log, a ratio run, a day-pair run, a retention-headline run and render_markdown plus render_json of run_diagnosis: 0 calls. The original is frozen, so any assignment on those paths would already have raised.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:289:32:bool:True->False",
+   "verdict": "equivalent",
+   "why": "kw_only=True->False on Condition: it only lets the class be built with positional arguments (and adds __match_args__). Every construction in src is by keyword, so a positional call never happens and the mutant cannot change any output, entry, file or error.",
+   "evidence": "Constructions of this class in gates.py are all keyword calls (lines 355, 478, 589, 593, 689, 697, 699, 700); no code matches it positionally (no match statement, no __match_args__ use), and asdict, replace, eq and repr are the same either way.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:298:18:bool:True->False",
+   "verdict": "equivalent",
+   "why": "frozen=True->False on EventGate: the only differences are that attribute assignment stops raising FrozenInstanceError and that the instance loses its generated __hash__. No code assigns to or hashes these objects (every one is built once with keywords in gates.py and only read afterwards, replace() builds a new Gates), so no output, entry, file or error can change.",
+   "evidence": "grep of src: no assignment to a field of a gate object, no set/dict key or cache over one (tables.py:960 and gates.py dict.fromkeys key on strings). Run: __hash__ of Blocker, RangeView, Condition, EventGate and Gates wrapped to count calls over case A with and without a log, a ratio run, a day-pair run, a retention-headline run and render_markdown plus render_json of run_diagnosis: 0 calls. The original is frozen, so any assignment on those paths would already have raised.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:298:32:bool:True->False",
+   "verdict": "equivalent",
+   "why": "kw_only=True->False on EventGate: it only lets the class be built with positional arguments (and adds __match_args__). Every construction in src is by keyword, so a positional call never happens and the mutant cannot change any output, entry, file or error.",
+   "evidence": "Constructions of this class in gates.py are all keyword calls (lines 355, 478, 589, 593, 689, 697, 699, 700); no code matches it positionally (no match statement, no __match_args__ use), and asdict, replace, eq and repr are the same either way.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:318:18:bool:True->False",
+   "verdict": "equivalent",
+   "why": "frozen=True->False on Gates: the only differences are that attribute assignment stops raising FrozenInstanceError and that the instance loses its generated __hash__. No code assigns to or hashes these objects (every one is built once with keywords in gates.py and only read afterwards, replace() builds a new Gates), so no output, entry, file or error can change.",
+   "evidence": "grep of src: no assignment to a field of a gate object, no set/dict key or cache over one (tables.py:960 and gates.py dict.fromkeys key on strings). Run: __hash__ of Blocker, RangeView, Condition, EventGate and Gates wrapped to count calls over case A with and without a log, a ratio run, a day-pair run, a retention-headline run and render_markdown plus render_json of run_diagnosis: 0 calls. The original is frozen, so any assignment on those paths would already have raised.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:318:32:bool:True->False",
+   "verdict": "equivalent",
+   "why": "kw_only=True->False on Gates: it only lets the class be built with positional arguments (and adds __match_args__). Every construction in src is by keyword, so a positional call never happens and the mutant cannot change any output, entry, file or error.",
+   "evidence": "Constructions of this class in gates.py are all keyword calls (lines 355, 478, 589, 593, 689, 697, 699, 700); no code matches it positionally (no match statement, no __match_args__ use), and asdict, replace, eq and repr are the same either way.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:382:70:cond:comp-True",
+   "verdict": "equivalent",
+   "why": "The comprehension filter `if check.action` only drops None (CheckAction | None; a passed or not_checkable check, and window_shape, have action None). With the filter gone the set may hold None, but allowed_actions returns `tuple(a for a in ACTIONS if a in allowed)`, and None is not in ACTIONS, so it never reaches the result. `allowed` has no other reader.",
+   "evidence": "Run: allowed_actions over all 3^7 states of the seven checks x 4 range positions x 3 p_min values (26,244 gates): digest a136fcd48361 on the original and on the mutant.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:590:31:int:0->1",
+   "verdict": "gap",
+   "why": "When no entry says the headline's range (a failed rows check withholds it, or there is no daily series) the view says n=0, and that n is written to diagnosis.json (range.n) and into condition 2 of every event ('cannot_be_judged, n 0, p_min not read'). The mutant says n 1, a history that was never read. No test reads the view of an unread range: the statement and the actions only use p_min, which is None.",
+   "evidence": "original: 1 passed (run twice); mutant: 1 failed, assert {'n': 1} != {'n': 0}",
+   "severity": "result",
+   "test": "tests/test_gap_t2_gates_1.py::test_a_range_that_no_entry_says_has_no_history_and_no_unusual_base"
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:590:88:bool:False->True",
+   "verdict": "gap",
+   "why": "The unread view says base_window_unusual False; the mutant says True. The flag is only read by _range_read when the position is beyond_all (never for cannot_be_judged) and the early return adds no blocker, so the only visible effect is range.base_window_unusual in diagnosis.json. No test reads the view of an unread range.",
+   "evidence": "original: 1 passed (run twice); mutant: 1 failed, assert {'base_window_unusual': True} != {'base_window_unusual': False} (same test as the n mutant)",
+   "severity": "format",
+   "test": "tests/test_gap_t2_gates_1.py::test_a_range_that_no_entry_says_has_no_history_and_no_unusual_base"
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:621:34:cond:comp-True",
+   "verdict": "equivalent",
+   "why": "`own` keeps the fits of new_players_move_with_movement, and the only reader is `any(fit.state == 'fits' for fit in own)`. A fit can only have state 'fits' from the two constructors in hypotheses.py (lines 513 and 543), both with predicts new_players_move_with_movement (the contract reserves 'fits' for a size reading), so dropping the predicts filter keeps the same fits. A difference needs a hand-built Fit(segment_holds_movement, 'fits'), which no code produces.",
+   "evidence": "Run: 10 installs changes x 4 share/scope_moved variants x (campaign, campaign with a pause word, release) on ev5, using the real fits_of_event: 120 product_test_state results, digest afc497e7e8db on the original and on the mutant; 0 fits with another prediction than new_players; all combinations of fit states of a campaign were seen (fits only in the new-players slot).",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:633:15:return:return-None",
+   "verdict": "equivalent",
+   "why": "Every reader of _headline_kind compares it only with 'additive' (`kind != 'additive'` in _event_gate and _state, `!= 'additive'` in _contrast_blockers, `headline == 'additive'` in lifecycle_offered, `headline_kind != 'additive'` in hypotheses.fit). 'retention' and None are both not 'additive', so no gate, blocker or text changes.",
+   "evidence": "Run: repr of the gates of case A, a ratio run, a day-pair run and a retention-headline run (digest 459f14c13e85), allowed_actions sweep (a136fcd48361) and the product_test_state sweep (afc497e7e8db) are the same on the original and on the mutant.",
+   "severity": "none",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:639:19:return:return-None",
+   "verdict": "equivalent",
+   "why": "Same argument as the 'retention' return: 'ratio' and None are both not 'additive', and the value is only ever compared with 'additive' (_event_gate, _state, _contrast_blockers, lifecycle_offered, hypotheses.fit), so the gate of a ratio headline is unchanged.",
+   "evidence": "Run: the ratio run is in the gates digest 459f14c13e85, identical on the original and on the mutant (ratio_run: ev1 closed with 'relations are computed for additive headlines', rival 'acquisition: not computed').",
+   "severity": "none",
+   "test": ""
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t2/out/t2-gates-1/test_gap_t2_gates_1.py",
+ "notes": "Two gaps (the view of an unread range: n and base_window_unusual) are killed by one test. Ten dataclass-flag mutants (frozen and kw_only on Blocker, RangeView, Condition, EventGate, Gates), the check.action filter, the own-fits filter and the two _headline_kind returns are equivalent. The own-fits one rests on the invariant that only the new-players readers produce state 'fits'."
+}

@@ -1,0 +1,135 @@
+{
+  "batch": "t1-cohorts-2",
+  "test_file": "",
+  "results": [
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:182:58:cond:comp-True",
+      "final_verdict": "gap",
+      "changed": false,
+      "severity": "result",
+      "reason": "Confirmed. The first agent test passes on the original (twice) and fails on the mutant with an assertion on segment_sum/absent_row. I also ran it end to end: run_diagnosis on case set B with a country column added (platform rows and country rows each add to the all row) gives segment_sum yes for all 4 segment entries on the original and no for all 4 on the mutant.",
+      "evidence": "mutant: assert ('platform','Android',False,'2026-11-16 D1 platform=DE') != ('platform','Android',True,None); experiments_v/e2e182.py ledger yes->no",
+      "test": "tests/test_gap_t1_cohorts_2.py::test_the_rows_of_a_table_split_two_ways_follow_its_columns_and_add_up_per_dimension"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:196:32:int:0->1",
+      "final_verdict": "gap",
+      "changed": false,
+      "severity": "result",
+      "reason": "Confirmed. The size-1 base-week case fails on the mutant with assert (None) for wilson_base (the cell has cohort_size_base=1); the current-week case passes, so each of the two size guards has its own case. The test is a minimal boundary pair with the existing size-0 test.",
+      "evidence": "mutant: assert (None) where RetentionCell(..., cohort_size_base=1, wilson_base=None, newcombe=None)",
+      "test": "tests/test_gap_t1_cohorts_2.py::test_a_window_of_one_install_has_its_intervals[one-install-in-the-base-week]"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:197:35:int:0->1",
+      "final_verdict": "gap",
+      "changed": false,
+      "severity": "result",
+      "reason": "Confirmed. The size-1 current-week case fails on the mutant with assert (None) for the intervals (cohort_size_current=1); the base-week case passes on this mutant.",
+      "evidence": "mutant: assert (None) where RetentionCell(..., cohort_size_current=1, wilson_base=None, ...)",
+      "test": "tests/test_gap_t1_cohorts_2.py::test_a_window_of_one_install_has_its_intervals[one-install-in-the-current-week]"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:212:24:boolop:Or->And",
+      "final_verdict": "gap",
+      "changed": false,
+      "severity": "result",
+      "reason": "Confirmed. Both parametrized cases fail on the mutant with an assertion (a partial size is printed where the field must be None); each case pins one operand of the or (no size row for the base window, no row at this age for the older pair), so both earn their place.",
+      "evidence": "mutant: assert [(1, True), (7, True)] == [(1, False), (7, False)] and == [(1, True), (7, False)]",
+      "test": "tests/test_gap_t1_cohorts_2.py::test_the_size_of_the_base_window_is_not_said_when_a_cohort_of_it_lacks_its_row"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:276:42:int:7->8",
+      "final_verdict": "equivalent",
+      "changed": false,
+      "severity": "none",
+      "reason": "Could not refute. least = ceil(CONTRAST_MIN_DAYS / 7) and CONTRAST_MIN_DAYS is a Final module constant (parameters.py:257 = 7, pinned by test_parameters, imported by value so no test can patch it in cohorts); ceil(7/7) = ceil(7/8) = 1, so range(most, least - 1, -1) is identical for every table and event.",
+      "evidence": "differential fuzz (first agent's fuzz.py plus my wider fuzz_v.py: absent-row rates up to 0.8, ages 1/7/30, 24h model, lags 0-3, day pair, week cohorts with holes, grids; 660 + 265 scenario digests): 0 differing digests for this mutant; grep shows the constant is read only here and in gates.py:905 (text fill)"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:330:11:cond:if-False",
+      "final_verdict": "gap",
+      "changed": false,
+      "severity": "result",
+      "reason": "Confirmed, and now also end to end. The no-installs case fails on the mutant with ZeroDivisionError: Fraction(2400, 0). Through run_diagnosis on case set B with the Android base-week rows at size 0, the original gives status ok (installs entries without Android) and the mutant raises ZeroDivisionError; the reader accepts cohort_size 0 and diagnose.py:520 calls installs() directly.",
+      "evidence": "mutant: ZeroDivisionError: Fraction(2400, 0) in test and in experiments_v/e2e330.py; original: status ok",
+      "test": "tests/test_gap_t1_cohorts_2.py::test_a_row_is_left_out_of_the_installs_only_when_its_base_week_is_of_nobody[no-installs-in-the-base-week]"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:330:28:int:0->1",
+      "final_verdict": "gap",
+      "changed": false,
+      "severity": "result",
+      "reason": "Confirmed. On the mutant the no-installs case crashes (zero not skipped) and the one-install case fails by assertion (a base of exactly 1 is dropped: Android row missing). The one-install case is the kept side of the boundary and is cheap.",
+      "evidence": "mutant: assert [('all',6438),('iOS',3974)] == [('all',6438),('Android',1),('iOS',3974)] and ZeroDivisionError",
+      "test": "tests/test_gap_t1_cohorts_2.py::test_a_row_is_left_out_of_the_installs_only_when_its_base_week_is_of_nobody[one-install]"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:362:7:cond:if-False",
+      "final_verdict": "unreachable",
+      "changed": false,
+      "severity": "none",
+      "reason": "Could not refute. _beyond is called only from installs() for the days of windows.current; installs() has skipped the row unless sized(base) and sized(current) hold (cohorts.py:319), so daily has every current day and, because the only Windows built in src is periods.build_windows (base == current shifted by -7, periods.py:111-120; diagnose.py:163 is the only caller), day-7 is a day of the sized base window. Neither lookup is None, so the guard never fires; only a hand-built Windows that breaks that invariant, which no entry point makes, could reach it.",
+      "evidence": "cohorts.py:319, periods.py:111-120, grep 'Windows(' in src; differential fuzz (first agent's fuzz.py plus my wider fuzz_v.py: absent-row rates up to 0.8, ages 1/7/30, 24h model, lags 0-3, day pair, week cohorts with holes, grids; 660 + 265 scenario digests): 0 differing digests"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:362:19:boolop:Or->And",
+      "final_verdict": "unreachable",
+      "changed": false,
+      "severity": "none",
+      "reason": "Could not refute. or and and differ only when exactly one of now and week_earlier is None; both are always present for the same reason as 362:7 (sized skip plus the 7-day shift of build_windows).",
+      "evidence": "same guards as 362:7; differential fuzz (first agent's fuzz.py plus my wider fuzz_v.py: absent-row rates up to 0.8, ages 1/7/30, 24h model, lags 0-3, day pair, week cohorts with holes, grids; 660 + 265 scenario digests): 0 differing digests"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:378:49:elem:delete-0",
+      "final_verdict": "gap",
+      "changed": false,
+      "severity": "format",
+      "reason": "Confirmed. The test fails on the mutant with an ordering assertion (country DE before platform iOS); with one segment column both keys sort the same, which is all the existing tests used. The order is the order of cells and so of ledger entries (design: dimensions in the order of the columns).",
+      "evidence": "mutant: At index 2 diff: ('country','DE',True,None) != ('platform','iOS',True,None)",
+      "test": "tests/test_gap_t1_cohorts_2.py::test_the_rows_of_a_table_split_two_ways_follow_its_columns_and_add_up_per_dimension"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:381:18:bool:True->False",
+      "final_verdict": "equivalent",
+      "changed": false,
+      "severity": "none",
+      "reason": "Could not refute. _Window is private to cohorts.py, built only in _View.window and read only by attribute (state, size, kept, whole); frozen affects only assignment and __hash__, and nothing assigns to it, hashes it, stores it in a set or dict, copies or compares it.",
+      "evidence": "grep _Window/_View outside cohorts.py: none; differential fuzz (first agent's fuzz.py plus my wider fuzz_v.py: absent-row rates up to 0.8, ages 1/7/30, 24h model, lags 0-3, day pair, week cohorts with holes, grids; 660 + 265 scenario digests): 0 differing digests"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:415:15:cond:if-True",
+      "final_verdict": "gap",
+      "changed": false,
+      "severity": "result",
+      "reason": "Confirmed end to end. A 1-day window over 7-day cohorts (day pair) must fall back to the window itself as one cohort; with if True range(0) gives no cohort and _View.window raises ValueError on min() of an empty list. run_diagnosis on the day_pair set with a 7-day-cohort retention file is status ok on the original and raises ValueError on the mutant; the test asserts the missing cell (state, sizes, newcombe) on the original.",
+      "evidence": "mutant: ValueError: min() iterable argument is empty (test and experiments/exp3.py); original: status ok; fuzz harness detects it (6 differing digests per run)",
+      "test": "tests/test_gap_t1_cohorts_2.py::test_a_day_pair_over_7_day_cohorts_finds_no_cohort_of_its_days"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:415:21:boolop:And->Or",
+      "final_verdict": "equivalent",
+      "changed": false,
+      "severity": "none",
+      "reason": "Could not refute. and and or differ only for a window of 7k+r days with k>=1 and r>0, or of 0 days. The windows that reach cohorts() are current, base and before (1 or 7 days, build_windows checks current.days == 1 or 7 and shifts by 7), the contrast windows (7 * weeks, weeks >= 1) and the 7-day tiles of retention_range, so (weeks, rest) is only (0, 1) or (k, 0), where both forms agree; DateRange cannot be empty (parse_period refuses last < first).",
+      "evidence": "periods.py:111-120, cohorts.py:246 and 277-282; differential fuzz (first agent's fuzz.py plus my wider fuzz_v.py: absent-row rates up to 0.8, ages 1/7/30, 24h model, lags 0-3, day pair, week cohorts with holes, grids; 660 + 265 scenario digests): 0 differing digests"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:452:63:int:0->1",
+      "final_verdict": "equivalent",
+      "changed": false,
+      "severity": "none",
+      "reason": "Could not refute. The default size is used only when a cohort has no row of any age in that row, which is exactly when sized() is false for its window, and then cohort_size_* is printed None. A blank cell is never observable and never whole, so retention_range and event_contrast break out on state before reading size, and the interval guard in _cells needs whole; every other reader of the size (sums for installs) uses view.sizes, not _blank.",
+      "evidence": "cohorts.py:121-122 (blank retained is never observable), 192-197, 209-217, 249, 289-292; differential fuzz (first agent's fuzz.py plus my wider fuzz_v.py: absent-row rates up to 0.8, ages 1/7/30, 24h model, lags 0-3, day pair, week cohorts with holes, grids; 660 + 265 scenario digests): 0 differing digests"
+    },
+    {
+      "id": "analyst_iv_diagnose/cohorts.py:456:17:int:0->1",
+      "final_verdict": "equivalent",
+      "changed": false,
+      "severity": "none",
+      "reason": "Could not refute. The blank Cell is passed only to cell_state (reads cohort_end, age, age_unit, retained) and to window() (reads cohort_size, retained) and is then dropped; line is a file line for messages (quality.py, diagnose.py:433) and those read real table cells, never a blank one. No .line access in cohorts.py and Cell has no validation of line.",
+      "evidence": "readers/retention.py Cell (plain frozen dataclass); grep .line in src; differential fuzz (first agent's fuzz.py plus my wider fuzz_v.py: absent-row rates up to 0.8, ages 1/7/30, 24h model, lags 0-3, day pair, week cohorts with holes, grids; 660 + 265 scenario digests): 0 differing digests"
+    }
+  ],
+  "notes": "All 15 verdicts of the first agent hold; none changed. I wrote no new test: the 8 gap cases of the first agent file (/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-cohorts-2/test_gap_t1_cohorts_2.py, 5 functions) stand as they are: on the original they pass twice (and with tests/test_cohorts.py), each claimed mutant was applied in turn and fails the named node with an assertion about the behaviour or, for 330:11 and 415:15 (and 330:28 in one case), a crash where the original returns a value, which is the behaviour change. Extra evidence: end-to-end run_diagnosis runs for 182:58 (segment_sum yes to no), 330 (status ok to ZeroDivisionError) and 415:15 (status ok to ValueError). The 7 non-gap verdicts were attacked with the first agent fuzz and a wider one (experiments_v/fuzz_v.py, e2e scripts there): 0 differences for each, while 415:15 is caught by the same harness, so it can see differences. Unverified: no ruff in this environment (lint of the test file not re-run); an installs() call with a hand-built Windows that breaks base == current - 7 is the only way to reach 362, which no public entry point does. Chat rename not done: this is one subagent step of a larger workflow, not a finished user task."
+}

@@ -9,3 +9,225 @@ confirm: 711 survivors or unjudged mutants not yet confirmed, each against the w
 [2/711] survived   165.3s  analyst_iv_diagnose/cohorts.py:33:26:int:1->0  (was survived)
 [3/711] survived   166.5s  analyst_iv_diagnose/cli.py:223:7:cond:if-True  (was survived)
 [4/711] survived   175.4s  analyst_iv_diagnose/cohorts.py:32:15:int:0->1  (was survived)
+[5/711] survived   165.8s  analyst_iv_diagnose/cohorts.py:35:18:int:3->4  (was survived)
+[6/711] survived   163.4s  analyst_iv_diagnose/cohorts.py:42:32:bool:True->False  (was survived)
+[7/711] survived   165.3s  analyst_iv_diagnose/cohorts.py:42:18:bool:True->False  (was survived)
+[8/711] survived   157.1s  analyst_iv_diagnose/cohorts.py:51:18:bool:True->False  (was survived)
+[9/711] survived   165.9s  analyst_iv_diagnose/cohorts.py:51:32:bool:True->False  (was survived)
+[10/711] survived   152.2s  analyst_iv_diagnose/cohorts.py:77:32:bool:True->False  (was survived)
+[11/711] survived   160.3s  analyst_iv_diagnose/cohorts.py:77:18:bool:True->False  (was survived)
+[12/711] survived   158.8s  analyst_iv_diagnose/cohorts.py:93:18:bool:True->False  (was survived)
+[13/711] survived   166.3s  analyst_iv_diagnose/cohorts.py:93:32:bool:True->False  (was survived)
+[14/711] survived   155.5s  analyst_iv_diagnose/cohorts.py:127:12:int:0->1  (was survived)
+[15/711] survived   155.8s  analyst_iv_diagnose/cohorts.py:170:33:cmp:LtE->Lt  (was survived)
+[16/711] survived   156.8s  analyst_iv_diagnose/cohorts.py:182:58:cond:comp-True  (was survived)
+[17/711] survived   150.9s  analyst_iv_diagnose/cohorts.py:196:32:int:0->1  (was survived)
+[18/711] survived   143.1s  analyst_iv_diagnose/cohorts.py:197:35:int:0->1  (was survived)
+[19/711] survived   142.1s  analyst_iv_diagnose/cohorts.py:276:42:int:7->8  (was survived)
+[20/711] survived   147.6s  analyst_iv_diagnose/cohorts.py:212:24:boolop:Or->And  (was survived)
+[21/711] survived   146.2s  analyst_iv_diagnose/cohorts.py:330:11:cond:if-False  (was survived)
+[22/711] survived   145.8s  analyst_iv_diagnose/cohorts.py:330:28:int:0->1  (was survived)
+[23/711] survived   146.9s  analyst_iv_diagnose/cohorts.py:362:7:cond:if-False  (was survived)
+[24/711] survived   150.9s  analyst_iv_diagnose/cohorts.py:362:19:boolop:Or->And  (was survived)
+[25/711] survived   154.9s  analyst_iv_diagnose/cohorts.py:378:49:elem:delete-0  (was survived)  (eta 458 min)
+[26/711] survived   160.4s  analyst_iv_diagnose/cohorts.py:381:18:bool:True->False  (was survived)
+[27/711] survived   162.8s  analyst_iv_diagnose/cohorts.py:415:15:cond:if-True  (was survived)
+[28/711] survived   165.9s  analyst_iv_diagnose/cohorts.py:415:21:boolop:And->Or  (was survived)
+[29/711] survived   153.1s  analyst_iv_diagnose/cohorts.py:452:63:int:0->1  (was survived)
+[30/711] survived   150.6s  analyst_iv_diagnose/cohorts.py:456:17:int:0->1  (was survived)
+[31/711] survived   147.1s  analyst_iv_diagnose/cohorts.py:460:88:bool:False->True  (was survived)
+[32/711] survived   147.2s  analyst_iv_diagnose/cohorts.py:466:23:elem:delete-0  (was survived)
+[33/711] survived   149.8s  analyst_iv_diagnose/cohorts.py:479:88:bool:False->True  (was survived)
+[34/711] survived   146.7s  analyst_iv_diagnose/cohorts.py:496:50:cond:comp-True  (was survived)
+[35/711] survived   149.1s  analyst_iv_diagnose/computed_table.py:50:18:bool:True->False  (was survived)
+[36/711] survived   147.8s  analyst_iv_diagnose/computed_table.py:50:32:bool:True->False  (was survived)
+[37/711] survived   148.2s  analyst_iv_diagnose/computed_table.py:121:37:int:1->0  (was survived)
+[38/711] survived   148.8s  analyst_iv_diagnose/computed_table.py:163:32:boolop:And->Or  (was survived)
+[39/711] survived   147.8s  analyst_iv_diagnose/computed_table.py:232:40:cond:ifexp-False  (was survived)
+[40/711] survived   149.0s  analyst_iv_diagnose/computed_table.py:232:40:cond:ifexp-True  (was survived)
+[41/711] survived   146.2s  analyst_iv_diagnose/computed_table.py:283:17:bool:False->True  (was survived)
+[42/711] survived   144.0s  analyst_iv_diagnose/computed_table.py:284:18:bool:True->False  (was survived)
+[43/711] survived   145.4s  analyst_iv_diagnose/computed_table.py:388:19:boolop:Or->And  (was survived)
+[44/711] survived   142.9s  analyst_iv_diagnose/computed_table.py:470:13:int:0->1  (was survived)
+[45/711] survived   145.1s  analyst_iv_diagnose/computed_table.py:482:12:elem:delete-0  (was survived)
+[46/711] survived   146.7s  analyst_iv_diagnose/computed_table.py:484:12:elem:delete-2  (was survived)
+[47/711] survived   150.0s  analyst_iv_diagnose/computed_table.py:484:32:elem:delete-3  (was survived)
+[48/711] survived   144.8s  analyst_iv_diagnose/computed_table.py:539:13:int:0->1  (was survived)
+[49/711] survived   143.4s  analyst_iv_diagnose/computed_table.py:559:11:cond:comp-True  (was survived)
+[50/711] killed      91.4s  analyst_iv_diagnose/computed_table.py:658:48:cond:ifexp-True  <- tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[description]  (was survived)  (eta 424 min)
+[51/711] killed     107.0s  analyst_iv_diagnose/computed_table.py:692:25:str:append-X  <- tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag  (was survived)
+[52/711] survived   137.6s  analyst_iv_diagnose/computed_table.py:809:28:boolop:And->Or  (was survived)
+[53/711] killed     108.8s  analyst_iv_diagnose/computed_table.py:840:27:str:append-X  <- tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag  (was survived)
+[54/711] killed      66.2s  analyst_iv_diagnose/computed_table.py:857:42:arith:Div->Mult  <- tests/test_gate_states_retention.py::test_ev5_holds_the_seven_lines_of_the_contract_and_the_final_text_says_what_still_fits  (was survived)
+[55/711] killed     109.5s  analyst_iv_diagnose/computed_table.py:840:38:cond:ifexp-True  <- tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag  (was survived)
+[56/711] killed      66.7s  analyst_iv_diagnose/computed_table.py:857:44:int:100->101  <- tests/test_gate_states_retention.py::test_ev5_holds_the_seven_lines_of_the_contract_and_the_final_text_says_what_still_fits  (was survived)
+[57/711] survived   149.3s  analyst_iv_diagnose/decompose.py:35:18:bool:True->False  (was survived)
+[58/711] survived   151.2s  analyst_iv_diagnose/decompose.py:35:32:bool:True->False  (was survived)
+[59/711] survived   149.0s  analyst_iv_diagnose/decompose.py:51:18:bool:True->False  (was survived)
+[60/711] survived   150.4s  analyst_iv_diagnose/decompose.py:51:32:bool:True->False  (was survived)
+[61/711] survived   147.4s  analyst_iv_diagnose/decompose.py:62:18:bool:True->False  (was survived)
+[62/711] survived   148.0s  analyst_iv_diagnose/decompose.py:62:32:bool:True->False  (was survived)
+[63/711] survived   149.9s  analyst_iv_diagnose/decompose.py:80:18:bool:True->False  (was survived)
+[64/711] survived   151.1s  analyst_iv_diagnose/decompose.py:80:32:bool:True->False  (was survived)
+[65/711] survived   150.3s  analyst_iv_diagnose/decompose.py:93:18:bool:True->False  (was survived)
+[66/711] survived   153.2s  analyst_iv_diagnose/decompose.py:93:32:bool:True->False  (was survived)
+[67/711] survived   150.9s  analyst_iv_diagnose/decompose.py:101:18:bool:True->False  (was survived)
+[68/711] survived   151.1s  analyst_iv_diagnose/decompose.py:101:32:bool:True->False  (was survived)
+[69/711] survived   153.6s  analyst_iv_diagnose/decompose.py:111:18:bool:True->False  (was survived)
+[70/711] survived   158.2s  analyst_iv_diagnose/decompose.py:111:32:bool:True->False  (was survived)
+[71/711] survived   152.4s  analyst_iv_diagnose/decompose.py:125:18:bool:True->False  (was survived)
+[72/711] survived   146.3s  analyst_iv_diagnose/decompose.py:125:32:bool:True->False  (was survived)
+[73/711] survived   147.2s  analyst_iv_diagnose/decompose.py:215:44:cmp:In->NotIn  (was survived)
+[74/711] survived   151.4s  analyst_iv_diagnose/decompose.py:234:78:bool:True->False  (was survived)
+[75/711] survived   148.9s  analyst_iv_diagnose/decompose.py:350:66:cond:comp-True  (was survived)  (eta 394 min)
+[76/711] survived   151.7s  analyst_iv_diagnose/decompose.py:474:84:bool:True->False  (was survived)
+[77/711] survived   153.2s  analyst_iv_diagnose/decompose.py:546:63:int:1->0  (was survived)
+[78/711] survived   156.6s  analyst_iv_diagnose/decompose.py:571:21:int:0->1  (was survived)
+[79/711] survived   156.1s  analyst_iv_diagnose/decompose.py:616:81:bool:True->False  (was survived)
+[80/711] survived   154.1s  analyst_iv_diagnose/decompose.py:632:55:int:0->1  (was survived)
+[81/711] survived   156.3s  analyst_iv_diagnose/diagnose.py:104:18:bool:True->False  (was survived)
+[82/711] survived   148.7s  analyst_iv_diagnose/diagnose.py:115:18:bool:True->False  (was survived)
+[83/711] survived   152.8s  analyst_iv_diagnose/diagnose.py:104:32:bool:True->False  (was survived)
+[84/711] survived   147.9s  analyst_iv_diagnose/diagnose.py:115:32:bool:True->False  (was survived)
+[85/711] survived   146.0s  analyst_iv_diagnose/diagnose.py:124:18:bool:True->False  (was survived)
+[86/711] survived   148.1s  analyst_iv_diagnose/diagnose.py:124:32:bool:True->False  (was survived)
+[87/711] survived   147.1s  analyst_iv_diagnose/diagnose.py:233:23:elem:delete-0  (was survived)
+[88/711] survived   144.4s  analyst_iv_diagnose/diagnose.py:238:7:cond:if-True  (was survived)
+[89/711] survived   156.6s  analyst_iv_diagnose/diagnose.py:269:38:boolop:Or->And  (was survived)
+[90/711] survived   146.3s  analyst_iv_diagnose/diagnose.py:364:50:cond:ifexp-False  (was survived)
+[91/711] survived   148.1s  analyst_iv_diagnose/diagnose.py:364:50:cond:ifexp-True  (was survived)
+[92/711] survived   150.6s  analyst_iv_diagnose/diagnose.py:364:55:cmp:Eq->NotEq  (was survived)
+[93/711] survived   148.4s  analyst_iv_diagnose/diagnose.py:364:63:str:append-X  (was survived)
+[94/711] survived   146.5s  analyst_iv_diagnose/diagnose.py:383:54:cond:comp-True  (was survived)
+[95/711] survived   147.5s  analyst_iv_diagnose/diagnose.py:381:68:elem:delete-0  (was survived)
+[96/711] survived   146.0s  analyst_iv_diagnose/diagnose.py:386:31:cond:ifexp-True  (was survived)
+[97/711] survived   144.2s  analyst_iv_diagnose/diagnose.py:386:49:cmp:Lt->LtE  (was survived)
+[98/711] survived   147.9s  analyst_iv_diagnose/diagnose.py:386:51:int:0->1  (was survived)
+[99/711] survived   149.4s  analyst_iv_diagnose/diagnose.py:387:60:cond:ifexp-True  (was survived)
+[100/711] survived   150.0s  analyst_iv_diagnose/diagnose.py:391:17:cond:ifexp-False  (was survived)  (eta 377 min)
+[101/711] killed     116.1s  analyst_iv_diagnose/diagnose.py:391:17:cond:ifexp-True  <- tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag  (was survived)
+[102/711] killed     116.4s  analyst_iv_diagnose/diagnose.py:393:11:cond:comp-False  <- tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag  (was survived)
+[103/711] killed     124.8s  analyst_iv_diagnose/diagnose.py:391:27:cmp:Is->IsNot  <- tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag  (was survived)
+[104/711] survived   156.7s  analyst_iv_diagnose/diagnose.py:410:14:elem:delete-0  (was survived)
+[105/711] survived   160.1s  analyst_iv_diagnose/diagnose.py:410:21:elem:delete-1  (was survived)
+[106/711] survived   155.0s  analyst_iv_diagnose/diagnose.py:410:41:elem:delete-0  (was survived)
+[107/711] survived   151.9s  analyst_iv_diagnose/diagnose.py:410:69:elem:delete-2  (was survived)
+[108/711] survived   151.1s  analyst_iv_diagnose/diagnose.py:418:38:str:append-X  (was survived)
+[109/711] survived   153.0s  analyst_iv_diagnose/diagnose.py:418:62:elem:delete-1  (was survived)
+[110/711] survived   155.8s  analyst_iv_diagnose/diagnose.py:429:67:cond:ifexp-False  (was survived)
+[111/711] survived   159.2s  analyst_iv_diagnose/diagnose.py:428:27:cond:ifexp-False  (was survived)
+[112/711] survived   170.6s  analyst_iv_diagnose/diagnose.py:429:67:cond:ifexp-True  (was survived)
+[113/711] survived   167.4s  analyst_iv_diagnose/diagnose.py:481:19:elem:delete-0  (was survived)
+[114/711] survived   160.9s  analyst_iv_diagnose/diagnose.py:488:32:cmp:LtE->Lt  (was survived)
+[115/711] survived   161.9s  analyst_iv_diagnose/diagnose.py:485:24:cmp:Is->IsNot  (was survived)
+[116/711] survived   161.7s  analyst_iv_diagnose/diagnose.py:511:31:cond:ifexp-True  (was survived)
+[117/711] survived   158.4s  analyst_iv_diagnose/diagnose.py:511:50:boolop:And->Or  (was survived)
+[118/711] survived   164.9s  analyst_iv_diagnose/diagnose.py:511:63:int:0->1  (was survived)
+[119/711] survived   166.3s  analyst_iv_diagnose/diagnose.py:511:61:cmp:Lt->LtE  (was survived)
+[120/711] killed     148.3s  analyst_iv_diagnose/diagnose.py:537:12:call:pass  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:61:D19w-stem-fail]  (was survived)
+[121/711] survived   165.9s  analyst_iv_diagnose/diagnose.py:589:19:elem:delete-0  (was survived)
+[122/711] survived   170.5s  analyst_iv_diagnose/diagnose.py:600:71:bool:True->False  (was survived)
+[123/711] survived   180.8s  analyst_iv_diagnose/diagnose.py:603:48:int:0->1  (was survived)
+[124/711] survived   176.0s  analyst_iv_diagnose/draft.py:123:18:bool:True->False  (was survived)
+[125/711] survived   164.0s  analyst_iv_diagnose/draft.py:123:32:bool:True->False  (was survived)  (eta 371 min)
+[126/711] survived   156.5s  analyst_iv_diagnose/draft.py:179:18:bool:True->False  (was survived)
+[127/711] survived   160.8s  analyst_iv_diagnose/draft.py:179:32:bool:True->False  (was survived)
+[128/711] survived   158.6s  analyst_iv_diagnose/draft.py:191:18:bool:True->False  (was survived)
+[129/711] survived   154.7s  analyst_iv_diagnose/draft.py:191:32:bool:True->False  (was survived)
+[130/711] survived   155.9s  analyst_iv_diagnose/draft.py:220:18:bool:True->False  (was survived)
+[131/711] survived   153.3s  analyst_iv_diagnose/draft.py:220:32:bool:True->False  (was survived)
+[132/711] survived   149.7s  analyst_iv_diagnose/draft.py:235:18:bool:True->False  (was survived)
+[133/711] survived   154.1s  analyst_iv_diagnose/draft.py:235:32:bool:True->False  (was survived)
+[134/711] survived   148.7s  analyst_iv_diagnose/draft.py:243:18:bool:True->False  (was survived)
+[135/711] survived   158.2s  analyst_iv_diagnose/draft.py:243:32:bool:True->False  (was survived)
+[136/711] survived   152.0s  analyst_iv_diagnose/draft.py:415:7:cond:if-True  (was survived)
+[137/711] survived   153.7s  analyst_iv_diagnose/draft.py:614:27:elem:delete-0  (was survived)
+[138/711] survived   156.0s  analyst_iv_diagnose/draft.py:614:77:elem:delete-2  (was survived)
+[139/711] survived   155.8s  analyst_iv_diagnose/errors.py:20:8:call:pass  (was survived)
+[140/711] survived   158.7s  analyst_iv_diagnose/events.py:29:75:int:0->1  (was survived)
+[141/711] survived   158.8s  analyst_iv_diagnose/events.py:33:18:bool:True->False  (was survived)
+[142/711] survived   160.1s  analyst_iv_diagnose/events.py:33:32:bool:True->False  (was survived)
+[143/711] survived   159.7s  analyst_iv_diagnose/events.py:52:18:bool:True->False  (was survived)
+[144/711] survived   157.3s  analyst_iv_diagnose/events.py:52:32:bool:True->False  (was survived)
+[145/711] survived   154.9s  analyst_iv_diagnose/events.py:64:18:bool:True->False  (was survived)
+[146/711] survived   156.3s  analyst_iv_diagnose/events.py:64:32:bool:True->False  (was survived)
+[147/711] survived   161.2s  analyst_iv_diagnose/events.py:149:71:cmp:Eq->NotEq  (was survived)
+[148/711] survived   155.3s  analyst_iv_diagnose/figures.py:67:8:int:40->41  (was survived)
+[149/711] survived   158.0s  analyst_iv_diagnose/figures.py:68:18:int:80->81  (was survived)
+[150/711] survived   159.3s  analyst_iv_diagnose/figures.py:75:18:bool:True->False  (was survived)  (eta 357 min)
+[151/711] survived   165.6s  analyst_iv_diagnose/figures.py:75:32:bool:True->False  (was survived)
+[152/711] survived   176.0s  analyst_iv_diagnose/figures.py:265:9:int:173->174  (was survived)
+[153/711] survived   165.4s  analyst_iv_diagnose/figures.py:267:9:int:1564->1565  (was survived)
+[154/711] survived   179.2s  analyst_iv_diagnose/figures.py:271:8:elem:delete-6  (was survived)
+[155/711] survived   168.7s  analyst_iv_diagnose/figures.py:271:9:int:8203->8204  (was survived)
+[156/711] survived   172.3s  analyst_iv_diagnose/figures.py:272:8:elem:delete-7  (was survived)
+[157/711] survived   165.8s  analyst_iv_diagnose/figures.py:272:9:int:8234->8235  (was survived)
+[158/711] survived   167.1s  analyst_iv_diagnose/figures.py:273:9:int:8288->8289  (was survived)
+[159/711] survived   169.3s  analyst_iv_diagnose/figures.py:276:8:elem:delete-11  (was survived)
+[160/711] survived   159.6s  analyst_iv_diagnose/figures.py:276:9:int:65279->65280  (was survived)
+[161/711] survived   171.5s  analyst_iv_diagnose/figures.py:276:17:int:65279->65280  (was survived)
+[162/711] survived   169.8s  analyst_iv_diagnose/figures.py:278:17:int:65528->65529  (was survived)
+[163/711] survived   169.6s  analyst_iv_diagnose/figures.py:279:8:elem:delete-14  (was survived)
+[164/711] survived   170.1s  analyst_iv_diagnose/figures.py:279:9:int:113824->113825  (was survived)
+[165/711] survived   166.1s  analyst_iv_diagnose/figures.py:279:18:int:113827->113828  (was survived)
+[166/711] survived   180.1s  analyst_iv_diagnose/figures.py:280:8:elem:delete-15  (was survived)
+[167/711] survived   167.5s  analyst_iv_diagnose/figures.py:280:9:int:119155->119156  (was survived)
+[168/711] survived   166.2s  analyst_iv_diagnose/figures.py:281:18:int:921599->921600  (was survived)
+[169/711] survived   159.1s  analyst_iv_diagnose/figures.py:304:37:int:7->8  (was survived)
+[170/711] survived   156.0s  analyst_iv_diagnose/figures.py:381:32:cond:ifexp-True  (was survived)
+[171/711] survived   174.2s  analyst_iv_diagnose/figures.py:394:36:int:0->1  (was survived)
+[172/711] survived   168.1s  analyst_iv_diagnose/figures.py:419:58:int:1->0  (was survived)
+[173/711] survived   161.8s  analyst_iv_diagnose/figures.py:454:19:int:1->0  (was survived)
+[174/711] survived   164.8s  analyst_iv_diagnose/figures.py:465:18:bool:True->False  (was survived)
+[175/711] survived   174.7s  analyst_iv_diagnose/figures.py:465:32:bool:True->False  (was survived)  (eta 346 min)
+[176/711] survived   159.5s  analyst_iv_diagnose/figures.py:572:29:int:40->41  (was survived)
+[177/711] survived   162.9s  analyst_iv_diagnose/figures.py:577:25:int:40->41  (was survived)
+[178/711] killed      49.9s  analyst_iv_diagnose/gates.py:63:17:str:append-X  <- tests/test_gate_actions.py::test_every_action_has_its_rule_in_the_order_in_which_the_actions_are_offered  (was survived)
+[179/711] survived   163.7s  analyst_iv_diagnose/figures.py:603:7:cond:if-False  (was survived)
+[180/711] survived   164.3s  analyst_iv_diagnose/figures.py:654:41:int:1->0  (was survived)
+[181/711] survived   162.7s  analyst_iv_diagnose/figures.py:718:86:cond:comp-True  (was survived)
+signal 2: stopping, killing running tests, restoring files ...
+results: 11135 mutants recorded: killed 10333, survived 699, timeout 3, error 81, stillborn 0, uncovered 19; score 0.937
+  analyst_iv_diagnose/cli.py                       mutants    86 killed    85 survived    1 timeout   0 error   0 stillborn   0 uncovered    0 score 0.988
+  analyst_iv_diagnose/cohorts.py                   mutants   388 killed   351 survived   32 timeout   0 error   0 stillborn   0 uncovered    5 score 0.916
+  analyst_iv_diagnose/computed_table.py            mutants   633 killed   617 survived   16 timeout   0 error   0 stillborn   0 uncovered    0 score 0.975
+  analyst_iv_diagnose/decompose.py                 mutants   359 killed   335 survived   24 timeout   0 error   0 stillborn   0 uncovered    0 score 0.933
+  analyst_iv_diagnose/diagnose.py                  mutants   364 killed   325 survived   39 timeout   0 error   0 stillborn   0 uncovered    0 score 0.893
+  analyst_iv_diagnose/draft.py                     mutants   394 killed   377 survived   15 timeout   0 error   2 stillborn   0 uncovered    0 score 0.962
+  analyst_iv_diagnose/errors.py                    mutants     1 killed     0 survived    1 timeout   0 error   0 stillborn   0 uncovered    0 score 0.000
+  analyst_iv_diagnose/events.py                    mutants   116 killed   108 survived    8 timeout   0 error   0 stillborn   0 uncovered    0 score 0.931
+  analyst_iv_diagnose/fence.py                     mutants     2 killed     2 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/figures.py                   mutants   368 killed   310 survived   33 timeout   0 error  25 stillborn   0 uncovered    0 score 0.904
+  analyst_iv_diagnose/gates.py                     mutants   747 killed   696 survived   51 timeout   0 error   0 stillborn   0 uncovered    0 score 0.932
+  analyst_iv_diagnose/header.py                    mutants   170 killed   160 survived   10 timeout   0 error   0 stillborn   0 uncovered    0 score 0.941
+  analyst_iv_diagnose/hypotheses.py                mutants   465 killed   422 survived   39 timeout   0 error   4 stillborn   0 uncovered    0 score 0.915
+  analyst_iv_diagnose/inputs.py                    mutants    89 killed    85 survived    4 timeout   0 error   0 stillborn   0 uncovered    0 score 0.955
+  analyst_iv_diagnose/ledger.py                    mutants    59 killed    54 survived    5 timeout   0 error   0 stillborn   0 uncovered    0 score 0.915
+  analyst_iv_diagnose/lifecycle.py                 mutants    41 killed    39 survived    2 timeout   0 error   0 stillborn   0 uncovered    0 score 0.951
+  analyst_iv_diagnose/locations.py                 mutants   321 killed   313 survived    8 timeout   0 error   0 stillborn   0 uncovered    0 score 0.975
+  analyst_iv_diagnose/parameters.py                mutants   108 killed   106 survived    2 timeout   0 error   0 stillborn   0 uncovered    0 score 0.981
+  analyst_iv_diagnose/periods.py                   mutants    68 killed    64 survived    4 timeout   0 error   0 stillborn   0 uncovered    0 score 0.941
+  analyst_iv_diagnose/premise.py                   mutants   137 killed   127 survived    9 timeout   0 error   1 stillborn   0 uncovered    0 score 0.934
+  analyst_iv_diagnose/problems.py                  mutants     7 killed     3 survived    4 timeout   0 error   0 stillborn   0 uncovered    0 score 0.429
+  analyst_iv_diagnose/quality.py                   mutants   530 killed   490 survived   37 timeout   0 error   0 stillborn   0 uncovered    3 score 0.930
+  analyst_iv_diagnose/quotes.py                    mutants    26 killed    15 survived    7 timeout   0 error   4 stillborn   0 uncovered    0 score 0.682
+  analyst_iv_diagnose/rank.py                      mutants   134 killed   124 survived   10 timeout   0 error   0 stillborn   0 uncovered    0 score 0.925
+  analyst_iv_diagnose/readers/breakdown.py         mutants   135 killed   130 survived    5 timeout   0 error   0 stillborn   0 uncovered    0 score 0.963
+  analyst_iv_diagnose/readers/changelog.py         mutants   124 killed   118 survived    6 timeout   0 error   0 stillborn   0 uncovered    0 score 0.952
+  analyst_iv_diagnose/readers/docx.py              mutants    75 killed    67 survived    8 timeout   0 error   0 stillborn   0 uncovered    0 score 0.893
+  analyst_iv_diagnose/readers/players.py           mutants    62 killed    61 survived    1 timeout   0 error   0 stillborn   0 uncovered    0 score 0.984
+  analyst_iv_diagnose/readers/retention.py         mutants   135 killed   128 survived    7 timeout   0 error   0 stillborn   0 uncovered    0 score 0.948
+  analyst_iv_diagnose/readers/table.py             mutants    75 killed    69 survived    5 timeout   1 error   0 stillborn   0 uncovered    0 score 0.932
+  analyst_iv_diagnose/readers/text.py              mutants    19 killed    16 survived    1 timeout   0 error   2 stillborn   0 uncovered    0 score 0.941
+  analyst_iv_diagnose/repair.py                    mutants    43 killed    35 survived    8 timeout   0 error   0 stillborn   0 uncovered    0 score 0.814
+  analyst_iv_diagnose/report.py                    mutants   396 killed   377 survived   17 timeout   0 error   0 stillborn   0 uncovered    2 score 0.957
+  analyst_iv_diagnose/tables.py                    mutants   781 killed   751 survived   29 timeout   0 error   1 stillborn   0 uncovered    0 score 0.963
+  analyst_iv_diagnose/verify.py                    mutants    26 killed    22 survived    2 timeout   2 error   0 stillborn   0 uncovered    0 score 0.917
+  analyst_iv_diagnose/verify_binding.py            mutants  1128 killed  1037 survived   75 timeout   0 error  14 stillborn   0 uncovered    2 score 0.933
+  analyst_iv_diagnose/verify_claims.py             mutants  1317 killed  1182 survived  107 timeout   0 error  28 stillborn   0 uncovered    0 score 0.917
+  analyst_iv_diagnose/verify_evidence.py           mutants    82 killed    82 survived    0 timeout   0 error   0 stillborn   0 uncovered    0 score 1.000
+  analyst_iv_diagnose/verify_figures.py            mutants   399 killed   367 survived   32 timeout   0 error   0 stillborn   0 uncovered    0 score 0.920
+  analyst_iv_diagnose/verify_gates.py              mutants   161 killed   150 survived   11 timeout   0 error   0 stillborn   0 uncovered    0 score 0.932
+  analyst_iv_diagnose/verify_reasons.py            mutants   557 killed   533 survived   24 timeout   0 error   0 stillborn   0 uncovered    0 score 0.957
+  analyst_iv_diagnose/vocab.py                     mutants     7 killed     0 survived    0 timeout   0 error   0 stillborn   0 uncovered    7 score -
+stopped early; 530 of the 711 mutants to run were not recorded (not started, or running when the signal came); use --resume to continue

@@ -1,0 +1,79 @@
+{
+ "batch": "t3-locations-1",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/locations.py:57:18:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "reason": "Confirmed. frozen=True -> False only removes the FrozenInstanceError on assigning or deleting kind/keys of a Location, and no code in src does that (Location is built once at line 389, only read by verify_gates and verify_reasons, never cached). Hashing fails with TypeError in both versions because keys is a dict, and the docs never state immutability of a parsed location (unlike Fact, which has its own frozen test).",
+   "evidence": "AST scan of src: no attribute store or delete of kind/keys/required/optional/stats, no setattr, no subclass, no positional Location( or FamilySpec( call. Probe on original vs mutant: only assign/delete, __match_args__ and positional init differ; hash() is TypeError in both (dict field), eq, replace, asdict, copy and pickle are identical.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/locations.py:57:32:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "reason": "Confirmed. kw_only=True -> False only allows Location('check', {}) and changes __match_args__ from () to ('kind','keys'); the only construction in src is Location(kind=..., keys=...) at line 389 and no match statement exists in src. The refusal of positional arguments is never taken in any run.",
+   "evidence": "AST scan: no positional Location( call, no match/case in src. Probe: Location('check', {}) is TypeError on the original and ok on the mutant; no other difference.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/locations.py:65:18:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "reason": "Confirmed. frozen=True -> False on FamilySpec only removes the error on assigning to a spec of the module constant FAMILIES; every consumer (tables.py:679, computed_table.py:290 and 733, locations.py) only reads .stats/.required/.optional. The freeze would not protect the nested stats dict anyway, and hash() is TypeError in both versions.",
+   "evidence": "AST scan of src: no attribute store or delete of kind/keys/required/optional/stats, no setattr, no subclass, no positional Location( or FamilySpec( call. Probe on original vs mutant: only assign/delete, __match_args__ and positional init differ; hash() is TypeError in both (dict field), eq, replace, asdict, copy and pickle are identical.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/locations.py:65:32:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "reason": "Confirmed. kw_only=True -> False on FamilySpec only allows positional construction; all 18 FamilySpec( calls are module-level with required=/optional=/stats= keywords (a positional one would already fail at import on the original), and nothing else builds one.",
+   "evidence": "AST scan: no positional FamilySpec( call; grep: 18 constructions, all in locations.py. Probe: FamilySpec(('a',), (), {}) is TypeError on the original and ok on the mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/locations.py:368:12:int:1->0",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Confirmed. 'last = -1' becomes 'last = -0' (0); last is read only at line 379 for the first key, where rank = KEY_ORDER.index(key) >= 0 (an unknown key raises in _position first), so 'rank < 0' and 'rank < -1' are both False; line 381 then overwrites last before any other read. My own differential of 112,221 texts (systematic key/value orders and repeats, random junk, shuffled real-family texts) gives the same SHA-256 over (text, result or error message) as the original.",
+   "evidence": "Hash 41b49560...a15b identical on original and mutant (15,035 accepted, rest refused); control run showed the mutated source was the code imported.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/locations.py:373:18:cmp:Lt->LtE",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Confirmed. equals = text.find('=', start) with start = end + 1 >= 1 (end starts at len(kind) >= 0 and only grows), so equals is -1 or >= start >= 1 and never 0; 'equals <= 0' is true exactly when 'equals < 0' is. Same 112,221-text differential, identical hash including error messages.",
+   "evidence": "Hash 41b49560...a15b identical on original and mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/locations.py:373:20:int:0->1",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Confirmed. Same domain argument: equals is -1 or >= 1, so 'equals < 1' and 'equals < 0' select the same inputs, and the raised message 'no = in ...' is built from start, not from equals. Same differential, identical hash.",
+   "evidence": "Hash 41b49560...a15b identical on original and mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/locations.py:379:16:cmp:Lt->LtE",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Confirmed. rank == last needs key to be the previous key (KEY_ORDER has 9 distinct names, so index is injective); that key was stored in keys at line 383 before the loop continued, so line 377 raises 'repeated' first and the '<=' is never decisive, with the same message. Same differential (includes every adjacent repeat and out-of-order pair), identical hash.",
+   "evidence": "Hash 41b49560...a15b identical on original and mutant.",
+   "test": ""
+  }
+ ],
+ "notes": "I agree with the first agent on all 8 ids; no gap found, no test written. Refutation attempts: an independent differential (112,221 texts, different generator) on the four parse mutants, an AST scan of src for stores, setattr, positional construction, subclasses and match statements on Location/FamilySpec, and a probe of hash, eq, copy, pickle, replace, asdict, assign, delete, __match_args__ and positional init on the four dataclass mutants. Unverified: a future caller that assigns to a Location or FamilySpec, builds one positionally or uses a positional match pattern would see the difference."
+}

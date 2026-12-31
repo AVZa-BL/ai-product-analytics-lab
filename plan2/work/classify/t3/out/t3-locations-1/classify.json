@@ -1,0 +1,59 @@
+{
+  "batch": "t3-locations-1",
+  "test_file": "",
+  "notes": "No test written: nothing in this batch is a gap. Four mutants are equivalent in parse (shown by argument and by a differential run of 71,969 texts, identical SHA-256 over (text, outcome incl. error message) on the original and on each of the four mutants). Four mutants change only a defensive dataclass flag (frozen / kw_only) on Location and FamilySpec; the guard they remove is only reached by a call site that assigns to an attribute or builds the object positionally, and none exists in src (Location is built once, keyword, at locations.py:389; FamilySpec only at module level, keyword; no setattr or attribute assignment on either; no subclass). The contract and design do not mention immutability or keyword-only construction of Location/FamilySpec. Unverified: a future caller that assigns to a Location/FamilySpec or builds one positionally would see the difference (demonstrated with a differential script: assignment and positional construction are the only differences; hash() raises TypeError in both, because keys/stats are dicts).",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/locations.py:57:18:bool:True->False",
+      "verdict": "unreachable",
+      "severity": "none",
+      "why": "frozen=True -> False on Location only removes the FrozenInstanceError on attribute assignment; no code assigns to a Location (it is built once by parse at line 389 and only read: .kind, .keys[...] in verify_gates/verify_reasons) and it is not cached or shared. hash() raises TypeError in both versions (keys is a dict), and eq/repr/replace are unchanged; the contract and design say nothing about immutability.",
+      "evidence": "grep of src: no setattr/attribute assignment/subclass on Location. Differential: original 'loc.kind = other' -> FrozenInstanceError, mutant -> ok; hash(loc) -> TypeError in both (message differs only). The guard is only reached by a call site that does not exist."
+    },
+    {
+      "id": "analyst_iv_diagnose/locations.py:57:32:bool:True->False",
+      "verdict": "unreachable",
+      "severity": "none",
+      "why": "kw_only=True -> False on Location only makes Location('check', {}) legal instead of a TypeError. The only construction in the package is Location(kind=kind, keys=keys) at line 389 (tests also use keywords), so the refusal of positional arguments is never taken in any run. Fields have no defaults, so nothing else changes.",
+      "evidence": "Differential: original Location('check', {}) -> TypeError (takes 1 positional argument); mutant -> ok. grep: no positional construction in src or tests."
+    },
+    {
+      "id": "analyst_iv_diagnose/locations.py:65:18:bool:True->False",
+      "verdict": "unreachable",
+      "severity": "none",
+      "why": "frozen=True -> False on FamilySpec only removes the FrozenInstanceError on assignment to a spec's attribute. The specs are module-level constants in FAMILIES that every consumer (tables.py, computed_table.py, locations.py) only reads (.stats iteration, .required/.optional); nothing assigns to them. hash() is TypeError in both (stats is a dict).",
+      "evidence": "grep of src: FAMILIES consumers only iterate .stats; no setattr or attribute assignment. Differential: original 'spec.required = ()' -> FrozenInstanceError, mutant -> ok; hash(spec) -> TypeError in both. The guard is only reached by a call site that does not exist."
+    },
+    {
+      "id": "analyst_iv_diagnose/locations.py:65:32:bool:True->False",
+      "verdict": "unreachable",
+      "severity": "none",
+      "why": "kw_only=True -> False on FamilySpec only allows positional construction. Every FamilySpec in the package is built at module level with required=/optional=/stats= keywords (FAMILIES), and no test or other module builds one, so the TypeError for positional arguments is never taken.",
+      "evidence": "Differential: original FamilySpec(('a',), (), {}) -> TypeError; mutant -> ok. grep: FamilySpec appears only in locations.py, all constructions keyword."
+    },
+    {
+      "id": "analyst_iv_diagnose/locations.py:368:12:int:1->0",
+      "verdict": "equivalent",
+      "why": "'last' is only read at line 379 (rank < last) for the first key, then overwritten at line 381. rank = KEY_ORDER.index(key) (line 376) is >= 0 or _position raises, so rank < -1 and rank < 0 are both always False: the initial value -1 or -0 cannot matter.",
+      "evidence": "Line 376 _position returns a list index (>= 0) or raises; line 381 overwrites last before any second read. Differential: 71,969 parse inputs (every kind/key/value shape, out-of-order, repeated, malformed) give identical SHA-256 over (text, result or error message) on original and mutant (eeda039d...)."
+    },
+    {
+      "id": "analyst_iv_diagnose/locations.py:373:18:cmp:Lt->LtE",
+      "verdict": "equivalent",
+      "why": "equals = text.find('=', start) with start = end + 1 >= 1 (end >= len(kind) >= 0), so find returns -1 or an index >= start >= 1; the value 0 cannot occur, hence 'equals <= 0' is true exactly when 'equals < 0' is.",
+      "evidence": "Lines 371-373: start = end + 1, equals in {-1} U [start, len). Differential: same 71,969-input run, identical hash (eeda039d...) on original and mutant."
+    },
+    {
+      "id": "analyst_iv_diagnose/locations.py:373:20:int:0->1",
+      "verdict": "equivalent",
+      "why": "Same domain as the previous mutant: equals is -1 or >= 1 (start >= 1), never 0, so 'equals < 1' is true exactly when 'equals < 0' is.",
+      "evidence": "Lines 371-373 as above. Differential: same 71,969-input run, identical hash (eeda039d...) on original and mutant."
+    },
+    {
+      "id": "analyst_iv_diagnose/locations.py:379:16:cmp:Lt->LtE",
+      "verdict": "equivalent",
+      "why": "rank == last can only happen when key is the key just read (KEY_ORDER holds 9 distinct names, so index is injective, and last is the rank of the previous key). That key is already in keys (line 383 stored it before the loop continued), so line 377 raises 'repeated' before line 379 is reached; the '<=' never decides anything.",
+      "evidence": "Lines 376-381 and KEY_ORDER (lines 19-29). Differential: 71,969 inputs including every adjacent-repeat and out-of-order pair give identical results and messages (same hash eeda039d...) on original and mutant."
+    }
+  ]
+}

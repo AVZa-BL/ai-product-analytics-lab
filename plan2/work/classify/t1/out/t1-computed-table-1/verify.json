@@ -1,0 +1,141 @@
+{
+ "batch": "t1-computed-table-1",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-computed-table-1/test_gap_t1_computed_table_1.py",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/computed_table.py:50:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree. frozen only makes attribute assignment raise; no src or test code assigns to a Computed, subclasses it (a non-frozen parent would break a frozen child), hashes it or caches it, and hash() raises TypeError on its dict fields in both forms. Correction to the first agent: the repo does pin frozen for Fact and the Run (test_ledger, test_report), but for stated reasons that do not cover Computed, which nothing mutates.",
+   "evidence": "grep src and tests: no computed.X = ..., no setattr, no class (Computed), no functools cache, no hash(); Computed( built only in diagnose.py 207 and 226 and by tests, everything else uses dataclasses.replace. Unverified: a future in-place mutation of a Computed would go unnoticed.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/computed_table.py:50:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree. kw_only only changes whether Computed(header, windows, checks) is accepted; the field order is valid without it, no match statement uses __match_args__, and every construction in src and tests passes keywords.",
+   "evidence": "grep: no match/case on Computed, both src constructions are keyword calls; the suite passes on the mutant. Unverified: a future positional caller.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/computed_table.py:121:37:int:1->0",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree. Decimal.quantize takes only the exponent of its first argument, and Decimal(0).scaleb(-d) and Decimal(1).scaleb(-d) both have exponent -d; no decimal context is changed anywhere in src or tests.",
+   "evidence": "Own differential run of _written over all 8 classes x 6037 values (ints to 1e30, floats, ties, negatives, Fractions, 1e300, 1e-300, inf, nan): 48296 cases, results and error types and messages identical, sha1 80b99e35 on both original and mutant.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/computed_table.py:163:32:boolop:And->Or",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree. label_of is called only by tests (src writes labels with _label directly); the two branches differ only for a parameters location whose stat is list but whose name is a value row or unregistered, which _parameters never writes. For all 7 real list rows the class is words by either route.",
+   "evidence": "Own differential run of label_of over every real parameter row, every (name, stat) pair of the parameters family and every stat of every other family (205 locations): the only differences are the hand-made pairs (value-row name, list) giving 'n_min, list (number)' and (unknown name, list) giving KeyError; no other family has a value stat. Unverified: a caller with a hand-made location.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/computed_table.py:232:40:cond:ifexp-False",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. With head forced to None a retention headline (movements[0].age is its first age) has its retention splits (age set) all filtered out, so segment_names is () and the premise cannot match a named segment; existing tests use breakdown headlines only (age None) or the premise on file set B. The first agent test passes on the original three times and fails on the mutant with an assertion on the names.",
+   "evidence": "tests/test_gap_t1_computed_table_1.py::test_a_retention_headline_names_the_segments_of_its_retention_splits: original passed 3 runs; mutant: AssertionError assert () == ('platform=iOS', 'platform=Android').",
+   "severity": "result",
+   "test": "tests/test_gap_t1_computed_table_1.py::test_a_retention_headline_names_the_segments_of_its_retention_splits"
+  },
+  {
+   "id": "analyst_iv_diagnose/computed_table.py:232:40:cond:ifexp-True",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "reason": "Agree. Only the else branch (empty movements) differs; segment_names has one caller, _read_premise in diagnose.py, whose first statement indexes computed.movements[0], so an empty tuple raises IndexError before segment_names is reached, and no test calls it with an empty Computed.",
+   "evidence": "grep: segment_names used in diagnose.py 563, test_premise 457 and test_retention_pipeline 1011 (all non-empty); read _read_premise (545-565) and _retention_reads.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/computed_table.py:283:17:bool:False->True",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree. The rate default is read only for the two-class statistics movement base/current and range current/median/min/max, and both writers (_movement_entries 375, _ranges 619) pass rate explicitly; every other call writes single-class statistics, for which stat_class ignores rate.",
+   "evidence": "Own probe patching _entries over tests/test_computed_table, test_ratio_pipeline, test_retention_pipeline, test_tables, test_decompose_ratio, test_planted_ratio (all passed): every call that held a two-class statistic passed rate or whole explicitly (movement 96, range 135/114, split counts 171 each), none used a default. FAMILIES lists the only 11 two-class statistics.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/computed_table.py:284:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree. The whole default is read only for the split count statistics (numerator_*, denominator_*, denominator_change), which only _ratio_split (507, 511) and ratio_cells (554) write, both with whole= explicit; additive splits, effects, window, check and funnel entries hold no count statistic.",
+   "evidence": "Same probe as 283: no call with a count statistic used the default.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/computed_table.py:388:19:boolop:Or->And",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. For a ratio breakdown headline beside a retention file the headline splits have age None while header.retention is set; with and they take the retention metric and age 'None', a wrong location written to the ledger. No existing test combines a ratio headline with a retention table. The first agent test passes on the original three times and fails on the mutant with an assertion on the (metric, age) set.",
+   "evidence": "tests/test_gap_t1_computed_table_1.py::test_a_ratio_headline_beside_a_retention_table_keeps_its_own_metric_and_no_age: original passed 3 runs; mutant: AssertionError, extra item ('D1 retention of installs', 'None').",
+   "severity": "result",
+   "test": "tests/test_gap_t1_computed_table_1.py::test_a_ratio_headline_beside_a_retention_table_keeps_its_own_metric_and_no_age"
+  },
+  {
+   "id": "analyst_iv_diagnose/computed_table.py:470:13:int:0->1",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree. The rank of the (other) AdditiveRow is never read: _other has one caller (_split 427) which writes _values(other), and _values holds no rank key; the row neither escapes nor is validated.",
+   "evidence": "grep: _other used once; decompose.AdditiveRow has no __post_init__; _values (437-448) has no rank; test_the_values_beyond_the_top_are_folded_into_other pins that the rest has no rank entry.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/computed_table.py:482:12:elem:delete-0",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. _whole drops numerator_base from the check, so a table whose only fractional count is a base numerator is written as whole numbers (1762.5 becomes 1763, 922.0 becomes 922); only the current numerator was pinned (TWELVE). The one parametrized test passes on the original and fails on each of its three mutants for its own case.",
+   "evidence": "tests/test_gap_t1_computed_table_1.py::test_a_fraction_in_any_one_count_writes_every_count_of_the_table_to_one_decimal[numerator_base]: original passed 3 runs; mutant: numerator_base '1763' != '1762.5' and the others '922' != '922.0'.",
+   "severity": "result",
+   "test": "tests/test_gap_t1_computed_table_1.py::test_a_fraction_in_any_one_count_writes_every_count_of_the_table_to_one_decimal[numerator_base]"
+  },
+  {
+   "id": "analyst_iv_diagnose/computed_table.py:484:12:elem:delete-2",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. Without denominator_base in _whole a fractional base denominator is written 3975 instead of 3974.5 and the other counts lose their decimal.",
+   "evidence": "same test, case [denominator_base]: original passed 3 runs; mutant: denominator_base '3975' != '3974.5'.",
+   "severity": "result",
+   "test": "tests/test_gap_t1_computed_table_1.py::test_a_fraction_in_any_one_count_writes_every_count_of_the_table_to_one_decimal[denominator_base]"
+  },
+  {
+   "id": "analyst_iv_diagnose/computed_table.py:484:32:elem:delete-3",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. Without denominator_current in _whole a fractional current denominator is written 2012 instead of 2011.5 and the other counts lose their decimal.",
+   "evidence": "same test, case [denominator_current]: original passed 3 runs; mutant: denominator_current '2012' != '2011.5'.",
+   "severity": "result",
+   "test": "tests/test_gap_t1_computed_table_1.py::test_a_fraction_in_any_one_count_writes_every_count_of_the_table_to_one_decimal[denominator_current]"
+  },
+  {
+   "id": "analyst_iv_diagnose/computed_table.py:539:13:int:0->1",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree. The rank of the (other) RatioRow is overwritten: _ratio_split builds _ratio_values(other) | {'rank': None} and _entries skips None; _ratio_other has no other caller and ratio_cells does not use it.",
+   "evidence": "grep: _ratio_other used once (509); line 510 replaces rank; the TWELVE tests (no rank entry for (other)) pass on the mutant.",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/computed_table.py:559:11:cond:comp-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Confirmed. ratio_cells is documented to return only the rows that are not among the shown segments; without the filter tables._ratio_block overwrites the printed top rows with computed texts, and under a failed check a figure with no entry (Web has no base installs, so no denominator_change_pct) prints withheld instead of n/a. Without a failed check the output is identical, which is why nothing noticed; the n/a of the unchecked table is already pinned by test_the_tables_print_every_row_of_a_ratio_split.",
+   "evidence": "tests/test_gap_t1_computed_table_1.py::test_a_failed_check_leaves_a_figure_that_has_no_entry_as_n_a_in_a_row_of_the_top: original passed 3 runs; mutant: the Web row has 13 withheld cells where the original has n/a in the sixth.",
+   "severity": "format",
+   "test": "tests/test_gap_t1_computed_table_1.py::test_a_failed_check_leaves_a_figure_that_has_no_entry_as_n_a_in_a_row_of_the_top"
+  },
+  {
+   "id": "analyst_iv_diagnose/computed_table.py:809:28:boolop:And->Or",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Agree. wilson_base, wilson_current and newcombe are set together in one if-block of cohorts._cells (all None or all three Interval objects, which are always truthy), the only place a RetentionCell is built; diagnose.py only passes the cells through replace(computed, retention=...), and no src code edits a cell.",
+   "evidence": "grep: RetentionCell( constructed only at cohorts.py:203; no replace of wilson or newcombe in src; test_retention_pipeline 440 replaces newcombe only on cells that already have it. Static argument; a mixed cell cannot be made by any run.",
+   "severity": "none"
+  }
+ ],
+ "notes": "No verdict changed. The 6 gap cases (4 test functions, 6 cases) of the first agent file were run on the original 3 times (pass) and each against its mutant (assertion failure about the behaviour). The 10 non-gap verdicts were attacked with differential runs (_written, label_of) and an instrumented run (rate and whole defaults) and static greps; none was refuted. test_file is the first agent file, which holds all the proven tests; no new test was needed. Scratch copy and scripts removed."
+}

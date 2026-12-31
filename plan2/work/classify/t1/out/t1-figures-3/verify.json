@@ -1,0 +1,16 @@
+{
+ "batch": "t1-figures-3",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/figures.py:718:86:cond:comp-True",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "Confirmed. The only 'word' group in _TOKEN is the one in _SIZE (the 'word' of _SIGN_MARKS is a different regex), its alternatives are non-empty words, so 'if match[\"word\"]' means 'the group took part'. For matches where it did not take part the mutant only adds the key -1 (start/end of an unset group), and 'sizes' is read only through sizes.get(match.start()) with a match start of 0 or more, so that key is never looked up and nothing else reads 'sizes'. I fuzzed 24,328 (text, blank) pairs (6,000 random joins of 80 fragments, 4 blank settings; 14,443 with a non-empty result) with the real mutant applied: output byte-identical to the original; a direct check showed the only extra dict entry is (-1, -1), no empty word group and no negative _SPELLED start; the dict itself matters (1.2 million gives () with it, ('million',) without), so the corpus is sensitive to it.",
+   "severity": "none",
+   "evidence": "cmp of orig.json and mut.json (24,328 cases, real mutant via cls.py apply) = IDENTICAL; extra entries = {(-1,-1)}, empty word groups = 0, negative spelled starts = 0.",
+   "test": ""
+  }
+ ],
+ "test_file": "",
+ "notes": "First agent verdict kept (equivalent). No test written. Scratch copy removed. The CLAUDE.md chat-rename rule was not applied: this is a workflow subagent and renaming the parent chat is outside the assigned step."
+}

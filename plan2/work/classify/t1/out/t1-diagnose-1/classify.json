@@ -1,0 +1,79 @@
+{
+ "batch": "t1-diagnose-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:104:18:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "frozen=True -> False on DiagnoseRequest: the record can be assigned to, which no test pinned; nothing in the package assigns to it or builds it positionally, so only a direct API call sees the difference. Type-level guard (every dataclass of src is frozen and kw_only by convention, the design and contract do not fix it): one parametrized test pins it for all three records, a candidate to cut under the CLAUDE.md rule if the owner does not count it as behaviour.",
+   "evidence": "original: 3 passed in each of 2 runs (the parametrized test, with the file's 2 other tests: 5 passed); mutant: 1 failed, [request] DID NOT RAISE FrozenInstanceError. Same test kills ids analyst_iv_diagnose/diagnose.py:104:18, 104:32, 115:18, 115:32, 124:18, 124:32 (one parameter each).",
+   "test": "tests/test_gap_t1_diagnose_1.py::test_the_records_of_a_run_cannot_be_assigned_to_and_are_built_by_name[request]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:104:32:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "kw_only=True -> False on DiagnoseRequest: the record can be built with its fields by position, which no test pinned; nothing in the package assigns to it or builds it positionally, so only a direct API call sees the difference. Type-level guard (every dataclass of src is frozen and kw_only by convention, the design and contract do not fix it): one parametrized test pins it for all three records, a candidate to cut under the CLAUDE.md rule if the owner does not count it as behaviour.",
+   "evidence": "original: 3 passed in each of 2 runs (the parametrized test, with the file's 2 other tests: 5 passed); mutant: 1 failed, [request] DID NOT RAISE TypeError. Same test kills ids analyst_iv_diagnose/diagnose.py:104:18, 104:32, 115:18, 115:32, 124:18, 124:32 (one parameter each).",
+   "test": "tests/test_gap_t1_diagnose_1.py::test_the_records_of_a_run_cannot_be_assigned_to_and_are_built_by_name[request]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:115:18:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "frozen=True -> False on DiagnoseResult: the record can be assigned to, which no test pinned; nothing in the package assigns to it or builds it positionally, so only a direct API call sees the difference. Type-level guard (every dataclass of src is frozen and kw_only by convention, the design and contract do not fix it): one parametrized test pins it for all three records, a candidate to cut under the CLAUDE.md rule if the owner does not count it as behaviour.",
+   "evidence": "original: 3 passed in each of 2 runs (the parametrized test, with the file's 2 other tests: 5 passed); mutant: 1 failed, [result] DID NOT RAISE FrozenInstanceError. Same test kills ids analyst_iv_diagnose/diagnose.py:104:18, 104:32, 115:18, 115:32, 124:18, 124:32 (one parameter each).",
+   "test": "tests/test_gap_t1_diagnose_1.py::test_the_records_of_a_run_cannot_be_assigned_to_and_are_built_by_name[result]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:115:32:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "kw_only=True -> False on DiagnoseResult: the record can be built with its fields by position, which no test pinned; nothing in the package assigns to it or builds it positionally, so only a direct API call sees the difference. Type-level guard (every dataclass of src is frozen and kw_only by convention, the design and contract do not fix it): one parametrized test pins it for all three records, a candidate to cut under the CLAUDE.md rule if the owner does not count it as behaviour.",
+   "evidence": "original: 3 passed in each of 2 runs (the parametrized test, with the file's 2 other tests: 5 passed); mutant: 1 failed, [result] DID NOT RAISE TypeError. Same test kills ids analyst_iv_diagnose/diagnose.py:104:18, 104:32, 115:18, 115:32, 124:18, 124:32 (one parameter each).",
+   "test": "tests/test_gap_t1_diagnose_1.py::test_the_records_of_a_run_cannot_be_assigned_to_and_are_built_by_name[result]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:124:18:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "frozen=True -> False on Prepared: the record can be assigned to, which no test pinned; nothing in the package assigns to it or builds it positionally, so only a direct API call sees the difference. Type-level guard (every dataclass of src is frozen and kw_only by convention, the design and contract do not fix it): one parametrized test pins it for all three records, a candidate to cut under the CLAUDE.md rule if the owner does not count it as behaviour.",
+   "evidence": "original: 3 passed in each of 2 runs (the parametrized test, with the file's 2 other tests: 5 passed); mutant: 1 failed, [prepared] DID NOT RAISE FrozenInstanceError. Same test kills ids analyst_iv_diagnose/diagnose.py:104:18, 104:32, 115:18, 115:32, 124:18, 124:32 (one parameter each).",
+   "test": "tests/test_gap_t1_diagnose_1.py::test_the_records_of_a_run_cannot_be_assigned_to_and_are_built_by_name[prepared]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:124:32:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "kw_only=True -> False on Prepared: the record can be built with its fields by position, which no test pinned; nothing in the package assigns to it or builds it positionally, so only a direct API call sees the difference. Type-level guard (every dataclass of src is frozen and kw_only by convention, the design and contract do not fix it): one parametrized test pins it for all three records, a candidate to cut under the CLAUDE.md rule if the owner does not count it as behaviour.",
+   "evidence": "original: 3 passed in each of 2 runs (the parametrized test, with the file's 2 other tests: 5 passed); mutant: 1 failed, [prepared] DID NOT RAISE TypeError. Same test kills ids analyst_iv_diagnose/diagnose.py:104:18, 104:32, 115:18, 115:32, 124:18, 124:32 (one parameter each).",
+   "test": "tests/test_gap_t1_diagnose_1.py::test_the_records_of_a_run_cannot_be_assigned_to_and_are_built_by_name[prepared]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:233:23:elem:delete-0",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "When a ratio breakdown (a ratio headline with dimension splits) is read together with a retention table, the mutant drops the headline's own RatioSplits (analysis.ratio) and keeps only the retention splits, so every split entry of the headline metric leaves the ledger. The tests combine a retention table only with an additive breakdown, whose analysis.ratio is (), so the dropped element was always empty.",
+   "evidence": "original: 5 passed (two runs); mutant: 1 failed, AssertionError: splits(both, M) == splits(alone, M), the left list starts with the (total) numerator_effect_pp entry and lacks the 31 platform split entries of 'Day-1 retention of installs'.",
+   "test": "tests/test_gap_t1_diagnose_1.py::test_a_ratio_headline_keeps_its_splits_beside_those_of_the_retention_table"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:238:7:cond:if-True",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "With table None the call reduces to replace(computed, ranges=(*computed.ranges,)): _with_retention_ranges skips every movement whose age is None, and every movement of a run without a retention table is the breakdown's own, which decompose.movement builds with age=None (decompose.py:272, 282, 338; ages are set only at diagnose.py:470, inside the table branch). The table is used only inside retention_range for a movement with an age, and computed is not None there because a header without a retention table has headline breakdown (header.py:79; _refuse_roles raises InputError for headline retention without a retention file).",
+   "evidence": "Differential run (prepare on case A, day_pair, a ratio table and a funnel table, original vs mutant): the sha256 of repr(computed), the rendered ledger and the questions are identical, and computed.ranges is a tuple of the same length in both; the new test file also passes with the mutant applied.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:269:38:boolop:Or->And",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "A header that is read followed by a question (here: no aggregation) leaves prepared.header set and prepared.gates None; with 'and' the run is no longer 'stopped', so the brief is sent to the model (run_premise) although a question stops the run, and prepare runs a second time. Only the no-model and the header-less stops were tested, where both operands agree.",
+   "evidence": "original: 5 passed (two runs); mutant: 1 failed, AssertionError: (asked.requests, result.diagnosis.logs) == ([], ()), asked.requests holds the 'mapping' Request and logs holds the premise log.",
+   "test": "tests/test_gap_t1_diagnose_1.py::test_a_question_that_stops_the_run_keeps_the_brief_from_the_model"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-diagnose-1/test_gap_t1_diagnose_1.py",
+ "notes": "One test file, 3 test functions (5 cases): a ratio breakdown with a retention table (kills 233:23), a question after a read header with a model and a brief (kills 269:38), a parametrized frozen/by-name test of DiagnoseRequest, DiagnoseResult and Prepared (kills the six dataclass mutants). 238:7 is equivalent by the age-None argument and a differential run. The helper's reset restored src to the sandbox text (diff -rq clean). The six dataclass mutants are type-level guards no code of the package exercises; if the owner counts only reachable behaviour they are the first tests to cut."
+}

@@ -1,0 +1,133 @@
+{
+ "batch": "t2-hypotheses-2",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t2/out/t2-hypotheses-2/test_gap_t2_hypotheses_2_v.py",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:529:13:elem:delete-0",
+   "final_verdict": "gap",
+   "severity": "format",
+   "changed": false,
+   "test": "tests/test_gap_t2_hypotheses_2_v.py::test_the_installs_fit_reads_the_movement_then_the_installs_change_then_its_timing",
+   "reason": "Confirmed. Dropping net.id loses the headline-movement entry from the reads of every installs fit. The reads of a fit are printed only as `entries read:` in tables.fit_line (the only reader of Fit.reads) and the contract names them in the fit line; no test looked at the reads of an installs fit. I kept the first agent's reading test but dropped its second param (the under-the-floor cannot_say), which kills nothing that the first param does not.",
+   "evidence": "Own trimmed file: original passes twice (5 passed); mutant fails: assert ('E2', 'E4', 'E5', 'E3') == ('E1', 'E2', 'E4', 'E5', 'E3')"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:529:19:elem:delete-1",
+   "final_verdict": "gap",
+   "severity": "format",
+   "changed": false,
+   "test": "tests/test_gap_t2_hypotheses_2_v.py::test_the_installs_fit_reads_the_movement_then_the_installs_change_then_its_timing",
+   "reason": "Confirmed. Dropping change.id loses the installs change entry from the reads. The reads of a fit are printed only as `entries read:` in tables.fit_line (the only reader of Fit.reads) and the contract names them in the fit line; no test looked at the reads of an installs fit. I kept the first agent's reading test but dropped its second param (the under-the-floor cannot_say), which kills nothing that the first param does not.",
+   "evidence": "Own trimmed file: original passes twice (5 passed); mutant fails: assert ('E1', 'E4', 'E5', 'E3') == ('E1', 'E2', 'E4', 'E5', 'E3')"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:532:30:cmp:Lt->LtE",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "test": "",
+   "reason": "Could not refute. Line 530 returns cannot_say for every abs(percent) < MOVE_FLOOR*100, and MOVE_FLOOR is a Final Fraction(1, 10) in parameters.py that no header key or option sets (only hypotheses.py reads it), so line 532 only sees percent >= 10 or <= -10, where `< 0` and `<= 0` agree; Fraction() raises ValueError on nan or inf before 528. My own sweep of 840 installs fits (30 percents incl. 0, -0.00, 0.99, +-9.99, +-10, 0.004, +-9.9999, x 7 nets, with and without timing rows, both sides) gives one output hash for original and mutant.",
+   "evidence": "Sweep hash 82795de92749a756 identical on original and mutant (840 outputs: state, unread, reads, detail or exception); the same sweep gives a different hash (b76b40ecfdd78019) for the real gap 543:53, so it can see a difference. Guard: hypotheses.py line 530."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:532:32:int:0->1",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "test": "",
+   "reason": "Could not refute. `percent < 1` differs from `percent < 0` only for 0 <= percent < 1, and line 530 has already returned cannot_say for every abs(percent) < 10 (MOVE_FLOOR is a fixed Final Fraction(1, 10)), so no such percent reaches line 532; no nan or inf can exist as a Fraction.",
+   "evidence": "Same 840-output sweep, hash 82795de92749a756 on original and mutant, including 0.00, 0.01, 0.50, 0.99, 1.00 and 0.004. Guard: hypotheses.py line 530."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:538:18:elem:delete-0",
+   "final_verdict": "gap",
+   "severity": "format",
+   "changed": false,
+   "test": "tests/test_gap_t2_hypotheses_2_v.py::test_the_installs_fit_reads_the_movement_then_the_installs_change_then_its_timing",
+   "reason": "Confirmed. Dropping first.id loses the first-day entry from the reads of an installs fit that prints its timing. The reads of a fit are printed only as `entries read:` in tables.fit_line (the only reader of Fit.reads) and the contract names them in the fit line; no test looked at the reads of an installs fit. I kept the first agent's reading test but dropped its second param (the under-the-floor cannot_say), which kills nothing that the first param does not.",
+   "evidence": "Own trimmed file: original passes twice (5 passed); mutant fails: assert ('E1', 'E2', 'E5', 'E3') == ('E1', 'E2', 'E4', 'E5', 'E3')"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:538:28:elem:delete-1",
+   "final_verdict": "gap",
+   "severity": "format",
+   "changed": false,
+   "test": "tests/test_gap_t2_hypotheses_2_v.py::test_the_installs_fit_reads_the_movement_then_the_installs_change_then_its_timing",
+   "reason": "Confirmed. Dropping days.id loses the count-of-days entry from the reads. The reads of a fit are printed only as `entries read:` in tables.fit_line (the only reader of Fit.reads) and the contract names them in the fit line; no test looked at the reads of an installs fit. I kept the first agent's reading test but dropped its second param (the under-the-floor cannot_say), which kills nothing that the first param does not.",
+   "evidence": "Own trimmed file: original passes twice (5 passed); mutant fails: assert ('E1', 'E2', 'E4', 'E3') == ('E1', 'E2', 'E4', 'E5', 'E3')"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:538:35:elem:delete-2",
+   "final_verdict": "gap",
+   "severity": "format",
+   "changed": false,
+   "test": "tests/test_gap_t2_hypotheses_2_v.py::test_the_installs_fit_reads_the_movement_then_the_installs_change_then_its_timing",
+   "reason": "Confirmed. Dropping length.id loses the window-length entry from the reads. The reads of a fit are printed only as `entries read:` in tables.fit_line (the only reader of Fit.reads) and the contract names them in the fit line; no test looked at the reads of an installs fit. I kept the first agent's reading test but dropped its second param (the under-the-floor cannot_say), which kills nothing that the first param does not.",
+   "evidence": "Own trimmed file: original passes twice (5 passed); mutant fails: assert ('E1', 'E2', 'E4', 'E5') == ('E1', 'E2', 'E4', 'E5', 'E3')"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:543:32:arith:Mult->Div",
+   "final_verdict": "gap",
+   "severity": "result",
+   "changed": false,
+   "test": "tests/test_gap_t2_hypotheses_2_v.py::test_the_installs_fit_the_sign_of_the_movement_whatever_its_size_or_unit",
+   "reason": "Confirmed. Quotient and product share their sign unless net is 0, where the mutant raises instead of returning does_not_fit. A headline that rounds to `0.00` is written as the text `0.00` (checked: number_fact gives '0.00' for 0 and for +-1e-5), and the acquisition rival and the hypothesis fit line (event None) reach this line with it; the design says installs must move 'in the movement's direction', which a zero has not.",
+   "evidence": "Own trimmed file: original passes twice (5 passed); mutant fails: ZeroDivisionError: Fraction(1, 0) in _read_installs ([no-movement-no-sign])"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:543:53:cmp:Gt->GtE",
+   "final_verdict": "gap",
+   "severity": "result",
+   "changed": false,
+   "test": "tests/test_gap_t2_hypotheses_2_v.py::test_the_installs_fit_the_sign_of_the_movement_whatever_its_size_or_unit",
+   "reason": "Confirmed. A zero movement with installs moved by 10% or more says does_not_fit in the original, `fits` in the mutant. A headline that rounds to `0.00` is written as the text `0.00` (checked: number_fact gives '0.00' for 0 and for +-1e-5), and the acquisition rival and the hypothesis fit line (event None) reach this line with it; the design says installs must move 'in the movement's direction', which a zero has not.",
+   "evidence": "Own trimmed file: original passes twice (5 passed); mutant fails: assert 'fits' == 'does_not_fit' ([no-movement-no-sign])"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:543:55:int:0->1",
+   "final_verdict": "gap",
+   "severity": "result",
+   "changed": false,
+   "test": "tests/test_gap_t2_hypotheses_2_v.py::test_the_installs_fit_the_sign_of_the_movement_whatever_its_size_or_unit",
+   "reason": "Confirmed. With `> 1` the installs fit says does_not_fit when the product percent*net is under 1, which is every installs change below about 48% when the net is a change in points of a rate (retention headline, net = -0.020846); hypothesis fit lines call fit(event=None) for a retention headline, so net is the `change_pp` entry there. The first agent's point-case (installs -10.00) is right; the old cases had net in percent.",
+   "evidence": "Own trimmed file: original passes twice (5 passed); mutant fails: assert 'does_not_fit' == 'fits' ([a-movement-in-points])."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:595:7:cond:if-False",
+   "final_verdict": "gap",
+   "severity": "result",
+   "changed": false,
+   "test": "tests/test_gap_t2_hypotheses_2_v.py::test_a_rate_is_cannot_say_when_the_movement_of_the_headline_is_withheld",
+   "reason": "Confirmed. With a withheld headline movement (partial_failed fixture, the W1 movement entries have text ''), _net_change is None; the original returns cannot_say, the mutant goes on and dereferences None (AttributeError) in _read_rate; reachable through fit_line, which calls fit with event None for a hypothesis sentence. The existing no-net case used an event with no contrast, which also ends in cannot_say via _read_contrast.",
+   "evidence": "Own trimmed file: original passes twice (5 passed); mutant fails: AttributeError: 'NoneType' object has no attribute 'location'."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:613:33:arith:Mult->Div",
+   "final_verdict": "gap",
+   "severity": "result",
+   "changed": false,
+   "test": "tests/test_gap_t2_hypotheses_2_v.py::test_a_contrast_is_cannot_say_against_a_movement_with_no_sign",
+   "reason": "Confirmed. With a movement of 0.00 and a contrast of +0.03 pp, the original has sign 0 and returns cannot_say; the mutant divides by zero. The contract (row of rate_moves_with_movement) says the same sign needs 'the movement's sign', which a zero has not. I cut the first agent's second param (rate change 0): the first param kills all three mutants of this function and the second kills only 617:14, which the first already kills.",
+   "evidence": "Own trimmed file: original passes twice (5 passed); mutant fails: ZeroDivisionError: Fraction(1, 0) in _decide."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:615:12:cmp:Gt->GtE",
+   "final_verdict": "gap",
+   "severity": "result",
+   "changed": false,
+   "test": "tests/test_gap_t2_hypotheses_2_v.py::test_a_contrast_is_cannot_say_against_a_movement_with_no_sign",
+   "reason": "Confirmed. Sign 0 with an interval that excludes zero is `same sign, size not read` on the mutant and cannot_say on the original (a zero movement has no sign to share). The test asserts the state only, not the phrase, because the phrase NOT_EXCLUDED reads oddly for a zero movement and the mutant differs in state.",
+   "evidence": "Own trimmed file: original passes twice (5 passed); mutant fails: assert 'same sign, size not read' == 'cannot_say'."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:617:14:cmp:Lt->LtE",
+   "final_verdict": "gap",
+   "severity": "result",
+   "changed": false,
+   "test": "tests/test_gap_t2_hypotheses_2_v.py::test_a_contrast_is_cannot_say_against_a_movement_with_no_sign",
+   "reason": "Confirmed. Sign 0 is no opposite sign: the mutant returns does_not_fit, which closes a gate condition 6 and refuses the test on a headline that did not move; the original falls through to cannot_say.",
+   "evidence": "Own trimmed file: original passes twice (5 passed); mutant fails: assert 'does_not_fit' == 'cannot_say'."
+  }
+ ],
+ "notes": "All 14 ids have a verdict; none changed from the first agent. I re-ran every claimed kill with the first agent's file and with my trimmed file (5 tests, 12 gap mutants all fail on an assertion or on a crash that the mutant itself raises; original passes twice). The trimmed file drops two redundant params of the first file (under-the-move-floor reads; zero rate change) and asserts the state only for the two cannot_say cases. Equivalents 532:30 and 532:32 were attacked with a new 840-output sweep and held. Not verified: a zero headline movement end to end through the CLI (only through fit with entries written as the pipeline writes them, and number_fact checked for '0.00')."
+}

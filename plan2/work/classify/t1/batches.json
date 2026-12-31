@@ -1,0 +1,388 @@
+[
+ {
+  "name": "t1-cli-1",
+  "module": "analyst_iv_diagnose/cli.py",
+  "functions": [
+   "_diagnose"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/cli.py:223:7:cond:if-True"
+  ]
+ },
+ {
+  "name": "t1-cohorts-1",
+  "module": "analyst_iv_diagnose/cohorts.py",
+  "functions": [
+   "<module>",
+   "ContrastResult",
+   "InstallsResult",
+   "Interval",
+   "RetentionCell",
+   "older_cells",
+   "wilson"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/cohorts.py:32:15:int:0->1",
+   "analyst_iv_diagnose/cohorts.py:33:26:int:1->0",
+   "analyst_iv_diagnose/cohorts.py:35:18:int:3->4",
+   "analyst_iv_diagnose/cohorts.py:42:18:bool:True->False",
+   "analyst_iv_diagnose/cohorts.py:42:32:bool:True->False",
+   "analyst_iv_diagnose/cohorts.py:51:18:bool:True->False",
+   "analyst_iv_diagnose/cohorts.py:51:32:bool:True->False",
+   "analyst_iv_diagnose/cohorts.py:77:18:bool:True->False",
+   "analyst_iv_diagnose/cohorts.py:77:32:bool:True->False",
+   "analyst_iv_diagnose/cohorts.py:93:18:bool:True->False",
+   "analyst_iv_diagnose/cohorts.py:93:32:bool:True->False",
+   "analyst_iv_diagnose/cohorts.py:127:12:int:0->1",
+   "analyst_iv_diagnose/cohorts.py:170:33:cmp:LtE->Lt"
+  ]
+ },
+ {
+  "name": "t1-cohorts-2",
+  "module": "analyst_iv_diagnose/cohorts.py",
+  "functions": [
+   "_View._blank",
+   "_View.cohorts",
+   "_Window",
+   "_beyond",
+   "_cells",
+   "_segments",
+   "event_contrast",
+   "installs"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/cohorts.py:182:58:cond:comp-True",
+   "analyst_iv_diagnose/cohorts.py:196:32:int:0->1",
+   "analyst_iv_diagnose/cohorts.py:197:35:int:0->1",
+   "analyst_iv_diagnose/cohorts.py:212:24:boolop:Or->And",
+   "analyst_iv_diagnose/cohorts.py:276:42:int:7->8",
+   "analyst_iv_diagnose/cohorts.py:330:11:cond:if-False",
+   "analyst_iv_diagnose/cohorts.py:330:28:int:0->1",
+   "analyst_iv_diagnose/cohorts.py:362:7:cond:if-False",
+   "analyst_iv_diagnose/cohorts.py:362:19:boolop:Or->And",
+   "analyst_iv_diagnose/cohorts.py:378:49:elem:delete-0",
+   "analyst_iv_diagnose/cohorts.py:381:18:bool:True->False",
+   "analyst_iv_diagnose/cohorts.py:415:15:cond:if-True",
+   "analyst_iv_diagnose/cohorts.py:415:21:boolop:And->Or",
+   "analyst_iv_diagnose/cohorts.py:452:63:int:0->1",
+   "analyst_iv_diagnose/cohorts.py:456:17:int:0->1"
+  ]
+ },
+ {
+  "name": "t1-cohorts-3",
+  "module": "analyst_iv_diagnose/cohorts.py",
+  "functions": [
+   "_View.first_absent",
+   "_View.segment_sum"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/cohorts.py:460:88:bool:False->True",
+   "analyst_iv_diagnose/cohorts.py:466:23:elem:delete-0",
+   "analyst_iv_diagnose/cohorts.py:479:88:bool:False->True",
+   "analyst_iv_diagnose/cohorts.py:496:50:cond:comp-True"
+  ]
+ },
+ {
+  "name": "t1-computed-table-1",
+  "module": "analyst_iv_diagnose/computed_table.py",
+  "functions": [
+   "Computed",
+   "_entries",
+   "_other",
+   "_ratio_keys",
+   "_ratio_other",
+   "_retention",
+   "_whole",
+   "_written",
+   "label_of",
+   "ratio_cells",
+   "segment_names"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/computed_table.py:50:18:bool:True->False",
+   "analyst_iv_diagnose/computed_table.py:50:32:bool:True->False",
+   "analyst_iv_diagnose/computed_table.py:121:37:int:1->0",
+   "analyst_iv_diagnose/computed_table.py:163:32:boolop:And->Or",
+   "analyst_iv_diagnose/computed_table.py:232:40:cond:ifexp-False",
+   "analyst_iv_diagnose/computed_table.py:232:40:cond:ifexp-True",
+   "analyst_iv_diagnose/computed_table.py:283:17:bool:False->True",
+   "analyst_iv_diagnose/computed_table.py:284:18:bool:True->False",
+   "analyst_iv_diagnose/computed_table.py:388:19:boolop:Or->And",
+   "analyst_iv_diagnose/computed_table.py:470:13:int:0->1",
+   "analyst_iv_diagnose/computed_table.py:482:12:elem:delete-0",
+   "analyst_iv_diagnose/computed_table.py:484:12:elem:delete-2",
+   "analyst_iv_diagnose/computed_table.py:484:32:elem:delete-3",
+   "analyst_iv_diagnose/computed_table.py:539:13:int:0->1",
+   "analyst_iv_diagnose/computed_table.py:559:11:cond:comp-True",
+   "analyst_iv_diagnose/computed_table.py:809:28:boolop:And->Or"
+  ]
+ },
+ {
+  "name": "t1-decompose-1",
+  "module": "analyst_iv_diagnose/decompose.py",
+  "functions": [
+   "AdditiveRow",
+   "AdditiveSplit",
+   "Analysis",
+   "FunnelStep",
+   "Movement",
+   "RatioRow",
+   "RatioSplit",
+   "TotalEffects"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/decompose.py:35:18:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:35:32:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:51:18:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:51:32:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:62:18:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:62:32:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:80:18:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:80:32:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:93:18:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:93:32:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:101:18:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:101:32:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:111:18:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:111:32:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:125:18:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:125:32:bool:True->False"
+  ]
+ },
+ {
+  "name": "t1-decompose-2",
+  "module": "analyst_iv_diagnose/decompose.py",
+  "functions": [
+   "_analyse_funnel",
+   "_cell_name",
+   "_daily_rates",
+   "_daily_sums",
+   "_ratio_split",
+   "funnel",
+   "shapley"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/decompose.py:215:44:cmp:In->NotIn",
+   "analyst_iv_diagnose/decompose.py:234:78:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:350:66:cond:comp-True",
+   "analyst_iv_diagnose/decompose.py:474:84:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:546:63:int:1->0",
+   "analyst_iv_diagnose/decompose.py:571:21:int:0->1",
+   "analyst_iv_diagnose/decompose.py:616:81:bool:True->False",
+   "analyst_iv_diagnose/decompose.py:632:55:int:0->1"
+  ]
+ },
+ {
+  "name": "t1-diagnose-1",
+  "module": "analyst_iv_diagnose/diagnose.py",
+  "functions": [
+   "DiagnoseRequest",
+   "DiagnoseResult",
+   "Prepared",
+   "prepare",
+   "run_diagnosis"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/diagnose.py:104:18:bool:True->False",
+   "analyst_iv_diagnose/diagnose.py:104:32:bool:True->False",
+   "analyst_iv_diagnose/diagnose.py:115:18:bool:True->False",
+   "analyst_iv_diagnose/diagnose.py:115:32:bool:True->False",
+   "analyst_iv_diagnose/diagnose.py:124:18:bool:True->False",
+   "analyst_iv_diagnose/diagnose.py:124:32:bool:True->False",
+   "analyst_iv_diagnose/diagnose.py:233:23:elem:delete-0",
+   "analyst_iv_diagnose/diagnose.py:238:7:cond:if-True",
+   "analyst_iv_diagnose/diagnose.py:269:38:boolop:Or->And"
+  ]
+ },
+ {
+  "name": "t1-diagnose-2",
+  "module": "analyst_iv_diagnose/diagnose.py",
+  "functions": [
+   "_with_log"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/diagnose.py:364:50:cond:ifexp-True",
+   "analyst_iv_diagnose/diagnose.py:364:50:cond:ifexp-False",
+   "analyst_iv_diagnose/diagnose.py:364:55:cmp:Eq->NotEq",
+   "analyst_iv_diagnose/diagnose.py:364:63:str:append-X",
+   "analyst_iv_diagnose/diagnose.py:381:68:elem:delete-0",
+   "analyst_iv_diagnose/diagnose.py:383:54:cond:comp-True",
+   "analyst_iv_diagnose/diagnose.py:386:31:cond:ifexp-True",
+   "analyst_iv_diagnose/diagnose.py:386:49:cmp:Lt->LtE",
+   "analyst_iv_diagnose/diagnose.py:386:51:int:0->1",
+   "analyst_iv_diagnose/diagnose.py:387:60:cond:ifexp-True",
+   "analyst_iv_diagnose/diagnose.py:391:17:cond:ifexp-False"
+  ]
+ },
+ {
+  "name": "t1-diagnose-3",
+  "module": "analyst_iv_diagnose/diagnose.py",
+  "functions": [
+   "_retention_breakdown",
+   "_unreached",
+   "_with_retention"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/diagnose.py:410:14:elem:delete-0",
+   "analyst_iv_diagnose/diagnose.py:410:21:elem:delete-1",
+   "analyst_iv_diagnose/diagnose.py:410:41:elem:delete-0",
+   "analyst_iv_diagnose/diagnose.py:410:69:elem:delete-2",
+   "analyst_iv_diagnose/diagnose.py:418:38:str:append-X",
+   "analyst_iv_diagnose/diagnose.py:418:62:elem:delete-1",
+   "analyst_iv_diagnose/diagnose.py:428:27:cond:ifexp-False",
+   "analyst_iv_diagnose/diagnose.py:429:67:cond:ifexp-False",
+   "analyst_iv_diagnose/diagnose.py:429:67:cond:ifexp-True",
+   "analyst_iv_diagnose/diagnose.py:481:19:elem:delete-0",
+   "analyst_iv_diagnose/diagnose.py:485:24:cmp:Is->IsNot",
+   "analyst_iv_diagnose/diagnose.py:488:32:cmp:LtE->Lt",
+   "analyst_iv_diagnose/diagnose.py:511:31:cond:ifexp-True",
+   "analyst_iv_diagnose/diagnose.py:511:50:boolop:And->Or",
+   "analyst_iv_diagnose/diagnose.py:511:61:cmp:Lt->LtE",
+   "analyst_iv_diagnose/diagnose.py:511:63:int:0->1"
+  ]
+ },
+ {
+  "name": "t1-diagnose-4",
+  "module": "analyst_iv_diagnose/diagnose.py",
+  "functions": [
+   "_too_large",
+   "_what_it_holds"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/diagnose.py:589:19:elem:delete-0",
+   "analyst_iv_diagnose/diagnose.py:600:71:bool:True->False",
+   "analyst_iv_diagnose/diagnose.py:603:48:int:0->1"
+  ]
+ },
+ {
+  "name": "t1-draft-1",
+  "module": "analyst_iv_diagnose/draft.py",
+  "functions": [
+   "ClosedSets",
+   "DraftReport",
+   "Dropped",
+   "Expect",
+   "SectionRule",
+   "Sentence",
+   "_sentence",
+   "build_request"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/draft.py:123:18:bool:True->False",
+   "analyst_iv_diagnose/draft.py:123:32:bool:True->False",
+   "analyst_iv_diagnose/draft.py:179:18:bool:True->False",
+   "analyst_iv_diagnose/draft.py:179:32:bool:True->False",
+   "analyst_iv_diagnose/draft.py:191:18:bool:True->False",
+   "analyst_iv_diagnose/draft.py:191:32:bool:True->False",
+   "analyst_iv_diagnose/draft.py:220:18:bool:True->False",
+   "analyst_iv_diagnose/draft.py:220:32:bool:True->False",
+   "analyst_iv_diagnose/draft.py:235:18:bool:True->False",
+   "analyst_iv_diagnose/draft.py:235:32:bool:True->False",
+   "analyst_iv_diagnose/draft.py:243:18:bool:True->False",
+   "analyst_iv_diagnose/draft.py:243:32:bool:True->False",
+   "analyst_iv_diagnose/draft.py:415:7:cond:if-True",
+   "analyst_iv_diagnose/draft.py:614:27:elem:delete-0",
+   "analyst_iv_diagnose/draft.py:614:77:elem:delete-2"
+  ]
+ },
+ {
+  "name": "t1-errors-1",
+  "module": "analyst_iv_diagnose/errors.py",
+  "functions": [
+   "InputError.__init__"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/errors.py:20:8:call:pass"
+  ]
+ },
+ {
+  "name": "t1-events-1",
+  "module": "analyst_iv_diagnose/events.py",
+  "functions": [
+   "<module>",
+   "Candidates",
+   "Coverage",
+   "Relation",
+   "candidates"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/events.py:29:75:int:0->1",
+   "analyst_iv_diagnose/events.py:33:18:bool:True->False",
+   "analyst_iv_diagnose/events.py:33:32:bool:True->False",
+   "analyst_iv_diagnose/events.py:52:18:bool:True->False",
+   "analyst_iv_diagnose/events.py:52:32:bool:True->False",
+   "analyst_iv_diagnose/events.py:64:18:bool:True->False",
+   "analyst_iv_diagnose/events.py:64:32:bool:True->False",
+   "analyst_iv_diagnose/events.py:149:71:cmp:Eq->NotEq"
+  ]
+ },
+ {
+  "name": "t1-figures-1",
+  "module": "analyst_iv_diagnose/figures.py",
+  "functions": [
+   "<module>"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/figures.py:67:8:int:40->41",
+   "analyst_iv_diagnose/figures.py:68:18:int:80->81",
+   "analyst_iv_diagnose/figures.py:265:9:int:173->174",
+   "analyst_iv_diagnose/figures.py:267:9:int:1564->1565",
+   "analyst_iv_diagnose/figures.py:271:8:elem:delete-6",
+   "analyst_iv_diagnose/figures.py:271:9:int:8203->8204",
+   "analyst_iv_diagnose/figures.py:272:8:elem:delete-7",
+   "analyst_iv_diagnose/figures.py:272:9:int:8234->8235",
+   "analyst_iv_diagnose/figures.py:273:9:int:8288->8289",
+   "analyst_iv_diagnose/figures.py:276:8:elem:delete-11",
+   "analyst_iv_diagnose/figures.py:276:9:int:65279->65280",
+   "analyst_iv_diagnose/figures.py:276:17:int:65279->65280",
+   "analyst_iv_diagnose/figures.py:278:17:int:65528->65529",
+   "analyst_iv_diagnose/figures.py:279:8:elem:delete-14",
+   "analyst_iv_diagnose/figures.py:279:9:int:113824->113825",
+   "analyst_iv_diagnose/figures.py:279:18:int:113827->113828"
+  ]
+ },
+ {
+  "name": "t1-figures-2",
+  "module": "analyst_iv_diagnose/figures.py",
+  "functions": [
+   "<module>",
+   "Figure",
+   "Stamp",
+   "_as_fraction",
+   "_decimals_of",
+   "_figure",
+   "_within_the_limit",
+   "agrees",
+   "read_figure",
+   "scan"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/figures.py:280:8:elem:delete-15",
+   "analyst_iv_diagnose/figures.py:280:9:int:119155->119156",
+   "analyst_iv_diagnose/figures.py:281:18:int:921599->921600",
+   "analyst_iv_diagnose/figures.py:75:18:bool:True->False",
+   "analyst_iv_diagnose/figures.py:75:32:bool:True->False",
+   "analyst_iv_diagnose/figures.py:304:37:int:7->8",
+   "analyst_iv_diagnose/figures.py:381:32:cond:ifexp-True",
+   "analyst_iv_diagnose/figures.py:394:36:int:0->1",
+   "analyst_iv_diagnose/figures.py:419:58:int:1->0",
+   "analyst_iv_diagnose/figures.py:454:19:int:1->0",
+   "analyst_iv_diagnose/figures.py:465:18:bool:True->False",
+   "analyst_iv_diagnose/figures.py:465:32:bool:True->False",
+   "analyst_iv_diagnose/figures.py:572:29:int:40->41",
+   "analyst_iv_diagnose/figures.py:577:25:int:40->41",
+   "analyst_iv_diagnose/figures.py:603:7:cond:if-False",
+   "analyst_iv_diagnose/figures.py:654:41:int:1->0"
+  ]
+ },
+ {
+  "name": "t1-figures-3",
+  "module": "analyst_iv_diagnose/figures.py",
+  "functions": [
+   "spelled_quantities"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/figures.py:718:86:cond:comp-True"
+  ]
+ }
+]

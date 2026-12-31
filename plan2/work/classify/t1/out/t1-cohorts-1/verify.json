@@ -1,0 +1,124 @@
+{
+ "batch": "t1-cohorts-1",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:32:15:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "test": "tests/test_gap_t1_cohorts_1.py::test_a_window_with_a_missing_cell_after_one_not_yet_observable_is_missing",
+   "reason": "min() over the window's states keeps the first of a tie, and with one age unit per age a missing cell always precedes a not-yet-observable one (cohort_end grows along the window and base is the earlier window), which hides the tie; the reader (readers/retention.py 169-186) accepts a file whose rows of one age mix day and week units and nothing refuses it, so the tie is reachable. I confirmed the test passes twice on the original and fails on the mutant, and a differential through diagnose._retention_reads shows the mutant flips the D1 total from missing to not_yet_observable and drops the D1 movement (ages [1] -> []). Minor because only a mixed-unit age gets there.",
+   "evidence": "original: 3 passed (twice); mutant 32:15: FAILED, AssertionError {'all': 'not_yet_observable'} != {'all': 'missing'}; mutant 33:26 fails the same way; diagnose._retention_reads movement ages [1] on the original, [] on both mutants."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:33:26:int:1->0",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "test": "tests/test_gap_t1_cohorts_1.py::test_a_window_with_a_missing_cell_after_one_not_yet_observable_is_missing",
+   "reason": "Same tie as 32:15 from the other side (not_yet_observable becomes 0, equal to missing), killed by the same test. Refutation attempt: I looked for a single-unit input with a not-yet-observable cell before a missing one (windows base before current, cohort_end ascending, last_day monotone, OverflowError only for later cohorts) and found none, so only the mixed-unit file separates it.",
+   "evidence": "mutant 33:26: FAILED with AssertionError {'all': 'not_yet_observable'} != {'all': 'missing'}; the original passes; the differential through diagnose._retention_reads drops the D1 movement as for 32:15."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:35:18:int:3->4",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "_STRENGTH is read only as the key of min() at cohorts.py 189 and 438 (grep of src and tests finds no other use), so only the order of its four values counts; 0 < 1 < 2 < 4 orders the states as 0 < 1 < 2 < 3 and no two tie. I tried to refute it by brute force over every sequence of states up to length 4 and the minimum is identical.",
+   "evidence": "python brute force: min(seq, key=original) == min(seq, key=mutant) for all sequences of length 1 to 4 over the four states; grep -rn _STRENGTH src tests shows lines 31, 189 and 438 of cohorts.py only.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:42:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Interval: frozen=True->False changes only assignment to an attribute and hash() of the record (an unfrozen eq dataclass is unhashable). I tried to refute it by looking for any hash, attribute assignment or positional construction of the four records from run_diagnosis, the quality checks and the ledger writers, and found none; the records are only built by keyword in cohorts.py and only read in computed_table.py and quality.py. The first agent's equivalence stands.",
+   "evidence": "Own instrumentation of the original (hash, __setattr__ and positional-__init__ recorders on Interval, RetentionCell, ContrastResult, InstallsResult) over test_cohorts, test_computed_table, test_retention_pipeline, test_gate_states_retention: 289 passed, 0 hash, 0 setattr, 0 positional calls. grep of src: every construction is by keyword (cohorts.py 136, 148, 203, 296, 343), no hash(), set/dict key, cache, __match_args__ or setattr of these records; computed_table only reads attributes, and Computed holds dict fields so it is unhashable already.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:42:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Interval: kw_only=True->False changes only whether the record may be built from positional arguments. I tried to refute it by looking for any hash, attribute assignment or positional construction of the four records from run_diagnosis, the quality checks and the ledger writers, and found none; the records are only built by keyword in cohorts.py and only read in computed_table.py and quality.py. The first agent's equivalence stands.",
+   "evidence": "Own instrumentation of the original (hash, __setattr__ and positional-__init__ recorders on Interval, RetentionCell, ContrastResult, InstallsResult) over test_cohorts, test_computed_table, test_retention_pipeline, test_gate_states_retention: 289 passed, 0 hash, 0 setattr, 0 positional calls. grep of src: every construction is by keyword (cohorts.py 136, 148, 203, 296, 343), no hash(), set/dict key, cache, __match_args__ or setattr of these records; computed_table only reads attributes, and Computed holds dict fields so it is unhashable already.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:51:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "RetentionCell: frozen=True->False changes only assignment to an attribute and hash() of the record (an unfrozen eq dataclass is unhashable). I tried to refute it by looking for any hash, attribute assignment or positional construction of the four records from run_diagnosis, the quality checks and the ledger writers, and found none; the records are only built by keyword in cohorts.py and only read in computed_table.py and quality.py. The first agent's equivalence stands.",
+   "evidence": "Own instrumentation of the original (hash, __setattr__ and positional-__init__ recorders on Interval, RetentionCell, ContrastResult, InstallsResult) over test_cohorts, test_computed_table, test_retention_pipeline, test_gate_states_retention: 289 passed, 0 hash, 0 setattr, 0 positional calls. grep of src: every construction is by keyword (cohorts.py 136, 148, 203, 296, 343), no hash(), set/dict key, cache, __match_args__ or setattr of these records; computed_table only reads attributes, and Computed holds dict fields so it is unhashable already.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:51:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "RetentionCell: kw_only=True->False changes only whether the record may be built from positional arguments. I tried to refute it by looking for any hash, attribute assignment or positional construction of the four records from run_diagnosis, the quality checks and the ledger writers, and found none; the records are only built by keyword in cohorts.py and only read in computed_table.py and quality.py. The first agent's equivalence stands.",
+   "evidence": "Own instrumentation of the original (hash, __setattr__ and positional-__init__ recorders on Interval, RetentionCell, ContrastResult, InstallsResult) over test_cohorts, test_computed_table, test_retention_pipeline, test_gate_states_retention: 289 passed, 0 hash, 0 setattr, 0 positional calls. grep of src: every construction is by keyword (cohorts.py 136, 148, 203, 296, 343), no hash(), set/dict key, cache, __match_args__ or setattr of these records; computed_table only reads attributes, and Computed holds dict fields so it is unhashable already.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:77:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "ContrastResult: frozen=True->False changes only assignment to an attribute and hash() of the record (an unfrozen eq dataclass is unhashable). I tried to refute it by looking for any hash, attribute assignment or positional construction of the four records from run_diagnosis, the quality checks and the ledger writers, and found none; the records are only built by keyword in cohorts.py and only read in computed_table.py and quality.py. The first agent's equivalence stands.",
+   "evidence": "Own instrumentation of the original (hash, __setattr__ and positional-__init__ recorders on Interval, RetentionCell, ContrastResult, InstallsResult) over test_cohorts, test_computed_table, test_retention_pipeline, test_gate_states_retention: 289 passed, 0 hash, 0 setattr, 0 positional calls. grep of src: every construction is by keyword (cohorts.py 136, 148, 203, 296, 343), no hash(), set/dict key, cache, __match_args__ or setattr of these records; computed_table only reads attributes, and Computed holds dict fields so it is unhashable already.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:77:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "ContrastResult: kw_only=True->False changes only whether the record may be built from positional arguments. I tried to refute it by looking for any hash, attribute assignment or positional construction of the four records from run_diagnosis, the quality checks and the ledger writers, and found none; the records are only built by keyword in cohorts.py and only read in computed_table.py and quality.py. The first agent's equivalence stands.",
+   "evidence": "Own instrumentation of the original (hash, __setattr__ and positional-__init__ recorders on Interval, RetentionCell, ContrastResult, InstallsResult) over test_cohorts, test_computed_table, test_retention_pipeline, test_gate_states_retention: 289 passed, 0 hash, 0 setattr, 0 positional calls. grep of src: every construction is by keyword (cohorts.py 136, 148, 203, 296, 343), no hash(), set/dict key, cache, __match_args__ or setattr of these records; computed_table only reads attributes, and Computed holds dict fields so it is unhashable already.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:93:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "InstallsResult: frozen=True->False changes only assignment to an attribute and hash() of the record (an unfrozen eq dataclass is unhashable). I tried to refute it by looking for any hash, attribute assignment or positional construction of the four records from run_diagnosis, the quality checks and the ledger writers, and found none; the records are only built by keyword in cohorts.py and only read in computed_table.py and quality.py. The first agent's equivalence stands.",
+   "evidence": "Own instrumentation of the original (hash, __setattr__ and positional-__init__ recorders on Interval, RetentionCell, ContrastResult, InstallsResult) over test_cohorts, test_computed_table, test_retention_pipeline, test_gate_states_retention: 289 passed, 0 hash, 0 setattr, 0 positional calls. grep of src: every construction is by keyword (cohorts.py 136, 148, 203, 296, 343), no hash(), set/dict key, cache, __match_args__ or setattr of these records; computed_table only reads attributes, and Computed holds dict fields so it is unhashable already.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:93:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "InstallsResult: kw_only=True->False changes only whether the record may be built from positional arguments. I tried to refute it by looking for any hash, attribute assignment or positional construction of the four records from run_diagnosis, the quality checks and the ledger writers, and found none; the records are only built by keyword in cohorts.py and only read in computed_table.py and quality.py. The first agent's equivalence stands.",
+   "evidence": "Own instrumentation of the original (hash, __setattr__ and positional-__init__ recorders on Interval, RetentionCell, ContrastResult, InstallsResult) over test_cohorts, test_computed_table, test_retention_pipeline, test_gate_states_retention: 289 passed, 0 hash, 0 setattr, 0 positional calls. grep of src: every construction is by keyword (cohorts.py 136, 148, 203, 296, 343), no hash(), set/dict key, cache, __match_args__ or setattr of these records; computed_table only reads attributes, and Computed holds dict fields so it is unhashable already.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:127:12:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t1_cohorts_1.py::test_wilson_of_a_cohort_of_one_is_an_interval_and_not_a_refusal",
+   "reason": "n <= 1 refuses a cohort of one, a valid size: retention_cells calls wilson for every window with size > 0, so a segment whose window holds one install ends the run with ValueError (diagnose does not catch it around retention_cells). The reference 0.2065 to 1.0 is n/(n+z^2) = 1/4.8415, worked out apart from the code. The test passes twice on the original and fails on the mutant with the ValueError that the mutant raises; it would be cheaper as one more row of test_wilson_matches_the_reference_values (I verified that row kills the mutant too).",
+   "evidence": "original: 3 passed (twice); mutant: FAILED, ValueError: a cohort of no one has no interval, raised by wilson(1, 1); as a parametrize row 'a-cohort-of-one-is-an-interval' of the existing test it also fails on the mutant and passes on the original."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:170:33:cmp:LtE->Lt",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t1_cohorts_1.py::test_the_older_pair_is_made_when_the_table_starts_on_the_last_day_of_the_window_before",
+   "reason": "The older pair is made when the table holds a cohort on or before the last day of the window before (11-15); with Lt a table whose first cohort is 11-15 gets no W0 cells. This is more than format: quality._segment_sums reads older_cells, so for a table starting 11-15 whose 11-15 rows do not add up (iOS bumped by one) the original reports two 'rows of platform do not add to the all row' faults and the mutant reports none, a checked property lost. The test passes twice on the original and fails on the mutant; it would fit as one more row of the existing older-pair parametrization (verified), so I raise severity from format to result and keep the verdict.",
+   "evidence": "original: 3 passed (twice); mutant: FAILED assert [] == [('all','missing',False,None), ...]. Differential: original older cells missing/missing/missing with _segment_sums = 2 faults; mutant older cells [] and _segment_sums = []. A parametrize row 'the-table-starts-on-the-last-day-of-the-window-before' of the existing test also kills it."
+  }
+ ],
+ "test_file": "",
+ "notes": "All 13 ids carry a final verdict; no first-agent verdict changed. Gaps 32:15, 33:26, 127:12, 170:33 are proven with the first agent file tests/test_gap_t1_cohorts_1.py (3 passed twice on the original; each mutant fails its node with a behavioural failure, 127:12 with the ValueError the mutant raises). 170:33 severity raised from format to result (a failed segment-sum check disappears). 32:15 and 33:26 are only reachable through a file that mixes day and week units inside one age, which the reader accepts; for one unit per age they are equivalent, so the severity stays minor. Two of the three tests (wilson 1 of 1, table starting 11-15) could be one extra row each of test_wilson_matches_the_reference_values and of the older-pair parametrization instead of new functions; both rows were verified to kill their mutants. Equivalents 35:18 and the eight dataclass flags were not refuted (brute-force order check; hash/setattr/positional instrumentation over 289 tests plus grep). Unverified: the full suite was not run, and hashing on a code path no test and no grep hit reaches."
+}

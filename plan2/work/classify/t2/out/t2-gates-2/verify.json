@@ -1,0 +1,61 @@
+{
+ "batch": "t2-gates-2",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/gates.py:743:72:cond:ifexp-True",
+   "final_verdict": "unreachable",
+   "severity": "none",
+   "changed": true,
+   "reason": "The empty arm of `if unseen` (no check not_checkable) cannot occur in any run: quality.run_checks hard-codes late_arriving_data as not_checkable (contract: 'not_checkable on every file-only run'), the check entries are written only from computed.checks, and no ledger is read from a file. The first agent test reaches the arm only by forging a `passed` entry for late_arriving_data in a hand-built ledger. Recording _checks_read over 282 non-failed calls in test_gate_states, test_gates and test_report gave late_arriving_data not_checkable every time and 4 or 5 unseen checks, never 0, so `if True` equals the original on every reachable input.",
+   "evidence": "quality.py run_checks: _check('late_arriving_data','not_checkable', ...) unconditional; recorder over 282 calls: {(4,'not_checkable'):281,(5,'not_checkable'):1}; the first agent case no-check-left-to-name fails on the mutant only because it forges the passed state (my file without it passes on the mutant: 4 passed)",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:761:40:cond:ifexp-False",
+   "final_verdict": "gap",
+   "severity": "format",
+   "changed": false,
+   "reason": "Confirmed: W0 beyond_all is reachable from real data (it is the base_window_unusual blocker, contract section 9 table) and the contract prints the flag beside condition 2 of every gate line; with the mutant the line states the opposite ('no base_window_unusual'). The test passes twice on the original and fails on the mutant with an assertion on the condition 2 line. Minimal: one parametrized case with the existing helpers.",
+   "evidence": "original: 4 passed twice; mutant: E - yond_all (base_window_unusual) / + yond_all (no base_window_unusual)",
+   "test": "tests/test_gap_t2_gates_2_v.py::test_the_gate_line_reads_these_conditions_of_ev5[an-unusual-base-window]"
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:817:7:cond:if-False",
+   "final_verdict": "gap",
+   "severity": "format",
+   "changed": false,
+   "reason": "Confirmed: a failed check (real partial_window failure), a day pair or a non-additive headline give no rivals and condition 7 must still carry gate.rival; the mutant returns an empty reading so the line is '  7 order'. The line goes to the prompt and the report json. One case with the shared FAILED_CHECK put; it fails on the mutant with an assertion on the condition 7 line.",
+   "evidence": "original: 4 passed twice; mutant: assert '  7 order' == '  7 order; rival acquisition: not read'",
+   "test": "tests/test_gap_t2_gates_2_v.py::test_the_gate_line_reads_these_conditions_of_ev5[no-rival-read]"
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:824:11:cond:if-True",
+   "final_verdict": "gap",
+   "severity": "format",
+   "changed": false,
+   "reason": "Confirmed: contract D16 order says a rival whose installs rose by move_floor or more is does_not_fit and needs no investigate sentence; the mutant prints the 'needs an investigate sentence' clause for it. Reachable with real data (installs up 15% against a net fall). The verifier reads rival.fit, not the printed text, so verdicts are unchanged and I rate it format, not result as the first agent did; the verdict is the same. The case passes on the original twice and fails on the mutant on the trailing ';'.",
+   "evidence": "original: 4 passed twice; mutant: '  7 order; ... does_not_fit (iOS installs +15.00%);' != '... +15.00%)'",
+   "test": "tests/test_gap_t2_gates_2_v.py::test_the_gate_line_reads_these_conditions_of_ev5[a-refused-rival-needs-no-sentence]"
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:824:43:str:append-X",
+   "final_verdict": "gap",
+   "severity": "format",
+   "changed": false,
+   "reason": "Confirmed: 'does_not_fitX' is never a fit state, so the mutant behaves like `if True` at 824:11 and the same case kills it (both applied separately and both failed on the same assertion). Same severity argument as 824:11: printed instruction, verifier unchanged.",
+   "evidence": "original: 4 passed twice; mutant: same assertion as 824:11 (trailing ';' on the does_not_fit rival)",
+   "test": "tests/test_gap_t2_gates_2_v.py::test_the_gate_line_reads_these_conditions_of_ev5[a-refused-rival-needs-no-sentence]"
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:849:74:cmp:Gt->GtE",
+   "final_verdict": "gap",
+   "severity": "format",
+   "changed": false,
+   "reason": "Confirmed: a logged campaign (marketing_calendar only) is a real rival of a release event and gate.rival, a ledger entry the model may cite, then reads 'a read_source of  or marketing_calendar' with the mutant. The test runs the real pipeline with the PUSH row, passes twice on the original and fails on the mutant on the gate.rival text. One test is enough; condition 7 uses the same helper.",
+   "evidence": "original: 4 passed twice; mutant: gate.rival ends '... discharged only by a read_source of  or marketing_calendar'",
+   "test": "tests/test_gap_t2_gates_2_v.py::test_a_rival_with_one_source_names_it_alone"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t2/out/t2-gates-2/test_gap_t2_gates_2_v.py",
+ "notes": "Verifier. Test file is the first agent file minus the case no-check-left-to-name (4 cases in 2 functions kill 5 of 6 mutants). Mutant 743:72 is judged unreachable, so its test is dropped under the CLAUDE.md rule; if the owner prefers to pin the gate line for a hand-built all-passed ledger, the first agent case kills it. Not run: the rest of the suite against the new file. Note: cls.py test needs an absolute DEST (a relative DEST makes PYTHONPATH relative and the package is imported from the sandbox)."
+}

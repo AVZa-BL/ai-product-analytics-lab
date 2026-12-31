@@ -1,0 +1,135 @@
+{
+ "batch": "t1-decompose-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/decompose.py:35:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "frozen=True only makes setattr/delattr raise FrozenInstanceError and generates __hash__; no code in src does either to AdditiveRow (AST scan of src: the only attribute stores are `self.x` in cohorts, errors, ledger and repair; no hash/setattr/delattr call; no set, dict key or cache holds these objects).",
+   "evidence": "Differential probe: the mutant changes only direct misuse (hash(obj) raises TypeError, obj.attr = v succeeds). Instrumented the original (record every __hash__, external __setattr__/__delattr__ and positional __init__ of the 8 classes) over 839 pipeline tests (test_decompose, test_decompose_ratio, test_funnel, test_computed_table, test_events, test_diagnose, test_ratio_pipeline, test_planted_ratio, test_retention_pipeline, test_tables, test_each_form): 0 hash, 0 setattr, 0 delattr events, thousands of constructions. Analysis holds dict fields so it is unhashable in the original too."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:35:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "kw_only=True only makes positional construction of AdditiveRow a TypeError (and empties __match_args__); all 14 constructor calls of the 8 classes in src (decompose.py, computed_table.py) pass keywords only (AST check), dataclasses.replace builds with **changes, and there is no match statement or subclass.",
+   "evidence": "Differential probe: the mutant only makes AdditiveRow(*values) accepted instead of TypeError. Instrumented run of the original over 839 pipeline tests recorded 0 positional constructions; AST scan of src: 14 constructor calls, positional=0 in each."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:51:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "frozen=True only makes setattr/delattr raise FrozenInstanceError and generates __hash__; no code in src does either to AdditiveSplit (AST scan of src: the only attribute stores are `self.x` in cohorts, errors, ledger and repair; no hash/setattr/delattr call; no set, dict key or cache holds these objects).",
+   "evidence": "Differential probe: the mutant changes only direct misuse (hash(obj) raises TypeError, obj.attr = v succeeds). Instrumented the original (record every __hash__, external __setattr__/__delattr__ and positional __init__ of the 8 classes) over 839 pipeline tests (test_decompose, test_decompose_ratio, test_funnel, test_computed_table, test_events, test_diagnose, test_ratio_pipeline, test_planted_ratio, test_retention_pipeline, test_tables, test_each_form): 0 hash, 0 setattr, 0 delattr events, thousands of constructions. Analysis holds dict fields so it is unhashable in the original too."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:51:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "kw_only=True only makes positional construction of AdditiveSplit a TypeError (and empties __match_args__); all 14 constructor calls of the 8 classes in src (decompose.py, computed_table.py) pass keywords only (AST check), dataclasses.replace builds with **changes, and there is no match statement or subclass.",
+   "evidence": "Differential probe: the mutant only makes AdditiveSplit(*values) accepted instead of TypeError. Instrumented run of the original over 839 pipeline tests recorded 0 positional constructions; AST scan of src: 14 constructor calls, positional=0 in each."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:62:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "frozen=True only makes setattr/delattr raise FrozenInstanceError and generates __hash__; no code in src does either to RatioRow (AST scan of src: the only attribute stores are `self.x` in cohorts, errors, ledger and repair; no hash/setattr/delattr call; no set, dict key or cache holds these objects).",
+   "evidence": "Differential probe: the mutant changes only direct misuse (hash(obj) raises TypeError, obj.attr = v succeeds). Instrumented the original (record every __hash__, external __setattr__/__delattr__ and positional __init__ of the 8 classes) over 839 pipeline tests (test_decompose, test_decompose_ratio, test_funnel, test_computed_table, test_events, test_diagnose, test_ratio_pipeline, test_planted_ratio, test_retention_pipeline, test_tables, test_each_form): 0 hash, 0 setattr, 0 delattr events, thousands of constructions. Analysis holds dict fields so it is unhashable in the original too."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:62:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "kw_only=True only makes positional construction of RatioRow a TypeError (and empties __match_args__); all 14 constructor calls of the 8 classes in src (decompose.py, computed_table.py) pass keywords only (AST check), dataclasses.replace builds with **changes, and there is no match statement or subclass.",
+   "evidence": "Differential probe: the mutant only makes RatioRow(*values) accepted instead of TypeError. Instrumented run of the original over 839 pipeline tests recorded 0 positional constructions; AST scan of src: 14 constructor calls, positional=0 in each."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:80:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "frozen=True only makes setattr/delattr raise FrozenInstanceError and generates __hash__; no code in src does either to RatioSplit (AST scan of src: the only attribute stores are `self.x` in cohorts, errors, ledger and repair; no hash/setattr/delattr call; no set, dict key or cache holds these objects).",
+   "evidence": "Differential probe: the mutant changes only direct misuse (hash(obj) raises TypeError, obj.attr = v succeeds). Instrumented the original (record every __hash__, external __setattr__/__delattr__ and positional __init__ of the 8 classes) over 839 pipeline tests (test_decompose, test_decompose_ratio, test_funnel, test_computed_table, test_events, test_diagnose, test_ratio_pipeline, test_planted_ratio, test_retention_pipeline, test_tables, test_each_form): 0 hash, 0 setattr, 0 delattr events, thousands of constructions. Analysis holds dict fields so it is unhashable in the original too."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:80:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "kw_only=True only makes positional construction of RatioSplit a TypeError (and empties __match_args__); all 14 constructor calls of the 8 classes in src (decompose.py, computed_table.py) pass keywords only (AST check), dataclasses.replace builds with **changes, and there is no match statement or subclass.",
+   "evidence": "Differential probe: the mutant only makes RatioSplit(*values) accepted instead of TypeError. Instrumented run of the original over 839 pipeline tests recorded 0 positional constructions; AST scan of src: 14 constructor calls, positional=0 in each."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:93:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "frozen=True only makes setattr/delattr raise FrozenInstanceError and generates __hash__; no code in src does either to TotalEffects (AST scan of src: the only attribute stores are `self.x` in cohorts, errors, ledger and repair; no hash/setattr/delattr call; no set, dict key or cache holds these objects).",
+   "evidence": "Differential probe: the mutant changes only direct misuse (hash(obj) raises TypeError, obj.attr = v succeeds). Instrumented the original (record every __hash__, external __setattr__/__delattr__ and positional __init__ of the 8 classes) over 839 pipeline tests (test_decompose, test_decompose_ratio, test_funnel, test_computed_table, test_events, test_diagnose, test_ratio_pipeline, test_planted_ratio, test_retention_pipeline, test_tables, test_each_form): 0 hash, 0 setattr, 0 delattr events, thousands of constructions. Analysis holds dict fields so it is unhashable in the original too."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:93:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "kw_only=True only makes positional construction of TotalEffects a TypeError (and empties __match_args__); all 14 constructor calls of the 8 classes in src (decompose.py, computed_table.py) pass keywords only (AST check), dataclasses.replace builds with **changes, and there is no match statement or subclass.",
+   "evidence": "Differential probe: the mutant only makes TotalEffects(*values) accepted instead of TypeError. Instrumented run of the original over 839 pipeline tests recorded 0 positional constructions; AST scan of src: 14 constructor calls, positional=0 in each."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:101:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "frozen=True only makes setattr/delattr raise FrozenInstanceError and generates __hash__; no code in src does either to FunnelStep (AST scan of src: the only attribute stores are `self.x` in cohorts, errors, ledger and repair; no hash/setattr/delattr call; no set, dict key or cache holds these objects).",
+   "evidence": "Differential probe: the mutant changes only direct misuse (hash(obj) raises TypeError, obj.attr = v succeeds). Instrumented the original (record every __hash__, external __setattr__/__delattr__ and positional __init__ of the 8 classes) over 839 pipeline tests (test_decompose, test_decompose_ratio, test_funnel, test_computed_table, test_events, test_diagnose, test_ratio_pipeline, test_planted_ratio, test_retention_pipeline, test_tables, test_each_form): 0 hash, 0 setattr, 0 delattr events, thousands of constructions. Analysis holds dict fields so it is unhashable in the original too."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:101:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "kw_only=True only makes positional construction of FunnelStep a TypeError (and empties __match_args__); all 14 constructor calls of the 8 classes in src (decompose.py, computed_table.py) pass keywords only (AST check), dataclasses.replace builds with **changes, and there is no match statement or subclass.",
+   "evidence": "Differential probe: the mutant only makes FunnelStep(*values) accepted instead of TypeError. Instrumented run of the original over 839 pipeline tests recorded 0 positional constructions; AST scan of src: 14 constructor calls, positional=0 in each."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:111:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "frozen=True only makes setattr/delattr raise FrozenInstanceError and generates __hash__; no code in src does either to Movement (AST scan of src: the only attribute stores are `self.x` in cohorts, errors, ledger and repair; no hash/setattr/delattr call; no set, dict key or cache holds these objects).",
+   "evidence": "Differential probe: the mutant changes only direct misuse (hash(obj) raises TypeError, obj.attr = v succeeds). Instrumented the original (record every __hash__, external __setattr__/__delattr__ and positional __init__ of the 8 classes) over 839 pipeline tests (test_decompose, test_decompose_ratio, test_funnel, test_computed_table, test_events, test_diagnose, test_ratio_pipeline, test_planted_ratio, test_retention_pipeline, test_tables, test_each_form): 0 hash, 0 setattr, 0 delattr events, thousands of constructions. Analysis holds dict fields so it is unhashable in the original too."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:111:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "kw_only=True only makes positional construction of Movement a TypeError (and empties __match_args__); all 14 constructor calls of the 8 classes in src (decompose.py, computed_table.py) pass keywords only (AST check), dataclasses.replace builds with **changes, and there is no match statement or subclass.",
+   "evidence": "Differential probe: the mutant only makes Movement(*values) accepted instead of TypeError. Instrumented run of the original over 839 pipeline tests recorded 0 positional constructions; AST scan of src: 14 constructor calls, positional=0 in each."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:125:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "frozen=True only makes setattr/delattr raise FrozenInstanceError and generates __hash__; no code in src does either to Analysis (AST scan of src: the only attribute stores are `self.x` in cohorts, errors, ledger and repair; no hash/setattr/delattr call; no set, dict key or cache holds these objects).",
+   "evidence": "Differential probe: the mutant changes only direct misuse (hash(obj) raises TypeError, obj.attr = v succeeds). Instrumented the original (record every __hash__, external __setattr__/__delattr__ and positional __init__ of the 8 classes) over 839 pipeline tests (test_decompose, test_decompose_ratio, test_funnel, test_computed_table, test_events, test_diagnose, test_ratio_pipeline, test_planted_ratio, test_retention_pipeline, test_tables, test_each_form): 0 hash, 0 setattr, 0 delattr events, thousands of constructions. Analysis holds dict fields so it is unhashable in the original too."
+  },
+  {
+   "id": "analyst_iv_diagnose/decompose.py:125:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "kw_only=True only makes positional construction of Analysis a TypeError (and empties __match_args__); all 14 constructor calls of the 8 classes in src (decompose.py, computed_table.py) pass keywords only (AST check), dataclasses.replace builds with **changes, and there is no match statement or subclass.",
+   "evidence": "Differential probe: the mutant only makes Analysis(*values) accepted instead of TypeError. Instrumented run of the original over 839 pipeline tests recorded 0 positional constructions; AST scan of src: 14 constructor calls, positional=0 in each."
+  }
+ ],
+ "test_file": "",
+ "notes": "All 16 survivors are decorator flags on the 8 result dataclasses of decompose.py: N:18 is frozen=True->False, N:32 is kw_only=True->False. No test, design or contract text fixes either flag for these internal result types (docs/design has no mention of frozen, immutable or keyword-only); immutability is pinned where a property depends on it (test_ledger: a Fact cannot be changed; test_report: a Diagnosis cannot change between check and write) but nothing here is mutated, hashed or built by position. Verdict equivalent for all 16 for the code as it stands; unverified: future code that would mutate, hash or positionally build these objects (no test could catch that today either). No test written, per CLAUDE.md (a test of a decorator flag guards no behaviour)."
+}

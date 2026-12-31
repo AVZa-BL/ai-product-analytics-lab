@@ -1,0 +1,119 @@
+{
+ "batch": "t2-hypotheses-2",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:529:13:elem:delete-0",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "The mutant drops the headline-movement entry (net.id) from the reads of every installs fit, the under-the-floor cannot_say included. The reads tuple of the installs fit is printed as `entries read:` in the fit line of a hypothesis and no test looked at the reads of an installs fit, only at its state and words.",
+   "evidence": "tests/test_gap_t2_hypotheses_2.py::test_the_installs_fit_reads_the_movement_then_the_installs_change_then_its_timing (both params): original 2 passed (run twice); mutant: failed, assert ('E2', 'E4', 'E5', 'E3') == ('E1', 'E2', 'E4', 'E5', 'E3') and assert ('E2',) == ('E1', 'E2')",
+   "test": "tests/test_gap_t2_hypotheses_2.py::test_the_installs_fit_reads_the_movement_then_the_installs_change_then_its_timing"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:529:19:elem:delete-1",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "The mutant drops the installs change entry (change.id) from the reads of every installs fit, the under-the-floor cannot_say included. The reads tuple of the installs fit is printed as `entries read:` in the fit line of a hypothesis and no test looked at the reads of an installs fit, only at its state and words.",
+   "evidence": "tests/test_gap_t2_hypotheses_2.py::test_the_installs_fit_reads_the_movement_then_the_installs_change_then_its_timing (both params): original 2 passed (run twice); mutant: failed, assert ('E1', 'E4', 'E5', 'E3') == ('E1', 'E2', 'E4', 'E5', 'E3') and assert ('E1',) == ('E1', 'E2')",
+   "test": "tests/test_gap_t2_hypotheses_2.py::test_the_installs_fit_reads_the_movement_then_the_installs_change_then_its_timing"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:532:30:cmp:Lt->LtE",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "`percent <= 0` differs from `percent < 0` only at percent == 0, and line 530 has already returned cannot_say for every abs(percent) < MOVE_FLOOR*100 = 10 (MOVE_FLOOR is a fixed Final constant, no header key sets it), so line 532 only sees abs(percent) >= 10.",
+   "evidence": "Differential sweep through hypotheses.fit on original and mutant, 72 inputs (24 installs percents incl. 0, -0.00, 0.01, 0.5, 0.99, 1, +-9.99, +-10, +-10.01, +-100 x net -7.99/0.00/7.99, with timing rows for both sides): state, unread, reads and detail hash identical (9f48790addfa8c94). Guard: hypotheses.py line 530.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:532:32:int:0->1",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "`percent < 1` differs from `percent < 0` only for 0 <= percent < 1, and the guard on line 530 returns cannot_say for every abs(percent) < 10 before line 532, so no percent in that range gets there (MOVE_FLOOR is a fixed constant).",
+   "evidence": "Same 72-input differential sweep on original and mutant, identical output hash 9f48790addfa8c94, including percents 0, 0.01, 0.5, 0.99. Guard: hypotheses.py line 530.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:538:18:elem:delete-0",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "The mutant drops first.id (the first day below or above the base week) from the reads of an installs fit that prints its timing. The reads tuple of the installs fit is printed as `entries read:` in the fit line of a hypothesis and no test looked at the reads of an installs fit, only at its state and words.",
+   "evidence": "tests/test_gap_t2_hypotheses_2.py::test_the_installs_fit_reads_the_movement_then_the_installs_change_then_its_timing ([a-fit-with-its-timing]): original 2 passed (run twice); mutant: failed, assert ('E1', 'E2', 'E5', 'E3') == ('E1', 'E2', 'E4', 'E5', 'E3')",
+   "test": "tests/test_gap_t2_hypotheses_2.py::test_the_installs_fit_reads_the_movement_then_the_installs_change_then_its_timing"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:538:28:elem:delete-1",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "The mutant drops days.id (the count of days below or above the base week) from the reads of an installs fit that prints its timing. The reads tuple of the installs fit is printed as `entries read:` in the fit line of a hypothesis and no test looked at the reads of an installs fit, only at its state and words.",
+   "evidence": "tests/test_gap_t2_hypotheses_2.py::test_the_installs_fit_reads_the_movement_then_the_installs_change_then_its_timing ([a-fit-with-its-timing]): original 2 passed (run twice); mutant: failed, assert ('E1', 'E2', 'E4', 'E3') == ('E1', 'E2', 'E4', 'E5', 'E3')",
+   "test": "tests/test_gap_t2_hypotheses_2.py::test_the_installs_fit_reads_the_movement_then_the_installs_change_then_its_timing"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:538:35:elem:delete-2",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "The mutant drops length.id (the length of the window) from the reads of an installs fit that prints its timing. The reads tuple of the installs fit is printed as `entries read:` in the fit line of a hypothesis and no test looked at the reads of an installs fit, only at its state and words.",
+   "evidence": "tests/test_gap_t2_hypotheses_2.py::test_the_installs_fit_reads_the_movement_then_the_installs_change_then_its_timing ([a-fit-with-its-timing]): original 2 passed (run twice); mutant: failed, assert ('E1', 'E2', 'E4', 'E5') == ('E1', 'E2', 'E4', 'E5', 'E3')",
+   "test": "tests/test_gap_t2_hypotheses_2.py::test_the_installs_fit_reads_the_movement_then_the_installs_change_then_its_timing"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:543:32:arith:Mult->Div",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "Quotient and product have the same sign for any nonzero net, so the mutant differs only when the headline net change is 0 (written as `0.00`, a zero with no sign), where it raises ZeroDivisionError instead of returning does_not_fit. No test gave the installs fit a zero movement.",
+   "evidence": "tests/test_gap_t2_hypotheses_2.py::test_the_installs_fit_the_sign_of_the_movement_whatever_its_size_or_unit[no-movement-no-sign]: original 2 passed (run twice); mutant: failed, ZeroDivisionError: Fraction(1, 0) raised in _read_installs. Also killed by the same case: 543:53.",
+   "test": "tests/test_gap_t2_hypotheses_2.py::test_the_installs_fit_the_sign_of_the_movement_whatever_its_size_or_unit"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:543:53:cmp:Gt->GtE",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "With a net movement of 0 (written `0.00`) and installs changed by 10% or more, the original says does_not_fit (a zero movement has no sign to move with); the mutant says `fits`, a rival that fits a headline that did not move. No test used a zero movement.",
+   "evidence": "tests/test_gap_t2_hypotheses_2.py::test_the_installs_fit_the_sign_of_the_movement_whatever_its_size_or_unit[no-movement-no-sign]: original 2 passed (run twice); mutant: failed, assert 'fits' == 'does_not_fit'.",
+   "test": "tests/test_gap_t2_hypotheses_2.py::test_the_installs_fit_the_sign_of_the_movement_whatever_its_size_or_unit"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:543:55:int:0->1",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "The product of the installs percent and the net is only compared with 0 in the original; with 1 the verdict flips to does_not_fit whenever the net is in points of a rate (a retention headline: change_pp = -0.0208) and the installs moved less than about 48%, because percent * net is then under 1. The existing cases used net in percent (-7.99) or a pair whose product (1.03) was just over 1.",
+   "evidence": "tests/test_gap_t2_hypotheses_2.py::test_the_installs_fit_the_sign_of_the_movement_whatever_its_size_or_unit[a-movement-in-points] (change_pp -0.020846, installs -10.00): original 2 passed (run twice); mutant: failed, assert 'does_not_fit' == 'fits'.",
+   "test": "tests/test_gap_t2_hypotheses_2.py::test_the_installs_fit_the_sign_of_the_movement_whatever_its_size_or_unit"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:595:7:cond:if-False",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "When the headline movement is withheld or absent (a failed check withholds it; verified on the case with `data_through` mid-day, where _net_change is None) the original returns cannot_say with the contrast phrase; without the guard a segment is read with net None and crashes with AttributeError. The old no-net case used an event with no contrast, which returns the same cannot_say through _read_contrast.",
+   "evidence": "tests/test_gap_t2_hypotheses_2.py::test_a_rate_is_cannot_say_when_the_movement_of_the_headline_is_withheld: original 1 passed (run twice); mutant: failed, AttributeError: 'NoneType' object has no attribute 'location' in _read_rate.",
+   "test": "tests/test_gap_t2_hypotheses_2.py::test_a_rate_is_cannot_say_when_the_movement_of_the_headline_is_withheld"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:613:33:arith:Mult->Div",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "Quotient and product of change and net have the same sign unless net is 0, where the original has sign 0 and returns cannot_say (does not exclude zero) and the mutant raises ZeroDivisionError. No test combined a zero movement with a contrast.",
+   "evidence": "tests/test_gap_t2_hypotheses_2.py::test_a_contrast_or_a_movement_with_no_sign_is_neither_the_same_sign_nor_the_opposite[no-movement]: original 2 passed (run twice); mutant: failed, ZeroDivisionError: Fraction(1, 0) raised in _decide. Also killed by the same case: 615:12 and 617:14.",
+   "test": "tests/test_gap_t2_hypotheses_2.py::test_a_contrast_or_a_movement_with_no_sign_is_neither_the_same_sign_nor_the_opposite"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:615:12:cmp:Gt->GtE",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "A zero movement with a point estimate whose interval excludes zero has sign 0; the original does not call that the same sign (cannot_say, does not exclude zero), the mutant states `same sign, size not read`, a verdict on a headline that did not move.",
+   "evidence": "tests/test_gap_t2_hypotheses_2.py::test_a_contrast_or_a_movement_with_no_sign_is_neither_the_same_sign_nor_the_opposite[no-movement]: original 2 passed (run twice); mutant: failed, assert ('same sign, size not read', None) == ('cannot_say', 'the retention contrast does not exclude zero').",
+   "test": "tests/test_gap_t2_hypotheses_2.py::test_a_contrast_or_a_movement_with_no_sign_is_neither_the_same_sign_nor_the_opposite"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:617:14:cmp:Lt->LtE",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "A sign of 0 (a zero point estimate, or a zero movement) is no opposite sign: the original falls through to cannot_say, the mutant answers does_not_fit, which closes a gate condition and refuses the test.",
+   "evidence": "tests/test_gap_t2_hypotheses_2.py::test_a_contrast_or_a_movement_with_no_sign_is_neither_the_same_sign_nor_the_opposite[no-movement] and [no-change-of-the-rate]: original 2 passed (run twice); mutant: both failed, assert ('does_not_fit', None) == ('cannot_say', 'the retention contrast does not exclude zero').",
+   "test": "tests/test_gap_t2_hypotheses_2.py::test_a_contrast_or_a_movement_with_no_sign_is_neither_the_same_sign_nor_the_opposite"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t2/out/t2-hypotheses-2/test_gap_t2_hypotheses_2.py",
+ "notes": "One test file, 4 test functions, 7 cases, 12 gap mutants killed; each case passes on the original (run twice) and the mutants fail as listed. Two equivalents (532:30, 532:32) rest on the guard at line 530 and a 72-input differential. The ZeroDivisionError and AttributeError kills fail by an exception that the mutant raises from hypotheses.py (the original returns a Fit), not by a fixture problem; for the Div mutants no other observable difference exists. Reads mutants are rated format because `reads` is only printed as `entries read:` in tables.fit_line. Not unit-tested end to end: a zero headline movement through the CLI (the fit is called with entries as the pipeline writes them: `0.00`, a zero with no sign; a withheld movement was reproduced through prepare()). Did not rename the session: this is one batch of a larger workflow."
+}

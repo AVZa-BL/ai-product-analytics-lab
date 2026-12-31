@@ -1,0 +1,87 @@
+{
+ "batch": "t2-header-1",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/header.py:52:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "reason": "frozen=False only makes RetentionSpec assignable and unhashable (eq=True without frozen sets __hash__ to None). An AST scan of all attribute stores in src finds only self.x stores in cohorts, errors, ledger and repair; no setattr, no hash(), lru_cache or cache, and no dict key or set member of a type that holds a header (container key types are str, tuple of primitives, date, Cell of primitives, Role and similar). Docs and tests state no immutability for the header (only Fact and Diagnosis have FrozenInstanceError tests, and the Diagnosis guarantee is shallow anyway because Ledger is a plain class with a reassignable entries attribute).",
+   "evidence": "probe on the original (wrapped __hash__, __setattr__ and __init__ of the 5 classes, plus _is_asked) over 20 pipeline test files: 0 hash calls, 0 attribute assignments, 0 positional constructions (332 Header, 173 RetentionSpec, 122 PlayersSpec, 172 HeaderRead inits); differential read_header + header_values + window_shape_questions + asdict/replace/deepcopy/pickle over 8000 random header texts (3810 valid, 2511 questions, 1679 refusals): identical output hash 00bba39ff3deb631 on the original and on the mutant (applied, surface check shows the flag changed)"
+  },
+  {
+   "id": "analyst_iv_diagnose/header.py:52:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "reason": "kw_only=False only allows positional construction and fills __match_args__; no field of RetentionSpec has a default, so no ordering error appears. Every construction in src (header.py read_header) and tests (test_header.py) passes keywords, there is no match statement in src, and no README or docs text documents a positional call.",
+   "evidence": "probe on the original (wrapped __hash__, __setattr__ and __init__ of the 5 classes, plus _is_asked) over 20 pipeline test files: 0 hash calls, 0 attribute assignments, 0 positional constructions (332 Header, 173 RetentionSpec, 122 PlayersSpec, 172 HeaderRead inits); differential read_header + header_values + window_shape_questions + asdict/replace/deepcopy/pickle over 8000 random header texts (3810 valid, 2511 questions, 1679 refusals): identical output hash 00bba39ff3deb631 on the original and on the mutant (applied, surface check shows the flag changed)"
+  },
+  {
+   "id": "analyst_iv_diagnose/header.py:66:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "reason": "frozen=False only makes PlayersSpec assignable and unhashable (eq=True without frozen sets __hash__ to None). An AST scan of all attribute stores in src finds only self.x stores in cohorts, errors, ledger and repair; no setattr, no hash(), lru_cache or cache, and no dict key or set member of a type that holds a header (container key types are str, tuple of primitives, date, Cell of primitives, Role and similar). Docs and tests state no immutability for the header (only Fact and Diagnosis have FrozenInstanceError tests, and the Diagnosis guarantee is shallow anyway because Ledger is a plain class with a reassignable entries attribute).",
+   "evidence": "probe on the original (wrapped __hash__, __setattr__ and __init__ of the 5 classes, plus _is_asked) over 20 pipeline test files: 0 hash calls, 0 attribute assignments, 0 positional constructions (332 Header, 173 RetentionSpec, 122 PlayersSpec, 172 HeaderRead inits); differential read_header + header_values + window_shape_questions + asdict/replace/deepcopy/pickle over 8000 random header texts (3810 valid, 2511 questions, 1679 refusals): identical output hash 00bba39ff3deb631 on the original and on the mutant (applied, surface check shows the flag changed)"
+  },
+  {
+   "id": "analyst_iv_diagnose/header.py:66:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "reason": "kw_only=False only allows positional construction and fills __match_args__; no field of PlayersSpec has a default, so no ordering error appears. Every construction in src (header.py read_header) and tests (test_header.py) passes keywords, there is no match statement in src, and no README or docs text documents a positional call.",
+   "evidence": "probe on the original (wrapped __hash__, __setattr__ and __init__ of the 5 classes, plus _is_asked) over 20 pipeline test files: 0 hash calls, 0 attribute assignments, 0 positional constructions (332 Header, 173 RetentionSpec, 122 PlayersSpec, 172 HeaderRead inits); differential read_header + header_values + window_shape_questions + asdict/replace/deepcopy/pickle over 8000 random header texts (3810 valid, 2511 questions, 1679 refusals): identical output hash 00bba39ff3deb631 on the original and on the mutant (applied, surface check shows the flag changed)"
+  },
+  {
+   "id": "analyst_iv_diagnose/header.py:74:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "reason": "frozen=False only makes Header assignable and unhashable (eq=True without frozen sets __hash__ to None). An AST scan of all attribute stores in src finds only self.x stores in cohorts, errors, ledger and repair; no setattr, no hash(), lru_cache or cache, and no dict key or set member of a type that holds a header (container key types are str, tuple of primitives, date, Cell of primitives, Role and similar). Docs and tests state no immutability for the header (only Fact and Diagnosis have FrozenInstanceError tests, and the Diagnosis guarantee is shallow anyway because Ledger is a plain class with a reassignable entries attribute).",
+   "evidence": "probe on the original (wrapped __hash__, __setattr__ and __init__ of the 5 classes, plus _is_asked) over 20 pipeline test files: 0 hash calls, 0 attribute assignments, 0 positional constructions (332 Header, 173 RetentionSpec, 122 PlayersSpec, 172 HeaderRead inits); differential read_header + header_values + window_shape_questions + asdict/replace/deepcopy/pickle over 8000 random header texts (3810 valid, 2511 questions, 1679 refusals): identical output hash 00bba39ff3deb631 on the original and on the mutant (applied, surface check shows the flag changed)"
+  },
+  {
+   "id": "analyst_iv_diagnose/header.py:74:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "reason": "kw_only=False only allows positional construction and fills __match_args__; no field of Header has a default, so no ordering error appears. Every construction in src (header.py read_header) and tests (test_header.py) passes keywords, there is no match statement in src, and no README or docs text documents a positional call.",
+   "evidence": "probe on the original (wrapped __hash__, __setattr__ and __init__ of the 5 classes, plus _is_asked) over 20 pipeline test files: 0 hash calls, 0 attribute assignments, 0 positional constructions (332 Header, 173 RetentionSpec, 122 PlayersSpec, 172 HeaderRead inits); differential read_header + header_values + window_shape_questions + asdict/replace/deepcopy/pickle over 8000 random header texts (3810 valid, 2511 questions, 1679 refusals): identical output hash 00bba39ff3deb631 on the original and on the mutant (applied, surface check shows the flag changed)"
+  },
+  {
+   "id": "analyst_iv_diagnose/header.py:94:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "reason": "frozen=False only makes HeaderRead assignable and unhashable (eq=True without frozen sets __hash__ to None). An AST scan of all attribute stores in src finds only self.x stores in cohorts, errors, ledger and repair; no setattr, no hash(), lru_cache or cache, and no dict key or set member of a type that holds a header (container key types are str, tuple of primitives, date, Cell of primitives, Role and similar). Docs and tests state no immutability for the header (only Fact and Diagnosis have FrozenInstanceError tests, and the Diagnosis guarantee is shallow anyway because Ledger is a plain class with a reassignable entries attribute).",
+   "evidence": "probe on the original (wrapped __hash__, __setattr__ and __init__ of the 5 classes, plus _is_asked) over 20 pipeline test files: 0 hash calls, 0 attribute assignments, 0 positional constructions (332 Header, 173 RetentionSpec, 122 PlayersSpec, 172 HeaderRead inits); differential read_header + header_values + window_shape_questions + asdict/replace/deepcopy/pickle over 8000 random header texts (3810 valid, 2511 questions, 1679 refusals): identical output hash 00bba39ff3deb631 on the original and on the mutant (applied, surface check shows the flag changed)"
+  },
+  {
+   "id": "analyst_iv_diagnose/header.py:94:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "reason": "kw_only=False only allows positional construction and fills __match_args__; no field of HeaderRead has a default, so no ordering error appears. Every construction in src (header.py read_header) and tests (test_header.py) passes keywords, there is no match statement in src, and no README or docs text documents a positional call.",
+   "evidence": "probe on the original (wrapped __hash__, __setattr__ and __init__ of the 5 classes, plus _is_asked) over 20 pipeline test files: 0 hash calls, 0 attribute assignments, 0 positional constructions (332 Header, 173 RetentionSpec, 122 PlayersSpec, 172 HeaderRead inits); differential read_header + header_values + window_shape_questions + asdict/replace/deepcopy/pickle over 8000 random header texts (3810 valid, 2511 questions, 1679 refusals): identical output hash 00bba39ff3deb631 on the original and on the mutant (applied, surface check shows the flag changed)"
+  },
+  {
+   "id": "analyst_iv_diagnose/header.py:103:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "reason": "frozen=False only makes _Rule assignable and unhashable (eq=True without frozen sets __hash__ to None). An AST scan of all attribute stores in src finds only self.x stores in cohorts, errors, ledger and repair; no setattr, no hash(), lru_cache or cache, and no dict key or set member of a type that holds a header (container key types are str, tuple of primitives, date, Cell of primitives, Role and similar). Docs and tests state no immutability for the header (only Fact and Diagnosis have FrozenInstanceError tests, and the Diagnosis guarantee is shallow anyway because Ledger is a plain class with a reassignable entries attribute).",
+   "evidence": "probe on the original (wrapped __hash__, __setattr__ and __init__ of the 5 classes, plus _is_asked) over 20 pipeline test files: 0 hash calls, 0 attribute assignments, 0 positional constructions (332 Header, 173 RetentionSpec, 122 PlayersSpec, 172 HeaderRead inits); differential read_header + header_values + window_shape_questions + asdict/replace/deepcopy/pickle over 8000 random header texts (3810 valid, 2511 questions, 1679 refusals): identical output hash 00bba39ff3deb631 on the original and on the mutant (applied, surface check shows the flag changed)"
+  },
+  {
+   "id": "analyst_iv_diagnose/header.py:331:15:return:return-None",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "reason": "_is_asked has one caller, header.py read_header (`elif key not in got and _is_asked(key, got)`), which only tests truthiness, so None and False are the same; no test or other module reads _is_asked. I tried to refute with 8000 random headers, including all keys with an empty `what` (957 False returns in the probe), and found no difference.",
+   "evidence": "differential: identical output hash 00bba39ff3deb631 on original and mutant; surface check shows _is_asked returns None on the mutant; probe shows the original only ever returns True or False; grep: no other reference to _is_asked in src or tests."
+  }
+ ],
+ "notes": "Verifier: no gap found, so no test written and the first agent verdicts all stand. I tried to refute the 9 dataclass-flag mutants by static scan (attribute stores, hash/cache use, container key types, subclasses, match statements, positional calls, docs) and by a probe and a differential run on the original and on every mutant; the flags do change the class surface (mutable, unhashable, positional) but no code or test uses it. Unverified: an outside caller that hashes, assigns to or positionally builds these objects. Session not renamed: this is one batch of a larger workflow."
+}

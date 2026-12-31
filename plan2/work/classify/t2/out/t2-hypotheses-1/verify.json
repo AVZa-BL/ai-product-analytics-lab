@@ -1,0 +1,115 @@
+{
+ "batch": "t2-hypotheses-1",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:102:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "frozen=True only forbids attribute assignment and generates __hash__ for CauseRow. I grepped src for attribute assignment, setattr, __dict__, hash(), set/dict-key/lru_cache use of Fit, Rival, CauseRow and found none (asdict, replace and ==, which the code does use, behave the same either way). The repo pins FrozenInstanceError only on Diagnosis (test_report) and Entry (test_ledger), the design and contract say nothing of CauseRow immutability, so nothing observable changes.",
+   "evidence": "Probe on the original: wrapped __hash__ of Fit, Rival and CauseRow and ran test_gate_states, test_gate_states_retention, test_hypotheses, test_tables, test_log_pipeline, test_lifecycle_pipeline, test_gates, test_gate_seeds: 0 hash calls. The mutant, which makes them unhashable, also passed the whole suite.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:102:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "kw_only=True only decides whether CauseRow may be built positionally (and __match_args__). Every construction in src and tests passes keywords, so the original never raised; no match/case statement and no inspect or dataclasses.fields use exists in src. CauseRow has no defaulted fields, so no ordering rule changes; the only difference would be for a positional call that does not exist.",
+   "evidence": "grep of src and tests for Fit(, Rival(, CauseRow(, 'match ', 'case ', fields(, signature: only keyword constructions, no pattern matching. The mutant passed the whole suite.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:198:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "frozen=True only forbids attribute assignment and generates __hash__ for Fit. I grepped src for attribute assignment, setattr, __dict__, hash(), set/dict-key/lru_cache use of Fit, Rival, CauseRow and found none (asdict, replace and ==, which the code does use, behave the same either way). The repo pins FrozenInstanceError only on Diagnosis (test_report) and Entry (test_ledger), the design and contract say nothing of Fit immutability, so nothing observable changes.",
+   "evidence": "Probe on the original: wrapped __hash__ of Fit, Rival and CauseRow and ran test_gate_states, test_gate_states_retention, test_hypotheses, test_tables, test_log_pipeline, test_lifecycle_pipeline, test_gates, test_gate_seeds: 0 hash calls. The mutant, which makes them unhashable, also passed the whole suite.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:198:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "kw_only=True only decides whether Fit may be built positionally (and __match_args__). Every construction in src and tests passes keywords, so the original never raised; no match/case statement and no inspect or dataclasses.fields use exists in src. Fit has no defaulted fields, so no ordering rule changes; the only difference would be for a positional call that does not exist.",
+   "evidence": "grep of src and tests for Fit(, Rival(, CauseRow(, 'match ', 'case ', fields(, signature: only keyword constructions, no pattern matching. The mutant passed the whole suite.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:210:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "frozen=True only forbids attribute assignment and generates __hash__ for Rival. I grepped src for attribute assignment, setattr, __dict__, hash(), set/dict-key/lru_cache use of Fit, Rival, CauseRow and found none (asdict, replace and ==, which the code does use, behave the same either way). The repo pins FrozenInstanceError only on Diagnosis (test_report) and Entry (test_ledger), the design and contract say nothing of Rival immutability, so nothing observable changes.",
+   "evidence": "Probe on the original: wrapped __hash__ of Fit, Rival and CauseRow and ran test_gate_states, test_gate_states_retention, test_hypotheses, test_tables, test_log_pipeline, test_lifecycle_pipeline, test_gates, test_gate_seeds: 0 hash calls. The mutant, which makes them unhashable, also passed the whole suite.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:210:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "kw_only=True only decides whether Rival may be built positionally (and __match_args__). Every construction in src and tests passes keywords, so the original never raised; no match/case statement and no inspect or dataclasses.fields use exists in src. Rival has no defaulted fields, so no ordering rule changes; the only difference would be for a positional call that does not exist.",
+   "evidence": "grep of src and tests for Fit(, Rival(, CauseRow(, 'match ', 'case ', fields(, signature: only keyword constructions, no pattern matching. The mutant passed the whole suite.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:270:42:cond:ifexp-True",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "reason": "The mutant differs only when read.detail is empty, which only a Fit of the prediction none has (line 295). fit_reading is called only in tables._final_reading on rival.fit, and a rival's prediction comes from distinguishing(), which drops none (line 242); no Fit is built from outside (no deserialisation), so the guard `if brief` is defensive. I tried to reach it by a none prediction through gate.rivals, gate.fits and tables.fit_line (which writes none with its own text) and could not.",
+   "evidence": "Probe on the original: wrapped hypotheses.fit_reading and fit_words and ran the gate, hypotheses, tables, log, lifecycle and seed test files (24 calls of fit_reading, 1808 of fit_words): 0 calls with an empty detail. Static: every Fit built in hypotheses.py has a non-empty detail but the none fit of line 295 (_cannot_say(..., None)); UNREAD_PHRASES are all non-empty; the substitution at line 269 never turns a non-empty detail into an empty brief.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:276:69:cond:ifexp-True",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "reason": "Same guard as line 270: the mutant differs only for an empty detail, i.e. a none fit. fit_words is called in gates._fits_read and tables.named_cause_row on gate.fits (fits_of_event drops none, line 323) and in gates._order_read on rival.fit (distinguishing drops none), so a none Fit never reaches it. An event of the instrumentation kind has fits == (), which joins to an empty string and never calls fit_words.",
+   "evidence": "Probe on the original: wrapped hypotheses.fit_reading and fit_words and ran the gate, hypotheses, tables, log, lifecycle and seed test files (24 calls of fit_reading, 1808 of fit_words): 0 calls with an empty detail. Static: every Fit built in hypotheses.py has a non-empty detail but the none fit of line 295 (_cannot_say(..., None)); UNREAD_PHRASES are all non-empty; the substitution at line 269 never turns a non-empty detail into an empty brief.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:338:67:bool:True->False",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "With rival=False the acquisition rival of an event with no relation entries (scope_moved absent) is answered cannot_say \"the scope's share was not read\" instead of being read from the installs of the scope, which changes the rival fit, gate.rival and condition 7; the contract says the rival acquisition is in every gate line. Reproduced end to end: file set A plus the log row `2026-11-20,,release,country=EU,,...` gives `new players were not read` in gate.rival on the original and `the scope's share was not read` on the mutant. The first agent's unit test (installs of iOS fell with the headline, event scoped to iOS, no relation) passes on the original twice and fails on the mutant on the state and phrase of the rival, not on a test error.",
+   "evidence": "original: 3 passed (twice); mutant: FAILED test_acquisition_is_read_in_the_scope_of_an_event_that_has_no_relation, assert [('acquisition','cannot_say',\"the scope's share was not read\")] == [('acquisition','fits',None)]",
+   "test": "tests/test_gap_t2_hypotheses_1.py::test_acquisition_is_read_in_the_scope_of_an_event_that_has_no_relation",
+   "severity": "result"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:384:22:cond:ifexp-False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "reason": "_fit_of is called with rival=True only at line 338, with headline_kind \"additive\" and a prediction from distinguishing(\"acquisition\"), which is only new_players_move_with_movement (CAUSE_TABLE is a pinned constant). In fit() the event argument is read only by the guard `event is not None and headline_kind != \"additive\"` (false here), by the share branch and by _read_rate; the new-players branch calls _read_new_players(ledger, scope), which never reads it. So passing event.id instead of None changes no value, ledger entry or text.",
+   "evidence": "Traced fit() lines 286-311 for headline_kind additive and predicts new_players_move_with_movement: no use of event. The mutant passed the whole suite and the 338 end-to-end script shows the same acquisition reading for relation-less and related events.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:443:36:elem:delete-1",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "Deleting \"change\" from _NET_CHANGE removes the fallback for an additive headline over a base of 0, which has a change entry and no change_pct (decompose.py line 286: change / base if base else None; computed_table.change_texts says so). The net change is then not read and the new-players fit goes cannot_say (and the rate fit reads no net either). The first agent's test builds exactly that ledger (movement change 10468.9, installs of iOS -49.40%) and fails on the mutant on the state, passing twice on the original.",
+   "evidence": "original: 3 passed (twice); mutant: FAILED test_a_headline_with_no_percent_is_read_by_its_change, AssertionError: assert ('cannot_say', ...) == ('does_not_fit', None)",
+   "test": "tests/test_gap_t2_hypotheses_1.py::test_a_headline_with_no_percent_is_read_by_its_change",
+   "severity": "result"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:513:60:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "reason": "In the lifecycle branch the verdict is the sign of (new - previous) * the headline percent; with > 1 any product between 0 and 1 reads does_not_fit though the signs agree. One new player more of ten (exactly the move floor) against a headline up 0.50% is a legal input: product 0.5 fits on the original, does_not_fit on the mutant. The existing rows of test_the_fit_of_new_players_reads_their_change_against_the_movement use large counts and percents, so none lies between 0 and 1.",
+   "evidence": "original: 3 passed (twice); mutant: FAILED test_new_players_move_with_a_headline_that_moved_by_less_than_one_percent, assert ('does_not_fit', None) == ('fits', None)",
+   "test": "tests/test_gap_t2_hypotheses_1.py::test_new_players_move_with_a_headline_that_moved_by_less_than_one_percent",
+   "severity": "result"
+  }
+ ],
+ "notes": "All 12 verdicts agree with the first agent. The three gap tests (the first agent file, unchanged, 3 tests) pass on the original twice and each fails on its mutant on a behavioural assertion; ruff check and format are clean. I wrote no tests of my own, so test_file is empty and the gap tests stay in /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t2/out/t2-hypotheses-1/test_gap_t2_hypotheses_1.py. Optional trim: its Event literal (11 lines) could reuse tests.test_log_pipeline.event. Unverified: the six dataclass mutants rest on grep plus a hash probe over eight test files and the mutant's own whole-suite survival, not on a proof over future callers; only those test files were run, never the whole suite. cls.py needs an absolute DEST (a relative one makes the import probe fail). I did not rename the session: it belongs to the orchestrator, not to this verification step."
+}

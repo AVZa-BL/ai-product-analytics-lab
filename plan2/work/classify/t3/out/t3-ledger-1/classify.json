@@ -1,0 +1,47 @@
+{
+ "batch": "t3-ledger-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/ledger.py:33:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "kw_only only decides whether a positional call of the constructor is refused; every construction site in src (readers/docx.py:80, readers/text.py:65, computed_table.py:149, header.py:234 for Fact) binds by keyword, nothing reads __match_args__, dataclasses.fields or the signature, and the field order is unchanged. So no input of the program (files, CLI, model reply) can reach a difference.",
+   "evidence": "Differential run (original vs mutant, same script): to_json, withhold().to_json, render, dataclasses.replace and field order are identical; the only differences are Fact.__dataclass_fields__ kw_only flag and that Fact('l','1','f','C1','parsed') builds instead of raising TypeError. Full existing suite already passes with the mutant (728 selected tests)."
+  },
+  {
+   "id": "analyst_iv_diagnose/ledger.py:63:18:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t3_ledger_1.py::test_a_ledger_entry_and_an_input_record_cannot_be_changed[entry]",
+   "why": "frozen=False lets code assign to a ledger Entry; Ledger.extended and Ledger.withhold share Entry objects between ledgers and the class docstring says the entries are immutable and never change. Only Fact (test_a_fact_cannot_be_changed) and the Run (test_report) had their immutability pinned, Entry had none.",
+   "evidence": "New test [entry]: original 2 passed (run twice); mutant: 1 failed, 'Failed: DID NOT RAISE FrozenInstanceError' for [entry] (the [input-record] param passes). Also kills no other mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/ledger.py:63:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "kw_only only decides whether a positional call of the constructor is refused; every construction site in src (Entry is built only at ledger.py:121 as Entry(id=..., **asdict(fact)), and in tests/recipes.py and tests/test_table_72.py by keyword) binds by keyword, nothing reads __match_args__, dataclasses.fields or the signature, and the field order is unchanged. So no input of the program (files, CLI, model reply) can reach a difference.",
+   "evidence": "Differential run: to_json, render, replace, field order identical; only the kw_only flag and Entry('E1','l','1',None,None,'f','C1','parsed') building instead of raising TypeError differ. Existing suite passes with the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/ledger.py:80:18:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t3_ledger_1.py::test_a_ledger_entry_and_an_input_record_cannot_be_changed[input-record]",
+   "why": "frozen=False lets code assign to an InputRecord (the file name, sha256, size and kind that the report writes into diagnosis.json); the project pins immutability of Fact and of the run (test_report) but not of the records the run holds.",
+   "evidence": "New test [input-record]: original 2 passed (run twice); mutant: 1 failed, 'Failed: DID NOT RAISE FrozenInstanceError' for [input-record] (the [entry] param passes)."
+  },
+  {
+   "id": "analyst_iv_diagnose/ledger.py:80:32:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "kw_only only decides whether a positional call of the constructor is refused; every construction site in src (the only site is inputs.py:129, plus tests/test_report.py:63-64 and 862, all by keyword) binds by keyword, nothing reads __match_args__, dataclasses.fields or the signature, and the field order is unchanged. So no input of the program (files, CLI, model reply) can reach a difference.",
+   "evidence": "Differential run: to_json, render, replace, field order identical; only the kw_only flag and InputRecord('a','x',1,'csv') building instead of raising TypeError differ. Existing suite passes with the mutant."
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t3/out/t3-ledger-1/test_gap_t3_ledger_1.py",
+ "notes": "One parametrized test (2 cases) kills the two frozen mutants (63:18 entry, 80:18 input-record), each by its own case. The three kw_only mutants are called equivalent for program inputs: the only difference is that a positional constructor call (made nowhere in src or tests) is accepted instead of raising TypeError. Unverified: a future positional call would go unflagged since the repo configures no type checker (only ruff); I did not write a test for that, because it guards no output, number or file."
+}

@@ -1,0 +1,43 @@
+{
+ "batch": "t1-cohorts-3",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-cohorts-3/test_gap_t1_cohorts_3.py",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:460:88:bool:False->True",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. The mutant flips only the default of the keyword `older` of the private _View.first_absent. A grep of the whole sandbox (src, tests, docs) finds exactly two calls, cohorts.py:231 (_cells) and :486 (segment_sum), and both pass older=older explicitly (`older = win == \"W0\"`, always a bool), so the default is never used from cli, run_diagnosis, the readers or the verifier. A differential fuzz through retention_cells and older_cells (120 random tables of sets B and C, with rows dropped, bumped and blanked, four as_of dates) gives the same hash as the original; only a direct call of the private method with no `older` differs.",
+   "evidence": "fuzz sha256 635005db...cbbc identical for original and mutant (none 6, false 354, true 12 segment sums); direct default call: original first_absent '2026-11-18 D1 platform=Android', mutant None."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:466:23:elem:delete-0",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t1_cohorts_3.py::test_a_row_the_base_window_lacks_fails_the_sum_and_is_named",
+   "reason": "Confirmed gap. Dropping the base window from the loop of first_absent means a due row that the base week lacks no longer fails the sum and no longer names absent_row, so segment_sum becomes None instead of False. That removes the parts_sum_to_total failure and the segment_sum_failed blocker (quality.py:552, gates.py:561) for such a table, against the contract line that segment_sum is checked per age and window. The first agent test passes twice on the original (1 passed each) and fails on the mutant with assert [None, None] == [False, False]; the same fuzz also differs on this mutant (none 22 instead of 6). The test is minimal (one four-line case, no existing case removes a due row of the base week for W1); it could equally be one more row of the existing parametrization test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row.",
+   "evidence": "original: 1 passed twice; mutant: FAILED test_a_row_the_base_window_lacks_fails_the_sum_and_is_named, AssertionError assert [None, None] == [False, False] at tests/test_gap_t1_cohorts_3.py:12; fuzz hash differs (d8244cce... vs 635005db...)."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:479:88:bool:False->True",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. The mutant flips only the default of `older` of the private _View.segment_sum. Its single call is cohorts.py:226 in _cells with older=older passed explicitly, and nothing else in src, tests or docs calls it, so no public entry point can use the default. The fuzz through retention_cells and older_cells is identical to the original; only a direct call of the private method without `older` differs (None instead of False).",
+   "evidence": "fuzz sha256 635005db...cbbc identical for original and mutant; direct default call with the base-week Android row removed: original segment_sum False, mutant None."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:496:50:cond:comp-True",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Confirmed. Line 493 (`if total is None or any(part is None for part in parts): unread = True; continue`) skips every cohort in which any element of `parts` is None, and nothing changes `parts` before line 496, so `part is not None` is True for every element there and the filter keeps the whole list in order. The values come from self.rows.get on a plain dict of Cell objects, so None can only mean an absent key; there is no falsy-but-not-None case since the mutant condition is a constant True, not a truthiness test. The 120-table fuzz (absent, bumped and blank rows, both windows, both pairs) gives an identical hash on the mutant, and the first agent test also passes on it.",
+   "evidence": "fuzz sha256 635005db...cbbc identical for original and mutant (354 failed sums, 12 passed, 6 None all matching)."
+  }
+ ],
+ "notes": "All four first-agent verdicts confirmed, none changed. Note for the helper: `cls.py test|run` needs an absolute DEST (a relative one makes the package import from the sandbox and the helper refuses). No _v test file was needed; the verified gap test is the first agent file test_gap_t1_cohorts_3.py (tests/ node id above). Scratch copy removed. Unverified: only test_cohorts-related behaviour was exercised, the whole suite was not run."
+}

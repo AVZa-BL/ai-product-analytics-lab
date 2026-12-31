@@ -1,0 +1,25 @@
+{
+ "batch": "t3-parameters-1",
+ "test_file": "",
+ "notes": "Both survivors flip a flag of the @dataclass decorator on Parameter. I could not refute either first-agent verdict. Unverified: untested future code that hashes or mutates a Parameter, or builds one positionally; the instrumented run covered 22 test files (1216 tests that reach run_diagnosis, the CLI, report, tables, computed_table), not the whole suite. Note: Parameter rows are read only for name/stat/klass/value/text/used_by/note, never for the thresholds (those are the module constants), so a mutated row could change only the printed parameters table.",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/parameters.py:35:18:bool:True->False",
+   "final_verdict": "unreachable",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "frozen=True only adds the write/delete guard and the generated __hash__; both are purely defensive here. I grepped src for setattr, __dict__, vars, hash(, caches, pickle and copy: no code writes to, hashes, caches or sets a Parameter, and Diagnosis (frozen, holds the PARAMETERS tuple) is never hashed either (no lru_cache or cache in src). I ran 1216 tests with Parameter.__hash__, __setattr__, __delattr__ and Diagnosis.__hash__ counted: all four counters 0. Contract and design say nothing about immutability, and no test in the suite checks FrozenInstanceError, so a test would only exercise a language feature.",
+   "evidence": "Differential original vs mutant on PARAMETERS: astuple and repr hashes, eq, deepcopy, pickle and fields identical; only write (FrozenInstanceError vs accepted), hash() and set() (works vs TypeError) differ. Counter probe over 22 test files (test_cli, test_end_to_end, test_diagnose, test_report, test_report_sections, test_tables, test_computed_table, test_parameters and the pipeline files; 1216 passed): hash 0, setattr 0, delattr 0, Diagnosis hash 0. The only users of a row are report._parameter_ledger, report json (name/stat/text/used_by/note), tables.parameters_table and computed_table._parameters/_PARAMETER_CLASS, all read-only."
+  },
+  {
+   "id": "analyst_iv_diagnose/parameters.py:35:32:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "kw_only=True changes only the generated __init__ signature (positional calls refused) and __match_args__ (empty). All 20 constructions are in the PARAMETERS literal and each starts with name=, so every call is keyword-style; no other src or test file calls Parameter(...), there is no match/case in src, and no field has a default, so field order and repr/eq/asdict are untouched. The mutant therefore builds byte-identical objects for every input the code can receive.",
+   "evidence": "grep: 20 'Parameter(' in parameters.py, 20 followed by name=, 0 elsewhere in src and tests; no match/case, inspect.signature, kw_only or __dataclass_params__ use in src or tests on Parameter. Differential: rows_sha d3c91160285f and repr_sha 80d71fa985e8 equal on original and mutant; only __match_args__ ('' vs the 7 names), inspect.signature and an ad-hoc positional call differ."
+  }
+ ]
+}

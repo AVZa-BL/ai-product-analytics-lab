@@ -1,0 +1,88 @@
+{
+ "batch": "t1-diagnose-1",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:104:18:bool:True->False",
+   "final_verdict": "gap",
+   "severity": "minor",
+   "changed": false,
+   "reason": "Re-ran the first agent test on the original twice (5 passed each) and on the mutant: DiagnoseRequest is no longer frozen, so assigning to a field of a returned record no longer raises. Not unreachable (the record is returned by the public run_diagnosis/prepare and an assignment is possible) and not equivalent (the raised FrozenInstanceError is gone); nothing in the package assigns, the design and contract do not mention it, so it is a minor type-level gap and the first test to cut if only package behaviour counts.",
+   "evidence": "mutant: 1 failed, [request] Failed: DID NOT RAISE FrozenInstanceError; original: 5 passed twice.",
+   "test": "tests/test_gap_t1_diagnose_1.py::test_the_records_of_a_run_cannot_be_assigned_to_and_are_built_by_name[request]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:104:32:bool:True->False",
+   "final_verdict": "gap",
+   "severity": "minor",
+   "changed": false,
+   "reason": "Re-ran the first agent test on the original twice (5 passed each) and on the mutant: DiagnoseRequest accepts its fields by position, so a call that raised TypeError now builds the record. current and base are both str | None, so a swapped positional call would pass unnoticed; the CLI builds it by keyword. Minor type-level gap, pinned by the same parametrized test.",
+   "evidence": "mutant: 1 failed, [request] Failed: DID NOT RAISE TypeError; original: 5 passed twice.",
+   "test": "tests/test_gap_t1_diagnose_1.py::test_the_records_of_a_run_cannot_be_assigned_to_and_are_built_by_name[request]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:115:18:bool:True->False",
+   "final_verdict": "gap",
+   "severity": "minor",
+   "changed": false,
+   "reason": "Re-ran the first agent test on the original twice (5 passed each) and on the mutant: DiagnoseResult is no longer frozen, so assigning to a field of a returned record no longer raises. Not unreachable (the record is returned by the public run_diagnosis/prepare and an assignment is possible) and not equivalent (the raised FrozenInstanceError is gone); nothing in the package assigns, the design and contract do not mention it, so it is a minor type-level gap and the first test to cut if only package behaviour counts.",
+   "evidence": "mutant: 1 failed, [result] Failed: DID NOT RAISE FrozenInstanceError; original: 5 passed twice.",
+   "test": "tests/test_gap_t1_diagnose_1.py::test_the_records_of_a_run_cannot_be_assigned_to_and_are_built_by_name[result]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:115:32:bool:True->False",
+   "final_verdict": "gap",
+   "severity": "minor",
+   "changed": false,
+   "reason": "Re-ran the first agent test on the original twice (5 passed each) and on the mutant: DiagnoseResult accepts its fields by position, so a call that raised TypeError now builds the record. Only package code builds it, by keyword. Minor type-level gap, pinned by the same parametrized test.",
+   "evidence": "mutant: 1 failed, [result] Failed: DID NOT RAISE TypeError; original: 5 passed twice.",
+   "test": "tests/test_gap_t1_diagnose_1.py::test_the_records_of_a_run_cannot_be_assigned_to_and_are_built_by_name[result]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:124:18:bool:True->False",
+   "final_verdict": "gap",
+   "severity": "minor",
+   "changed": false,
+   "reason": "Re-ran the first agent test on the original twice (5 passed each) and on the mutant: Prepared is no longer frozen, so assigning to a field of a returned record no longer raises. Not unreachable (the record is returned by the public run_diagnosis/prepare and an assignment is possible) and not equivalent (the raised FrozenInstanceError is gone); nothing in the package assigns, the design and contract do not mention it, so it is a minor type-level gap and the first test to cut if only package behaviour counts.",
+   "evidence": "mutant: 1 failed, [prepared] Failed: DID NOT RAISE FrozenInstanceError; original: 5 passed twice.",
+   "test": "tests/test_gap_t1_diagnose_1.py::test_the_records_of_a_run_cannot_be_assigned_to_and_are_built_by_name[prepared]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:124:32:bool:True->False",
+   "final_verdict": "gap",
+   "severity": "minor",
+   "changed": false,
+   "reason": "Re-ran the first agent test on the original twice (5 passed each) and on the mutant: Prepared accepts its fields by position, so a call that raised TypeError now builds the record. Only package code builds it, by keyword. Minor type-level gap, pinned by the same parametrized test.",
+   "evidence": "mutant: 1 failed, [prepared] Failed: DID NOT RAISE TypeError; original: 5 passed twice.",
+   "test": "tests/test_gap_t1_diagnose_1.py::test_the_records_of_a_run_cannot_be_assigned_to_and_are_built_by_name[prepared]"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:233:23:elem:delete-0",
+   "final_verdict": "gap",
+   "severity": "result",
+   "changed": false,
+   "reason": "Confirmed: with a ratio breakdown read beside a retention table the mutant drops computed.ratio (the headline's own splits) and keeps only the retention splits, so the headline's split entries leave the ledger; existing tests pair a retention table only with an additive breakdown whose ratio is (). The test passed on the original twice and fails on the mutant on the behaviour (split entries of the headline metric missing), and it is non-vacuous (asserts the alone run has splits and the retention metric is present).",
+   "evidence": "mutant: AssertionError on splits(both, M) == splits(alone, M), the list starts with the (total) numerator_effect_pp entry and lacks 31 platform split entries of 'Day-1 retention of installs'; original: 5 passed twice (the test takes about 39 s, case files built once per process).",
+   "test": "tests/test_gap_t1_diagnose_1.py::test_a_ratio_headline_keeps_its_splits_beside_those_of_the_retention_table"
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:238:7:cond:if-True",
+   "final_verdict": "equivalent",
+   "severity": "none",
+   "changed": false,
+   "reason": "Tried to refute: with table None the mutant calls _with_retention_ranges(computed, None), which skips every movement with age None and then replace(computed, ranges=(*computed.ranges,)), an equal Computed; a Movement age is set only at diagnose.py:470 (inside the table branch) and every Movement constructor in decompose.py (272, 282, 338) passes age=None. computed is not None when table is None (headline retention without a retention file raises InputError in _refuse_roles, and inputs.tables holds retention whenever the path is given), so the failure mode of a None computed (AttributeError instead of AssertionError) is unreachable, and Computed has no __post_init__ or init=False field so replace cannot raise. My own differential run (case A, a ratio table, case C without retention; original vs mutant) gave identical sha256 of repr(computed), identical rendered ledger, same tuple type and length of ranges.",
+   "evidence": "differential run: ('caseA','759f80e614ce','4a35a044dd26'), ('ratio','a354a49bdaae','d15a0e40c3e2'), ('noretention-C','759f80e614ce','4a35a044dd26') identical for original and mutant; the new test file also passes on the mutant.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:269:38:boolop:Or->And",
+   "final_verdict": "gap",
+   "severity": "result",
+   "changed": false,
+   "reason": "Confirmed: a header that is read followed by a question (no aggregation) leaves header set and gates None; with 'and' the run is not stopped, so the brief goes to the model (run_premise) and prepare runs again, against the run_diagnosis docstring (the premise is asked only when the files give no question). The test passed on the original twice and fails on the mutant on the recorded model request, not on a test error.",
+   "evidence": "mutant: AssertionError on (asked.requests, result.diagnosis.logs) == ([], ()): the Recording holds the 'mapping' Request and the logs hold the premise log; original: 5 passed twice.",
+   "test": "tests/test_gap_t1_diagnose_1.py::test_a_question_that_stops_the_run_keeps_the_brief_from_the_model"
+  }
+ ],
+ "notes": "Every verdict of the first agent is kept; all eight gaps are proven by the first agent file /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t1/out/t1-diagnose-1/test_gap_t1_diagnose_1.py, unchanged, so I wrote no test file of my own. It passed twice on the original and each of the 8 gap mutants made exactly the claimed node fail with a behavioural assertion; src was reset clean. The six dataclass tests (frozen, kw_only) are the weakest: not in the design or contract, no package code assigns or builds by position, so under the CLAUDE.md rule they are the first to cut; they are kept as gap/minor because the property is observable on the public API."
+}

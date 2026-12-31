@@ -1,0 +1,103 @@
+{
+ "batch": "t2-hypotheses-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:102:18:bool:True->False",
+   "verdict": "equivalent",
+   "why": "frozen only forbids attribute assignment and generates __hash__ for CauseRow. No code in src assigns to a CauseRow (grep of attribute assignments, setattr, __dict__ found none), and nothing hashes one: there is no set, dict key, lru_cache or hash() on a Fit, Rival or CauseRow, and CauseRow holds a dict so it was never hashable anyway. The mutant therefore changes no output, ledger entry, file or exit code.",
+   "evidence": "Differential run (sha256 of repr(gates) + render_markdown over file sets A, B, C, H, a region=EU log row, a paused-campaign log row): digests identical to the original for this mutant.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:102:32:bool:True->False",
+   "verdict": "equivalent",
+   "why": "kw_only only decides whether CauseRow may be built with positional arguments (and __match_args__, which no match statement uses). Every construction in src and tests passes keywords, and there are no defaulted fields to reorder, so nothing observable changes.",
+   "evidence": "Differential run (sha256 of repr(gates) + render_markdown over file sets A, B, C, H, a region=EU log row, a paused-campaign log row): digests identical to the original for this mutant.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:198:18:bool:True->False",
+   "verdict": "equivalent",
+   "why": "frozen only forbids attribute assignment and generates __hash__ for Fit. No code in src assigns to a Fit (grep of attribute assignments, setattr, __dict__ found none), and nothing hashes one: there is no set, dict key, lru_cache or hash() on a Fit, Rival or CauseRow, and CauseRow holds a dict so it was never hashable anyway. The mutant therefore changes no output, ledger entry, file or exit code.",
+   "evidence": "Differential run (sha256 of repr(gates) + render_markdown over file sets A, B, C, H, a region=EU log row, a paused-campaign log row): digests identical to the original for this mutant.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:198:32:bool:True->False",
+   "verdict": "equivalent",
+   "why": "kw_only only decides whether Fit may be built with positional arguments (and __match_args__, which no match statement uses). Every construction in src and tests passes keywords, and there are no defaulted fields to reorder, so nothing observable changes.",
+   "evidence": "Differential run (sha256 of repr(gates) + render_markdown over file sets A, B, C, H, a region=EU log row, a paused-campaign log row): digests identical to the original for this mutant.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:210:18:bool:True->False",
+   "verdict": "equivalent",
+   "why": "frozen only forbids attribute assignment and generates __hash__ for Rival. No code in src assigns to a Rival (grep of attribute assignments, setattr, __dict__ found none), and nothing hashes one: there is no set, dict key, lru_cache or hash() on a Fit, Rival or CauseRow, and CauseRow holds a dict so it was never hashable anyway. The mutant therefore changes no output, ledger entry, file or exit code.",
+   "evidence": "Differential run (sha256 of repr(gates) + render_markdown over file sets A, B, C, H, a region=EU log row, a paused-campaign log row): digests identical to the original for this mutant.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:210:32:bool:True->False",
+   "verdict": "equivalent",
+   "why": "kw_only only decides whether Rival may be built with positional arguments (and __match_args__, which no match statement uses). Every construction in src and tests passes keywords, and there are no defaulted fields to reorder, so nothing observable changes.",
+   "evidence": "Differential run (sha256 of repr(gates) + render_markdown over file sets A, B, C, H, a region=EU log row, a paused-campaign log row): digests identical to the original for this mutant.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:270:42:cond:ifexp-True",
+   "verdict": "unreachable",
+   "why": "The mutant differs only when read.detail is empty. An empty detail exists only on a Fit of the prediction none (_cannot_say(..., None) at line 295, detail = unread or ''), and fit_reading is called only on rival.fit (tables.py 1075), whose predictions come from distinguishing(), which drops none (line 242); every other path writes a non-empty detail or phrase.",
+   "evidence": "Guards: distinguishing() excludes none, fits_of_event() excludes none (line 323), fit_line in tables.py writes none with its own text and never calls fit_reading or fit_words. A recorder wrapped round fit_reading and fit_words saw no empty detail in six full runs; Differential run (sha256 of repr(gates) + render_markdown over file sets A, B, C, H, a region=EU log row, a paused-campaign log row): digests identical to the original for this mutant.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:276:69:cond:ifexp-True",
+   "verdict": "unreachable",
+   "why": "The mutant differs only when read.detail is empty, which only a Fit of the prediction none has (line 295). fit_words is called on gate.fits (fits_of_event drops none, line 323) and on rival.fit (distinguishing drops none, line 242), never on a none Fit; tables.fit_line handles none apart.",
+   "evidence": "Guards: fits_of_event line 323 and distinguishing line 242. The recorder around fit_words saw no empty detail in six full runs; Differential run (sha256 of repr(gates) + render_markdown over file sets A, B, C, H, a region=EU log row, a paused-campaign log row): digests identical to the original for this mutant.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:338:67:bool:True->False",
+   "verdict": "gap",
+   "why": "With rival=False the acquisition rival of an event that has no relation entries (its scope matches no cell of the breakdown, so scope_moved is absent) is answered cannot_say 'the scope's share was not read' instead of being read from the installs of the scope. That changes the rival's fit state and unread phrase in the gate line and gate.rival entry, and the new_players_not_read blocker. It is reachable end to end: a retention table segmented by region plus a log row scoped region=EU gives 'rival acquisition fits (EU installs -49.40%...)' on the original and 'cannot_say (the scope's share was not read)' on the mutant.",
+   "evidence": "original: 3 passed (run 3 times); mutant: 1 failed, assert [('acquisition','cannot_say',\"the scope's share was not read\")] == [('acquisition','fits',None)]",
+   "test": "tests/test_gap_t2_hypotheses_1.py::test_acquisition_is_read_in_the_scope_of_an_event_that_has_no_relation",
+   "severity": "result"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:384:22:cond:ifexp-False",
+   "verdict": "equivalent",
+   "why": "_fit_of is called with rival=True only from rivals() (line 338), always with headline_kind 'additive' and a prediction from distinguishing('acquisition'), which is only new_players_move_with_movement. fit() then goes to _read_new_players(ledger, scope), which never reads its event argument; event matters only for the share and rate predictions and for the non-additive refusal, none of which a rival call reaches.",
+   "evidence": "Reachable only for a prediction other than new_players, which the constant CAUSE_TABLE['acquisition'] (pinned by test_hypotheses) cannot give. Differential run (sha256 of repr(gates) + render_markdown over file sets A, B, C, H, a region=EU log row, a paused-campaign log row): digests identical to the original for this mutant.",
+   "test": "",
+   "severity": "none"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:443:36:elem:delete-1",
+   "verdict": "gap",
+   "why": "Deleting 'change' from _NET_CHANGE removes the fallback for an additive headline over a base of 0, which has a change entry and no change_pct. The net change is then not read: new-player and rate fits go cannot_say, or pick up the retention movement's change_pp by accident. Reachable: a total-only breakdown with an all-zero base week gave 'rival acquisition does_not_fit (iOS installs -49.40%)' on the original.",
+   "evidence": "original: 3 passed; mutant: 1 failed, AssertionError: assert ('cannot_say', ...) == ('does_not_fit', None)",
+   "test": "tests/test_gap_t2_hypotheses_1.py::test_a_headline_with_no_percent_is_read_by_its_change",
+   "severity": "result"
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:513:60:int:0->1",
+   "verdict": "gap",
+   "why": "In the lifecycle branch of the new-players fit the verdict is the sign of (new - previous) * the headline's percent. With '> 1' a product between 0 and 1 reads does_not_fit though the signs agree: one new player more of ten against a headline up 0.50% is a fit. Small counts and a small headline move are legal inputs.",
+   "evidence": "original: 3 passed; mutant: 1 failed, assert ('does_not_fit', None) == ('fits', None)",
+   "test": "tests/test_gap_t2_hypotheses_1.py::test_new_players_move_with_a_headline_that_moved_by_less_than_one_percent",
+   "severity": "result"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t2/out/t2-hypotheses-1/test_gap_t2_hypotheses_1.py",
+ "notes": "Test file adds 3 tests (one per gap mutant), reuses installs_rows, ledger_of, read (test_gate_states_retention) and new_players_fit (test_lifecycle_pipeline). Passed 3 times on the original; ruff check and format clean. Unverified: the six dataclass mutants are called equivalent from a grep of src and tests (no assignment, hash or positional construction) and six differential runs, not from a proof over every future caller; the repo pins deep immutability only for Diagnosis and Entry, so a reviewer who wants Fit, Rival and CauseRow frozen by test could add one FrozenInstanceError check, but nothing breaks today without it. Only the new test file was run, never the whole suite."
+}

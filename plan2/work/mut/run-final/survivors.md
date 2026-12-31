@@ -1,40 +1,18 @@
 # Survivors
 
-711 survivors, 0 confirmed against the whole suite, 711 judged by the selected tests only.
+670 survivors, 249 confirmed against the whole suite, 421 judged by the selected tests only.
 
 The selected tests are the test functions that executed the changed line (for a line that also ran at import time or in a fixture: every test function that executes any line of the file, plus the tests of the test files named like the module). A test that only CONSUMES a value built elsewhere (in a fixture, a module constant, a cached helper, a file the code wrote) executes no line of the module in its own right and is not selected, so a survivor below may still be killed by the whole suite. Do not classify it before it is confirmed: `mutate_run.py --confirm` runs the whole suite, in its own order, against every survivor that is not confirmed yet. Only a confirmed survivor is equivalent or a test gap.
 
 Classify each confirmed survivor as equivalent (the changed program behaves the same: say why) or a gap (name the behaviour that no test pins). Lines starting with `-` are the original, `+` the mutant.
 
-## analyst_iv_diagnose/cli.py (2 survivors)
-
-### build_parser
-
-#### analyst_iv_diagnose/cli.py:144:17:bool:True->False
-
-bool / True->False; 20 test functions selected (line), 41 test items ran. NOT CONFIRMED: judged by the 20 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/cli.py
-+++ b/analyst_iv_diagnose/cli.py
-@@ -141,7 +141,7 @@
-     )
-     command.add_argument(
-         "--out",
--        required=True,
-+        required=False,
-         metavar="DIR",
-         help="where diagnosis.md and diagnosis.json are written",
-     )
-```
-
-Classification: 
+## analyst_iv_diagnose/cli.py (1 survivors)
 
 ### _diagnose
 
 #### analyst_iv_diagnose/cli.py:223:7:cond:if-True
 
-cond / if-True; 14 test functions selected (line), 29 test items ran. NOT CONFIRMED: judged by the 14 selected test functions only (see the note at the top).
+cond / if-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cli.py
@@ -58,7 +36,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:32:15:int:0->1
 
-int / 0->1; 76 test functions selected (file), 454 test items ran. NOT CONFIRMED: judged by the 76 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -78,7 +56,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:33:26:int:1->0
 
-int / 1->0; 76 test functions selected (file), 454 test items ran. NOT CONFIRMED: judged by the 76 selected test functions only (see the note at the top).
+int / 1->0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -98,7 +76,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:35:18:int:3->4
 
-int / 3->4; 76 test functions selected (file), 454 test items ran. NOT CONFIRMED: judged by the 76 selected test functions only (see the note at the top).
+int / 3->4; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -120,7 +98,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:42:18:bool:True->False
 
-bool / True->False; 76 test functions selected (file), 454 test items ran. NOT CONFIRMED: judged by the 76 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -140,7 +118,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:42:32:bool:True->False
 
-bool / True->False; 76 test functions selected (file), 454 test items ran. NOT CONFIRMED: judged by the 76 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -162,7 +140,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:51:18:bool:True->False
 
-bool / True->False; 76 test functions selected (file), 454 test items ran. NOT CONFIRMED: judged by the 76 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -182,7 +160,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:51:32:bool:True->False
 
-bool / True->False; 76 test functions selected (file), 454 test items ran. NOT CONFIRMED: judged by the 76 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -204,7 +182,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:77:18:bool:True->False
 
-bool / True->False; 76 test functions selected (file), 454 test items ran. NOT CONFIRMED: judged by the 76 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -224,7 +202,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:77:32:bool:True->False
 
-bool / True->False; 76 test functions selected (file), 454 test items ran. NOT CONFIRMED: judged by the 76 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -246,7 +224,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:93:18:bool:True->False
 
-bool / True->False; 76 test functions selected (file), 454 test items ran. NOT CONFIRMED: judged by the 76 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -266,7 +244,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:93:32:bool:True->False
 
-bool / True->False; 76 test functions selected (file), 454 test items ran. NOT CONFIRMED: judged by the 76 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -288,7 +266,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:127:12:int:0->1
 
-int / 0->1; 55 test functions selected (line), 409 test items ran. NOT CONFIRMED: judged by the 55 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -310,7 +288,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:170:33:cmp:LtE->Lt
 
-cmp / LtE->Lt; 40 test functions selected (line), 365 test items ran. NOT CONFIRMED: judged by the 40 selected test functions only (see the note at the top).
+cmp / LtE->Lt; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -332,7 +310,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:182:58:cond:comp-True
 
-cond / comp-True; 52 test functions selected (line), 391 test items ran. NOT CONFIRMED: judged by the 52 selected test functions only (see the note at the top).
+cond / comp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -352,7 +330,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:196:32:int:0->1
 
-int / 0->1; 47 test functions selected (line), 385 test items ran. NOT CONFIRMED: judged by the 47 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -372,7 +350,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:197:35:int:0->1
 
-int / 0->1; 47 test functions selected (line), 385 test items ran. NOT CONFIRMED: judged by the 47 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -392,7 +370,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:212:24:boolop:Or->And
 
-boolop / Or->And; 52 test functions selected (line), 391 test items ran. NOT CONFIRMED: judged by the 52 selected test functions only (see the note at the top).
+boolop / Or->And; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -414,7 +392,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:276:42:int:7->8
 
-int / 7->8; 33 test functions selected (line), 350 test items ran. NOT CONFIRMED: judged by the 33 selected test functions only (see the note at the top).
+int / 7->8; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -436,7 +414,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:330:11:cond:if-False
 
-cond / if-False; 37 test functions selected (line), 352 test items ran. NOT CONFIRMED: judged by the 37 selected test functions only (see the note at the top).
+cond / if-False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -456,7 +434,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:330:28:int:0->1
 
-int / 0->1; 37 test functions selected (line), 352 test items ran. NOT CONFIRMED: judged by the 37 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -478,7 +456,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:362:7:cond:if-False
 
-cond / if-False; 36 test functions selected (line), 351 test items ran. NOT CONFIRMED: judged by the 36 selected test functions only (see the note at the top).
+cond / if-False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -498,7 +476,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:362:19:boolop:Or->And
 
-boolop / Or->And; 36 test functions selected (line), 351 test items ran. NOT CONFIRMED: judged by the 36 selected test functions only (see the note at the top).
+boolop / Or->And; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -520,7 +498,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:378:49:elem:delete-0
 
-elem / delete-0; 59 test functions selected (line), 403 test items ran. NOT CONFIRMED: judged by the 59 selected test functions only (see the note at the top).
+elem / delete-0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -542,7 +520,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:381:18:bool:True->False
 
-bool / True->False; 76 test functions selected (file), 454 test items ran. NOT CONFIRMED: judged by the 76 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -564,7 +542,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:415:15:cond:if-True
 
-cond / if-True; 4 test functions selected (line), 6 test items ran. NOT CONFIRMED: judged by the 4 selected test functions only (see the note at the top).
+cond / if-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -584,7 +562,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:415:21:boolop:And->Or
 
-boolop / And->Or; 4 test functions selected (line), 6 test items ran. NOT CONFIRMED: judged by the 4 selected test functions only (see the note at the top).
+boolop / And->Or; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -606,7 +584,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:452:63:int:0->1
 
-int / 0->1; 43 test functions selected (line), 367 test items ran. NOT CONFIRMED: judged by the 43 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -626,7 +604,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:456:17:int:0->1
 
-int / 0->1; 43 test functions selected (line), 367 test items ran. NOT CONFIRMED: judged by the 43 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -648,7 +626,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:460:88:bool:False->True
 
-bool / False->True; 76 test functions selected (file), 454 test items ran. NOT CONFIRMED: judged by the 76 selected test functions only (see the note at the top).
+bool / False->True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -668,7 +646,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:466:23:elem:delete-0
 
-elem / delete-0; 49 test functions selected (line), 388 test items ran. NOT CONFIRMED: judged by the 49 selected test functions only (see the note at the top).
+elem / delete-0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -690,7 +668,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:479:88:bool:False->True
 
-bool / False->True; 76 test functions selected (file), 454 test items ran. NOT CONFIRMED: judged by the 76 selected test functions only (see the note at the top).
+bool / False->True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -710,7 +688,7 @@ Classification:
 
 #### analyst_iv_diagnose/cohorts.py:496:50:cond:comp-True
 
-cond / comp-True; 48 test functions selected (line), 387 test items ran. NOT CONFIRMED: judged by the 48 selected test functions only (see the note at the top).
+cond / comp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/cohorts.py
@@ -728,13 +706,13 @@ cond / comp-True; 48 test functions selected (line), 387 test items ran. NOT CON
 
 Classification: 
 
-## analyst_iv_diagnose/computed_table.py (22 survivors)
+## analyst_iv_diagnose/computed_table.py (16 survivors)
 
 ### Computed
 
 #### analyst_iv_diagnose/computed_table.py:50:18:bool:True->False
 
-bool / True->False; 197 test functions selected (file), 1355 test items ran. NOT CONFIRMED: judged by the 197 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/computed_table.py
@@ -754,7 +732,7 @@ Classification:
 
 #### analyst_iv_diagnose/computed_table.py:50:32:bool:True->False
 
-bool / True->False; 197 test functions selected (file), 1355 test items ran. NOT CONFIRMED: judged by the 197 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/computed_table.py
@@ -776,7 +754,7 @@ Classification:
 
 #### analyst_iv_diagnose/computed_table.py:121:37:int:1->0
 
-int / 1->0; 197 test functions selected (file), 1355 test items ran. NOT CONFIRMED: judged by the 197 selected test functions only (see the note at the top).
+int / 1->0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/computed_table.py
@@ -798,7 +776,7 @@ Classification:
 
 #### analyst_iv_diagnose/computed_table.py:163:32:boolop:And->Or
 
-boolop / And->Or; 11 test functions selected (line), 392 test items ran. NOT CONFIRMED: judged by the 11 selected test functions only (see the note at the top).
+boolop / And->Or; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/computed_table.py
@@ -820,7 +798,7 @@ Classification:
 
 #### analyst_iv_diagnose/computed_table.py:232:40:cond:ifexp-False
 
-cond / ifexp-False; 197 test functions selected (file), 1355 test items ran. NOT CONFIRMED: judged by the 197 selected test functions only (see the note at the top).
+cond / ifexp-False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/computed_table.py
@@ -840,7 +818,7 @@ Classification:
 
 #### analyst_iv_diagnose/computed_table.py:232:40:cond:ifexp-True
 
-cond / ifexp-True; 197 test functions selected (file), 1355 test items ran. NOT CONFIRMED: judged by the 197 selected test functions only (see the note at the top).
+cond / ifexp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/computed_table.py
@@ -862,7 +840,7 @@ Classification:
 
 #### analyst_iv_diagnose/computed_table.py:283:17:bool:False->True
 
-bool / False->True; 197 test functions selected (file), 1355 test items ran. NOT CONFIRMED: judged by the 197 selected test functions only (see the note at the top).
+bool / False->True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/computed_table.py
@@ -882,7 +860,7 @@ Classification:
 
 #### analyst_iv_diagnose/computed_table.py:284:18:bool:True->False
 
-bool / True->False; 197 test functions selected (file), 1355 test items ran. NOT CONFIRMED: judged by the 197 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/computed_table.py
@@ -904,7 +882,7 @@ Classification:
 
 #### analyst_iv_diagnose/computed_table.py:388:19:boolop:Or->And
 
-boolop / Or->And; 48 test functions selected (line), 369 test items ran. NOT CONFIRMED: judged by the 48 selected test functions only (see the note at the top).
+boolop / Or->And; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/computed_table.py
@@ -926,7 +904,7 @@ Classification:
 
 #### analyst_iv_diagnose/computed_table.py:470:13:int:0->1
 
-int / 0->1; 8 test functions selected (line), 15 test items ran. NOT CONFIRMED: judged by the 8 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/computed_table.py
@@ -948,7 +926,7 @@ Classification:
 
 #### analyst_iv_diagnose/computed_table.py:482:12:elem:delete-0
 
-elem / delete-0; 48 test functions selected (line), 369 test items ran. NOT CONFIRMED: judged by the 48 selected test functions only (see the note at the top).
+elem / delete-0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/computed_table.py
@@ -967,7 +945,7 @@ Classification:
 
 #### analyst_iv_diagnose/computed_table.py:484:12:elem:delete-2
 
-elem / delete-2; 48 test functions selected (line), 369 test items ran. NOT CONFIRMED: judged by the 48 selected test functions only (see the note at the top).
+elem / delete-2; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/computed_table.py
@@ -986,7 +964,7 @@ Classification:
 
 #### analyst_iv_diagnose/computed_table.py:484:32:elem:delete-3
 
-elem / delete-3; 48 test functions selected (line), 369 test items ran. NOT CONFIRMED: judged by the 48 selected test functions only (see the note at the top).
+elem / delete-3; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/computed_table.py
@@ -1007,7 +985,7 @@ Classification:
 
 #### analyst_iv_diagnose/computed_table.py:539:13:int:0->1
 
-int / 0->1; 5 test functions selected (line), 11 test items ran. NOT CONFIRMED: judged by the 5 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/computed_table.py
@@ -1029,7 +1007,7 @@ Classification:
 
 #### analyst_iv_diagnose/computed_table.py:559:11:cond:comp-True
 
-cond / comp-True; 16 test functions selected (line), 28 test items ran. NOT CONFIRMED: judged by the 16 selected test functions only (see the note at the top).
+cond / comp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/computed_table.py
@@ -1047,55 +1025,11 @@ cond / comp-True; 16 test functions selected (line), 28 test items ran. NOT CONF
 
 Classification: 
 
-### _events
-
-#### analyst_iv_diagnose/computed_table.py:658:48:cond:ifexp-True
-
-cond / ifexp-True; 197 test functions selected (file), 1355 test items ran. NOT CONFIRMED: judged by the 197 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/computed_table.py
-+++ b/analyst_iv_diagnose/computed_table.py
-@@ -655,7 +655,7 @@
-     file gives them (the end only when the file gives it)."""
-     written = []
-     for event in computed.events:
--        days = f"{event.start}..{event.end}" if event.end_given else f"{event.start}"
-+        days = f"{event.start}..{event.end}" if True else f"{event.start}"
-         line = f"{event.id} | {days} | {event.kind} | {event.scope.text()} | {event.text}"
-         values = {
-             "description": line,
-```
-
-Classification: 
-
-### _relations
-
-#### analyst_iv_diagnose/computed_table.py:692:25:str:append-X
-
-str / append-X; 45 test functions selected (line), 866 test items ran. NOT CONFIRMED: judged by the 45 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/computed_table.py
-+++ b/analyst_iv_diagnose/computed_table.py
-@@ -689,7 +689,7 @@
-             "scope_moved": found.scope_moved,
-             "overlaps": found.overlaps,
-             "overlaps_in_scope": found.overlaps_in_scope,
--            "installs_lag": found.installs_lag,
-+            "installs_lagX": found.installs_lag,
-         }
-         written += _entries("relation", keys, values)
-     return written
-```
-
-Classification: 
-
 ### _retention
 
 #### analyst_iv_diagnose/computed_table.py:809:28:boolop:And->Or
 
-boolop / And->Or; 33 test functions selected (line), 347 test items ran. NOT CONFIRMED: judged by the 33 selected test functions only (see the note at the top).
+boolop / And->Or; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/computed_table.py
@@ -1113,97 +1047,13 @@ boolop / And->Or; 33 test functions selected (line), 347 test items ran. NOT CON
 
 Classification: 
 
-### _installs
-
-#### analyst_iv_diagnose/computed_table.py:840:27:str:append-X
-
-str / append-X; 32 test functions selected (line), 346 test items ran. NOT CONFIRMED: judged by the 32 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/computed_table.py
-+++ b/analyst_iv_diagnose/computed_table.py
-@@ -837,7 +837,7 @@
-             "change_pct": found.change_pct,
-             f"first_day_{side}_base": found.first_day_below_base,
-             f"days_{side}_base": found.days_below_base,
--            "installs_onset": None if found.installs_onset is None else found.installs_onset.onset,
-+            "installs_onsetX": None if found.installs_onset is None else found.installs_onset.onset,
-         }
-         written += _entries("installs", keys, values)
-     return written
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/computed_table.py:840:38:cond:ifexp-True
-
-cond / ifexp-True; 32 test functions selected (line), 346 test items ran. NOT CONFIRMED: judged by the 32 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/computed_table.py
-+++ b/analyst_iv_diagnose/computed_table.py
-@@ -837,7 +837,7 @@
-             "change_pct": found.change_pct,
-             f"first_day_{side}_base": found.first_day_below_base,
-             f"days_{side}_base": found.days_below_base,
--            "installs_onset": None if found.installs_onset is None else found.installs_onset.onset,
-+            "installs_onset": None if True else found.installs_onset.onset,
-         }
-         written += _entries("installs", keys, values)
-     return written
-```
-
-Classification: 
-
-### _contrasts
-
-#### analyst_iv_diagnose/computed_table.py:857:42:arith:Div->Mult
-
-arith / Div->Mult; 8 test functions selected (line), 276 test items ran. NOT CONFIRMED: judged by the 8 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/computed_table.py
-+++ b/analyst_iv_diagnose/computed_table.py
-@@ -854,7 +854,7 @@
-             "change_pp": found.change_pp,
-             "low": found.low,
-             "high": found.high,
--            "interval_level": found.level / 100,
-+            "interval_level": found.level * 100,
-             "days_each_side": found.days_each_side,
-         }
-         written += _entries("contrast", keys, values)
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/computed_table.py:857:44:int:100->101
-
-int / 100->101; 8 test functions selected (line), 276 test items ran. NOT CONFIRMED: judged by the 8 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/computed_table.py
-+++ b/analyst_iv_diagnose/computed_table.py
-@@ -854,7 +854,7 @@
-             "change_pp": found.change_pp,
-             "low": found.low,
-             "high": found.high,
--            "interval_level": found.level / 100,
-+            "interval_level": found.level / 101,
-             "days_each_side": found.days_each_side,
-         }
-         written += _entries("contrast", keys, values)
-```
-
-Classification: 
-
 ## analyst_iv_diagnose/decompose.py (24 survivors)
 
 ### AdditiveRow
 
 #### analyst_iv_diagnose/decompose.py:35:18:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1223,7 +1073,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:35:32:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1245,7 +1095,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:51:18:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1265,7 +1115,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:51:32:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1287,7 +1137,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:62:18:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1307,7 +1157,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:62:32:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1329,7 +1179,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:80:18:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1349,7 +1199,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:80:32:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1371,7 +1221,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:93:18:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1391,7 +1241,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:93:32:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1413,7 +1263,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:101:18:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1433,7 +1283,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:101:32:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1455,7 +1305,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:111:18:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1475,7 +1325,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:111:32:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1497,7 +1347,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:125:18:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1517,7 +1367,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:125:32:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1539,7 +1389,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:215:44:cmp:In->NotIn
 
-cmp / In->NotIn; 9 test functions selected (line), 14 test items ran. NOT CONFIRMED: judged by the 9 selected test functions only (see the note at the top).
+cmp / In->NotIn; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1561,7 +1411,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:234:78:bool:True->False
 
-bool / True->False; 7 test functions selected (line), 10 test items ran. NOT CONFIRMED: judged by the 7 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1583,7 +1433,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:350:66:cond:comp-True
 
-cond / comp-True; 5 test functions selected (line), 7 test items ran. NOT CONFIRMED: judged by the 5 selected test functions only (see the note at the top).
+cond / comp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1605,7 +1455,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:474:84:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1627,7 +1477,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:546:63:int:1->0
 
-int / 1->0; 53 test functions selected (line), 373 test items ran. NOT CONFIRMED: judged by the 53 selected test functions only (see the note at the top).
+int / 1->0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1647,7 +1497,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:571:21:int:0->1
 
-int / 0->1; 53 test functions selected (line), 373 test items ran. NOT CONFIRMED: judged by the 53 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1669,7 +1519,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:616:81:bool:True->False
 
-bool / True->False; 156 test functions selected (file), 1069 test items ran. NOT CONFIRMED: judged by the 156 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1691,7 +1541,7 @@ Classification:
 
 #### analyst_iv_diagnose/decompose.py:632:55:int:0->1
 
-int / 0->1; 7 test functions selected (line), 9 test items ran. NOT CONFIRMED: judged by the 7 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/decompose.py
@@ -1709,13 +1559,13 @@ int / 0->1; 7 test functions selected (line), 9 test items ran. NOT CONFIRMED: j
 
 Classification: 
 
-## analyst_iv_diagnose/diagnose.py (43 survivors)
+## analyst_iv_diagnose/diagnose.py (39 survivors)
 
 ### DiagnoseRequest
 
 #### analyst_iv_diagnose/diagnose.py:104:18:bool:True->False
 
-bool / True->False; 104 test functions selected (file), 963 test items ran. NOT CONFIRMED: judged by the 104 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -1735,7 +1585,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:104:32:bool:True->False
 
-bool / True->False; 104 test functions selected (file), 963 test items ran. NOT CONFIRMED: judged by the 104 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -1757,7 +1607,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:115:18:bool:True->False
 
-bool / True->False; 104 test functions selected (file), 963 test items ran. NOT CONFIRMED: judged by the 104 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -1777,7 +1627,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:115:32:bool:True->False
 
-bool / True->False; 104 test functions selected (file), 963 test items ran. NOT CONFIRMED: judged by the 104 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -1799,7 +1649,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:124:18:bool:True->False
 
-bool / True->False; 104 test functions selected (file), 963 test items ran. NOT CONFIRMED: judged by the 104 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -1819,7 +1669,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:124:32:bool:True->False
 
-bool / True->False; 104 test functions selected (file), 963 test items ran. NOT CONFIRMED: judged by the 104 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -1841,7 +1691,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:233:23:elem:delete-0
 
-elem / delete-0; 26 test functions selected (line), 331 test items ran. NOT CONFIRMED: judged by the 26 selected test functions only (see the note at the top).
+elem / delete-0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -1861,7 +1711,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:238:7:cond:if-True
 
-cond / if-True; 104 test functions selected (file), 963 test items ran. NOT CONFIRMED: judged by the 104 selected test functions only (see the note at the top).
+cond / if-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -1883,7 +1733,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:269:38:boolop:Or->And
 
-boolop / Or->And; 104 test functions selected (file), 963 test items ran. NOT CONFIRMED: judged by the 104 selected test functions only (see the note at the top).
+boolop / Or->And; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -1905,7 +1755,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:364:50:cond:ifexp-True
 
-cond / ifexp-True; 104 test functions selected (file), 963 test items ran. NOT CONFIRMED: judged by the 104 selected test functions only (see the note at the top).
+cond / ifexp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -1925,7 +1775,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:364:50:cond:ifexp-False
 
-cond / ifexp-False; 104 test functions selected (file), 963 test items ran. NOT CONFIRMED: judged by the 104 selected test functions only (see the note at the top).
+cond / ifexp-False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -1945,7 +1795,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:364:55:cmp:Eq->NotEq
 
-cmp / Eq->NotEq; 104 test functions selected (file), 963 test items ran. NOT CONFIRMED: judged by the 104 selected test functions only (see the note at the top).
+cmp / Eq->NotEq; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -1965,7 +1815,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:364:63:str:append-X
 
-str / append-X; 104 test functions selected (file), 963 test items ran. NOT CONFIRMED: judged by the 104 selected test functions only (see the note at the top).
+str / append-X; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -1985,7 +1835,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:381:68:elem:delete-0
 
-elem / delete-0; 104 test functions selected (file), 963 test items ran. NOT CONFIRMED: judged by the 104 selected test functions only (see the note at the top).
+elem / delete-0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2005,7 +1855,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:383:54:cond:comp-True
 
-cond / comp-True; 104 test functions selected (file), 963 test items ran. NOT CONFIRMED: judged by the 104 selected test functions only (see the note at the top).
+cond / comp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2025,7 +1875,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:386:31:cond:ifexp-True
 
-cond / ifexp-True; 43 test functions selected (line), 860 test items ran. NOT CONFIRMED: judged by the 43 selected test functions only (see the note at the top).
+cond / ifexp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2045,7 +1895,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:386:49:cmp:Lt->LtE
 
-cmp / Lt->LtE; 43 test functions selected (line), 860 test items ran. NOT CONFIRMED: judged by the 43 selected test functions only (see the note at the top).
+cmp / Lt->LtE; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2065,7 +1915,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:386:51:int:0->1
 
-int / 0->1; 43 test functions selected (line), 860 test items ran. NOT CONFIRMED: judged by the 43 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2085,7 +1935,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:387:60:cond:ifexp-True
 
-cond / ifexp-True; 43 test functions selected (line), 860 test items ran. NOT CONFIRMED: judged by the 43 selected test functions only (see the note at the top).
+cond / ifexp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2105,7 +1955,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:391:17:cond:ifexp-False
 
-cond / ifexp-False; 24 test functions selected (line), 329 test items ran. NOT CONFIRMED: judged by the 24 selected test functions only (see the note at the top).
+cond / ifexp-False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2123,71 +1973,11 @@ cond / ifexp-False; 24 test functions selected (line), 329 test items ran. NOT C
 
 Classification: 
 
-#### analyst_iv_diagnose/diagnose.py:391:17:cond:ifexp-True
-
-cond / ifexp-True; 24 test functions selected (line), 329 test items ran. NOT CONFIRMED: judged by the 24 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/diagnose.py
-+++ b/analyst_iv_diagnose/diagnose.py
-@@ -388,7 +388,7 @@
-     for found in ranges:
-         onsets[found.seg] = find_onset(computed.daily[found.seg], computed.windows, direction=way)
-     timing = {
--        "all" if found.dim is None else f"{found.dim}={found.seg}": found.installs_onset
-+        "all" if True else f"{found.dim}={found.seg}": found.installs_onset
-         for found in computed.installs
-         if found.installs_onset is not None
-     }
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/diagnose.py:391:27:cmp:Is->IsNot
-
-cmp / Is->IsNot; 24 test functions selected (line), 329 test items ran. NOT CONFIRMED: judged by the 24 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/diagnose.py
-+++ b/analyst_iv_diagnose/diagnose.py
-@@ -388,7 +388,7 @@
-     for found in ranges:
-         onsets[found.seg] = find_onset(computed.daily[found.seg], computed.windows, direction=way)
-     timing = {
--        "all" if found.dim is None else f"{found.dim}={found.seg}": found.installs_onset
-+        "all" if found.dim is not None else f"{found.dim}={found.seg}": found.installs_onset
-         for found in computed.installs
-         if found.installs_onset is not None
-     }
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/diagnose.py:393:11:cond:comp-False
-
-cond / comp-False; 24 test functions selected (line), 329 test items ran. NOT CONFIRMED: judged by the 24 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/diagnose.py
-+++ b/analyst_iv_diagnose/diagnose.py
-@@ -390,7 +390,7 @@
-     timing = {
-         "all" if found.dim is None else f"{found.dim}={found.seg}": found.installs_onset
-         for found in computed.installs
--        if found.installs_onset is not None
-+        if False
-     }
-     related = relations(events, computed.windows, computed.additive, onsets, installs=timing)
-     return replace(
-```
-
-Classification: 
-
 ### _retention_breakdown
 
 #### analyst_iv_diagnose/diagnose.py:410:14:elem:delete-0
 
-elem / delete-0; 30 test functions selected (line), 340 test items ran. NOT CONFIRMED: judged by the 30 selected test functions only (see the note at the top).
+elem / delete-0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2207,7 +1997,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:410:21:elem:delete-1
 
-elem / delete-1; 30 test functions selected (line), 340 test items ran. NOT CONFIRMED: judged by the 30 selected test functions only (see the note at the top).
+elem / delete-1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2227,7 +2017,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:410:41:elem:delete-0
 
-elem / delete-0; 30 test functions selected (line), 340 test items ran. NOT CONFIRMED: judged by the 30 selected test functions only (see the note at the top).
+elem / delete-0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2247,7 +2037,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:410:69:elem:delete-2
 
-elem / delete-2; 30 test functions selected (line), 340 test items ran. NOT CONFIRMED: judged by the 30 selected test functions only (see the note at the top).
+elem / delete-2; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2267,7 +2057,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:418:38:str:append-X
 
-str / append-X; 30 test functions selected (line), 340 test items ran. NOT CONFIRMED: judged by the 30 selected test functions only (see the note at the top).
+str / append-X; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2287,7 +2077,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:418:62:elem:delete-1
 
-elem / delete-1; 30 test functions selected (line), 340 test items ran. NOT CONFIRMED: judged by the 30 selected test functions only (see the note at the top).
+elem / delete-1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2307,7 +2097,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:428:27:cond:ifexp-False
 
-cond / ifexp-False; 30 test functions selected (line), 340 test items ran. NOT CONFIRMED: judged by the 30 selected test functions only (see the note at the top).
+cond / ifexp-False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2327,7 +2117,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:429:67:cond:ifexp-False
 
-cond / ifexp-False; 30 test functions selected (line), 340 test items ran. NOT CONFIRMED: judged by the 30 selected test functions only (see the note at the top).
+cond / ifexp-False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2347,7 +2137,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:429:67:cond:ifexp-True
 
-cond / ifexp-True; 30 test functions selected (line), 340 test items ran. NOT CONFIRMED: judged by the 30 selected test functions only (see the note at the top).
+cond / ifexp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2369,7 +2159,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:481:19:elem:delete-0
 
-elem / delete-0; 1 test functions selected (line), 4 test items ran. NOT CONFIRMED: judged by the 1 selected test functions only (see the note at the top).
+elem / delete-0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2389,7 +2179,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:485:24:cmp:Is->IsNot
 
-cmp / Is->IsNot; 1 test functions selected (line), 4 test items ran. NOT CONFIRMED: judged by the 1 selected test functions only (see the note at the top).
+cmp / Is->IsNot; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2409,7 +2199,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:488:32:cmp:LtE->Lt
 
-cmp / LtE->Lt; 1 test functions selected (line), 4 test items ran. NOT CONFIRMED: judged by the 1 selected test functions only (see the note at the top).
+cmp / LtE->Lt; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2431,7 +2221,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:511:31:cond:ifexp-True
 
-cond / ifexp-True; 31 test functions selected (line), 341 test items ran. NOT CONFIRMED: judged by the 31 selected test functions only (see the note at the top).
+cond / ifexp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2451,7 +2241,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:511:50:boolop:And->Or
 
-boolop / And->Or; 31 test functions selected (line), 341 test items ran. NOT CONFIRMED: judged by the 31 selected test functions only (see the note at the top).
+boolop / And->Or; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2471,7 +2261,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:511:61:cmp:Lt->LtE
 
-cmp / Lt->LtE; 31 test functions selected (line), 341 test items ran. NOT CONFIRMED: judged by the 31 selected test functions only (see the note at the top).
+cmp / Lt->LtE; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2491,7 +2281,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:511:63:int:0->1
 
-int / 0->1; 31 test functions selected (line), 341 test items ran. NOT CONFIRMED: judged by the 31 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2509,37 +2299,11 @@ int / 0->1; 31 test functions selected (line), 341 test items ran. NOT CONFIRMED
 
 Classification: 
 
-### _with_retention_ranges
-
-#### analyst_iv_diagnose/diagnose.py:537:12:call:pass
-
-call / pass; 5 test functions selected (line), 26 test items ran. NOT CONFIRMED: judged by the 5 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/diagnose.py
-+++ b/analyst_iv_diagnose/diagnose.py
-@@ -534,11 +534,7 @@
-         except ValueError:
-             assert moved.change_pp is not None
-             rank = rank_changes(moved.change_pp, ())
--            found.append(
--                SeriesRange(
--                    metric=moved.metric, win="W1", seg="all", age=moved.age, rank=rank, onset=None
--                )
--            )
-+            pass
-     return replace(computed, ranges=(*computed.ranges, *found))
- 
- 
-```
-
-Classification: 
-
 ### _what_it_holds
 
 #### analyst_iv_diagnose/diagnose.py:589:19:elem:delete-0
 
-elem / delete-0; 1 test functions selected (line), 3 test items ran. NOT CONFIRMED: judged by the 1 selected test functions only (see the note at the top).
+elem / delete-0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2561,7 +2325,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:600:71:bool:True->False
 
-bool / True->False; 2 test functions selected (line), 5 test items ran. NOT CONFIRMED: judged by the 2 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2581,7 +2345,7 @@ Classification:
 
 #### analyst_iv_diagnose/diagnose.py:603:48:int:0->1
 
-int / 0->1; 2 test functions selected (line), 5 test items ran. NOT CONFIRMED: judged by the 2 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/diagnose.py
@@ -2605,7 +2369,7 @@ Classification:
 
 #### analyst_iv_diagnose/draft.py:123:18:bool:True->False
 
-bool / True->False; 199 test functions selected (file), 2161 test items ran. NOT CONFIRMED: judged by the 199 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/draft.py
@@ -2625,7 +2389,7 @@ Classification:
 
 #### analyst_iv_diagnose/draft.py:123:32:bool:True->False
 
-bool / True->False; 199 test functions selected (file), 2161 test items ran. NOT CONFIRMED: judged by the 199 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/draft.py
@@ -2647,7 +2411,7 @@ Classification:
 
 #### analyst_iv_diagnose/draft.py:179:18:bool:True->False
 
-bool / True->False; 199 test functions selected (file), 2161 test items ran. NOT CONFIRMED: judged by the 199 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/draft.py
@@ -2667,7 +2431,7 @@ Classification:
 
 #### analyst_iv_diagnose/draft.py:179:32:bool:True->False
 
-bool / True->False; 199 test functions selected (file), 2161 test items ran. NOT CONFIRMED: judged by the 199 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/draft.py
@@ -2689,7 +2453,7 @@ Classification:
 
 #### analyst_iv_diagnose/draft.py:191:18:bool:True->False
 
-bool / True->False; 199 test functions selected (file), 2161 test items ran. NOT CONFIRMED: judged by the 199 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/draft.py
@@ -2709,7 +2473,7 @@ Classification:
 
 #### analyst_iv_diagnose/draft.py:191:32:bool:True->False
 
-bool / True->False; 199 test functions selected (file), 2161 test items ran. NOT CONFIRMED: judged by the 199 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/draft.py
@@ -2731,7 +2495,7 @@ Classification:
 
 #### analyst_iv_diagnose/draft.py:220:18:bool:True->False
 
-bool / True->False; 199 test functions selected (file), 2161 test items ran. NOT CONFIRMED: judged by the 199 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/draft.py
@@ -2751,7 +2515,7 @@ Classification:
 
 #### analyst_iv_diagnose/draft.py:220:32:bool:True->False
 
-bool / True->False; 199 test functions selected (file), 2161 test items ran. NOT CONFIRMED: judged by the 199 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/draft.py
@@ -2773,7 +2537,7 @@ Classification:
 
 #### analyst_iv_diagnose/draft.py:235:18:bool:True->False
 
-bool / True->False; 199 test functions selected (file), 2161 test items ran. NOT CONFIRMED: judged by the 199 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/draft.py
@@ -2793,7 +2557,7 @@ Classification:
 
 #### analyst_iv_diagnose/draft.py:235:32:bool:True->False
 
-bool / True->False; 199 test functions selected (file), 2161 test items ran. NOT CONFIRMED: judged by the 199 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/draft.py
@@ -2815,7 +2579,7 @@ Classification:
 
 #### analyst_iv_diagnose/draft.py:243:18:bool:True->False
 
-bool / True->False; 199 test functions selected (file), 2161 test items ran. NOT CONFIRMED: judged by the 199 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/draft.py
@@ -2835,7 +2599,7 @@ Classification:
 
 #### analyst_iv_diagnose/draft.py:243:32:bool:True->False
 
-bool / True->False; 199 test functions selected (file), 2161 test items ran. NOT CONFIRMED: judged by the 199 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/draft.py
@@ -2857,7 +2621,7 @@ Classification:
 
 #### analyst_iv_diagnose/draft.py:415:7:cond:if-True
 
-cond / if-True; 58 test functions selected (line), 982 test items ran. NOT CONFIRMED: judged by the 58 selected test functions only (see the note at the top).
+cond / if-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/draft.py
@@ -2879,7 +2643,7 @@ Classification:
 
 #### analyst_iv_diagnose/draft.py:614:27:elem:delete-0
 
-elem / delete-0; 18 test functions selected (line), 20 test items ran. NOT CONFIRMED: judged by the 18 selected test functions only (see the note at the top).
+elem / delete-0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/draft.py
@@ -2899,7 +2663,7 @@ Classification:
 
 #### analyst_iv_diagnose/draft.py:614:77:elem:delete-2
 
-elem / delete-2; 18 test functions selected (line), 20 test items ran. NOT CONFIRMED: judged by the 18 selected test functions only (see the note at the top).
+elem / delete-2; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/draft.py
@@ -2923,7 +2687,7 @@ Classification:
 
 #### analyst_iv_diagnose/errors.py:20:8:call:pass
 
-call / pass; 29 test functions selected (line), 231 test items ran. NOT CONFIRMED: judged by the 29 selected test functions only (see the note at the top).
+call / pass; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/errors.py
@@ -2946,7 +2710,7 @@ Classification:
 
 #### analyst_iv_diagnose/events.py:29:75:int:0->1
 
-int / 0->1; 86 test functions selected (file), 993 test items ran. NOT CONFIRMED: judged by the 86 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/events.py
@@ -2968,7 +2732,7 @@ Classification:
 
 #### analyst_iv_diagnose/events.py:33:18:bool:True->False
 
-bool / True->False; 86 test functions selected (file), 993 test items ran. NOT CONFIRMED: judged by the 86 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/events.py
@@ -2988,7 +2752,7 @@ Classification:
 
 #### analyst_iv_diagnose/events.py:33:32:bool:True->False
 
-bool / True->False; 86 test functions selected (file), 993 test items ran. NOT CONFIRMED: judged by the 86 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/events.py
@@ -3010,7 +2774,7 @@ Classification:
 
 #### analyst_iv_diagnose/events.py:52:18:bool:True->False
 
-bool / True->False; 86 test functions selected (file), 993 test items ran. NOT CONFIRMED: judged by the 86 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/events.py
@@ -3030,7 +2794,7 @@ Classification:
 
 #### analyst_iv_diagnose/events.py:52:32:bool:True->False
 
-bool / True->False; 86 test functions selected (file), 993 test items ran. NOT CONFIRMED: judged by the 86 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/events.py
@@ -3052,7 +2816,7 @@ Classification:
 
 #### analyst_iv_diagnose/events.py:64:18:bool:True->False
 
-bool / True->False; 86 test functions selected (file), 993 test items ran. NOT CONFIRMED: judged by the 86 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/events.py
@@ -3072,7 +2836,7 @@ Classification:
 
 #### analyst_iv_diagnose/events.py:64:32:bool:True->False
 
-bool / True->False; 86 test functions selected (file), 993 test items ran. NOT CONFIRMED: judged by the 86 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/events.py
@@ -3094,7 +2858,7 @@ Classification:
 
 #### analyst_iv_diagnose/events.py:149:71:cmp:Eq->NotEq
 
-cmp / Eq->NotEq; 47 test functions selected (line), 869 test items ran. NOT CONFIRMED: judged by the 47 selected test functions only (see the note at the top).
+cmp / Eq->NotEq; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/events.py
@@ -3118,7 +2882,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:67:8:int:40->41
 
-int / 40->41; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+int / 40->41; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3138,7 +2902,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:68:18:int:80->81
 
-int / 80->81; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+int / 80->81; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3158,7 +2922,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:265:9:int:173->174
 
-int / 173->174; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+int / 173->174; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3178,7 +2942,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:267:9:int:1564->1565
 
-int / 1564->1565; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+int / 1564->1565; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3198,7 +2962,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:271:8:elem:delete-6
 
-elem / delete-6; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+elem / delete-6; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3217,7 +2981,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:271:9:int:8203->8204
 
-int / 8203->8204; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+int / 8203->8204; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3237,7 +3001,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:272:8:elem:delete-7
 
-elem / delete-7; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+elem / delete-7; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3256,7 +3020,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:272:9:int:8234->8235
 
-int / 8234->8235; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+int / 8234->8235; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3276,7 +3040,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:273:9:int:8288->8289
 
-int / 8288->8289; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+int / 8288->8289; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3296,7 +3060,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:276:8:elem:delete-11
 
-elem / delete-11; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+elem / delete-11; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3315,7 +3079,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:276:9:int:65279->65280
 
-int / 65279->65280; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+int / 65279->65280; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3335,7 +3099,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:276:17:int:65279->65280
 
-int / 65279->65280; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+int / 65279->65280; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3355,7 +3119,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:278:17:int:65528->65529
 
-int / 65528->65529; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+int / 65528->65529; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3375,7 +3139,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:279:8:elem:delete-14
 
-elem / delete-14; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+elem / delete-14; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3394,7 +3158,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:279:9:int:113824->113825
 
-int / 113824->113825; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+int / 113824->113825; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3414,7 +3178,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:279:18:int:113827->113828
 
-int / 113827->113828; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+int / 113827->113828; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3434,7 +3198,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:280:8:elem:delete-15
 
-elem / delete-15; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+elem / delete-15; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3453,7 +3217,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:280:9:int:119155->119156
 
-int / 119155->119156; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+int / 119155->119156; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3473,7 +3237,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:281:18:int:921599->921600
 
-int / 921599->921600; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+int / 921599->921600; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3495,7 +3259,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:75:18:bool:True->False
 
-bool / True->False; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3515,7 +3279,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:75:32:bool:True->False
 
-bool / True->False; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3537,7 +3301,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:304:37:int:7->8
 
-int / 7->8; 5 test functions selected (line), 138 test items ran. NOT CONFIRMED: judged by the 5 selected test functions only (see the note at the top).
+int / 7->8; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3559,7 +3323,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:381:32:cond:ifexp-True
 
-cond / ifexp-True; 2 test functions selected (line), 124 test items ran. NOT CONFIRMED: judged by the 2 selected test functions only (see the note at the top).
+cond / ifexp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3581,7 +3345,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:394:36:int:0->1
 
-int / 0->1; 4 test functions selected (line), 136 test items ran. NOT CONFIRMED: judged by the 4 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3601,7 +3365,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:419:58:int:1->0
 
-int / 1->0; 77 test functions selected (line), 1560 test items ran. NOT CONFIRMED: judged by the 77 selected test functions only (see the note at the top).
+int / 1->0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3623,7 +3387,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:454:19:int:1->0
 
-int / 1->0; 91 test functions selected (line), 1708 test items ran. NOT CONFIRMED: judged by the 91 selected test functions only (see the note at the top).
+int / 1->0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3645,7 +3409,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:465:18:bool:True->False
 
-bool / True->False; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3665,7 +3429,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:465:32:bool:True->False
 
-bool / True->False; 262 test functions selected (file), 2681 test items ran. NOT CONFIRMED: judged by the 262 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3687,7 +3451,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:572:29:int:40->41
 
-int / 40->41; 1 test functions selected (line), 19 test items ran. NOT CONFIRMED: judged by the 1 selected test functions only (see the note at the top).
+int / 40->41; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3707,7 +3471,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:577:25:int:40->41
 
-int / 40->41; 1 test functions selected (line), 19 test items ran. NOT CONFIRMED: judged by the 1 selected test functions only (see the note at the top).
+int / 40->41; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3729,7 +3493,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:603:7:cond:if-False
 
-cond / if-False; 6 test functions selected (line), 142 test items ran. NOT CONFIRMED: judged by the 6 selected test functions only (see the note at the top).
+cond / if-False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3751,7 +3515,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:654:41:int:1->0
 
-int / 1->0; 59 test functions selected (line), 1221 test items ran. NOT CONFIRMED: judged by the 59 selected test functions only (see the note at the top).
+int / 1->0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3773,7 +3537,7 @@ Classification:
 
 #### analyst_iv_diagnose/figures.py:718:86:cond:comp-True
 
-cond / comp-True; 62 test functions selected (line), 732 test items ran. NOT CONFIRMED: judged by the 62 selected test functions only (see the note at the top).
+cond / comp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/figures.py
@@ -3791,35 +3555,13 @@ cond / comp-True; 62 test functions selected (line), 732 test items ran. NOT CON
 
 Classification: 
 
-## analyst_iv_diagnose/gates.py (52 survivors)
-
-### <module>
-
-#### analyst_iv_diagnose/gates.py:63:17:str:append-X
-
-str / append-X; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -60,7 +60,7 @@
- )
- # When each action is allowed.
- ACTION_RULES: Final[Mapping[Action, str]] = {
--    "provide_data": (
-+    "provide_dataX": (
-         "`n` below `n_min`, `p_min` above `p_reference`, or a not_checkable check that an input "
-         "would clear"
-     ),
-```
-
-Classification: 
+## analyst_iv_diagnose/gates.py (22 survivors)
 
 ### Blocker
 
 #### analyst_iv_diagnose/gates.py:268:18:bool:True->False
 
-bool / True->False; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -3839,7 +3581,7 @@ Classification:
 
 #### analyst_iv_diagnose/gates.py:268:32:bool:True->False
 
-bool / True->False; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -3861,7 +3603,7 @@ Classification:
 
 #### analyst_iv_diagnose/gates.py:278:18:bool:True->False
 
-bool / True->False; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -3881,7 +3623,7 @@ Classification:
 
 #### analyst_iv_diagnose/gates.py:278:32:bool:True->False
 
-bool / True->False; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -3903,7 +3645,7 @@ Classification:
 
 #### analyst_iv_diagnose/gates.py:289:18:bool:True->False
 
-bool / True->False; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -3923,7 +3665,7 @@ Classification:
 
 #### analyst_iv_diagnose/gates.py:289:32:bool:True->False
 
-bool / True->False; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -3945,7 +3687,7 @@ Classification:
 
 #### analyst_iv_diagnose/gates.py:298:18:bool:True->False
 
-bool / True->False; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -3965,7 +3707,7 @@ Classification:
 
 #### analyst_iv_diagnose/gates.py:298:32:bool:True->False
 
-bool / True->False; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -3987,7 +3729,7 @@ Classification:
 
 #### analyst_iv_diagnose/gates.py:318:18:bool:True->False
 
-bool / True->False; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -4007,7 +3749,7 @@ Classification:
 
 #### analyst_iv_diagnose/gates.py:318:32:bool:True->False
 
-bool / True->False; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -4025,32 +3767,11 @@ bool / True->False; 198 test functions selected (file), 1284 test items ran. NOT
 
 Classification: 
 
-### gate_facts
-
-#### analyst_iv_diagnose/gates.py:374:12:elem:delete-1
-
-elem / delete-1; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -371,7 +371,6 @@
-         for gate in gates.events
-         for stat, text in (
-             ("state", gate.state),
--            ("rival", gate.rival),
-             ("unread", ", ".join(gate.unread) or "nothing"),
-         )
-     )
-```
-
-Classification: 
-
 ### allowed_actions
 
 #### analyst_iv_diagnose/gates.py:382:70:cond:comp-True
 
-cond / comp-True; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
+cond / comp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -4072,7 +3793,7 @@ Classification:
 
 #### analyst_iv_diagnose/gates.py:590:31:int:0->1
 
-int / 0->1; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -4092,7 +3813,7 @@ Classification:
 
 #### analyst_iv_diagnose/gates.py:590:88:bool:False->True
 
-bool / False->True; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
+bool / False->True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -4114,7 +3835,7 @@ Classification:
 
 #### analyst_iv_diagnose/gates.py:621:34:cond:comp-True
 
-cond / comp-True; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
+cond / comp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -4136,7 +3857,7 @@ Classification:
 
 #### analyst_iv_diagnose/gates.py:633:15:return:return-None
 
-return / return-None; 12 test functions selected (line), 23 test items ran. NOT CONFIRMED: judged by the 12 selected test functions only (see the note at the top).
+return / return-None; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -4156,7 +3877,7 @@ Classification:
 
 #### analyst_iv_diagnose/gates.py:639:19:return:return-None
 
-return / return-None; 18 test functions selected (line), 26 test items ran. NOT CONFIRMED: judged by the 18 selected test functions only (see the note at the top).
+return / return-None; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -4176,89 +3897,9 @@ Classification:
 
 ### _checks_read
 
-#### analyst_iv_diagnose/gates.py:742:43:cond:comp-False
-
-cond / comp-False; 64 test functions selected (line), 930 test items ran. NOT CONFIRMED: judged by the 64 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -739,7 +739,7 @@
- def _checks_read(checks: tuple[Check, ...], failed: list[Check]) -> tuple[bool, str, str | None]:
-     if failed:
-         return False, _REASONS[1], f"{_names(failed)} failed"
--    unseen = [check for check in checks if check.state == "not_checkable"]
-+    unseen = [check for check in checks if False]
-     return True, "", f"not checkable, to be named: {_names(unseen)}" if unseen else ""
- 
- 
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:742:43:cond:comp-True
-
-cond / comp-True; 64 test functions selected (line), 930 test items ran. NOT CONFIRMED: judged by the 64 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -739,7 +739,7 @@
- def _checks_read(checks: tuple[Check, ...], failed: list[Check]) -> tuple[bool, str, str | None]:
-     if failed:
-         return False, _REASONS[1], f"{_names(failed)} failed"
--    unseen = [check for check in checks if check.state == "not_checkable"]
-+    unseen = [check for check in checks if True]
-     return True, "", f"not checkable, to be named: {_names(unseen)}" if unseen else ""
- 
- 
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:742:55:cmp:Eq->NotEq
-
-cmp / Eq->NotEq; 64 test functions selected (line), 930 test items ran. NOT CONFIRMED: judged by the 64 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -739,7 +739,7 @@
- def _checks_read(checks: tuple[Check, ...], failed: list[Check]) -> tuple[bool, str, str | None]:
-     if failed:
-         return False, _REASONS[1], f"{_names(failed)} failed"
--    unseen = [check for check in checks if check.state == "not_checkable"]
-+    unseen = [check for check in checks if check.state != "not_checkable"]
-     return True, "", f"not checkable, to be named: {_names(unseen)}" if unseen else ""
- 
- 
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:742:72:str:append-X
-
-str / append-X; 64 test functions selected (line), 930 test items ran. NOT CONFIRMED: judged by the 64 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -739,7 +739,7 @@
- def _checks_read(checks: tuple[Check, ...], failed: list[Check]) -> tuple[bool, str, str | None]:
-     if failed:
-         return False, _REASONS[1], f"{_names(failed)} failed"
--    unseen = [check for check in checks if check.state == "not_checkable"]
-+    unseen = [check for check in checks if check.state == "not_checkableX"]
-     return True, "", f"not checkable, to be named: {_names(unseen)}" if unseen else ""
- 
- 
-```
-
-Classification: 
-
 #### analyst_iv_diagnose/gates.py:743:72:cond:ifexp-True
 
-cond / ifexp-True; 64 test functions selected (line), 930 test items ran. NOT CONFIRMED: judged by the 64 selected test functions only (see the note at the top).
+cond / ifexp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -4280,7 +3921,7 @@ Classification:
 
 #### analyst_iv_diagnose/gates.py:761:40:cond:ifexp-False
 
-cond / ifexp-False; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
+cond / ifexp-False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -4298,140 +3939,11 @@ cond / ifexp-False; 198 test functions selected (file), 1284 test items ran. NOT
 
 Classification: 
 
-### _scope_read
-
-#### analyst_iv_diagnose/gates.py:772:7:cond:if-False
-
-cond / if-False; 52 test functions selected (line), 907 test items ran. NOT CONFIRMED: judged by the 52 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -769,7 +769,7 @@
-         return False, hypotheses.SHARE_NOT_READ, None
-     reading = f"scope_moved {moved.text}"
-     share, base = related.get("scope_share"), related.get("scope_share_base")
--    if share is not None and share.text and base is not None and base.text:
-+    if False:
-         reading += f": {share.text}% of the net change against {base.text}% of the base"
-     return moved.text == "yes", _REASONS[3], reading
- 
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:772:13:cmp:IsNot->Is
-
-cmp / IsNot->Is; 52 test functions selected (line), 907 test items ran. NOT CONFIRMED: judged by the 52 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -769,7 +769,7 @@
-         return False, hypotheses.SHARE_NOT_READ, None
-     reading = f"scope_moved {moved.text}"
-     share, base = related.get("scope_share"), related.get("scope_share_base")
--    if share is not None and share.text and base is not None and base.text:
-+    if share is None and share.text and base is not None and base.text:
-         reading += f": {share.text}% of the net change against {base.text}% of the base"
-     return moved.text == "yes", _REASONS[3], reading
- 
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:772:49:cmp:IsNot->Is
-
-cmp / IsNot->Is; 52 test functions selected (line), 907 test items ran. NOT CONFIRMED: judged by the 52 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -769,7 +769,7 @@
-         return False, hypotheses.SHARE_NOT_READ, None
-     reading = f"scope_moved {moved.text}"
-     share, base = related.get("scope_share"), related.get("scope_share_base")
--    if share is not None and share.text and base is not None and base.text:
-+    if share is not None and share.text and base is None and base.text:
-         reading += f": {share.text}% of the net change against {base.text}% of the base"
-     return moved.text == "yes", _REASONS[3], reading
- 
-```
-
-Classification: 
-
-### _overlaps_read
-
-#### analyst_iv_diagnose/gates.py:801:8:call:pass
-
-call / pass; 52 test functions selected (line), 907 test items ran. NOT CONFIRMED: judged by the 52 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -798,10 +798,7 @@
-     near, in_scope = related.get("overlaps"), related.get("overlaps_in_scope")
-     said = []
-     if near is not None and near.text and in_scope is not None:
--        said.append(
--            f"{near.text} other events within {L_DAYS} days of the onset, "
--            f"{in_scope.text} in its scope"
--        )
-+        pass
-     said.append("the log may be incomplete")
-     if any(rival.fit.state == "fits" for rival in rivals):
-         said.append("the installs statement")
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:807:8:call:pass
-
-call / pass; 28 test functions selected (line), 837 test items ran. NOT CONFIRMED: judged by the 28 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -804,7 +804,7 @@
-         )
-     said.append("the log may be incomplete")
-     if any(rival.fit.state == "fits" for rival in rivals):
--        said.append("the installs statement")
-+        pass
-     return ", ".join(said) + "; coverage caveat printed"
- 
- 
-```
-
-Classification: 
-
-### rival_name
-
-#### analyst_iv_diagnose/gates.py:813:23:cond:ifexp-True
-
-cond / ifexp-True; 56 test functions selected (line), 918 test items ran. NOT CONFIRMED: judged by the 56 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -810,7 +810,7 @@
- 
- def rival_name(rival: Rival) -> str:
-     """`acquisition`, or the id of an event of the log with its cause kind."""
--    return rival.ev if rival.ev == "acquisition" else f"{rival.ev} ({rival.cause_kind})"
-+    return rival.ev if True else f"{rival.ev} ({rival.cause_kind})"
- 
- 
- def _order_read(event: Event, rivals: tuple[Rival, ...], words: str) -> str:
-```
-
-Classification: 
-
 ### _order_read
 
 #### analyst_iv_diagnose/gates.py:817:7:cond:if-False
 
-cond / if-False; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
+cond / if-False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -4449,89 +3961,9 @@ cond / if-False; 198 test functions selected (file), 1284 test items ran. NOT CO
 
 Classification: 
 
-#### analyst_iv_diagnose/gates.py:822:11:cond:if-False
-
-cond / if-False; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -819,7 +819,7 @@
-     clauses = []
-     for rival in rivals:
-         clause = f"rival {rival_name(rival)}: {hypotheses.fit_words(rival.fit)}"
--        if rival.fit.state == "cannot_say":
-+        if False:
-             clause += ", which does not discharge it"
-         if rival.fit.state != "does_not_fit":
-             sources = _alternatives(rival.sources)
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:822:11:cond:if-True
-
-cond / if-True; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -819,7 +819,7 @@
-     clauses = []
-     for rival in rivals:
-         clause = f"rival {rival_name(rival)}: {hypotheses.fit_words(rival.fit)}"
--        if rival.fit.state == "cannot_say":
-+        if True:
-             clause += ", which does not discharge it"
-         if rival.fit.state != "does_not_fit":
-             sources = _alternatives(rival.sources)
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:822:27:cmp:Eq->NotEq
-
-cmp / Eq->NotEq; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -819,7 +819,7 @@
-     clauses = []
-     for rival in rivals:
-         clause = f"rival {rival_name(rival)}: {hypotheses.fit_words(rival.fit)}"
--        if rival.fit.state == "cannot_say":
-+        if rival.fit.state != "cannot_say":
-             clause += ", which does not discharge it"
-         if rival.fit.state != "does_not_fit":
-             sources = _alternatives(rival.sources)
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:822:41:str:append-X
-
-str / append-X; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -819,7 +819,7 @@
-     clauses = []
-     for rival in rivals:
-         clause = f"rival {rival_name(rival)}: {hypotheses.fit_words(rival.fit)}"
--        if rival.fit.state == "cannot_say":
-+        if rival.fit.state == "cannot_sayX":
-             clause += ", which does not discharge it"
-         if rival.fit.state != "does_not_fit":
-             sources = _alternatives(rival.sources)
-```
-
-Classification: 
-
 #### analyst_iv_diagnose/gates.py:824:11:cond:if-True
 
-cond / if-True; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
+cond / if-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -4542,46 +3974,6 @@ cond / if-True; 50 test functions selected (line), 912 test items ran. NOT CONFI
              clause += ", which does not discharge it"
 -        if rival.fit.state != "does_not_fit":
 +        if True:
-             sources = _alternatives(rival.sources)
-             clause += (
-                 f";\nneeds an investigate sentence for {event.scope.text()} with read_source "
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:824:11:cond:if-False
-
-cond / if-False; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -821,7 +821,7 @@
-         clause = f"rival {rival_name(rival)}: {hypotheses.fit_words(rival.fit)}"
-         if rival.fit.state == "cannot_say":
-             clause += ", which does not discharge it"
--        if rival.fit.state != "does_not_fit":
-+        if False:
-             sources = _alternatives(rival.sources)
-             clause += (
-                 f";\nneeds an investigate sentence for {event.scope.text()} with read_source "
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:824:27:cmp:NotEq->Eq
-
-cmp / NotEq->Eq; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -821,7 +821,7 @@
-         clause = f"rival {rival_name(rival)}: {hypotheses.fit_words(rival.fit)}"
-         if rival.fit.state == "cannot_say":
-             clause += ", which does not discharge it"
--        if rival.fit.state != "does_not_fit":
-+        if rival.fit.state == "does_not_fit":
              sources = _alternatives(rival.sources)
              clause += (
                  f";\nneeds an investigate sentence for {event.scope.text()} with read_source "
@@ -4591,7 +3983,7 @@ Classification:
 
 #### analyst_iv_diagnose/gates.py:824:43:str:append-X
 
-str / append-X; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
+str / append-X; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -4609,153 +4001,11 @@ str / append-X; 50 test functions selected (line), 912 test items ran. NOT CONFI
 
 Classification: 
 
-#### analyst_iv_diagnose/gates.py:830:8:call:pass
-
-call / pass; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -827,7 +827,7 @@
-                 f";\nneeds an investigate sentence for {event.scope.text()} with read_source "
-                 f"{sources} earlier in the report"
-             )
--        clauses.append(clause)
-+        pass
-     return ";\n".join(clauses)
- 
- 
-```
-
-Classification: 
-
-### _state_words
-
-#### analyst_iv_diagnose/gates.py:844:11:return:return-None
-
-return / return-None; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -841,7 +841,7 @@
- 
- 
- def _state_words(read: Fit) -> str:
--    return f"{read.state} ({read.unread})" if read.state == "cannot_say" else read.state
-+    return None
- 
- 
- def _alternatives(sources: tuple[str, ...]) -> str:
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:844:46:cond:ifexp-False
-
-cond / ifexp-False; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -841,7 +841,7 @@
- 
- 
- def _state_words(read: Fit) -> str:
--    return f"{read.state} ({read.unread})" if read.state == "cannot_say" else read.state
-+    return f"{read.state} ({read.unread})" if False else read.state
- 
- 
- def _alternatives(sources: tuple[str, ...]) -> str:
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:844:57:cmp:Eq->NotEq
-
-cmp / Eq->NotEq; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -841,7 +841,7 @@
- 
- 
- def _state_words(read: Fit) -> str:
--    return f"{read.state} ({read.unread})" if read.state == "cannot_say" else read.state
-+    return f"{read.state} ({read.unread})" if read.state != "cannot_say" else read.state
- 
- 
- def _alternatives(sources: tuple[str, ...]) -> str:
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:844:71:str:append-X
-
-str / append-X; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -841,7 +841,7 @@
- 
- 
- def _state_words(read: Fit) -> str:
--    return f"{read.state} ({read.unread})" if read.state == "cannot_say" else read.state
-+    return f"{read.state} ({read.unread})" if read.state == "cannot_sayX" else read.state
- 
- 
- def _alternatives(sources: tuple[str, ...]) -> str:
-```
-
-Classification: 
-
 ### _alternatives
-
-#### analyst_iv_diagnose/gates.py:849:11:return:return-None
-
-return / return-None; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -846,7 +846,7 @@
- 
- def _alternatives(sources: tuple[str, ...]) -> str:
-     """`a, b or c`."""
--    return ", ".join(sources[:-1]) + " or " + sources[-1] if len(sources) > 1 else sources[0]
-+    return None
- 
- 
- def _unread(checks: tuple[Check, ...], fits: tuple[Fit, ...]) -> tuple[str, ...]:
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:849:55:int:1->0
-
-int / 1->0; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -846,7 +846,7 @@
- 
- def _alternatives(sources: tuple[str, ...]) -> str:
-     """`a, b or c`."""
--    return ", ".join(sources[:-1]) + " or " + sources[-1] if len(sources) > 1 else sources[0]
-+    return ", ".join(sources[:-1]) + " or " + sources[-0] if len(sources) > 1 else sources[0]
- 
- 
- def _unread(checks: tuple[Check, ...], fits: tuple[Fit, ...]) -> tuple[str, ...]:
-```
-
-Classification: 
 
 #### analyst_iv_diagnose/gates.py:849:74:cmp:Gt->GtE
 
-cmp / Gt->GtE; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
+cmp / Gt->GtE; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/gates.py
@@ -4773,117 +4023,13 @@ cmp / Gt->GtE; 50 test functions selected (line), 912 test items ran. NOT CONFIR
 
 Classification: 
 
-### _contrast_blockers
-
-#### analyst_iv_diagnose/gates.py:905:30:str:append-X
-
-str / append-X; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -902,7 +902,7 @@
-         for entry in ledger
-         if family_of(entry.location) == "contrast"
-     }
--    fill = {"contrast_min_days": str(CONTRAST_MIN_DAYS)}
-+    fill = {"contrast_min_daysX": str(CONTRAST_MIN_DAYS)}
-     return [
-         _blocker("contrast_not_comparable", event.id, {"ev": event.id, **fill})
-         for event in events
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:907:58:str:append-X
-
-str / append-X; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -904,7 +904,7 @@
-     }
-     fill = {"contrast_min_days": str(CONTRAST_MIN_DAYS)}
-     return [
--        _blocker("contrast_not_comparable", event.id, {"ev": event.id, **fill})
-+        _blocker("contrast_not_comparable", event.id, {"evX": event.id, **fill})
-         for event in events
-         if event.id not in held
-         and hypotheses.contrast_unread(ledger, event.scope.text()) == hypotheses.TOO_FEW_DAYS
-```
-
-Classification: 
-
-### _log_blockers
-
-#### analyst_iv_diagnose/gates.py:927:18:str:append-X
-
-str / append-X; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -924,7 +924,7 @@
-         _blocker(
-             "log_coverage",
-             fill={
--                "N": str(covered.events_listed),
-+                "NX": str(covered.events_listed),
-                 "D1": f"{covered.first_date}",
-                 "D2": f"{covered.last_date}",
-             },
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:928:19:str:append-X
-
-str / append-X; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -925,7 +925,7 @@
-             "log_coverage",
-             fill={
-                 "N": str(covered.events_listed),
--                "D1": f"{covered.first_date}",
-+                "D1X": f"{covered.first_date}",
-                 "D2": f"{covered.last_date}",
-             },
-         )
-```
-
-Classification: 
-
-#### analyst_iv_diagnose/gates.py:929:19:str:append-X
-
-str / append-X; 198 test functions selected (file), 1284 test items ran. NOT CONFIRMED: judged by the 198 selected test functions only (see the note at the top).
-
-```diff
---- a/analyst_iv_diagnose/gates.py
-+++ b/analyst_iv_diagnose/gates.py
-@@ -926,7 +926,7 @@
-             fill={
-                 "N": str(covered.events_listed),
-                 "D1": f"{covered.first_date}",
--                "D2": f"{covered.last_date}",
-+                "D2X": f"{covered.last_date}",
-             },
-         )
-     ]
-```
-
-Classification: 
-
 ## analyst_iv_diagnose/header.py (10 survivors)
 
 ### RetentionSpec
 
 #### analyst_iv_diagnose/header.py:52:18:bool:True->False
 
-bool / True->False; 138 test functions selected (file), 1090 test items ran. NOT CONFIRMED: judged by the 138 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/header.py
@@ -4903,7 +4049,7 @@ Classification:
 
 #### analyst_iv_diagnose/header.py:52:32:bool:True->False
 
-bool / True->False; 138 test functions selected (file), 1090 test items ran. NOT CONFIRMED: judged by the 138 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/header.py
@@ -4925,7 +4071,7 @@ Classification:
 
 #### analyst_iv_diagnose/header.py:66:18:bool:True->False
 
-bool / True->False; 138 test functions selected (file), 1090 test items ran. NOT CONFIRMED: judged by the 138 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/header.py
@@ -4945,7 +4091,7 @@ Classification:
 
 #### analyst_iv_diagnose/header.py:66:32:bool:True->False
 
-bool / True->False; 138 test functions selected (file), 1090 test items ran. NOT CONFIRMED: judged by the 138 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/header.py
@@ -4967,7 +4113,7 @@ Classification:
 
 #### analyst_iv_diagnose/header.py:74:18:bool:True->False
 
-bool / True->False; 138 test functions selected (file), 1090 test items ran. NOT CONFIRMED: judged by the 138 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/header.py
@@ -4987,7 +4133,7 @@ Classification:
 
 #### analyst_iv_diagnose/header.py:74:32:bool:True->False
 
-bool / True->False; 138 test functions selected (file), 1090 test items ran. NOT CONFIRMED: judged by the 138 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/header.py
@@ -5009,7 +4155,7 @@ Classification:
 
 #### analyst_iv_diagnose/header.py:94:18:bool:True->False
 
-bool / True->False; 138 test functions selected (file), 1090 test items ran. NOT CONFIRMED: judged by the 138 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/header.py
@@ -5029,7 +4175,7 @@ Classification:
 
 #### analyst_iv_diagnose/header.py:94:32:bool:True->False
 
-bool / True->False; 138 test functions selected (file), 1090 test items ran. NOT CONFIRMED: judged by the 138 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/header.py
@@ -5051,7 +4197,7 @@ Classification:
 
 #### analyst_iv_diagnose/header.py:103:18:bool:True->False
 
-bool / True->False; 138 test functions selected (file), 1090 test items ran. NOT CONFIRMED: judged by the 138 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/header.py
@@ -5073,7 +4219,7 @@ Classification:
 
 #### analyst_iv_diagnose/header.py:331:15:return:return-None
 
-return / return-None; 138 test functions selected (file), 1090 test items ran. NOT CONFIRMED: judged by the 138 selected test functions only (see the note at the top).
+return / return-None; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/header.py
@@ -5097,7 +4243,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:102:18:bool:True->False
 
-bool / True->False; 128 test functions selected (file), 1206 test items ran. NOT CONFIRMED: judged by the 128 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5117,7 +4263,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:102:32:bool:True->False
 
-bool / True->False; 128 test functions selected (file), 1206 test items ran. NOT CONFIRMED: judged by the 128 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5139,7 +4285,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:198:18:bool:True->False
 
-bool / True->False; 128 test functions selected (file), 1206 test items ran. NOT CONFIRMED: judged by the 128 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5159,7 +4305,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:198:32:bool:True->False
 
-bool / True->False; 128 test functions selected (file), 1206 test items ran. NOT CONFIRMED: judged by the 128 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5181,7 +4327,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:210:18:bool:True->False
 
-bool / True->False; 128 test functions selected (file), 1206 test items ran. NOT CONFIRMED: judged by the 128 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5201,7 +4347,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:210:32:bool:True->False
 
-bool / True->False; 128 test functions selected (file), 1206 test items ran. NOT CONFIRMED: judged by the 128 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5223,7 +4369,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:270:42:cond:ifexp-True
 
-cond / ifexp-True; 10 test functions selected (line), 26 test items ran. NOT CONFIRMED: judged by the 10 selected test functions only (see the note at the top).
+cond / ifexp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5245,7 +4391,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:276:69:cond:ifexp-True
 
-cond / ifexp-True; 128 test functions selected (file), 1206 test items ran. NOT CONFIRMED: judged by the 128 selected test functions only (see the note at the top).
+cond / ifexp-True; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5267,7 +4413,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:338:67:bool:True->False
 
-bool / True->False; 50 test functions selected (line), 912 test items ran. NOT CONFIRMED: judged by the 50 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5289,7 +4435,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:384:22:cond:ifexp-False
 
-cond / ifexp-False; 54 test functions selected (line), 916 test items ran. NOT CONFIRMED: judged by the 54 selected test functions only (see the note at the top).
+cond / ifexp-False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5311,7 +4457,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:443:36:elem:delete-1
 
-elem / delete-1; 128 test functions selected (file), 1206 test items ran. NOT CONFIRMED: judged by the 128 selected test functions only (see the note at the top).
+elem / delete-1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5333,7 +4479,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:513:60:int:0->1
 
-int / 0->1; 3 test functions selected (line), 10 test items ran. NOT CONFIRMED: judged by the 3 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5355,7 +4501,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:529:13:elem:delete-0
 
-elem / delete-0; 30 test functions selected (line), 848 test items ran. NOT CONFIRMED: judged by the 30 selected test functions only (see the note at the top).
+elem / delete-0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5375,7 +4521,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:529:19:elem:delete-1
 
-elem / delete-1; 30 test functions selected (line), 848 test items ran. NOT CONFIRMED: judged by the 30 selected test functions only (see the note at the top).
+elem / delete-1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5395,7 +4541,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:532:30:cmp:Lt->LtE
 
-cmp / Lt->LtE; 30 test functions selected (line), 848 test items ran. NOT CONFIRMED: judged by the 30 selected test functions only (see the note at the top).
+cmp / Lt->LtE; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5415,7 +4561,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:532:32:int:0->1
 
-int / 0->1; 30 test functions selected (line), 848 test items ran. NOT CONFIRMED: judged by the 30 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5435,7 +4581,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:538:18:elem:delete-0
 
-elem / delete-0; 28 test functions selected (line), 831 test items ran. NOT CONFIRMED: judged by the 28 selected test functions only (see the note at the top).
+elem / delete-0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5455,7 +4601,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:538:28:elem:delete-1
 
-elem / delete-1; 28 test functions selected (line), 831 test items ran. NOT CONFIRMED: judged by the 28 selected test functions only (see the note at the top).
+elem / delete-1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5475,7 +4621,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:538:35:elem:delete-2
 
-elem / delete-2; 28 test functions selected (line), 831 test items ran. NOT CONFIRMED: judged by the 28 selected test functions only (see the note at the top).
+elem / delete-2; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5495,7 +4641,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:543:32:arith:Mult->Div
 
-arith / Mult->Div; 30 test functions selected (line), 848 test items ran. NOT CONFIRMED: judged by the 30 selected test functions only (see the note at the top).
+arith / Mult->Div; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5515,7 +4661,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:543:53:cmp:Gt->GtE
 
-cmp / Gt->GtE; 30 test functions selected (line), 848 test items ran. NOT CONFIRMED: judged by the 30 selected test functions only (see the note at the top).
+cmp / Gt->GtE; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5535,7 +4681,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:543:55:int:0->1
 
-int / 0->1; 30 test functions selected (line), 848 test items ran. NOT CONFIRMED: judged by the 30 selected test functions only (see the note at the top).
+int / 0->1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5557,7 +4703,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:595:7:cond:if-False
 
-cond / if-False; 60 test functions selected (line), 944 test items ran. NOT CONFIRMED: judged by the 60 selected test functions only (see the note at the top).
+cond / if-False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5579,7 +4725,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:613:33:arith:Mult->Div
 
-arith / Mult->Div; 14 test functions selected (line), 33 test items ran. NOT CONFIRMED: judged by the 14 selected test functions only (see the note at the top).
+arith / Mult->Div; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5599,7 +4745,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:615:12:cmp:Gt->GtE
 
-cmp / Gt->GtE; 14 test functions selected (line), 33 test items ran. NOT CONFIRMED: judged by the 14 selected test functions only (see the note at the top).
+cmp / Gt->GtE; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5619,7 +4765,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:617:14:cmp:Lt->LtE
 
-cmp / Lt->LtE; 11 test functions selected (line), 30 test items ran. NOT CONFIRMED: judged by the 11 selected test functions only (see the note at the top).
+cmp / Lt->LtE; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5641,7 +4787,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:636:8:elem:delete-0
 
-elem / delete-0; 54 test functions selected (line), 925 test items ran. NOT CONFIRMED: judged by the 54 selected test functions only (see the note at the top).
+elem / delete-0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5660,7 +4806,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:637:8:elem:delete-1
 
-elem / delete-1; 54 test functions selected (line), 925 test items ran. NOT CONFIRMED: judged by the 54 selected test functions only (see the note at the top).
+elem / delete-1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5679,7 +4825,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:638:8:elem:delete-2
 
-elem / delete-2; 54 test functions selected (line), 925 test items ran. NOT CONFIRMED: judged by the 54 selected test functions only (see the note at the top).
+elem / delete-2; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5698,7 +4844,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:639:8:elem:delete-3
 
-elem / delete-3; 54 test functions selected (line), 925 test items ran. NOT CONFIRMED: judged by the 54 selected test functions only (see the note at the top).
+elem / delete-3; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5717,7 +4863,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:640:8:elem:delete-4
 
-elem / delete-4; 54 test functions selected (line), 925 test items ran. NOT CONFIRMED: judged by the 54 selected test functions only (see the note at the top).
+elem / delete-4; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5736,7 +4882,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:641:8:elem:delete-5
 
-elem / delete-5; 54 test functions selected (line), 925 test items ran. NOT CONFIRMED: judged by the 54 selected test functions only (see the note at the top).
+elem / delete-5; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5755,7 +4901,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:641:24:elem:delete-6
 
-elem / delete-6; 54 test functions selected (line), 925 test items ran. NOT CONFIRMED: judged by the 54 selected test functions only (see the note at the top).
+elem / delete-6; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5776,7 +4922,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:664:7:cond:if-False
 
-cond / if-False; 5 test functions selected (line), 9 test items ran. NOT CONFIRMED: judged by the 5 selected test functions only (see the note at the top).
+cond / if-False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5796,7 +4942,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:675:22:boolop:Or->And
 
-boolop / Or->And; 5 test functions selected (line), 9 test items ran. NOT CONFIRMED: judged by the 5 selected test functions only (see the note at the top).
+boolop / Or->And; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5818,7 +4964,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:691:13:elem:delete-0
 
-elem / delete-0; 2 test functions selected (line), 6 test items ran. NOT CONFIRMED: judged by the 2 selected test functions only (see the note at the top).
+elem / delete-0; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5838,7 +4984,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:691:19:elem:delete-1
 
-elem / delete-1; 2 test functions selected (line), 6 test items ran. NOT CONFIRMED: judged by the 2 selected test functions only (see the note at the top).
+elem / delete-1; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5858,7 +5004,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:698:49:arith:Mult->Div
 
-arith / Mult->Div; 2 test functions selected (line), 6 test items ran. NOT CONFIRMED: judged by the 2 selected test functions only (see the note at the top).
+arith / Mult->Div; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5878,7 +5024,7 @@ Classification:
 
 #### analyst_iv_diagnose/hypotheses.py:698:70:cmp:Gt->GtE
 
-cmp / Gt->GtE; 2 test functions selected (line), 6 test items ran. NOT CONFIRMED: judged by the 2 selected test functions only (see the note at the top).
+cmp / Gt->GtE; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/hypotheses.py
@@ -5902,7 +5048,7 @@ Classification:
 
 #### analyst_iv_diagnose/inputs.py:86:18:bool:True->False
 
-bool / True->False; 110 test functions selected (file), 988 test items ran. NOT CONFIRMED: judged by the 110 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/inputs.py
@@ -5922,7 +5068,7 @@ Classification:
 
 #### analyst_iv_diagnose/inputs.py:86:32:bool:True->False
 
-bool / True->False; 110 test functions selected (file), 988 test items ran. NOT CONFIRMED: judged by the 110 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/inputs.py
@@ -5944,7 +5090,7 @@ Classification:
 
 #### analyst_iv_diagnose/inputs.py:100:18:bool:True->False
 
-bool / True->False; 110 test functions selected (file), 988 test items ran. NOT CONFIRMED: judged by the 110 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/inputs.py
@@ -5964,7 +5110,7 @@ Classification:
 
 #### analyst_iv_diagnose/inputs.py:100:32:bool:True->False
 
-bool / True->False; 110 test functions selected (file), 988 test items ran. NOT CONFIRMED: judged by the 110 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/inputs.py
@@ -5988,7 +5134,7 @@ Classification:
 
 #### analyst_iv_diagnose/ledger.py:33:32:bool:True->False
 
-bool / True->False; 449 test functions selected (file), 2794 test items ran. NOT CONFIRMED: judged by the 449 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/ledger.py
@@ -6010,7 +5156,7 @@ Classification:
 
 #### analyst_iv_diagnose/ledger.py:63:18:bool:True->False
 
-bool / True->False; 449 test functions selected (file), 2794 test items ran. NOT CONFIRMED: judged by the 449 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/ledger.py
@@ -6030,7 +5176,7 @@ Classification:
 
 #### analyst_iv_diagnose/ledger.py:63:32:bool:True->False
 
-bool / True->False; 449 test functions selected (file), 2794 test items ran. NOT CONFIRMED: judged by the 449 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/ledger.py
@@ -6052,7 +5198,7 @@ Classification:
 
 #### analyst_iv_diagnose/ledger.py:80:18:bool:True->False
 
-bool / True->False; 449 test functions selected (file), 2794 test items ran. NOT CONFIRMED: judged by the 449 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/ledger.py
@@ -6072,7 +5218,7 @@ Classification:
 
 #### analyst_iv_diagnose/ledger.py:80:32:bool:True->False
 
-bool / True->False; 449 test functions selected (file), 2794 test items ran. NOT CONFIRMED: judged by the 449 selected test functions only (see the note at the top).
+bool / True->False; 728 test functions selected (whole-suite), 4487 test items ran. CONFIRMED: the whole suite (728 test functions, 4487 items) does not notice it either.
 
 ```diff
 --- a/analyst_iv_diagnose/ledger.py

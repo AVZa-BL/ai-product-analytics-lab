@@ -21,10 +21,18 @@ if [ ! -d "$B/.git" ]; then
 fi
 cd "$B"
 rm -rf "$B/plan2"; mkdir -p "$B/plan2"
+# the live mutation results and the frozen rows of each classification tranche, compressed (plain .jsonl is never copied)
+mkdir -p "$P2/work/mut/live-gz"
+gzip -9 -c "$P2/work/mut/run-final/results.jsonl" > "$P2/work/mut/live-gz/results-live.jsonl.gz"
+for f in "$P2"/work/classify/t*/results.jsonl; do
+  [ -f "$f" ] && gzip -9 -c "$f" > "$(dirname "$f")/results.jsonl.gz"
+done
 ( cd "$P2" && find . \( -name .venv -o -name 'venv*' -o -name __pycache__ -o -name .pytest_cache -o -name .ruff_cache \
-    -o -name .mypy_cache -o -name '*.egg-info' -o -name .git -o -name out -o -name 'partial-*' -o -name 'replay-*' \
+    -o -name .mypy_cache -o -name '*.egg-info' -o -name .git -o -name 'partial-*' -o -name 'replay-*' \
     -o -name 'revise-*' -o -name venvtest -o -name mut-logs -o -name 'probe*' -o -name backup-repo \
-    -o -name workers -o -name copies -o -name stcopy -o -name pylib -o -name .uvcache -o -name _runs \) -prune -o \
+    -o -name workers -o -name copies -o -name stcopy -o -name pylib -o -name .uvcache -o -name _runs \
+    -o -path './work/classify/*/w' -o -path './work/classify/chk' \
+    -o \( -name out ! -path './work/classify/*' \) \) -prune -o \
     -type f -size -2049k ! -name '*.pyc' ! -name '*.jsonl' -print0 ) | tar -C "$P2" --null -T - -cf - | tar -C "$B/plan2" -xf -
 # the sandbox history, kept as plain files
 if [ -d "$P2/sandbox/.git" ]; then

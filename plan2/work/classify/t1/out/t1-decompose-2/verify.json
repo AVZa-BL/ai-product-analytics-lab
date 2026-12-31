@@ -1,0 +1,79 @@
+{
+  "batch": "t1-decompose-2",
+  "test_file": "",
+  "notes": "All 8 verdicts of the first agent are kept; none was refuted. The first agent test file (test_gap_t1_decompose_2.py) is unchanged and is the test for the three gaps: on the original it passed 5 times (2 + 3 runs, ruff check and format clean, no randomness or clock), and each of the three mutants fails exactly its own node with an assertion about behaviour. I wrote no test file of my own. Two corrections of evidence, not of verdicts: (1) for 632 the first agent said the effect reaches ranges and onsets; in fact every missing last-step row fails rows_complete, which blanks the range entries, so only the looks entry can show it (shown below), and (2) for 546 the mutant also crashes with ZeroDivisionError on a segment that has a numerator over a zero denominator in the base window and no current rows. Still unverified: the 350 gap has no consumer (diagnose.py and computed_table.py only read denominators of segs that are in daily), so it is a typed-result gap only and a project owner could reasonably drop that one test.",
+  "results": [
+    {
+      "id": "analyst_iv_diagnose/decompose.py:215:44:cmp:In->NotIn",
+      "final_verdict": "equivalent",
+      "changed": false,
+      "severity": "none",
+      "reason": "The mutant evaluates each product on the complement of the moved subset. The weight s!(n-s-1)!/n! is symmetric under s -> n-1-s and complementing is a bijection of the subsets of size s onto those of size n-1-s, so each factor's total is the same exact Fraction; the result is always a Fraction (total starts at Fraction(0)). I tried to refute it with my own generator (400 cases, n = 0..6, int, Fraction and mixed inputs, zeros, negatives, and four mismatched-length pairs, which raise the same IndexError in both) and with funnels of 1 to 6 steps.",
+      "evidence": "Differential via cls.py run: shapley sha256 24a46533e1305c97 (404 results, with types) and funnel sha256 28b8a68479b2e05c are identical on the original and on the mutant.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/decompose.py:234:78:bool:True->False",
+      "final_verdict": "unreachable",
+      "changed": false,
+      "severity": "none",
+      "reason": "strict=True on zip(steps[1:], base, current, shares) is a length guard only: base and current are the tuples of _step_rates, whose length is len(steps)-1 (pairwise of one user count per step), shares = shapley(base, current) has len(base) items, and steps[1:] has len(steps)-1; funnel() is called only by _analyse_funnel after the empty-steps refusal, and with 0 steps _step_rates raises IndexError on users[0] before the zip is reached. I found no input where the four lengths differ.",
+      "evidence": "funnel() on 1 to 6 steps gives the same sha256 (28b8a68479b2e05c) on the original and on the mutant; the day-table funnel analysis is also unchanged (first agent run).",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/decompose.py:350:66:cond:comp-True",
+      "final_verdict": "gap",
+      "changed": false,
+      "severity": "minor",
+      "reason": "Confirmed: a funnel table with a platform column and (total) rows gives _daily_sums the keys all, platform=iOS and platform=Android; the filter keeps denominators to the same keys as daily (computed_table.py documents 'same keys and days'), and the mutant lets the platform keys through. The first agent test fails on the mutant with dict_keys([platform=iOS, platform=Android, all]) == dict_keys(['all']). Only the typed Analysis.denominators changes: no consumer reads a key that is not in daily, so no ledger entry or file differs; its third assertion (users at the first step, 1000 a day) is a bit more than the mutant needs but is the only pin of the funnel denominators.",
+      "evidence": "tests/test_gap_t1_decompose_2.py::test_a_funnel_is_over_its_users_at_the_first_step_for_the_total_only_like_its_series: original 5 passed over 5 runs; mutant 1 failed (assert dict_keys(['p...roid', 'all']) == dict_keys(['all'])).",
+      "test": "tests/test_gap_t1_decompose_2.py::test_a_funnel_is_over_its_users_at_the_first_step_for_the_total_only_like_its_series"
+    },
+    {
+      "id": "analyst_iv_diagnose/decompose.py:474:84:bool:True->False",
+      "final_verdict": "unreachable",
+      "changed": false,
+      "severity": "none",
+      "reason": "The guard that makes the strict ValueError impossible: _cell_name is called only from _groups when len(dimensions) > 1, with cells that are Row.dims of the same Breakdown; read_breakdown builds dims as tuple(record[name] for name in dimensions) (one value per dimension column, whatever the file), and the only other Breakdown builder, diagnose._retention_breakdown, makes dims of length 0 or 1 with dimensions of length 0 or 1. No reader or entry point can give a cell and dimensions of different length.",
+      "evidence": "Grep of every Row( and Breakdown( in src: only readers/breakdown.py and diagnose.py:426-437; the strict argument cannot be exercised, and the 3-dimension crossed ratio split run of the first agent is identical on the mutant.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/decompose.py:546:63:int:1->0",
+      "final_verdict": "gap",
+      "changed": false,
+      "severity": "result",
+      "reason": "Confirmed: the mutant reads pair[0][0] (base numerator) in place of pair[0][1] (base denominator), so a segment with a base denominator and a base numerator of 0 that has no current denominator is dropped from the split; that changes base_total, the weights, both effects, the rows and entry_exit. The hand check of the test figures (rate effect 5/24, mix effect 5/24 for A 10/20 to 15/20 with Y 0/10 leaving) is right, and the test is the smallest that pins it. The mutant also raises ZeroDivisionError on a segment that has a numerator over a zero denominator in the base window and no current rows (rows_complete only reports that table, it does not refuse it).",
+      "evidence": "tests/test_gap_t1_decompose_2.py::test_a_segment_that_leaves_with_a_zero_numerator_is_still_a_segment_of_the_split: original 5 passed over 5 runs; mutant 1 failed (assert ['platform=A'] == ['platform=A', 'platform=Y']). Differential ratio_splits on base [A 10/20, Z 5/0], current [A 15/20]: original rows ['platform=A'], mutant ZeroDivisionError Fraction(1, 0).",
+      "test": "tests/test_gap_t1_decompose_2.py::test_a_segment_that_leaves_with_a_zero_numerator_is_still_a_segment_of_the_split"
+    },
+    {
+      "id": "analyst_iv_diagnose/decompose.py:571:21:int:0->1",
+      "final_verdict": "equivalent",
+      "changed": false,
+      "severity": "none",
+      "reason": "rank=0 is a placeholder: rows is sorted into ranked and every row of ranked is rebuilt with replace(row, rank=rank) for rank 1..n, and rows is not read again; both and entry_exit are taken from the rebuilt list, so the placeholder never reaches a result (an empty split also gives an empty ranked). The sort key uses rate_term_pp and seg only, not rank, and the equality in row not in both compares rows that were all rebuilt.",
+      "evidence": "Reading of lines 549-587 (rows is used only at line 574). First agent differential on ratio_splits (entry/exit, day-one retention, leave-and-enter cases) gives identical sha256 e182910a... on the original and on the mutant, and the first agent test file also passes on the mutant.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/decompose.py:616:81:bool:True->False",
+      "final_verdict": "unreachable",
+      "changed": false,
+      "severity": "none",
+      "reason": "Same guard as for line 474: _daily_sums zips data.dimensions with row.dims of a row of the same Breakdown, and every Row has one dims value per dimension column (reader line 111, retention breakdown with 0 or 1 of each). The strict ValueError guards a mismatch that no reader can produce.",
+      "evidence": "Only readers/breakdown.py and diagnose._retention_breakdown build Row; first agent differential of analyse() on the day-table funnel and the ratio and funnel cases is identical on the mutant.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/decompose.py:632:55:int:0->1",
+      "final_verdict": "gap",
+      "changed": false,
+      "severity": "result",
+      "reason": "Confirmed and strengthened: a funnel day with first-step users and no row at the last step gets rate 0 in the original and 1/users in the mutant, and only a funnel can reach the default (for a ratio, tops and bottoms come from the same rows). The first agent's claim about ranges needed a check: such a table always fails rows_complete, which blanks the range entries, so the value shows in Analysis.daily and in the looks entry (not withheld): on a 6-week funnel table with one missing Purchase row, run through prepare(), the ledger entry looks k is 0 on the original and 1 on the mutant, because the series' position flips to beyond_all.",
+      "evidence": "tests/test_gap_t1_decompose_2.py::test_a_funnel_day_with_no_row_at_the_last_step_has_the_rate_0: original 5 passed over 5 runs; mutant 1 failed (assert (Fraction(1, 1000), Fraction(1000, 1)) == (0, 1000), index 0). Pipeline differential: looks|stat=k '0' (ledger hash 28ac4e6b9c1e) on the original, '1' (4db9bd5b35cc) on the mutant, rows_complete failed in both.",
+      "test": "tests/test_gap_t1_decompose_2.py::test_a_funnel_day_with_no_row_at_the_last_step_has_the_rate_0"
+    }
+  ]
+}

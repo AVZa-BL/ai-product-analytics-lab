@@ -1,0 +1,55 @@
+{
+ "batch": "t2-gates-2",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/gates.py:743:72:cond:ifexp-True",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "_checks_read returns '' for condition 1 when no check is not_checkable; the mutant prints 'not checkable, to be named: ' with an empty list in the gate line that goes to the model prompt and the ledger json. No test had a run where every check passes, because file sets A to D always leave four checks not_checkable.",
+   "test": "tests/test_gap_t2_gates_2.py::test_the_gate_line_reads_these_conditions_of_ev5[no-check-left-to-name]",
+   "evidence": "original: 5 passed (two runs); mutant: 1 failed, assert '  1 pass; not checkable, to be named:' == '  1 pass'"
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:761:40:cond:ifexp-False",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "_range_read prints 'base_window_unusual' when W0 is beyond_all; the mutant always prints 'no base_window_unusual', the opposite statement, in condition 2 of every gate line (the contract prints the flag beside condition 2). All existing gate-line tests use a base window that is 'within'.",
+   "test": "tests/test_gap_t2_gates_2.py::test_the_gate_line_reads_these_conditions_of_ev5[an-unusual-base-window]",
+   "evidence": "original: 5 passed (two runs); mutant: 1 failed, '... base window beyond_all (no base_window_unusual)' != '... (base_window_unusual)'"
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:817:7:cond:if-False",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "_order_read with no rivals (failed check, day pair, non-additive headline) returns 'rival <words>' for condition 7; the mutant falls through the empty loop and returns '', so the line reads '  7 order' with nothing after it. Tests pin gate.rival ('acquisition: not read') but not the condition 7 line that carries it.",
+   "test": "tests/test_gap_t2_gates_2.py::test_the_gate_line_reads_these_conditions_of_ev5[no-rival-read]",
+   "evidence": "original: 5 passed (two runs); mutant: 1 failed, assert '  7 order' == '  7 order; rival acquisition: not read'"
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:824:11:cond:if-True",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "Contract D16 order: a rival whose distinguishing prediction is does_not_fit (installs rose by move_floor or more) needs no investigate sentence. The mutant prints 'needs an investigate sentence ... read_source ...' for it too, so the prompt asks for an investigation the contract says is not needed. No test reads the gate line with a refused rival (the installs_up recipe is used only on the verifier side).",
+   "test": "tests/test_gap_t2_gates_2.py::test_the_gate_line_reads_these_conditions_of_ev5[a-refused-rival-needs-no-sentence]",
+   "evidence": "original: 5 passed (two runs); mutant: 1 failed, '  7 order; ... does_not_fit (iOS installs +15.00%);' != '... +15.00%)' (killed together with the append-X mutant)"
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:824:43:str:append-X",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "'does_not_fitX' is never a fit state, so the mutant is the same as 'if True' at line 824: the 'needs an investigate sentence' clause is printed for a does_not_fit rival as well. A rival with does_not_fit is reachable (acquisition rival with installs +15.00% against a net fall).",
+   "test": "tests/test_gap_t2_gates_2.py::test_the_gate_line_reads_these_conditions_of_ev5[a-refused-rival-needs-no-sentence]",
+   "evidence": "original: 5 passed (two runs); mutant: 1 failed, same assertion as the if-True mutant at line 824:11"
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:849:74:cmp:Gt->GtE",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "_alternatives of one source returns that source; the mutant joins an empty list and prints ' or marketing_calendar'. A single-source rival is reachable: a logged campaign (read_sources only marketing_calendar) is a rival of a release event, and it is printed in gate.rival and in condition 7. Existing tests only have rivals with two or three sources.",
+   "test": "tests/test_gap_t2_gates_2.py::test_a_rival_with_one_source_names_it_alone",
+   "evidence": "original: 5 passed (two runs); mutant: 1 failed, gate.rival ends '... discharged only by a read_source of  or marketing_calendar'"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t2/out/t2-gates-2/test_gap_t2_gates_2.py",
+ "notes": "One new file, 2 test functions (5 cases): condition 1 with all checks passed, condition 2 with an unusual base window, condition 7 with no rival read, condition 7 with a does_not_fit rival (kills both line 824 mutants), gate.rival of a single-source campaign rival (kills _alternatives). Each mutant applied alone, test failed on an assertion each time, src reset, original re-run 5 passed. Not verified: the rest of the suite was not run against the new file (it adds no source changes and only imports helpers of tests/test_gate_states.py). CLAUDE.md asks to rename the chat when the task is done; this is a workflow subagent step, so the session title was not touched."
+}

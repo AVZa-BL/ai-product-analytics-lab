@@ -1,0 +1,43 @@
+{
+  "batch": "t3-inputs-1",
+  "test_file": "",
+  "results": [
+    {
+      "id": "analyst_iv_diagnose/inputs.py:86:18:bool:True->False",
+      "final_verdict": "unreachable",
+      "changed": false,
+      "severity": "none",
+      "test": "",
+      "reason": "Confirmed. frozen=False on Inputs removes only the generated __setattr__/__delattr__ guard (FrozenInstanceError) and the generated __hash__; no code in src or in any of the tests assigns to a field of an Inputs, deletes one, or hashes it. I tried to refute it with a differential run (case set A through read_inputs, prepare and run_diagnosis with no model, then render_markdown and render_json) and with a search of all tests, not only the 728 the mutation tool selected: the outputs are identical and nothing else reads the flag. Neither the contract nor the design says the door's result is immutable (no 'frozen', 'immutable' or 'read-only' for it), and a test of the flag would only repeat a Python feature, unlike the Fact and Diagnosis tests, which guard validation and a checked text.",
+      "evidence": "Differential run (original vs mutant): status, prepared repr, markdown, json and inputs repr identical (addresses normalised). Only differences: setattr/delattr on an Inputs raise FrozenInstanceError on the original and succeed on the mutant, and hash(Inputs) raises TypeError in both (original: unhashable type 'dict', mutant: unhashable type 'Inputs'; tables and texts are always dicts). grep of src and tests: Inputs( only at inputs.py:127; no assignment to inputs/prepared fields, no setattr, hash(), pickle, deepcopy or cache on an Inputs (every functools.cache argument in tests is a str, int or bool); dataclasses.replace is applied to Prepared and Diagnosis only. tests/test_inputs.py and tests/test_ledger.py pass on the mutant. Unverified: code outside this repository that rebinds fields of an Inputs it got from read_inputs."
+    },
+    {
+      "id": "analyst_iv_diagnose/inputs.py:86:32:bool:True->False",
+      "final_verdict": "equivalent",
+      "changed": false,
+      "severity": "none",
+      "test": "",
+      "reason": "Confirmed. kw_only=False on Inputs only lets the generated __init__ also take positional arguments, fills __match_args__ with the field names and flips Field.kw_only; the single construction (inputs.py:127) passes all six fields by keyword, no match statement or dataclasses.fields use exists, and no field has a default, so the field order cannot raise a default-ordering error. I tried to refute it with the same differential run: every output of the pipeline is identical, and only a positional Inputs(...) call, __match_args__ and the Field metadata differ.",
+      "evidence": "Differential run: Inputs(records, facts, ledger, tables, texts, notes) raises TypeError on the original and builds an Inputs on the mutant; __match_args__ is () vs the six names; Field.kw_only is True vs False. Status, markdown, json, prepared repr and inputs repr are identical. grep of src and tests: no 'case Inputs(', no fields(), no asdict(inputs) (asdict is applied to Fact, Entry, Diagnosis parts only), no subclass of Inputs. tests/test_inputs.py and tests/test_ledger.py pass on the mutant. Unverified: external code constructing Inputs positionally."
+    },
+    {
+      "id": "analyst_iv_diagnose/inputs.py:100:18:bool:True->False",
+      "final_verdict": "unreachable",
+      "changed": false,
+      "severity": "none",
+      "test": "",
+      "reason": "Confirmed. _File is private to inputs.py: it is built once (line 196) and only read in read_inputs (file.kind, file.name, file.data); it is never assigned to, never hashed and never a set member or dict key (the dict from _load is keyed by role), so the guard that frozen=True adds is never executed. Differential run: read_inputs output and the whole no-model pipeline are identical; only setattr(_File, ...) and hash(_File) differ, and nothing does either. A test would have to import a private name to assert a language feature.",
+      "evidence": "Differential run: setattr(_File(...), 'name', 'b') raises FrozenInstanceError on the original and succeeds on the mutant; hash(_File(...)) gives an int on the original and TypeError (unhashable type '_File') on the mutant; everything read_inputs returns and the markdown, json and status of run_diagnosis are identical. grep of src and tests: _File appears only at inputs.py lines 101, 145, 158 and 196, nothing in tests; no file.<attr> = anywhere. tests/test_inputs.py passes on the mutant."
+    },
+    {
+      "id": "analyst_iv_diagnose/inputs.py:100:32:bool:True->False",
+      "final_verdict": "equivalent",
+      "changed": false,
+      "severity": "none",
+      "test": "",
+      "reason": "Confirmed. kw_only=False on _File only allows _File('a', 'csv', b'x'); the single call site (inputs.py:196) uses name=, kind=, data=, _File is private, and it has no default or match use, so no input of the program can behave differently. The differential run shows identical read_inputs and pipeline outputs on case set A; the only difference is a positional construction that no code makes.",
+      "evidence": "Differential run: _File('a', 'csv', b'x') raises TypeError on the original and builds a _File on the mutant; the keyword call, eq, hash, setattr, pickle, and everything read_inputs and run_diagnosis return are identical. grep: _File( occurs once in src, with keywords, and not in tests. tests/test_inputs.py passes on the mutant."
+    }
+  ],
+  "notes": "I agree with all four verdicts of the first agent and wrote no test: the only differences are Python-level (assignment to a field, hash, positional construction, __match_args__), and none of them is reachable by a file, a flag or a model reply. Not run: the whole suite (the mutation run already passed it); I ran tests/test_inputs.py and tests/test_ledger.py on each mutant (pass) and a differential run of read_inputs, prepare, run_diagnosis (no model), render_markdown and render_json on case set A, original against each mutant (identical apart from the Python-level differences above). Not covered by the differential run: a model-written report, a Word brief and the retention, changelog and players roles, but Inputs is only read after construction on all of those paths, so the flags cannot matter there. The mutation tool selected 728 tests per mutant, so I searched all tests statically for assignment, hashing, pickling, copying and positional construction of Inputs and _File and found none."
+}
