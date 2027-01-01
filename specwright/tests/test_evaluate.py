@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from specwright.draft import Draft
 from specwright.evaluate import DEFAULT_CASES, load_cases, main, run_cases, summarise
 from specwright.proposers import ReplayProposer
@@ -133,9 +135,30 @@ def test_the_command_writes_the_json_and_the_markdown_and_without_a_key_a_live_r
         and "agent" in (tmp_path / "self" / "evaluation.md").read_text()
     )
 
-    assert main(["--out", str(tmp_path / "live"), "--live", "--only", "01-shop-banner"]) == 0
+    assert main(["--out", str(tmp_path / "live"), "--live", "--only", "01-shop-banner"]) == 4
     live = json.loads((tmp_path / "live" / "evaluation.json").read_text())
     assert "no credentials" in live["cases"][0]["error"]
+
+
+def test_the_command_fails_on_an_unexpected_status_a_budget_stop_and_an_unknown_case(
+    tmp_path: Path,
+) -> None:
+    (case,) = cases("01-shop-banner")
+    base = case.pop("_base")
+    case |= {
+        "documents": [str(base / d) for d in case["documents"]],
+        "reference": str(base / case["reference"]),
+        "expected_status": "infeasible",
+    }
+    path = tmp_path / "cases.json"
+    path.write_text(json.dumps({"cases": [case]}))
+    out = ["--out", str(tmp_path / "out")]
+
+    assert main([*out, "--cases", str(path)]) == 1
+    assert main([*out, "--live", "--token-budget", "0"]) == 1
+    with pytest.raises(SystemExit) as stop:
+        main([*out, "--only", "01-shop-baner"])
+    assert stop.value.code == 2
 
 
 def test_every_reference_in_the_cases_file_exists_and_parses() -> None:

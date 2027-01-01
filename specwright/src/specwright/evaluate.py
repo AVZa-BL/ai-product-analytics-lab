@@ -13,6 +13,9 @@ The references in `examples/` are written by an agent, as are the briefs: a scor
 measures agreement with an agent's reading, not accuracy against real plans. Run offline, with
 each reference as the replay, the score is perfect by construction, which tests the scorer and
 nothing else.
+
+Exit status: 0 every case was run and got its expected status, 1 a case got another status or the
+token budget stopped the run, 2 bad arguments, 4 a model call failed. Scores do not change it.
 """
 
 from __future__ import annotations
@@ -26,6 +29,7 @@ from typing import Any
 from tracewright.propose.documents import load_documents
 
 from specwright import __version__
+from specwright.cli import EXIT_MODEL, EXIT_OK, EXIT_UNRESOLVED
 from specwright.draft import Claim, Draft
 from specwright.fields import is_numeric
 from specwright.proposers import (
@@ -168,6 +172,7 @@ def run_cases(
                 DraftRequest(documents=documents), make_proposer(case), max_repairs=max_repairs
             )
         except ProposerError as error:
+            print(f"{case['id']}: ERROR: {error}", file=sys.stderr)
             rows.append(
                 {
                     "id": case["id"],
@@ -240,7 +245,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-repairs", type=int, default=2)
     parser.add_argument("--token-budget", type=int, default=DEFAULT_TOKEN_BUDGET)
     args = parser.parse_args(argv)
-    cases = [c for c in load_cases(args.cases) if not args.only or c["id"] in args.only]
+    cases = load_cases(args.cases)
+    if unknown := set(args.only or ()) - {c["id"] for c in cases}:
+        parser.error(f"--only: no such case: {', '.join(sorted(unknown))}")
+    cases = [c for c in cases if not args.only or c["id"] in args.only]
     if args.live:
         proposer = AnthropicProposer(model=args.model, effort=args.effort)
         make = lambda case: proposer  # noqa: E731
@@ -259,7 +267,11 @@ def main(argv: list[str] | None = None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "evaluation.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     (args.out / "evaluation.md").write_text(markdown(report), encoding="utf-8")
-    return 0
+    if any("error" in row for row in rows):
+        return EXIT_MODEL
+    if stopped or not all(row["status_matches"] for row in rows):
+        return EXIT_UNRESOLVED
+    return EXIT_OK
 
 
 if __name__ == "__main__":
