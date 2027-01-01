@@ -2099,21 +2099,21 @@
     "parts": [
       "60-evidence"
     ],
-    "value": 560
+    "value": 596
   },
   "partial_commands": {
     "how": "commands run by that replay",
     "parts": [
       "60-evidence"
     ],
-    "value": 220
+    "value": 222
   },
   "partial_differences": {
     "how": "output differences reported by that replay",
     "parts": [
       "60-evidence"
     ],
-    "value": 3
+    "value": 0
   },
   "partial_fatal": {
     "how": "fatal problems reported by that replay",
@@ -2127,7 +2127,7 @@
     "parts": [
       "60-evidence"
     ],
-    "value": 253
+    "value": 286
   },
   "partial_patches": {
     "how": "patches applied by that replay",
@@ -2141,7 +2141,7 @@
     "parts": [
       "60-evidence"
     ],
-    "value": 4210
+    "value": 4698
   },
   "pytest_line": {
     "how": "the pytest line of the newest gate output",
@@ -2302,13 +2302,75 @@
     ],
     "value": 5
   },
+  "replay_blocks": {
+    "how": "blocks of data/replay.json",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 596
+  },
+  "replay_commands": {
+    "how": "replay.json commands",
+    "parts": [
+      "12-for-the-owner",
+      "60-evidence"
+    ],
+    "value": 222
+  },
+  "replay_fatal": {
+    "how": "replay.json fatal",
+    "parts": [
+      "12-for-the-owner",
+      "60-evidence"
+    ],
+    "value": 0
+  },
+  "replay_files": {
+    "how": "files of data/replay.json",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 286
+  },
+  "replay_patches": {
+    "how": "replay.json patches",
+    "parts": [
+      "12-for-the-owner",
+      "60-evidence"
+    ],
+    "value": 2
+  },
+  "replay_soft": {
+    "how": "replay.json soft_differences",
+    "parts": [
+      "12-for-the-owner",
+      "60-evidence"
+    ],
+    "value": 0
+  },
+  "replay_suite": {
+    "how": "replay.json suite_passed",
+    "parts": [
+      "12-for-the-owner",
+      "60-evidence"
+    ],
+    "value": 4698
+  },
+  "replay_tasks": {
+    "how": "replay.json tasks",
+    "parts": [
+      "12-for-the-owner",
+      "60-evidence"
+    ],
+    "value": 38
+  },
   "replays_whole": {
-    "how": "whole-plan replays recorded: data/replay.json does not exist",
+    "how": "whole-plan replays recorded in data/replay.json",
     "parts": [
       "60-evidence",
       "80-not-verified"
     ],
-    "value": 0
+    "value": 1
   },
   "review_t18_t25_confirmed": {
     "how": "confirmed findings of that review in the build notes",
@@ -2546,7 +2608,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": 126756
+    "value": 126757
   },
   "sections_count": {
     "how": "rows of the table of contract 7.2",

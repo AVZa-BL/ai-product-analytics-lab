@@ -36,9 +36,11 @@ The 3 reviews made 105 findings; 67 were confirmed and 35 refuted, 1 left unclea
 
 ### Replays
 
-No whole-plan replay is recorded for this text. The plan was replayed in parts, and the manual task is not replayed at all, because it needs the owner's key.
+On 2027-01-01 the whole plan was replayed: 38 tasks, 596 blocks, 286 files written, 2 patches applied and 222 commands run. It found 0 fatal problems and 0 output differences, and the whole suite ended with 4,698 tests passed. The manual task [T38](#manual-task-t38--live-run-manual) is not replayed: it needs the owner's key.
 
-The newest finished replay of a part of the plan typed [T00](#task-t00--scaffold-package-ci-job-independence-guard) to [T37](#task-t37--readme-the-root-readme-row-and-three-shell-checks) (560 blocks) on the one machine where the plan was prepared: 253 files written, 2 patches, 220 commands, 3 output differences and 0 fatal problems, and 4,210 tests passed at the end. The text of these tasks has changed since (the digest of its blocks differs), so that replay does not cover this text as it stands.
+This is 1 whole-plan replay, on the one machine where the plan was prepared.
+
+The newest finished replay of a part of the plan typed [T00](#task-t00--scaffold-package-ci-job-independence-guard) to [T37](#task-t37--readme-the-root-readme-row-and-three-shell-checks) (596 blocks) on the one machine where the plan was prepared: 286 files written, 2 patches, 222 commands, 0 output differences and 0 fatal problems, and 4,698 tests passed at the end. Its digest of the blocks is the digest of the text of these tasks as it stands, so it covers this text.
 
 The tool reports an output difference without stopping; each difference that the replays found was corrected in the section where it arose, and a corrected section is proved only by the next replay.
 
