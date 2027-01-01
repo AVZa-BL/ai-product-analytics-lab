@@ -41,8 +41,8 @@ ALIASES: dict[str, tuple[str, ...]] = {
         "propertykey", "key",
     ),
     "type": (
-        "type", "datatype", "propertytype", "parametertype", "paramtype", "valuetype",
-        "fieldtype", "attributetype", "dtype",
+        "type", "datatype", "datatypes", "propertytype", "parametertype", "paramtype",
+        "valuetype", "fieldtype", "attributetype", "dtype",
     ),
     "required": ("required", "mandatory", "isrequired", "requiredfield"),
     "pii": ("pii", "personaldata", "containspii", "ispii", "sensitive"),
@@ -73,14 +73,20 @@ class Layout:
     columns: dict[str, int]  # canonical name -> column index in the table
     ignored: tuple[int, ...]  # column indexes that fit no meaning and were set aside
 
-    def describe(self, table: Table) -> list[str]:
+    def describe(self, table: Table, event_per_tab: bool = False) -> list[str]:
         """One line per column used, and one for the columns ignored, for the person to read."""
         lines = []
         for name, i in sorted(self.columns.items(), key=lambda item: item[1]):
-            line = f"{name} <- column {column_letter(i)} {table.header[i]!r}"
+            banner_status = event_per_tab and name == "status"
+            source = "banner row, column" if banner_status else "column"
+            line = f"{name} <- {source} {column_letter(i)} {table.header[i]!r}"
+            if banner_status:
+                line += ": parameter rows' status cells are not read"
             if name == "description" and "event_description" not in self.columns:
                 line += (
-                    " (a property's description; on a row with no property, the event's. "
+                    " (a property's description)"
+                    if event_per_tab
+                    else " (a property's description; on a row with no property, the event's. "
                     "If this column describes the event, use --map event_description=...)"
                 )
             lines.append(line)
@@ -142,8 +148,12 @@ def resolve_layout(
     *,
     ignore_other_columns: bool = False,
     ignore_columns: Sequence[str] = (),
+    event_per_tab: bool = False,
 ) -> Layout:
-    """Decide which column is which. Raises TableError that says what to do about a problem."""
+    """Decide which column is which. Raises TableError that says what to do about a problem.
+
+    With `event_per_tab` the table is one event: it needs a property column and no event column.
+    """
     overrides = dict(overrides or {})
     header = table.header
     found = ", ".join(f"{column_letter(i)} {h!r}" for i, h in enumerate(header) if h) or "(none)"
@@ -188,8 +198,18 @@ def resolve_layout(
             )
         columns[name] = indexes[0]
 
-    if "event" not in columns:
-        raise TableError(_no_event_message(table, found))
+    if event_per_tab:
+        if "event" in columns:
+            i = columns["event"]
+            raise TableError(
+                f"{table.label}: column {column_letter(i)} {header[i]!r} is read as the event "
+                "name, so this tab already lists its events; leave out --event-per-tab. "
+                f"{_LEAVE_OUT}"
+            )
+        if "property" not in columns:
+            raise TableError(f"{_missing_message(table, found, 'property')} {_LEAVE_OUT}")
+    elif "event" not in columns:
+        raise TableError(_missing_message(table, found, "event"))
 
     used = set(columns.values()) | switched_off
     leftover = tuple(i for i, h in enumerate(header) if i not in used and _has_content(table, i, h))
@@ -212,7 +232,13 @@ def _has_content(table: Table, index: int, header: str) -> bool:
     return any(index < len(cells) and cells[index] for _, cells in table.rows)
 
 
-def _no_event_message(table: Table, found: str) -> str:
+_LEAVE_OUT = (
+    "A tab that is not a parameter table has to be left out of the run: pass only the tabs you "
+    "need (Google Sheets: each with its own #gid address, or name them with --tab NAME)."
+)
+
+
+def _missing_message(table: Table, found: str, name: str) -> str:
     hint = ""
     if len(table.header) == 1 and (";" in table.header[0] or "\t" in table.header[0]):
         hint = (
@@ -222,7 +248,7 @@ def _no_event_message(table: Table, found: str) -> str:
     elif not any(table.header):
         hint = " The header row is empty; if the headers are lower down, pass --header-row N."
     return (
-        f"{table.label}: no column looks like the event name. Columns found: {found}. "
-        f"Name it with --map event=HEADER, or use --header-row N if the headers are on a later "
+        f"{table.label}: no column looks like the {name} name. Columns found: {found}. "
+        f"Name it with --map {name}=HEADER, or use --header-row N if the headers are on a later "
         f"row.{hint}"
     )

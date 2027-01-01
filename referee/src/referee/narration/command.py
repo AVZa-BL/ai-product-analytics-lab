@@ -35,6 +35,7 @@ from referee.narration.narrator import (
 )
 from referee.narration.output import OutputError, parse_selection
 from referee.narration.refusals import refusal_body
+from referee.narration.release import check_release_report, release_page
 from referee.narration.render import (
     Understanding,
     decision_block,
@@ -132,12 +133,26 @@ def narrate(
         return UNUSABLE
     try:
         report = read_report(report_path)
-        check_report_consistency(report)
+        is_release = isinstance(report, dict) and report.get("kind") == "release"
+        if is_release:
+            check_release_report(report)
+        else:
+            check_report_consistency(report)
     except ReportError as error:
         _complain(*_problems(report_path, error))
         return UNUSABLE
+    if is_release and (argv is not None or show_request):
+        _complain(
+            "referee: error: --llm-command and --show-request are for a results report; "
+            "a release report is narrated by code alone"
+        )
+        return UNUSABLE
     try:
-        status, text = _page(report, question, argv, show_request)
+        status, text = (
+            (PAGE, release_page(report, question))
+            if is_release
+            else _page(report, question, argv, show_request)
+        )
         _write(text)
     except NarratorError as error:
         _complain(f"referee: error: --llm-command failed ({error.reason}); no page was made")

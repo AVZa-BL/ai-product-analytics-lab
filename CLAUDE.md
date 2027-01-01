@@ -8,8 +8,11 @@
 - Plans and specs are scaffolding: delete a plan once its work has merged; git keeps it.
 - Show evidence for a cut (coverage unchanged, or a mutation that is still caught) and say
   what remains unverified.
+- When you work in a git worktree, run every command inside that worktree. Do not cd to the main
+  checkout or edit files there. If a command is refused, do not retry it in another form: say what
+  was refused and continue without it.
 
-## Mark finished chats as done
+## Rename finished chats
 
 - When a task is fully and successfully completed (requested work done and verified, nothing
   failing or blocked), rename the chat as the last step. New title = `✅ [done] <original title>`,

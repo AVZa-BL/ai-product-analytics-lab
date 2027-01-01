@@ -11,7 +11,7 @@ python -m tracewright import-plan examples/current-tracking.csv \
 ```
 
 `--identity-key` is the property that ties an event to a user or device (repeat it for several).
-`--owner` is the default owner of every event. Without `--out` the YAML goes to standard output.
+`--owner` is the default owner of every event. `--naming appmetrica` records that the plan keeps the names the app already sends (PascalCase events, free-form properties), so NAM-001 and NAM-002 stop expecting snake_case. `--naming free` is for a plan with its own names (short call codes, say): the two rules do not check names at all. Without `--out` the YAML goes to standard output.
 
 ## Format
 
@@ -51,9 +51,10 @@ overwritten unless `--force` is given, because the generated YAML is meant to be
 
 Pass the sheet's address instead of a file, or download a tab as **File, Download, Comma Separated
 Values (.csv)** and pass that. Giving access, private sheets, several tabs, layouts with the event
-name written once for several rows (`--fill-down`) and every error message are in
-[`google-sheets.md`](google-sheets.md). A Google Doc with a design description is exported with
-**File, Download, Plain Text (.txt)** or **PDF Document (.pdf)** and passed to `propose --doc`.
+name written once for several rows (`--fill-down`), one tab per event (`--event-per-tab`) and every
+error message are in [`google-sheets.md`](google-sheets.md). A Google Doc with a design description
+is exported with **File, Download, Plain Text (.txt)** or **PDF Document (.pdf)** and passed to
+`propose --doc`.
 
 ## What the importer does not do
 

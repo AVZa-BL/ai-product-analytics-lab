@@ -1,4 +1,4 @@
-# Analyst's IV (Inner Voice), slice 1: experiment readout
+# Analyst-IV, slice 1: experiment readout
 
 Status: draft for review. Date: 2026-11-27.
 
@@ -19,7 +19,7 @@ data-quality review) are separate specs that reuse the core built here.
 | Scope | Three slices, each complete, built in order 1, 2, 3. This spec is slice 1. |
 | Architecture | Model drafts, code verifies. Not a free tool loop, not a fixed template pipeline. |
 | Model role | The model **writes** the prose; deterministic code **verifies** every sentence. |
-| Independence | Analyst's IV (folder `analyst-iv`, package `analyst_iv`) is a new project folder. It reuses Referee (a sibling) and **must not depend on `analytics-lab`**, which is expected to be deprecated. |
+| Independence | Analyst-IV is a new project folder. It reuses Referee (a sibling) and **must not depend on `analytics-lab`**, which is expected to be deprecated. |
 
 ## Independence rule
 
@@ -97,7 +97,7 @@ Four sections, in this order. Each item is one sentence with `cites: [E..]`.
 | `draft.py` | prompt and structured output for the report | `ledger`, `proposers` |
 | `verify.py` | rules V1 to V8 | `ledger` |
 | `report.py` | Markdown and JSON output | none |
-| `cli.py` | `analyst-iv readout --inputs ... --out ...` | all |
+| `cli.py` | `python -m analyst_iv readout --inputs ... --out ...` | all |
 
 Each module can be understood and tested alone. The proposer interface (`propose(request, feedback)`)
 is the one Specwright already uses, copied rather than imported, so the two projects stay independent.
@@ -129,8 +129,8 @@ Per the repository rule, a test must guard behaviour.
 Slices 2 and 3; a UI; Google Sheets or other connectors; real or production data; Bayesian or sequential
 analysis beyond what Referee already provides; images as the only source of results.
 
-## Decisions on the review questions (2026-11-27)
+## Decisions from review (2026-11-29)
 
-1. Name: **Analyst's IV** (Inner Voice); slug `analyst-iv`, package `analyst_iv`.
-2. Image-only numbers appear only as flagged observations, never in calculations or conclusions.
-3. CI: a job modelled on the Specwright job, added in the same change as the first code.
+1. Name: the project folder is `analyst-iv`; the Python package is `analyst_iv`.
+2. Images: numbers found only in an image appear only as flagged observations (rule V3).
+3. CI: a new job modelled on the Specwright job is added with the first code.

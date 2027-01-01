@@ -1,6 +1,7 @@
 """The `referee` command line.
 
-Exit codes of `review-design` and `review-results`: 0 when the review finds no blocker, 1 when
+Exit codes of `review-design`, `review-results` and `review-release` (a release's verdict
+`breach` or `invalid` is the blocker there): 0 when the review finds no blocker, 1 when
 it finds one, 2 when the spec or the data cannot be read, is not valid or cannot be reviewed
 together (an unknown experiment, a metric the export does not hold, a time that is not a UTC
 instant), and 3 when Referee itself fails. Keeping a crash out of 1 matters: an uncaught Python
@@ -31,8 +32,13 @@ from referee.data import (
     parse_utc,
 )
 from referee.display import cap_listing, for_line
-from referee.loader import LoadError, load_spec
+from referee.loader import LoadError, load_release_spec, load_spec
 from referee.monitor import monitor_report, render_monitor_text
+from referee.release_data import ReleaseDataError, load_release_export
+from referee.release_page import render_release_page
+from referee.release_report import release_report, render_release_memo, render_release_text
+from referee.release_review import review_release
+from referee.release_spec import ReleaseSpec
 from referee.report import (
     design_report,
     render_json,
@@ -119,6 +125,48 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "output format (default: text); memo is a decision memo in markdown, in the "
             "analytics lab's template"
+        ),
+    )
+
+    release = commands.add_parser(
+        "review-release",
+        help="review a release shipped to everyone, from daily KPIs before and after it",
+        description=(
+            "Review a release: the days after it against the weeks before it (a before/after "
+            "comparison, never a causal claim). Exit status: 0 the release is clear, watch or "
+            "too early, 1 the verdict is breach or invalid, 2 the spec or the export cannot be "
+            "read or reviewed, 3 internal error."
+        ),
+    )
+    release.add_argument("spec", help="path to the release spec (YAML)")
+    release.add_argument(
+        "data",
+        metavar="EXPORT_DIR",
+        help=(
+            "folder with kpi_daily.csv, release_calendar.csv, kpi_catalogue.yaml and, "
+            "optionally, manifest.json"
+        ),
+    )
+    release.add_argument(
+        "--release-id",
+        help="the release to review (when it is left out, the ids of the calendar are listed)",
+    )
+    release.add_argument(
+        "--as-of",
+        metavar="TIME",
+        help=(
+            "when the export was taken, as an ISO 8601 time in UTC (for example "
+            "2026-06-30T00:00:00Z); it replaces the time in manifest.json, and days from its "
+            "date on are not read"
+        ),
+    )
+    release.add_argument(
+        "--format",
+        choices=("text", "json", "memo", "html"),
+        default="text",
+        help=(
+            "output format (default: text); memo is a decision memo in markdown, html a static "
+            "page with one chart for each KPI (no script, no external resource)"
         ),
     )
 
@@ -266,6 +314,74 @@ def _review_results(args: argparse.Namespace) -> int:
     return EXIT_BLOCKED if report["blocking_rule_ids"] else EXIT_OK
 
 
+def _read_release_spec(path: str) -> ReleaseSpec | None:
+    try:
+        return load_release_spec(path)
+    except LoadError as error:
+        _complain(f"referee: error: {error}")
+    except SpecError as error:
+        count = len(error.violations)
+        noun = "violation" if count == 1 else "violations"
+        _complain(
+            f"referee: error: {path} is not a valid release spec ({count} {noun}):",
+            *(f"  - {violation}" for violation in error.violations),
+        )
+    return None
+
+
+def _review_release(args: argparse.Namespace) -> int:
+    """`review-release` (design section 30, section 7): advisory, and a breach or an invalid
+    review exits 1 so that a scheduled run can alert on it."""
+    spec = _read_release_spec(args.spec)
+    if spec is None:
+        return EXIT_UNREADABLE
+    as_of: datetime | None = None
+    if args.as_of is not None:
+        try:
+            as_of = parse_utc(args.as_of)
+        except ValueError as problem:
+            _complain(f"referee: error: --as-of {problem}")
+            return EXIT_UNREADABLE
+    try:
+        export = load_release_export(args.data)
+    except ReleaseDataError as error:
+        noun = "problem" if error.total == 1 else "problems"
+        listing = cap_listing(error.problems)
+        lines = [f"referee: error: the release export has {error.total:,} {noun}:"]
+        lines += [f"  - {problem}" for problem in listing.shown]
+        if error.total > len(listing.shown):
+            lines.append(f"  ... and {error.total - len(listing.shown):,} more")
+        _complain(*lines)
+        return EXIT_UNREADABLE
+    except OSError as error:
+        _complain(f"referee: error: {error}")
+        return EXIT_UNREADABLE
+    if args.release_id is None:
+        ids = ", ".join(row.release_id for row in export.calendar) or "none"
+        _complain(f"referee: error: --release-id is required; the calendar holds: {ids}")
+        return EXIT_UNREADABLE
+    if args.release_id != spec.release.release_id:
+        _complain(
+            f"referee: error: --release-id {args.release_id!r} is not the release the spec "
+            f"registers ({spec.release.release_id!r})"
+        )
+        return EXIT_UNREADABLE
+    review = review_release(spec, export, as_of)
+    report = release_report(
+        review,
+        file_hashes=dict(export.hashes),
+        as_of_source="command line" if as_of is not None else "manifest",
+    )
+    renderers = {
+        "json": render_json,
+        "memo": render_release_memo,
+        "text": render_release_text,
+        "html": render_release_page,
+    }
+    sys.stdout.write(renderers[args.format](report))
+    return EXIT_BLOCKED if report["verdict"] in ("invalid", "breach") else EXIT_OK
+
+
 def _monitor_results(args: argparse.Namespace, spec: ExperimentSpec) -> int:
     """`review-results --mode monitor` (design section 27)."""
     if args.format == "memo":
@@ -323,6 +439,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         args = build_parser().parse_args(argv)
         if args.command == "review-results":
             return _review_results(args)
+        if args.command == "review-release":
+            return _review_release(args)
         if args.command == "narrate":
             return _narrate(args)
         return _review_design(args.spec, args.format)

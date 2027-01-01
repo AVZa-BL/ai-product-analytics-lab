@@ -1,0 +1,184 @@
+{
+ "mode": "live",
+ "model": "claude-opus-5-5",
+ "stopped_at_budget": false,
+ "summary": {
+  "cases": 7,
+  "cases_with_a_reference": 7,
+  "status_matches": 7,
+  "quotes_not_found_left": 0,
+  "repairs": 0,
+  "input_tokens": 29472,
+  "output_tokens": 33739,
+  "values_agreed": 161,
+  "values_compared": 162,
+  "gaps_kept": 4,
+  "gaps": 4,
+  "values_invented_for_a_gap": 0
+ },
+ "cases": [
+  {
+   "id": "01-shop-banner",
+   "status": "ok",
+   "expected_status": "ok",
+   "status_matches": true,
+   "attempts": 1,
+   "repairs": 0,
+   "tokens": {
+    "input_tokens": 4149,
+    "output_tokens": 5242
+   },
+   "quotes_not_found_left": 0,
+   "blockers_left": [],
+   "inferred_numbers": 0,
+   "reference": true,
+   "values_compared": 25,
+   "values_agreed": 25,
+   "mismatches": [],
+   "gaps": 0,
+   "gaps_kept": 0,
+   "invented": []
+  },
+  {
+   "id": "02-infeasible-niche-event",
+   "status": "infeasible",
+   "expected_status": "infeasible",
+   "status_matches": true,
+   "attempts": 1,
+   "repairs": 0,
+   "tokens": {
+    "input_tokens": 4041,
+    "output_tokens": 4075
+   },
+   "quotes_not_found_left": 0,
+   "blockers_left": [
+    "RULE:DES-001"
+   ],
+   "inferred_numbers": 0,
+   "reference": true,
+   "values_compared": 21,
+   "values_agreed": 20,
+   "mismatches": [
+    {
+     "path": "population.kind",
+     "expected": "existing_users",
+     "got": null,
+     "got_kind": null
+    }
+   ],
+   "gaps": 0,
+   "gaps_kept": 0,
+   "invented": []
+  },
+  {
+   "id": "03-missing-baseline",
+   "status": "needs_answers",
+   "expected_status": "needs_answers",
+   "status_matches": true,
+   "attempts": 1,
+   "repairs": 0,
+   "tokens": {
+    "input_tokens": 4000,
+    "output_tokens": 3699
+   },
+   "quotes_not_found_left": 0,
+   "blockers_left": [],
+   "inferred_numbers": 0,
+   "reference": true,
+   "values_compared": 19,
+   "values_agreed": 19,
+   "mismatches": [],
+   "gaps": 1,
+   "gaps_kept": 1,
+   "invented": []
+  },
+  {
+   "id": "04-ambiguous-numbers",
+   "status": "needs_answers",
+   "expected_status": "needs_answers",
+   "status_matches": true,
+   "attempts": 1,
+   "repairs": 0,
+   "tokens": {
+    "input_tokens": 3980,
+    "output_tokens": 3889
+   },
+   "quotes_not_found_left": 0,
+   "blockers_left": [],
+   "inferred_numbers": 1,
+   "reference": true,
+   "values_compared": 16,
+   "values_agreed": 16,
+   "mismatches": [],
+   "gaps": 3,
+   "gaps_kept": 3,
+   "invented": []
+  },
+  {
+   "id": "05-buried-in-design-doc",
+   "status": "ok",
+   "expected_status": "ok",
+   "status_matches": true,
+   "attempts": 1,
+   "repairs": 0,
+   "tokens": {
+    "input_tokens": 5019,
+    "output_tokens": 5319
+   },
+   "quotes_not_found_left": 0,
+   "blockers_left": [],
+   "inferred_numbers": 0,
+   "reference": true,
+   "values_compared": 26,
+   "values_agreed": 26,
+   "mismatches": [],
+   "gaps": 0,
+   "gaps_kept": 0,
+   "invented": []
+  },
+  {
+   "id": "06-three-arms-guardrails",
+   "status": "ok",
+   "expected_status": "ok",
+   "status_matches": true,
+   "attempts": 1,
+   "repairs": 0,
+   "tokens": {
+    "input_tokens": 4272,
+    "output_tokens": 6967
+   },
+   "quotes_not_found_left": 0,
+   "blockers_left": [],
+   "inferred_numbers": 3,
+   "reference": true,
+   "values_compared": 35,
+   "values_agreed": 35,
+   "mismatches": [],
+   "gaps": 0,
+   "gaps_kept": 0,
+   "invented": []
+  },
+  {
+   "id": "08-stated-size-differs",
+   "status": "ok",
+   "expected_status": "ok",
+   "status_matches": true,
+   "attempts": 1,
+   "repairs": 0,
+   "tokens": {
+    "input_tokens": 4011,
+    "output_tokens": 4548
+   },
+   "quotes_not_found_left": 0,
+   "blockers_left": [],
+   "inferred_numbers": 0,
+   "reference": true,
+   "values_compared": 20,
+   "values_agreed": 20,
+   "mismatches": [],
+   "gaps": 0,
+   "gaps_kept": 0,
+   "invented": []
+  }
+ ]
+}

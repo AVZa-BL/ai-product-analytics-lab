@@ -14,8 +14,8 @@ All example data is synthetic. The repository contains no production, customer, 
 | --- | --- | --- |
 | 1 | Tracking-plan schema, 12 review rules, `review-plan` | Done |
 | 2 | `propose`: feature documents + current plan → proposal with types and reasons; `import-plan` from CSV | Done, see *What is verified* |
-| 3 | Run `propose` on a real design document with a real model, and judge the proposals against what an analyst would write | Next. Needs an API key and one real document |
-| 4 | Read the current tracking from a **Google Sheet** (recognises common headers, `--map` for the rest, `--dry-run` to check) | Built and tested against stand-ins for Google; never run against a real sheet |
+| 3 | Run `propose` on a real design document with a real model, and judge the proposals against what an analyst would write | Run once live on the synthetic example (see *What is verified*); a real document is still needed |
+| 4 | Read the current tracking from a **Google Sheet** (recognises common headers, `--map` for the rest, `--dry-run` to check) | Built and tested against stand-ins for Google; read once from a real sheet shared by link, which it then refused for its layout (see *What is verified*) |
 | 5 | Compare a plan with events actually observed in an export (drift) | Planned |
 
 ## Next
@@ -23,15 +23,16 @@ All example data is synthetic. The repository contains no production, customer, 
 Nothing here is built yet.
 
 1. **A trial on a real document with a real model (milestone 3).** Run `propose` once on one real design document and read the result as the analyst who would have written it. That tells us whether the proposals are good enough to be worth connecting to more inputs. Needs an API key and one real document.
-2. **A first read of a real Google Sheet.** The Sheets input is built and tested against stand-ins for Google ([`docs/google-sheets.md`](docs/google-sheets.md)), but never run against a real sheet. Start with `--dry-run` on yours; the header row of your sheet, if you send it, lets me check the recognised spellings against it.
+2. **A second real sheet, in a layout the importer reads.** The Sheets input was run once against a real sheet shared by link: the fetch worked and the header row was found, but the sheet has one row per event with its properties in separate cells, and the importer needs one row per property, so it was refused ([`docs/google-sheets.md`](docs/google-sheets.md)). Start with `--dry-run` on yours.
 3. **The drift check (milestone 5).** Compare a plan with the events a product really sends.
 
 ## What is verified, and what is not
 
 - **Verified by tests (offline):** the schema and its validation, the document loader, the evidence check, the collision/type/naming checks and the merge, the repair loop, the report files (golden files), the CSV and spreadsheet importer (column recognition, value cleaning, two hand-written example layouts, the Google Sheets reader against stand-ins for Google and against a server on this machine), and the **real Anthropic SDK against a mocked HTTP transport**: the request body (including repair feedback), the streaming parse (including thinking blocks), a refusal, a truncated or otherwise unfinished response, an empty one, HTTP errors 400, 401, 403, 404, 429 and 500, a connection that fails before or during the response, and missing credentials or a missing profile. The tests run with the Anthropic credentials of the machine removed from the environment and from the home directory, and a test that opens a non-local network connection fails.
-- **Not verified:** a read from a real Google Sheet (no Google account was available), or the steps for getting a Google access token. See [`docs/google-sheets.md`](docs/google-sheets.md).
-- **Not verified:** a live call to a model. No API credentials were available where this was built, so `propose` has never run against the real API. The request shape follows the SDK documentation and is accepted by the SDK, but the API's own validation of it has not been exercised.
-- **Not evaluated:** how good the proposals are. The worked example below is **hand-written** to show what the output looks like and to exercise the checks; it is not model output. Judge proposal quality on your own documents before trusting it.
+- **Verified live, once, on one real sheet:** a Google Sheet shared by link was fetched with no token and its header row was found. The importer then refused it: one row per event, properties in separate cells, some events without a name, a status kept only in cell colours. A script outside the repository converted its first tab to the one-row-per-property layout, and that file imported and reviewed (PROCEED; `naming: appmetrica`). The steps for getting a Google access token (private sheets), reading several tabs and any layout other than that one are **not verified**. See [`docs/google-sheets.md`](docs/google-sheets.md).
+- **Verified live, once, on the synthetic example only:** `propose` ran against the real API (`claude-opus-5-5`, effort `high`): the request and output schema were accepted, and the first attempt passed every check (6,187 tokens in, 13,066 out, about 111 s). The API had first rejected the output schema as too large (HTTP 400, "compiled grammar is too large") until the property object was defined once and referenced; that fix is merged, and a minimal request with the repository's schema is accepted. The run itself used an equivalent patched schema; it has not been repeated with the merged code.
+- **Not verified:** the repair loop on real model output (nothing needed repair), and any real design document. One run on one short synthetic document says little about how often the checks fire.
+- **Not evaluated:** how good the proposals are. An agent compared the one live proposal with the hand-written reference; no analyst has judged it. The worked example below is **hand-written** to show what the output looks like and to exercise the checks; it is not model output. Judge proposal quality on your own documents before trusting it.
 
 ## Try it without a model
 
@@ -90,7 +91,7 @@ python -m tracewright review-plan examples/checkout-funnel-clean.yaml --format j
 
 The first recommends **revise** (five blockers); the second **proceed** and is the one to copy. [`docs/rules.md`](docs/rules.md) is the catalogue of all 12 rules (naming, schema, documentation, governance, coverage), generated from the rule code. Exit status: 0 no blocker, 1 a blocker, 2 the plan is unreadable or invalid (every violation listed), 3 internal error.
 
-A plan holds `identity_keys` (the properties that tie an event to a user or device), `events` (name, status `active`/`planned`/`deprecated`, description, trigger, owner, typed `properties`) and `metrics` (each lists the events it needs). Write the YAML by hand, import it from a CSV, or let `propose` extend it.
+A plan holds an optional `naming` (`snake_case`, the default, `appmetrica` for PascalCase event names and property names left as written, or `free` for a plan with its own names such as short call codes; it sets what NAM-001 and NAM-002 check), `identity_keys` (the properties that tie an event to a user or device), `events` (name, status `active`/`planned`/`deprecated`, description, trigger, owner, typed `properties`) and `metrics` (each lists the events it needs). Write the YAML by hand, import it from a CSV, or let `propose` extend it.
 
 ## Limits, stated plainly
 

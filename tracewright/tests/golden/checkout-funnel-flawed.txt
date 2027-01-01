@@ -121,7 +121,8 @@ Findings: blockers 5, warnings 6, info 1
       consistently. A single convention is what lets a query select every event about
       one object, and keeps two spellings of one event from splitting its counts.
     What to do:
-      Rename the event to object_action in snake_case, for example checkout_started.
+      Rename the event to object_action in snake_case, for example checkout_started (in
+      a plan with `naming: appmetrica`, to PascalCase, for example CheckoutStarted).
       Deprecate the old name instead of reusing it.
     References:
       - Kohavi, Tang, Xu. Trustworthy Online Controlled Experiments. Cambridge

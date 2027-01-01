@@ -19,7 +19,7 @@ from typing import get_args
 from tracewright import __version__
 from tracewright.importer import import_plan_tables, read_csv_file
 from tracewright.loader import LoadError, load_plan, render_plan_yaml
-from tracewright.plan import EventStatus, PlanError, PropertyType
+from tracewright.plan import EventStatus, Naming, PlanError, PropertyType
 from tracewright.report import plan_report, render_json, render_text
 from tracewright.review import review_plan
 from tracewright.sheets.google import is_sheet_source, read_google_sheet
@@ -114,6 +114,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     imp.add_argument("--owner", help="default owner for every event")
     imp.add_argument(
+        "--naming", choices=get_args(Naming),
+        help="the plan's naming convention (default snake_case); appmetrica keeps PascalCase "
+        "event names and free-form property names unflagged; free does not check names at all",
+    )
+    imp.add_argument(
         "--map", action="append", default=[], metavar="NAME=HEADER",
         help="read the column with this header (or column letter, @E) as NAME (event, property, "
         "type, required, pii, allowed_values, description, event_description, trigger, owner, "
@@ -134,6 +139,12 @@ def build_parser() -> argparse.ArgumentParser:
     imp.add_argument(
         "--fill-down", action="store_true",
         help="an empty event cell means the event of the row above (merged-cell layouts)",
+    )
+    imp.add_argument(
+        "--event-per-tab", action="store_true",
+        help="each table (a CSV file, or a tab) is ONE event with no event column: the text "
+        "above the header, read as 'code - title', names the event, and every row up to the "
+        "first blank row is a property. Use with --header-row; see docs/google-sheets.md",
     )
     imp.add_argument(
         "--tab", action="append", default=[], metavar="NAME",
@@ -247,12 +258,14 @@ def _import_plan(args: argparse.Namespace) -> int:
             title=args.title,
             identity_keys=args.identity_keys,
             owner=args.owner,
+            naming=args.naming,
             overrides=overrides,
             ignore_other_columns=args.ignore_other_columns,
             ignore_columns=args.ignore_column,
             fill_down=args.fill_down,
             type_map=type_map,
             status_map=status_map,
+            event_per_tab=args.event_per_tab,
         )
     except TableError as error:  # CSV, column mapping and Google Sheets problems alike
         print(f"tracewright: error: {error}", file=sys.stderr)

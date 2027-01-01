@@ -1,3 +1,4 @@
+import json
 from dataclasses import fields
 
 import pytest
@@ -73,7 +74,12 @@ def test_not_an_object():
 # --- the schema the model is given must stay in step with the validator ---------------------
 
 
+def _resolve(node):
+    return PROPOSAL_SCHEMA["$defs"][node["$ref"].rsplit("/", 1)[1]] if "$ref" in node else node
+
+
 def _walk(schema, path="$"):
+    schema = _resolve(schema)
     yield path, schema
     if schema.get("type") == "object":
         for key, child in schema["properties"].items():
@@ -93,7 +99,10 @@ def test_the_schema_has_the_same_fields_as_the_dataclasses():
     assert list(PROPOSAL_SCHEMA["properties"]) == [f.name for f in fields(Proposal)]
     event = PROPOSAL_SCHEMA["properties"]["new_events"]["items"]["properties"]
     assert list(event) == [f.name for f in fields(p.NewEvent)]
-    prop = event["properties"]["items"]["properties"]
+    prop = _resolve(event["properties"]["items"])["properties"]
     assert list(prop) == [f.name for f in fields(p.ProposedProperty)]
 
 
+def test_the_property_object_is_defined_once():
+    # Written out twice, the API refuses the schema (400 "compiled grammar is too large").
+    assert json.dumps(PROPOSAL_SCHEMA).count('"reuses_existing": {') == 1

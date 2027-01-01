@@ -61,5 +61,3 @@ def test_a_cut_through_the_last_line_of_the_real_exposures_is_refused(tmp_path: 
 
 
 # --- What section 21 (Amendment 6) quotes from this export ---------------------------------
-
-

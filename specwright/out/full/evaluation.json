@@ -1,0 +1,191 @@
+{
+ "mode": "live",
+ "model": "claude-opus-5-5",
+ "stopped_at_budget": false,
+ "summary": {
+  "cases": 7,
+  "cases_with_a_reference": 7,
+  "status_matches": 7,
+  "quotes_not_found_left": 0,
+  "repairs": 6,
+  "input_tokens": 76133,
+  "output_tokens": 56138,
+  "values_agreed": 160,
+  "values_compared": 162,
+  "gaps_kept": 4,
+  "gaps": 4,
+  "values_invented_for_a_gap": 0
+ },
+ "cases": [
+  {
+   "id": "01-shop-banner",
+   "status": "ok",
+   "expected_status": "ok",
+   "status_matches": true,
+   "attempts": 2,
+   "repairs": 1,
+   "tokens": {
+    "input_tokens": 11622,
+    "output_tokens": 8297
+   },
+   "quotes_not_found_left": 0,
+   "blockers_left": [],
+   "inferred_numbers": 0,
+   "reference": true,
+   "values_compared": 25,
+   "values_agreed": 25,
+   "mismatches": [],
+   "gaps": 0,
+   "gaps_kept": 0,
+   "invented": []
+  },
+  {
+   "id": "02-infeasible-niche-event",
+   "status": "infeasible",
+   "expected_status": "infeasible",
+   "status_matches": true,
+   "attempts": 2,
+   "repairs": 1,
+   "tokens": {
+    "input_tokens": 10977,
+    "output_tokens": 6969
+   },
+   "quotes_not_found_left": 0,
+   "blockers_left": [
+    "RULE:DES-001"
+   ],
+   "inferred_numbers": 0,
+   "reference": true,
+   "values_compared": 21,
+   "values_agreed": 20,
+   "mismatches": [
+    {
+     "path": "population.kind",
+     "expected": "existing_users",
+     "got": null,
+     "got_kind": null
+    }
+   ],
+   "gaps": 0,
+   "gaps_kept": 0,
+   "invented": []
+  },
+  {
+   "id": "03-missing-baseline",
+   "status": "needs_answers",
+   "expected_status": "needs_answers",
+   "status_matches": true,
+   "attempts": 1,
+   "repairs": 0,
+   "tokens": {
+    "input_tokens": 3977,
+    "output_tokens": 3607
+   },
+   "quotes_not_found_left": 0,
+   "blockers_left": [],
+   "inferred_numbers": 0,
+   "reference": true,
+   "values_compared": 19,
+   "values_agreed": 19,
+   "mismatches": [],
+   "gaps": 1,
+   "gaps_kept": 1,
+   "invented": []
+  },
+  {
+   "id": "04-ambiguous-numbers",
+   "status": "needs_answers",
+   "expected_status": "needs_answers",
+   "status_matches": true,
+   "attempts": 2,
+   "repairs": 1,
+   "tokens": {
+    "input_tokens": 11106,
+    "output_tokens": 7153
+   },
+   "quotes_not_found_left": 0,
+   "blockers_left": [],
+   "inferred_numbers": 1,
+   "reference": true,
+   "values_compared": 16,
+   "values_agreed": 16,
+   "mismatches": [],
+   "gaps": 3,
+   "gaps_kept": 3,
+   "invented": []
+  },
+  {
+   "id": "05-buried-in-design-doc",
+   "status": "ok",
+   "expected_status": "ok",
+   "status_matches": true,
+   "attempts": 2,
+   "repairs": 1,
+   "tokens": {
+    "input_tokens": 13960,
+    "output_tokens": 10518
+   },
+   "quotes_not_found_left": 0,
+   "blockers_left": [],
+   "inferred_numbers": 0,
+   "reference": true,
+   "values_compared": 26,
+   "values_agreed": 26,
+   "mismatches": [],
+   "gaps": 0,
+   "gaps_kept": 0,
+   "invented": []
+  },
+  {
+   "id": "06-three-arms-guardrails",
+   "status": "ok",
+   "expected_status": "ok",
+   "status_matches": true,
+   "attempts": 2,
+   "repairs": 1,
+   "tokens": {
+    "input_tokens": 13506,
+    "output_tokens": 12441
+   },
+   "quotes_not_found_left": 0,
+   "blockers_left": [],
+   "inferred_numbers": 3,
+   "reference": true,
+   "values_compared": 35,
+   "values_agreed": 35,
+   "mismatches": [],
+   "gaps": 0,
+   "gaps_kept": 0,
+   "invented": []
+  },
+  {
+   "id": "08-stated-size-differs",
+   "status": "ok",
+   "expected_status": "ok",
+   "status_matches": true,
+   "attempts": 2,
+   "repairs": 1,
+   "tokens": {
+    "input_tokens": 10985,
+    "output_tokens": 7153
+   },
+   "quotes_not_found_left": 0,
+   "blockers_left": [],
+   "inferred_numbers": 0,
+   "reference": true,
+   "values_compared": 20,
+   "values_agreed": 19,
+   "mismatches": [
+    {
+     "path": "hypothesis.direction",
+     "expected": "increase",
+     "got": "two_sided",
+     "got_kind": "document"
+    }
+   ],
+   "gaps": 0,
+   "gaps_kept": 0,
+   "invented": []
+  }
+ ]
+}

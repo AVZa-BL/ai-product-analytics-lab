@@ -14,12 +14,14 @@ import sys
 from collections.abc import Sequence
 
 from referee.rules import CATALOGUE, Rule
+from referee.rules.release import RELEASE_RULES
 
 GROUPS = {
     "HYP": "Hypothesis",
     "DES": "Design",
     "PRO": "Procedure",
     "RES": "Results",
+    "REL": "Release",
 }
 
 _INTRO = """\
@@ -79,6 +81,19 @@ ran found nothing that blocks or warns; it does not say the effect is real. The 
 does not run these rules.
 """
 
+_RELEASE_NOTE = """\
+A release rule looks at a release spec and an export of daily KPIs (`review-release`, design
+section 30), not at an experiment. A release was shipped to everyone with no holdout, so the
+review is a before/after comparison, an
+interrupted time series: it says what moved against the weeks before the release, whether that is
+beyond the registered tolerance, and what else happened in the window. It never says the release
+caused anything. Each KPI gets a state (`as_expected`, `watch`, `breach`, `too_early`,
+`not_readable`) and the release a verdict: `invalid` if a data-fit rule (REL-001 to REL-004) is a
+blocker, else `breach` if a KPI is in breach (REL-011 shown), else `watch` if one is, else
+`too_early` if no KPI could be read, else `clear`. `clear` does not say the release had no
+impact. The design and results reviews do not run these rules.
+"""
+
 _OUTRO = """\
 ## Not yet
 
@@ -127,7 +142,7 @@ def _rule_block(rule: Rule) -> str:
     )
 
 
-def render_rules_markdown(rules: Sequence[Rule] = CATALOGUE) -> str:
+def render_rules_markdown(rules: Sequence[Rule] = (*CATALOGUE, *RELEASE_RULES)) -> str:
     """The catalogue for `rules`, grouped by ID prefix in the order the groups are listed."""
     table = ["| ID | Severity | Title |", "| --- | --- | --- |"]
     table += [f"| {rule.id} | {rule.severity} | {rule.title} |" for rule in rules]
@@ -138,6 +153,8 @@ def render_rules_markdown(rules: Sequence[Rule] = CATALOGUE) -> str:
             blocks.append(f"## {name} rules ({prefix})")
             if prefix == "RES":
                 blocks.append(_RESULTS_NOTE)
+            if prefix == "REL":
+                blocks.append(_RELEASE_NOTE)
             blocks += [_rule_block(rule) for rule in members]
     blocks += [_POWER_NOTES, _OUTRO]
     return "\n\n".join(block.strip("\n") for block in blocks) + "\n"

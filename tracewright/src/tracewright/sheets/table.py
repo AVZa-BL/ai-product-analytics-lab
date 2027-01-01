@@ -20,6 +20,7 @@ class Table:
     header_row: int  # 1-based row number of the header in the source
     header: tuple[str, ...]
     rows: tuple[tuple[int, tuple[str, ...]], ...]  # (row number in the source, cells)
+    above: tuple[tuple[int, tuple[str, ...]], ...] = ()  # the rows above the header, same shape
 
 
 def column_letter(index: int) -> str:
@@ -51,7 +52,11 @@ def table_from_rows(label: str, records: list[list[object]], header_row: int = 1
         (number, tuple(clean_cell(cell) for cell in record))
         for number, record in enumerate(records[header_row:], start=header_row + 1)
     )
-    return Table(label=label, header_row=header_row, header=header, rows=rows)
+    above = tuple(
+        (number, tuple(clean_cell(cell) for cell in record))
+        for number, record in enumerate(records[: header_row - 1], start=1)
+    )
+    return Table(label=label, header_row=header_row, header=header, rows=rows, above=above)
 
 
 def read_csv_text(text: str, label: str, header_row: int = 1) -> Table:

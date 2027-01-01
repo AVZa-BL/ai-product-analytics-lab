@@ -36,7 +36,11 @@ answers one of these, and say which in the rationale. A few well-chosen events b
 logging; do not mirror every UI interaction.
 3. Build on the existing plan. Put an event in reused_events when the plan already covers part of \
 the feature, in extended_events when it needs extra properties, and in new_events only when \
-nothing existing fits. Follow the plan's naming and its property names and types: a property \
+nothing existing fits. Follow the plan's naming and its property names and types (a plan with \
+`naming: appmetrica` uses PascalCase event names such as PvPShieldStart and free-form property \
+names, and its events are named that way; one with `naming: free` has its own names, such as \
+short call codes: name new events and properties in the same style as the existing ones, and do \
+not rename anything to snake_case): a property \
 name keeps one type everywhere, and reuses_existing is true for a property that already exists. \
 Never re-propose an event the plan already has.
 4. For every new or extended event give a trigger (the exact moment it is sent), and for every \

@@ -92,6 +92,40 @@ A column headed just `Description` is read as the **property's** description (on
 
 **Titles above the header.** If the headers are on row 4, say `--header-row 4`. Row numbers in every error message are the rows the sheet shows.
 
+## One tab per event
+
+Some workbooks have one tab per event and no event column. A tab looks like this (an invented example; the header is on row 3):
+
+```csv
+lvl - level_started,,,TBD
+Fires,,Sent when a level starts.,
+Parameter,Description,Value type,Status
+,,,
+level_id,Which level,integer,TBD
+mode,Game mode,text,TBD
+,,,
+Examples,,,
+```
+
+`--event-per-tab` reads each tab as one event:
+
+```bash
+python -m tracewright import-plan "<address>#gid=1234" "<address>#gid=5678" --id my_game \
+  --title "My game" --identity-key player_id --event-per-tab --header-row 3 \
+  --ignore-other-columns --naming free --owner my-team --status-map "TBD=planned" --dry-run
+```
+
+`--status-map` is there because the banner's status is `TBD`, which is not one of the status words the tool knows ([`column-names.md`](column-names.md)); `--naming free` because the event names are short codes. The rules:
+
+- **The event** is the first row with text above the header, read in the property column (`Parameter`): `code - title`, with a plain hyphen. The code before the first hyphen is the event name, 1 to 64 letters, digits, `_` or `.`; a banner with no hyphen is all code. Anything else is refused, with the cell's address.
+- **The status** is the Status cell of the banner row. The status cells of the parameter rows are not used, because a plan keeps one status per event; one note counts the rows whose status differs.
+- **The description** is the title and a colon (when the title differs from the code), then each text row between the banner and the header with its filled cells joined by `: `.
+- **The parameters** start below the header (blank rows right under it are skipped) and end at the first blank row. Whatever is below that row (examples, notes) is not read, and a note names the tabs that had text there. A row inside the list with an empty property cell is refused.
+- A tab with a banner and no parameters is still an event. A tab that has an event column, or no property column, is refused, and so is a second tab with the same event name.
+- `--event-per-tab` cannot be combined with `--fill-down`.
+
+Check the preview types in the dry run (`integer`, not only `string`), and read the `ignored:` line if it appears: a column the tool does not recognise is set aside by `--ignore-other-columns`, and its values are not used. Choose the tabs with their own `#gid` address (no token needed) or with repeated `--tab NAME` (needs the token); a tab that is not a parameter table, such as an overview or a template, has to be left out.
+
 ## Layouts that do not work
 
 - **One row per event with the properties listed in one cell** ("player_id (string), level_id (string)"). Splitting free text into properties would be a guess, so it is not attempted. Restructure that part of the sheet, or send me an example so a proper reader can be built.
@@ -99,7 +133,7 @@ A column headed just `Description` is read as the **property's** description (on
 - **Lists and objects as property types.** A plan has no such types, so they are refused with a reason; record them as a string with `--type-map 'list=string'` if that is acceptable.
 - **Headers in another language.** Name each column with `--map event="Событие"` and so on.
 - **Section banners, legends and notes in the event column** (`=== MONETISATION ===`). Every non-empty event cell becomes an event. The tool notes events that have no properties and nothing else, so look for them in the dry run, and remove those rows from the sheet. (A banner in the *property* column is refused: see the table below.)
-- **Options that differ per tab.** `--map`, `--header-row`, `--fill-down` and the rest apply to every source in one run. Tabs whose headers differ need separate runs.
+- **Options that differ per tab.** `--map`, `--header-row`, `--fill-down`, `--event-per-tab` and the rest apply to every source in one run. Tabs whose headers differ need separate runs.
 
 ## What the tool recognises, and what it will not guess
 

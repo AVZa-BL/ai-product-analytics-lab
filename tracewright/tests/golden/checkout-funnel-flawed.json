@@ -173,7 +173,7 @@
         ]
       },
       "why_it_matters": "Names such as 'click' or 'CheckoutStarted' cannot be searched, grouped or governed consistently. A single convention is what lets a query select every event about one object, and keeps two spellings of one event from splitting its counts.",
-      "remediation": "Rename the event to object_action in snake_case, for example checkout_started. Deprecate the old name instead of reusing it.",
+      "remediation": "Rename the event to object_action in snake_case, for example checkout_started (in a plan with `naming: appmetrica`, to PascalCase, for example CheckoutStarted). Deprecate the old name instead of reusing it.",
       "references": [
         "Kohavi, Tang, Xu. Trustworthy Online Controlled Experiments. Cambridge University Press, 2020 (chapter on instrumentation)."
       ]
