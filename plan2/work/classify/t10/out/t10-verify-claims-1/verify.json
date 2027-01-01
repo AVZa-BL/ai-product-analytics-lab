@@ -1,0 +1,151 @@
+{
+ "batch": "t10-verify-claims-1",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:898:18:elem:delete-1",
+   "final_verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t10_verify_claims_1.py::test_a_looks_phrase_needs_the_m_entry_as_well_as_the_k_entry",
+   "changed": false,
+   "reason": "Confirmed. Module doc and the comment at 897 say `K of M looks exceeded` needs no range entry only where both looks entries are quoted; the k-only citation is refused on the original and accepted on the mutant. The existing line 611 of test_verify_claims.py only tries the m entry alone, so this is one missing assertion, and the new test is the smallest form of it.",
+   "evidence": "original: first agent file 10 passed twice (56 s, 42 s). mutant: FAILED with `assert False where False = refused([], 'D8 range phrase form')` for said('3 of 7 looks exceeded.', (LOOKS_K,), **RANGE)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:914:61:elem:delete-0",
+   "final_verdict": "unreachable",
+   "severity": "none",
+   "test": "",
+   "changed": false,
+   "reason": "Tried to refute. The tuples differ only for a `looks` k or m entry whose value is None; the only blanking is Ledger.withhold(withheld_ids(...)) in diagnose.py, and withheld_ids blanks only families in a failed check's WITHHOLDS families (quality._ENTRY_FAMILIES, which lacks `looks`) and the three `_SHARES` stats (split, relation, lifecycle). `_looks` writes k and m through number_fact, which always sets a float, and entries parsed from inputs carry the file's own location, never a `looks` one.",
+   "evidence": "Scan of the ledgers of the case and the 8 data fixtures (partial_failed, noretention, tier, daypair, retention6w, campaign_logged, named_marker, lag1): 5 looks entries each, 0 with value None or withheld; the mutant differs from the original only when such an entry is put in by hand."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1029:11:cond:if-False",
+   "final_verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t10_verify_claims_1_v.py::test_only_the_line_of_a_coincidence_word_tells_the_model_of_the_frames_of_d13",
+   "changed": true,
+   "reason": "Refuted unpinned-text: the whole problem line, tail included, is sent to the model by repair._feedback_lines and fence.feedback_block, and the batch rule says prompt wording is a gap; the tail also routes real guidance (only a coincidence word is told it may stand in the frames of D13). The mutants give a D9 share word the line `refused outside the frames of D13` or take it from a D13 line; the contract fixes only how a line starts, so the test pins the routing by one fragment, not the whole sentence. Judgement call: a reviewer who counts repair feedback as prose would call these unpinned-text.",
+   "evidence": "new test (2 cases) passed on the original twice; if-False: coincidence case failed; if-True: share case failed (`D9 ... is refused outside the frames of D13`); Eq->NotEq: both cases failed; append-X: coincidence case failed."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1029:11:cond:if-True",
+   "final_verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t10_verify_claims_1_v.py::test_only_the_line_of_a_coincidence_word_tells_the_model_of_the_frames_of_d13",
+   "changed": true,
+   "reason": "Refuted unpinned-text: the whole problem line, tail included, is sent to the model by repair._feedback_lines and fence.feedback_block, and the batch rule says prompt wording is a gap; the tail also routes real guidance (only a coincidence word is told it may stand in the frames of D13). The mutants give a D9 share word the line `refused outside the frames of D13` or take it from a D13 line; the contract fixes only how a line starts, so the test pins the routing by one fragment, not the whole sentence. Judgement call: a reviewer who counts repair feedback as prose would call these unpinned-text.",
+   "evidence": "new test (2 cases) passed on the original twice; if-False: coincidence case failed; if-True: share case failed (`D9 ... is refused outside the frames of D13`); Eq->NotEq: both cases failed; append-X: coincidence case failed."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1029:16:cmp:Eq->NotEq",
+   "final_verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t10_verify_claims_1_v.py::test_only_the_line_of_a_coincidence_word_tells_the_model_of_the_frames_of_d13",
+   "changed": true,
+   "reason": "Refuted unpinned-text: the whole problem line, tail included, is sent to the model by repair._feedback_lines and fence.feedback_block, and the batch rule says prompt wording is a gap; the tail also routes real guidance (only a coincidence word is told it may stand in the frames of D13). The mutants give a D9 share word the line `refused outside the frames of D13` or take it from a D13 line; the contract fixes only how a line starts, so the test pins the routing by one fragment, not the whole sentence. Judgement call: a reviewer who counts repair feedback as prose would call these unpinned-text.",
+   "evidence": "new test (2 cases) passed on the original twice; if-False: coincidence case failed; if-True: share case failed (`D9 ... is refused outside the frames of D13`); Eq->NotEq: both cases failed; append-X: coincidence case failed."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1029:31:str:append-X",
+   "final_verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t10_verify_claims_1_v.py::test_only_the_line_of_a_coincidence_word_tells_the_model_of_the_frames_of_d13",
+   "changed": true,
+   "reason": "Refuted unpinned-text: the whole problem line, tail included, is sent to the model by repair._feedback_lines and fence.feedback_block, and the batch rule says prompt wording is a gap; the tail also routes real guidance (only a coincidence word is told it may stand in the frames of D13). The mutants give a D9 share word the line `refused outside the frames of D13` or take it from a D13 line; the contract fixes only how a line starts, so the test pins the routing by one fragment, not the whole sentence. Judgement call: a reviewer who counts repair feedback as prose would call these unpinned-text.",
+   "evidence": "new test (2 cases) passed on the original twice; if-False: coincidence case failed; if-True: share case failed (`D9 ... is refused outside the frames of D13`); Eq->NotEq: both cases failed; append-X: coincidence case failed."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1049:68:boolop:And->Or",
+   "final_verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t10_verify_claims_1.py::test_an_absence_form_reads_only_the_onset_day_count_of_the_candidates_it_cites",
+   "changed": false,
+   "reason": "Confirmed. The docstring and the line say an absence form needs the cited `n_on_onset_day` of its series and every one cited reads 0; with `or` any other `candidates` entry cited beside a 0 joins the counts. The test cites n_on_onset_day (0) and n_in_L (2) and only the mutant refuses it.",
+   "evidence": "original: first agent file 10 passed twice (56 s, 42 s). mutant: FAILED with `assert not True where True = refused([...'D13 absence form (\\'no listed event\\') is refused unless the sentence cites `candidates.n_on_onset_day` and it reads 0...'], 'D13 absence form')`."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1086:29:boolop:And->Or",
+   "final_verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t10_verify_claims_1.py::test_a_withheld_low_end_beside_a_held_high_end_of_another_window_says_nothing",
+   "changed": false,
+   "reason": "Confirmed and reachable: a failed partial_window withholds the W1 retention entries only (WITHHOLDS windows W1), and check 4 still runs on a sentence whose cites include withheld entries (D1 reports them), so a model sentence citing the W1 low end and the W0 high end gives one end valueless; `interval` is keyed by stat, not window. With `or` the blank text reaches Fraction('') and check_claims raises. The failure of the test on the mutant is that crash in the source, not a test error.",
+   "evidence": "original: first agent file 10 passed twice (56 s, 42 s). mutant: FAILED with `ValueError: Invalid literal for Fraction: ''` raised by check_claims in verify_claims.py _against; original returns without an IN_WORDS line."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1087:58:cmp:Lt->LtE",
+   "final_verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t10_verify_claims_1.py::test_an_interval_that_ends_at_0_as_printed_holds_0",
+   "changed": false,
+   "reason": "Confirmed. The module doc says the negation needs the interval to hold 0 and `distinguishable` needs both ends on one side of 0 as printed, and the gates' `_excludes_zero` treats an end at 0 as holding 0; the mutant treats a printed high end of 0.000000 as leaving 0 out. Both parameters (wording refused, negation accepted) fail on the mutant.",
+   "evidence": "original: first agent file 10 passed twice (56 s, 42 s). mutant: 2 failed: `assert False is True` (is distinguishable no longer refused against [-3.92, 0.00]) and `assert True is False` (the negation now refused with `an interval that holds 0 (E296 reads -0.039204, E297 0.000000)`)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1097:80:int:3->4",
+   "final_verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t10_verify_claims_1.py::test_a_negator_is_read_within_three_words_before_the_phrase_and_no_further",
+   "changed": false,
+   "reason": "Confirmed. The module doc fixes a negator in the three words before the phrase; the test puts `never` as the fourth word before and it must not be refused, against the same word as the third word, which must be. Only the fourth-word case fails on the mutant.",
+   "evidence": "original: first agent file 10 passed twice (56 s, 42 s). mutant: FAILED [the negator is the fourth word before] with `assert True is False` (D19 line `needs a denial written ... with no other negator within three words before it`)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1113:53:elem:delete-1",
+   "final_verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t10_verify_claims_1.py::test_a_sentence_that_cites_a_contrast_and_no_retention_entry_is_read_for_the_stem",
+   "changed": false,
+   "reason": "Confirmed. The doc says a word of the stem `distinguish` is read in a sentence that cites a retention or a contrast entry; the test drops the retention cites of the contrast row so only the contrast makes `about` true, and the mutant then returns no line. The existing contrast row cites retention entries too, which is why it survived.",
+   "evidence": "original: first agent file 10 passed twice (56 s, 42 s). mutant: FAILED with `assert False where False = refused([], 'D19 distinguishable from sampling noise: it needs the word `distinguish...` only inside ...')`."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1113:64:str:append-X",
+   "final_verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t10_verify_claims_1.py::test_a_sentence_that_cites_a_contrast_and_no_retention_entry_is_read_for_the_stem",
+   "changed": false,
+   "reason": "Confirmed, same as 1113:53: `contrastX` matches no family, the same as deleting the element.",
+   "evidence": "original: first agent file 10 passed twice (56 s, 42 s). mutant: the same test FAILED with `assert False where False = refused([], ...)`."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1131:52:cond:ifexp-True",
+   "final_verdict": "gap",
+   "severity": "format",
+   "test": "tests/test_gap_t10_verify_claims_1.py::test_a_sentence_of_binomial_noise_only_names_that_phrase_as_its_fault",
+   "changed": false,
+   "reason": "Confirmed as a gap, not prose: the lead is the phrase that starts a D19 problem line and the rows of the rules assert such starts; a sentence with `binomial noise only` and no `distinguishable` must open its line with that phrase. No existing row has a binomial-only failure.",
+   "evidence": "original: first agent file 10 passed twice (56 s, 42 s). mutant: FAILED with `assert False where False = refused(['D19 distinguishable from sampling noise: it needs the interval entries of the declared segment cited ...'], 'D19 binomial noise only: it needs ')`."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1151:7:cond:if-False",
+   "final_verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t10_verify_claims_1.py::test_distinguishable_from_sampling_noise_is_refused_beside_a_contrast",
+   "changed": false,
+   "reason": "Confirmed. The module doc says the first two D19 phrases are refused beside a contrast (the interval of a contrast is its own); the test cites a retention6w total sentence that is clean except for one contrast cite, and the mutant then returns no D19 line at all (`contrastX` matches no family; `pass` drops the need).",
+   "evidence": "original: first agent file 10 passed twice (56 s, 42 s). mutant: FAILED with `assert False where False = refused([], 'D19 distinguishable from sampling noise: it needs ')`."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1151:39:str:append-X",
+   "final_verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t10_verify_claims_1.py::test_distinguishable_from_sampling_noise_is_refused_beside_a_contrast",
+   "changed": false,
+   "reason": "Confirmed. The module doc says the first two D19 phrases are refused beside a contrast (the interval of a contrast is its own); the test cites a retention6w total sentence that is clean except for one contrast cite, and the mutant then returns no D19 line at all (`contrastX` matches no family; `pass` drops the need).",
+   "evidence": "original: first agent file 10 passed twice (56 s, 42 s). mutant: FAILED with `assert False where False = refused([], 'D19 distinguishable from sampling noise: it needs ')`."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1152:8:call:pass",
+   "final_verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t10_verify_claims_1.py::test_distinguishable_from_sampling_noise_is_refused_beside_a_contrast",
+   "changed": false,
+   "reason": "Confirmed. The module doc says the first two D19 phrases are refused beside a contrast (the interval of a contrast is its own); the test cites a retention6w total sentence that is clean except for one contrast cite, and the mutant then returns no D19 line at all (`contrastX` matches no family; `pass` drops the need).",
+   "evidence": "original: first agent file 10 passed twice (56 s, 42 s). mutant: FAILED with `assert False where False = refused([], 'D19 distinguishable from sampling noise: it needs ')`."
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t10/out/t10-verify-claims-1/test_gap_t10_verify_claims_1_v.py",
+ "notes": "Nodes under tests/test_gap_t10_verify_claims_1.py are the first agent's file, kept unchanged and verified (original passes twice, each claimed mutant killed with the stated failure); the new node is in test_gap_t10_verify_claims_1_v.py (ruff check and format clean, passes twice on the original). Changed: the four 1029 mutants, unpinned-text to gap (minor), a judgement call because the problem lines reach the model via the repair block. The 898 gap is one assertion next to line 611 of tests/test_verify_claims.py and could be merged there. Unverified: the whole suite was not run with the new files, and other batches' mutants of this module were not re-run against them."
+}

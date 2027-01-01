@@ -8,11 +8,11 @@
   "workers": 4,
   "timeout_factor": 5.0,
   "timeout_min": 20.0,
-  "to_run": 184,
-  "recorded_by_this_run": 98,
-  "not_run_because_stopped": 86,
+  "to_run": 22,
+  "recorded_by_this_run": 22,
+  "not_run_because_stopped": 0,
   "faults": [],
-  "wall_seconds": 6750.3,
+  "wall_seconds": 3795.9,
   "baseline": {
     "seconds_coverage": 398.4,
     "seconds_plain": 195.2,
@@ -38,8 +38,8 @@
   },
   "killed_outside_the_call_phase": 51,
   "confirm": {
-    "survivors_confirmed_by_the_whole_suite": 568,
-    "survivors_not_confirmed": 86,
+    "survivors_confirmed_by_the_whole_suite": 654,
+    "survivors_not_confirmed": 0,
     "killed_by_the_whole_suite_only": 57,
     "unjudged_not_confirmed": 0
   },

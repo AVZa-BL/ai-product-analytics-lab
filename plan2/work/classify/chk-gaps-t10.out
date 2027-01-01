@@ -1,0 +1,19 @@
+KILLS  analyst_iv_diagnose/verify_claims.py:898:18:elem:delete-1 | test_a_looks_phrase_needs_the_m_entry_as_well_as_the_k_entry | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1029:11:cond:if-False | test_only_the_line_of_a_coincidence_word_tells_the_model_of_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1029:11:cond:if-True | test_only_the_line_of_a_coincidence_word_tells_the_model_of_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1029:16:cmp:Eq->NotEq | test_only_the_line_of_a_coincidence_word_tells_the_model_of_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1029:31:str:append-X | test_only_the_line_of_a_coincidence_word_tells_the_model_of_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1049:68:boolop:And->Or | test_an_absence_form_reads_only_the_onset_day_count_of_the_c | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+NOKILL  analyst_iv_diagnose/verify_claims.py:1086:29:boolop:And->Or | test_a_withheld_low_end_beside_a_held_high_end_of_another_wi | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1087:58:cmp:Lt->LtE | test_an_interval_that_ends_at_0_as_printed_holds_0 | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1097:80:int:3->4 | test_a_negator_is_read_within_three_words_before_the_phrase_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1113:53:elem:delete-1 | test_a_sentence_that_cites_a_contrast_and_no_retention_entry | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1113:64:str:append-X | test_a_sentence_that_cites_a_contrast_and_no_retention_entry | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1131:52:cond:ifexp-True | test_a_sentence_of_binomial_noise_only_names_that_phrase_as_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1151:7:cond:if-False | test_distinguishable_from_sampling_noise_is_refused_beside_a | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1151:39:str:append-X | test_distinguishable_from_sampling_noise_is_refused_beside_a | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1152:8:call:pass | test_distinguishable_from_sampling_noise_is_refused_beside_a | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1224:48:cmp:GtE->Gt | test_a_figure_that_touches_its_direction_word_is_read_beside | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1225:57:cmp:LtE->Lt | test_a_figure_that_touches_its_direction_word_is_read_beside | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+gap rows 17 not confirmed 1
+exit 0

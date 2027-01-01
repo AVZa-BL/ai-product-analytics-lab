@@ -1,0 +1,189 @@
+{
+ "group": "g4-draft-repair-report",
+ "files": [
+  "test_pins_draft.py",
+  "test_pins_repair.py",
+  "test_pins_report.py"
+ ],
+ "dispositions": [
+  {
+   "id": "analyst_iv_diagnose/draft.py:123:18:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test."
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:179:18:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test."
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:191:18:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test."
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:220:18:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test."
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:235:18:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test."
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:243:18:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test."
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:415:7:cond:if-True",
+   "disposition": "test",
+   "file": "test_pins_draft.py",
+   "tests": [
+    "tests/test_pins_draft.py::test_an_answer_without_the_expect_key_is_a_violation_and_no_crash"
+   ],
+   "reason": "A model answer without the key expect must be listed as a violation for the repair loop; the mutant raises KeyError, which repair.py does not catch, so the command reports a bug."
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:614:27:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_draft.py",
+   "tests": [
+    "tests/test_pins_draft.py::test_the_statement_block_is_a_heading_the_gate_lines_and_a_blank_line_before_the_ask"
+   ],
+   "reason": "Layout of the statement block sent to the model (a heading line, the gate lines, a blank line, then the ask) is pinned by structure, not by matching the heading or ask prose."
+  },
+  {
+   "id": "analyst_iv_diagnose/draft.py:614:77:elem:delete-2",
+   "disposition": "test",
+   "file": "test_pins_draft.py",
+   "tests": [
+    "tests/test_pins_draft.py::test_the_statement_block_is_a_heading_the_gate_lines_and_a_blank_line_before_the_ask"
+   ],
+   "reason": "Layout of the statement block sent to the model (a heading line, the gate lines, a blank line, then the ask) is pinned by structure, not by matching the heading or ask prose."
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:38:18:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test."
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:38:32:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "record_flag row (kw_only= change of a dataclass line): source builds these records by keyword only, so nothing is missed without a test."
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:48:18:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test."
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:48:32:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "record_flag row (kw_only= change of a dataclass line): source builds these records by keyword only, so nothing is missed without a test."
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:56:18:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test."
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:56:32:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "record_flag row (kw_only= change of a dataclass line): source builds these records by keyword only, so nothing is missed without a test."
+  },
+  {
+   "id": "analyst_iv_diagnose/repair.py:140:18:cmp:Gt->GtE",
+   "disposition": "test",
+   "file": "test_pins_repair.py",
+   "tests": [
+    "tests/test_pins_repair.py::test_exactly_forty_problems_go_back_whole_with_no_line_about_more"
+   ],
+   "reason": "Boundary of the cut of the feedback: exactly forty repairable problems go back whole with no 'more problems' line."
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:236:43:boolop:And->Or",
+   "disposition": "test",
+   "file": "test_pins_report.py",
+   "tests": [
+    "tests/test_pins_report.py::test_a_run_check_of_an_open_event_reads_the_sign_of_the_headline_and_its_own_check[no-change-is-not-a-fall]"
+   ],
+   "reason": "Sign boundary of the headline change: a change of 0.0 is not a fall, so the support line of a holdout reads higher, not lower."
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:236:61:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_report.py",
+   "tests": [
+    "tests/test_pins_report.py::test_a_run_check_of_an_open_event_reads_the_sign_of_the_headline_and_its_own_check[no-change-is-not-a-fall]"
+   ],
+   "reason": "Sign boundary of the headline change: a change of 0.0 is not a fall, so the support line of a holdout reads higher, not lower."
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:258:11:cond:if-True",
+   "disposition": "test",
+   "file": "test_pins_report.py",
+   "tests": [
+    "tests/test_pins_report.py::test_an_investigation_that_names_an_event_is_not_followed_by_the_gate_of_that_event"
+   ],
+   "reason": "An investigate recommendation that names an event is not followed by the gate of that event (the gate line is printed beside run_check and product_action only)."
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:258:29:boolop:And->Or",
+   "disposition": "test",
+   "file": "test_pins_report.py",
+   "tests": [
+    "tests/test_pins_report.py::test_an_investigation_that_names_an_event_is_not_followed_by_the_gate_of_that_event"
+   ],
+   "reason": "An investigate recommendation that names an event is not followed by the gate of that event (the gate line is printed beside run_check and product_action only)."
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:264:55:boolop:Or->And",
+   "disposition": "test",
+   "file": "test_pins_report.py",
+   "tests": [
+    "tests/test_pins_report.py::test_a_run_check_of_an_open_event_reads_the_sign_of_the_headline_and_its_own_check[a-rollback-needs-the-series-of-the-scope]"
+   ],
+   "reason": "A rollback run check prints the series line of its own check; the mutant hands data_needs_line an empty check and prints the generic held-out line."
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:379:53:elem:delete-1",
+   "disposition": "test",
+   "file": "test_pins_report.py",
+   "tests": [
+    "tests/test_pins_report.py::test_the_mapping_of_the_json_of_a_run_that_stopped_before_its_header_has_every_key_empty"
+   ],
+   "reason": "The mapping of a run that stopped before its header carries the keys header, source, windows and basis, all null, in contract order."
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:379:63:elem:delete-2",
+   "disposition": "test",
+   "file": "test_pins_report.py",
+   "tests": [
+    "tests/test_pins_report.py::test_the_mapping_of_the_json_of_a_run_that_stopped_before_its_header_has_every_key_empty"
+   ],
+   "reason": "The mapping of a run that stopped before its header carries the keys header, source, windows and basis, all null, in contract order."
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:379:72:elem:delete-3",
+   "disposition": "test",
+   "file": "test_pins_report.py",
+   "tests": [
+    "tests/test_pins_report.py::test_the_mapping_of_the_json_of_a_run_that_stopped_before_its_header_has_every_key_empty"
+   ],
+   "reason": "The mapping of a run that stopped before its header carries the keys header, source, windows and basis, all null, in contract order."
+  },
+  {
+   "id": "analyst_iv_diagnose/report.py:527:69:int:438->439",
+   "disposition": "test",
+   "file": "test_pins_report.py",
+   "tests": [
+    "tests/test_pins_report.py::test_the_files_are_written_as_plain_files_under_the_umask"
+   ],
+   "reason": "Mode of the written result files (0o666 under the umask, no execute bit for others) is a permission/security property of the output; kept as a test."
+  }
+ ],
+ "chk": "designated 13 not killed 0 idle 0",
+ "notes": "12 record_flag rows (6 in draft.py, 6 in repair.py) are evidence-only. One test per behaviour: the first tests were already minimal, so the merge kept them nearly as they were; the 1st-agent draft test was rewritten to pin the block layout by structure (heading line, gate lines, blank line) and not by matching the heading prose. The frozen-record tests of draft.py and repair.py were dropped (all their mutants are evidence-only). Unverified: the heading text and the ask text of the statement block are not pinned (deliberately, as prose); report.py:527 is kept as a security/permission property although its severity is minor."
+}

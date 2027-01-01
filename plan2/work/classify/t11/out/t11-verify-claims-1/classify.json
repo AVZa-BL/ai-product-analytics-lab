@@ -1,0 +1,130 @@
+{
+ "batch": "t11-verify-claims-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1235:24:cmp:Lt->LtE",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "An unsigned 0 after a direction word is read by the cited entry; with <= 0 it is taken as a signed figure and a fall word is refused as 'disagrees with the sign of 0%'. No test had a direction word beside an unsigned zero.",
+   "evidence": "original: 10 passed (run twice); mutant: 1 failed [0-fall], assert True is False, refused(\"D6 direction: 'declined' disagrees with the sign of 0%\"). Killed by the same param as 1235:26.",
+   "test": "tests/test_gap_t11_verify_claims_1.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[0-fall]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1235:26:int:0->1",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "With < 1 every unsigned figure below 1 (0 and 0.5 included) is read as a signed one: 'declined 0%' against a held 0 is refused, and 'increased 0.5%' against a held -0.5 is wrongly accepted. Only the zero boundary is tested here.",
+   "evidence": "original: 10 passed (run twice); mutant: 1 failed [0-fall], assert True is False, refused(\"D6 direction: 'declined' disagrees with the sign of 0%\"). Differential run also showed 'increased 0.5%' vs held -0.5 flips from refused to accepted.",
+   "test": "tests/test_gap_t11_verify_claims_1.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[0-fall]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1236:29:cmp:Lt->LtE",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "For a figure written with a plus sign the rule treats +0 as non-negative (a rise, not a fall). With <= 0 it flips: 'rose +0%' is refused and 'fell +0%' is accepted.",
+   "evidence": "original: 10 passed; mutant: 2 failed [plus-zero-is-a-rise, plus-zero-is-no-fall], assert on refused(\"D6 direction\"). Also kills 1236:31.",
+   "test": "tests/test_gap_t11_verify_claims_1.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[plus-zero-is-a-rise]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1236:31:int:0->1",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "With < 1 every plus-signed figure in [0,1) is read as negative: 'rose +0%' and 'rose +0.5%' are refused, 'fell +0%' and 'fell +0.5%' accepted. A plus-signed zero shows it.",
+   "evidence": "original: 10 passed; mutant: 2 failed [plus-zero-is-a-rise, plus-zero-is-no-fall], assert on refused(\"D6 direction\"). Also kills 1236:29.",
+   "test": "tests/test_gap_t11_verify_claims_1.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[plus-zero-is-a-rise]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1236:45:int:0->1",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "sign is _SIGN[word], a dict built only from UP_WORDS (1) and DOWN_WORDS (-1), so it is always 1 or -1; for those values 'sign < 1' and 'sign < 0' are the same boolean.",
+   "evidence": "set(_SIGN.values()) == {1, -1} (printed in a differential run); with the mutant applied the scenario table and a 12000-sentence random differential run of _directions gave the same hash as the original (49cb5c04...), while killable mutants of the same function changed it."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1246:11:cond:if-False",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "The first accept-test (a cited entry holds the figure with the word's sign) is skipped, so the second test (an entry holds it with the opposite sign) decides alone: a figure held both ways, or 'declined 0%' against a held 0 (-0 equals 0), is refused with a false 'holds it as a rise' message.",
+   "evidence": "original: 10 passed; mutant: 2 failed [0-fall, figure-held-with-both-signs], assert True is False, refused(\"D6 direction: 'declined' reads 12.07% as a fall, but a cited entry holds it as a rise\"). Also killed by 1246:49 param.",
+   "test": "tests/test_gap_t11_verify_claims_1.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[figure-held-with-both-signs]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1246:49:arith:Mult->Div",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "sign / value no longer equals the signed figure, so the first accept-test fails; the opposite-sign test then refuses a figure that an entry holds with the word's sign when another entry holds the opposite sign (and 'declined 0%' raises ZeroDivisionError).",
+   "evidence": "original: 10 passed; mutant: 2 failed: [figure-held-with-both-signs] assert True is False, refused(\"D6 direction: 'declined' reads 12.07% as a fall, but a cited entry holds it as a rise\"); [0-fall] ZeroDivisionError.",
+   "test": "tests/test_gap_t11_verify_claims_1.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[figure-held-with-both-signs]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1248:11:cond:if-True",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "The refusal 'reads X as a fall, but a cited entry holds it as a rise' is issued whenever the first test fails, even when no cited entry holds the digits at all; the original returns None there because check 2 refuses the figure. The mutant adds a spurious D6 line whose claim is false.",
+   "evidence": "original: 10 passed; mutant: 1 failed [figure-no-entry-holds], assert True is False, refused(\"D6 direction: 'declined' reads 99.99% as a fall, but a cited entry holds it as a rise\").",
+   "test": "tests/test_gap_t11_verify_claims_1.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[figure-no-entry-holds]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1255:51:cmp:GtE->Gt",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The only figure that the change skips starts exactly where the first figure ends, so the span that _TO must fully match begins with that figure's first character (a digit, sign or currency sign, never whitespace) and '\\s+to\\s+' cannot match; in the original the empty span cannot match either. Both then fall through to the same code.",
+   "evidence": "60000 random strings: scan never returned a figure that starts with whitespace or overlaps the previous one; adjacent figures ('5%12.07% to 7%', '5%6%') give identical D6 output on original and mutant; 12000-sentence differential run of _directions: same hash as the original."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1256:11:cond:if-True",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "Without the guard the order of 'from A' and the next figure is read even when no 'to' joins them, so 'fell from 5.0% and 12.07%' is refused as an order disagreement; with no second figure at all ('fell from 12.07%') the verifier raises AttributeError on None.value.",
+   "evidence": "original: 10 passed; mutant: 2 failed [from-no-to: assert True is False, refused(\"D6 direction: 'fell' disagrees with the order of from 5.0% to 12.07%\"); from-one-figure: AttributeError]. Also kills 1256:28.",
+   "test": "tests/test_gap_t11_verify_claims_1.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[from-no-to]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1256:28:boolop:And->Or",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "With 'or' the branch is entered whenever a second figure exists (no 'to' needed) and crashes on None.start when there is none: same effect as the if-True mutant on these inputs.",
+   "evidence": "original: 10 passed; mutant: 2 failed [from-no-to: assert True is False, refused(\"D6 direction: 'fell' disagrees with the order of from 5.0% to 12.07%\"); from-one-figure: AttributeError].",
+   "test": "tests/test_gap_t11_verify_claims_1.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[from-no-to]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1257:56:cmp:Lt->LtE",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "The three-way compare gives 0 for equal figures, which agrees with no word; with <= equal figures give -1 and 'fell from 12.07% to 12.07%' is accepted as a fall.",
+   "evidence": "original: 10 passed; mutant: 1 failed [from-A-to-A], assert False is True on refused(\"D6 direction\") (the flat 'fell' is no longer refused).",
+   "test": "tests/test_gap_t11_verify_claims_1.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[from-A-to-A]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1264:55:arith:Mult->Div",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "sign is exactly 1 or -1 and entry.value is a float (every ledger value is float(text) in computed_table._fact), and division by +-1 is exact in IEEE floats, so value / sign has the same sign as value * sign (zero, -0.0, inf and nan compare the same).",
+   "evidence": "brute force over 0.0, -0.0, subnormals, +-1e308, inf, nan, ints: (v*s > 0) == (v/s > 0) for s in (1, -1); 12000-sentence differential run of _directions (rate terms with 0.0, +-values, None) gave the same hash as the original. Only an int above 1e308 would raise OverflowError, and no producer makes one."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1280:55:arith:Mult->Div",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Same argument as 1264:55: wrong is filtered by 'entry.value / sign <= 0' over float values and sign in {1, -1}, which is the same test as 'entry.value * sign <= 0'.",
+   "evidence": "brute force (v*s <= 0) == (v/s <= 0) over special floats and both signs; differential run of _directions on change entries with 0.0, +-0.5, +-12.07, 1.0, -1.0 gave the same hash as the original."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1280:65:int:0->1",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "A cited change entry with a small move in the word's direction (0 < value*sign <= 1, e.g. +0.5% read by 'rose') is counted as contradicting the word and refused as 'holds the change as a fall'. The zero case is tested elsewhere, the small magnitude was not.",
+   "evidence": "original: 10 passed; mutant: 2 failed [change-of-half-a-point-is-a-rise, change-of-minus-half-a-point-is-a-fall], assert True is False on refused(\"D6 direction\").",
+   "test": "tests/test_gap_t11_verify_claims_1.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[change-of-half-a-point-is-a-rise]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1293:7:cond:if-False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "With no hit the mutant goes on, but the generator over the empty hits list is empty, dict.fromkeys of it is empty and the function returns [] exactly as the early return does; the only extra work is scan(plain), a pure call that is also made on the same sentence by check 2.",
+   "evidence": "60000 + 80000 random and hostile strings (1e999, 5000 digits, character references, blanks, unicode digits): scan never raised; 12000-sentence differential run of _directions (many with no direction word) gave the same hash as the original; the 5 s long-sentence test still passes under the mutant (it survived the whole suite)."
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t11/out/t11-verify-claims-1/test_gap_t11_verify_claims_1.py",
+ "notes": "One parametrized test (10 params, ~50 lines) kills the 11 gap mutants; 5 are equivalent (1236:45, 1255:51, 1264:55, 1280:55, 1293:7). Each mutant was applied and the test run: it passes on the original twice and fails on every gap mutant with an assertion on refused('D6 direction') (1246:49 also raises ZeroDivisionError in the 0-fall param, and 1256:11 / 1256:28 also raise AttributeError in the from-one-figure param, besides the asserting params). Unverified: the equivalences rest on code reading plus differential fuzz, not a proof; ledger values are assumed to stay floats (they are float(text) in computed_table)."
+}

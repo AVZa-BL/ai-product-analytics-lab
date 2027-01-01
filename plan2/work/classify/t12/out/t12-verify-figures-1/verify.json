@@ -1,0 +1,124 @@
+{
+ "batch": "t12-verify-figures-1",
+ "test_file": "",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:150:12:int:1->0",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "_DIRECTION is read only as `_DIRECTION[word] < 0` (lines 416 and 438) and `sign < 0` (line 156, for _FALLS); verify_claims imports it only for `word in`. 0 and 1 are both non-negative, so the word is read as a rise exactly as before. Tried to refute: grepped every use of the dict (src and tests), no other reader of its values.",
+   "evidence": "Own differential over check_figures, original vs mutant: 7,293 sentences (every direction word before and after a figure, signed, plain, hedged, in Markdown marks; 11 entries of +/- value, five units); 0 differ; _FALLS identical."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:151:14:int:1->0",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "_DIRECTION is read only as `_DIRECTION[word] < 0` (lines 416 and 438) and `sign < 0` (line 156, for _FALLS); verify_claims imports it only for `word in`. 0 and 1 are both non-negative, so the word is read as a rise exactly as before. Tried to refute: grepped every use of the dict (src and tests), no other reader of its values.",
+   "evidence": "Own differential over check_figures, original vs mutant: 7,293 sentences (every direction word before and after a figure, signed, plain, hedged, in Markdown marks; 11 entries of +/- value, five units); 0 differ; _FALLS identical."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:152:10:int:1->0",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "_DIRECTION is read only as `_DIRECTION[word] < 0` (lines 416 and 438) and `sign < 0` (line 156, for _FALLS); verify_claims imports it only for `word in`. 0 and 1 are both non-negative, so the word is read as a rise exactly as before. Tried to refute: grepped every use of the dict (src and tests), no other reader of its values.",
+   "evidence": "Own differential over check_figures, original vs mutant: 7,293 sentences (every direction word before and after a figure, signed, plain, hedged, in Markdown marks; 11 entries of +/- value, five units); 0 differ; _FALLS identical."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:153:13:int:1->0",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "_DIRECTION is read only as `_DIRECTION[word] < 0` (lines 416 and 438) and `sign < 0` (line 156, for _FALLS); verify_claims imports it only for `word in`. 0 and 1 are both non-negative, so the word is read as a rise exactly as before. Tried to refute: grepped every use of the dict (src and tests), no other reader of its values.",
+   "evidence": "Own differential over check_figures, original vs mutant: 7,293 sentences (every direction word before and after a figure, signed, plain, hedged, in Markdown marks; 11 entries of +/- value, five units); 0 differ; _FALLS identical."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:156:69:cmp:Lt->LtE",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "_DIRECTION holds only -1 and 1 (no 0), so `sign <= 0` picks the same words as `sign < 0` (fell, dropped, lost, down, below); _FALLS is a string used only in the advice of _near_miss, and it is unchanged.",
+   "evidence": "Own differential: _FALLS identical and 0 of 7,293 check_figures outputs differ, including the negative-entry advice lines that print _FALLS."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:156:71:int:0->1",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "_DIRECTION holds only -1 and 1, so `sign < 1` is true for -1 and false for 1, the same words as `sign < 0`; _FALLS is unchanged.",
+   "evidence": "Own differential: _FALLS identical and 0 of 7,293 check_figures outputs differ."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:224:24:cmp:Lt->LtE",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "`value <= 0` differs from `< 0` only for a figure of value 0 or -0.0 with no plus sign. figures.agrees() builds `wanted` from Decimal(repr(value)) and compares with ==, so a zero of either sign agrees with exactly the same sources; judge() then gets the same `matches`, `turns` stays empty when `matches` is empty, and the refusal is built from `figure`, not from the flipped copy. Tried: every unit, hedge, word before and after, source zeros of every unit and paragraph sources.",
+   "evidence": "Own differential, 81,536 check_figures cases (32 zero and near-zero sentence figures x 13 words x 2 positions x 98 zero or near-zero sources of units None, percent, pp, fraction, money and paragraphs with bps and percentile): 0 differ, with 6,138 accepted zero cases and 24,646 refused ones in the grid; 13,314 event cases: 0 differ."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:224:26:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t12_verify_figures_1.py::test_D2_a_figure_under_one_after_a_direction_word_is_a_magnitude_of_that_direction",
+   "reason": "Confirmed. `value < 1` makes every positive figure under 1 count as signed, so the direction word is not read: `fell 0.40%` over +0.40 passes and `fell 0.50%` over -0.50 is refused. The test passes on the original twice (4 passed each) and each of its two rows fails on its own on the mutant with an assertion about the behaviour; either row alone kills it, they pin the accept and the refuse side of the boundary at 1.",
+   "evidence": "Original: 4 passed, 4 passed (run twice). Mutant: row a-fall-under-one-after-fell `assert 1 == 0` (figure: 0.50% is not -0.50 (E19) ... refused); row a-rise-under-one-after-fell-is-refused `assert 0 == 1` (direction line missing)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:264:27:cmp:Lt->LtE",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "`other.value <= 0` differs only for a zero source. Line 264 needs agrees(flip(figure), zero source), which needs a zero sentence figure (the rounded zero source equals only +-0); that figure also agrees unflipped, so judge() finds a match and never calls refused() and _near_miss. Tried to refute with nonzero sentence figures against zero sources of every unit (no agreement) and zero figures (agreement is sign-blind).",
+   "evidence": "Pure check on agrees(): 9,200 zero-figure pairs with agrees(flip) and not agrees(figure): 0; 37,430 nonzero-figure pairs where agrees(flip, zero source) holds: 0. Differential: 81,536 zero cases and 13,314 event cases through check_figures, 0 differ."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:284:7:cond:if-False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "minor",
+   "test": "tests/test_gap_t12_verify_figures_1.py::test_D2_only_the_id_and_the_name_of_an_event_description_are_no_figures_of_its_entry",
+   "reason": "Confirmed and reachable: read_changelog keeps a rollout_share cell as written (only scope and text are checked for ` | `), and computed_table._events writes it as an event entry; I built `25% | staged` from a changelog row and got exactly that entry text. Without the stat guard it is cut like a description and loses its figure, so an honest quote of 25% is refused. Minor because only an exotic rollout_share cell reaches it. Test passes on the original twice and fails on the mutant with the false D2 refusal.",
+   "evidence": "Original: 4 passed twice. Mutant: row a-bar-in-a-rollout-share fails, `assert ['[D2] S1: figure: 25% is not a figure of any cited entry; quote the figure as the evidence writes it'] == []`. End to end: changelog.csv row with rollout_share `25% | staged` gives the ledger text '25% | staged'."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:287:19:int:0->1",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "The first element of the tuple _event returns is never read: _names and _without_event_name use `event[1]` only (the id is removed by `fields[0] = \" \"`). `fields[1]` cannot fail, because the conditional expression evaluates it only when len(fields) > 1.",
+   "evidence": "Own differential over 13,314 check_figures cases (158 event entries of all four stats, hand-made bar-less ones, withheld ledger, multi-cite) and the helper outputs: 0 differ."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:287:62:cmp:Gt->GtE",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "It differs only for a description entry of one field (no ` | `). computed_table._events always writes `id | days | kind | scope | text` (the reader refuses ` | ` in scope and text, and an empty name), so the only one-field description is a withheld one with text '', for which the mutant yields ('', '') and a text of two blanks: no figure, no name (`and event[1]` is false). Tried: plain and withheld ledgers, all event stats, hand-made descriptions.",
+   "evidence": "Own differential, 13,314 cases: 0 differ for every pipeline-shaped entry and for the whole withheld ledger; the only differences are sentences that cite, or whose advice names, a hand-made bar-less description (1,233 cases), which no input can produce."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:297:25:int:1->0",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t12_verify_figures_1.py::test_D2_only_the_id_and_the_name_of_an_event_description_are_no_figures_of_its_entry",
+   "reason": "Confirmed. The mutant reads `fields[-0]`, the first field, which is already a blank, so the whole description text after the name is blanked and no figure of an event description (`Price cut: 20% off`, `iOS 3.4: fixes 12 crashes`) can be quoted; the contract (D2 names) says only the id and the name are taken out. Test passes on the original twice and fails on the mutant with a false D2 refusal of 12.",
+   "evidence": "Original: 4 passed twice. Mutant: row a-figure-of-the-description-text fails, `assert ['[D2] S1: figure: 12 is not a figure of any cited entry; quote the figure as the evidence writes it'] == []`."
+  }
+ ],
+ "notes": "Verified all 13 verdicts; none changed. The 3 gaps are proven by the first agent's file tests/test_gap_t12_verify_figures_1.py (4 cases in 2 parametrized tests, unchanged by me): it passes twice on the original and fails on 224:26 (both rows), 284:7 and 297:25 for the right reason, so I wrote no test of my own and test_file is empty. The 10 equivalents were attacked with differential runs of check_figures (zero figures and sources of every unit, 158 event entries incl. withheld and hand-made, every direction word) and a pure agrees() check: no differing input found. Unverified: equivalence is by argument plus grid, not by proof; the full suite was not run."
+}

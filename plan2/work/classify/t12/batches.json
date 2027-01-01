@@ -1,0 +1,95 @@
+[
+ {
+  "name": "t12-verify-figures-1",
+  "module": "analyst_iv_diagnose/verify_figures.py",
+  "functions": [
+   "<module>",
+   "_event",
+   "_near_miss",
+   "_signed",
+   "_without_event_name"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_figures.py:150:12:int:1->0",
+   "analyst_iv_diagnose/verify_figures.py:151:14:int:1->0",
+   "analyst_iv_diagnose/verify_figures.py:152:10:int:1->0",
+   "analyst_iv_diagnose/verify_figures.py:153:13:int:1->0",
+   "analyst_iv_diagnose/verify_figures.py:156:69:cmp:Lt->LtE",
+   "analyst_iv_diagnose/verify_figures.py:156:71:int:0->1",
+   "analyst_iv_diagnose/verify_figures.py:224:24:cmp:Lt->LtE",
+   "analyst_iv_diagnose/verify_figures.py:224:26:int:0->1",
+   "analyst_iv_diagnose/verify_figures.py:264:27:cmp:Lt->LtE",
+   "analyst_iv_diagnose/verify_figures.py:284:7:cond:if-False",
+   "analyst_iv_diagnose/verify_figures.py:287:19:int:0->1",
+   "analyst_iv_diagnose/verify_figures.py:287:62:cmp:Gt->GtE",
+   "analyst_iv_diagnose/verify_figures.py:297:25:int:1->0"
+  ]
+ },
+ {
+  "name": "t12-verify-figures-2",
+  "module": "analyst_iv_diagnose/verify_figures.py",
+  "functions": [
+   "_names",
+   "_without_quotations.verbatim",
+   "check_figures.judge",
+   "check_figures.outside",
+   "check_figures.turned",
+   "check_figures.wrong_figures"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_figures.py:314:15:cond:if-True",
+   "analyst_iv_diagnose/verify_figures.py:314:22:boolop:And->Or",
+   "analyst_iv_diagnose/verify_figures.py:316:58:int:1->0",
+   "analyst_iv_diagnose/verify_figures.py:319:39:cond:comp-True",
+   "analyst_iv_diagnose/verify_figures.py:321:81:bool:True->False",
+   "analyst_iv_diagnose/verify_figures.py:332:19:return:return-None",
+   "analyst_iv_diagnose/verify_figures.py:333:27:int:0->1",
+   "analyst_iv_diagnose/verify_figures.py:416:62:cmp:Lt->LtE",
+   "analyst_iv_diagnose/verify_figures.py:416:64:int:0->1",
+   "analyst_iv_diagnose/verify_figures.py:438:68:cmp:Lt->LtE",
+   "analyst_iv_diagnose/verify_figures.py:438:70:int:0->1",
+   "analyst_iv_diagnose/verify_figures.py:477:32:arith:Sub->Add",
+   "analyst_iv_diagnose/verify_figures.py:477:51:cond:ifexp-False",
+   "analyst_iv_diagnose/verify_figures.py:477:60:cmp:Gt->GtE",
+   "analyst_iv_diagnose/verify_figures.py:505:27:elem:delete-0",
+   "analyst_iv_diagnose/verify_figures.py:505:59:elem:delete-1"
+  ]
+ },
+ {
+  "name": "t12-verify-figures-3",
+  "module": "analyst_iv_diagnose/verify_figures.py",
+  "functions": [
+   "check_figures",
+   "check_figures.wrong_words"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_figures.py:518:24:elem:delete-1",
+   "analyst_iv_diagnose/verify_figures.py:552:67:cond:comp-True",
+   "analyst_iv_diagnose/verify_figures.py:581:44:int:0->1"
+  ]
+ },
+ {
+  "name": "t12-verify-gates-1",
+  "module": "analyst_iv_diagnose/verify_gates.py",
+  "functions": [
+   "<module>",
+   "_data_gate",
+   "_premise_gate",
+   "_range_gate",
+   "_shown"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_gates.py:33:33:elem:delete-1",
+   "analyst_iv_diagnose/verify_gates.py:40:11:return:return-None",
+   "analyst_iv_diagnose/verify_gates.py:40:25:cond:ifexp-True",
+   "analyst_iv_diagnose/verify_gates.py:73:7:cond:if-True",
+   "analyst_iv_diagnose/verify_gates.py:111:7:cond:if-True",
+   "analyst_iv_diagnose/verify_gates.py:113:51:cond:comp-False",
+   "analyst_iv_diagnose/verify_gates.py:113:76:str:append-X",
+   "analyst_iv_diagnose/verify_gates.py:115:23:cmp:Lt->LtE",
+   "analyst_iv_diagnose/verify_gates.py:144:7:cond:if-True",
+   "analyst_iv_diagnose/verify_gates.py:144:37:boolop:And->Or",
+   "analyst_iv_diagnose/verify_gates.py:153:39:boolop:Or->And"
+  ]
+ }
+]

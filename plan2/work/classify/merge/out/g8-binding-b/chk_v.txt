@@ -1,0 +1,18 @@
+PASSES  test_pins_verify_binding.py | ......................                                                   [100%]
+KILLS  analyst_iv_diagnose/verify_binding.py:776:8:call:pass | test_pins_verify_binding.py | 1 failing: test_the_effects_of_the_reversal_form_are_those_of_the_split
+KILLS  analyst_iv_diagnose/verify_binding.py:803:27:cmp:Lt->LtE | test_pins_verify_binding.py | 1 failing: test_a_rate_term_of_zero_is_no_contradiction_of_the_word_ros
+KILLS  analyst_iv_diagnose/verify_binding.py:835:39:boolop:And->Or | test_pins_verify_binding.py | 1 failing: test_a_retention_sentence_cites_the_definition_entry_and_no_
+KILLS  analyst_iv_diagnose/verify_binding.py:889:11:cond:if-False | test_pins_verify_binding.py | 2 failing: test_a_frame_reads_the_entries_of_the_window_that_its_senten, test_a_frame_reads_the_entries_of_the_window_that_its_senten
+KILLS  analyst_iv_diagnose/verify_binding.py:889:60:elem:delete-0 | test_pins_verify_binding.py | 1 failing: test_a_frame_reads_the_entries_of_the_window_that_its_senten
+KILLS  analyst_iv_diagnose/verify_binding.py:889:83:str:append-X | test_pins_verify_binding.py | 1 failing: test_a_frame_reads_the_entries_of_the_window_that_its_senten
+KILLS  analyst_iv_diagnose/verify_binding.py:985:7:cond:if-False | test_pins_verify_binding.py | 1 failing: test_the_date_of_an_f6_frame_is_the_date_of_the_event
+KILLS  analyst_iv_diagnose/verify_binding.py:1047:7:cond:if-False | test_pins_verify_binding.py | 1 failing: test_an_unrecognised_installs_clause_is_told_the_three_shape
+KILLS  analyst_iv_diagnose/verify_binding.py:1067:83:boolop:Or->And | test_pins_verify_binding.py | 1 failing: test_a_sentence_that_declares_no_window_reads_its_installs_s
+KILLS  analyst_iv_diagnose/verify_binding.py:1109:8:call:pass | test_pins_verify_binding.py | 1 failing: test_an_installs_statement_whose_first_day_the_ledger_withho
+KILLS  analyst_iv_diagnose/verify_binding.py:1134:64:cond:comp-True | test_pins_verify_binding.py | 1 failing: test_the_contrast_frame_reads_the_contrast_of_the_event_for_
+KILLS  analyst_iv_diagnose/verify_binding.py:1233:25:elem:delete-0 | test_pins_verify_binding.py | 1 failing: test_the_installs_clause_of_an_event_sentence_is_read_in_the
+KILLS  analyst_iv_diagnose/verify_binding.py:1233:48:str:append-X | test_pins_verify_binding.py | 1 failing: test_the_installs_clause_of_an_event_sentence_is_read_in_the
+KILLS  analyst_iv_diagnose/verify_binding.py:1238:89:boolop:Or->And | test_pins_verify_binding.py | 1 failing: test_a_sentence_that_declares_no_window_reads_its_installs_s
+KILLS  analyst_iv_diagnose/verify_binding.py:1272:29:cond:ifexp-False | test_pins_verify_binding.py | 1 failing: test_an_apposition_that_no_comma_closes_is_read_to_the_last_
+KILLS  analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-False | test_pins_verify_binding.py | 1 failing: test_the_refusal_of_a_frame_says_what_stands_where_the_frame
+KILLS  analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-True | test_pins_verify_binding.py | 1 failing: test_the_refusal_of_a_frame_says_what_stands_where_the_frame

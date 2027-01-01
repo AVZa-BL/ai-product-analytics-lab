@@ -1,0 +1,31 @@
+{
+ "batch": "t12-verify-figures-3",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t12/out/t12-verify-figures-3/test_gap_t12_verify_figures_3.py",
+ "notes": "Mutants 552 and 581 are killed by two small tests (one parametrized, one single) in test_gap_t12_verify_figures_3.py, each run twice on the original (4 passed) and failed on the mutant with an assertion. Mutant 518 is equivalent; a differential run over sentences with spelled quantities, a braille blank and zero-width characters gave identical output on original and mutant. The tests import sentence, lines, parsed and LEDGER from tests.test_verify_figures.",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:518:24:elem:delete-1",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "The key (words, None) vs (words,) is read only by in_each_reading, which tests `key not in said` and does said.update(keys) on a set that is local to each call; wrong_words is passed only to the one in_each_reading call at line 540, and every key it yields has the same shape, so two keys are equal exactly when their words are equal in both versions. Nothing else reads the key, so no output, order or message changes; only the Keyed annotation (tuple[str, str | None]) differs.",
+   "evidence": "verify_figures.py:520-527 (in_each_reading is the only consumer of the key; `said` is created per call); line 540 (the only use of wrong_words). Differential run (original vs mutant) on four sentences with ten percent/doubled/two checks/twice repeated, a braille blank and zero-width characters (two readings each): output identical (diff empty, 20 lines)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:552:67:cond:comp-True",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t12_verify_figures_3.py::test_D3_leaves_out_the_quotation_of_a_brief_paragraph_only",
+   "why": "Contract D3 exempts only a verbatim quotation of a cited brief paragraph from the scan in a premise sentence; a quotation of a header line or a cell is checked like any text. The mutant removes the `location.startswith('para')` filter, so a quote of a header line or cell is also dropped and its figures (here a bracketed 0.3 pp, which the original refuses as not comparable) are never checked; no test quoted a non-paragraph parsed entry.",
+   "evidence": "original: 4 passed (run twice; params a-brief-paragraph, a-header-line, a-cell and the count test); mutant: 2 failed, a-header-line and a-cell, `assert 0 == True` (len(found) == refused: no D2 line, the original gives one). Also killed: none of the other ids."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:581:44:int:0->1",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t12_verify_figures_3.py::test_the_line_that_counts_the_rest_has_the_code_of_the_first_line_that_is_not_said",
+   "why": "The line that counts the lines beyond MAX_PROBLEM_LINES must carry the rule code of the first line not said; the mutant takes the message-writer callable found[20][1] as the code, so the Problem code is a functools.partial and the feedback line and the report's problems list are corrupted. The existing cap tests only check that the last line ends with the count text, never its code.",
+   "evidence": "original: 4 passed (run twice); mutant: 1 failed, AssertionError: '[functools.partial(<function check_figures.<locals>.hedged ...)] S1: and 1 more ...' != '[D4] S1: and 1 more (not listed; mend the ones above first)'."
+  }
+ ]
+}

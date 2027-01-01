@@ -1,0 +1,151 @@
+{
+ "batch": "t11-verify-claims-1",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1235:24:cmp:Lt->LtE",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed gap. With <= 0 an unsigned 0 after a direction word is read as a signed figure, so 'declined 0%' against a held 0 is refused as 'disagrees with the sign of 0%'; the original accepts it. I reapplied the mutant and ran my trimmed test: it fails on 0-fall with an assertion on refused('D6 direction').",
+   "evidence": "original: 7 passed, run twice before the mutants and once after the last reset; mutant: 1 failed [0-fall], assert True is False.",
+   "test": "tests/test_gap_t11_verify_claims_1_v.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[0-fall]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1235:26:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed gap. With < 1 every unsigned figure below 1 is taken as signed, so the unsigned 0 of 'declined 0%' is refused (original: accepted); the zero boundary is the one any test must pin. Applied and run: fails on 0-fall with an assertion.",
+   "evidence": "original: 7 passed, run twice before the mutants and once after the last reset; mutant: 1 failed [0-fall], assert True is False.",
+   "test": "tests/test_gap_t11_verify_claims_1_v.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[0-fall]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1236:29:cmp:Lt->LtE",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed gap. For a plus-signed figure the rule takes +0 as non-negative (a rise); with <= 0 'fell +0%' is accepted (and 'rose +0%' refused). I trimmed the first agent's pair (plus-zero-is-a-rise and plus-zero-is-no-fall) to the refusal side, and ran the mutant: it fails on plus-zero-is-no-fall with an assertion.",
+   "evidence": "original: 7 passed, run twice before the mutants and once after the last reset; mutant: 1 failed [plus-zero-is-no-fall], assert False is True (the flat 'fell' is no longer refused).",
+   "test": "tests/test_gap_t11_verify_claims_1_v.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[plus-zero-is-no-fall]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1236:31:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed gap. With < 1 a plus-signed zero reads as negative, so 'fell +0%' is accepted; the original refuses it. Applied and run: the same param fails with an assertion.",
+   "evidence": "original: 7 passed, run twice before the mutants and once after the last reset; mutant: 1 failed [plus-zero-is-no-fall], assert False is True.",
+   "test": "tests/test_gap_t11_verify_claims_1_v.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[plus-zero-is-no-fall]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1236:45:int:0->1",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Could not refute. sign is _SIGN[word], a dict built only from UP_WORDS (1) and DOWN_WORDS (-1), so it is 1 or -1 (a word outside the dict raises KeyError at line 1223, before the mutated line, in both versions); for those two values 'sign < 1' and 'sign < 0' are the same boolean. My differential run agrees.",
+   "evidence": "Own differential run of _directions on the real ledger of the case: 10010 readings (random direction words x 25 figure forms incl. +0, -0, 0.5, adjacent figures like 5%6% and $5$6, from/to templates, rate-term and change entries edited to +-0.0, +-0.5, +-1, +-5, +-12.07, plus hostile strings): identical hash 0ac9af062441eb45 for original and mutant, while killable control mutants (1257:56, 1280:65) gave different hashes (5b6f83412e7367e8, 091d8a8c5e30285b).",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1246:11:cond:if-False",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed gap. Without the first accept-test the opposite-sign test decides alone, so a figure that entries hold with both signs, and 'declined 0%' against a held 0 (-0 == 0), are refused with a false 'holds it as a rise'. Applied and run: two params fail with assertions.",
+   "evidence": "original: 7 passed, run twice before the mutants and once after the last reset; mutant: 2 failed [0-fall, figure-held-with-both-signs], assert True is False.",
+   "test": "tests/test_gap_t11_verify_claims_1_v.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[figure-held-with-both-signs]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1246:49:arith:Mult->Div",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed gap. sign / value is not the signed figure, so the first accept-test fails; the second then refuses a figure that an entry holds with the word's sign when another entry holds the opposite one, and 'declined 0%' raises ZeroDivisionError. Applied and run: both params fail.",
+   "evidence": "original: 7 passed, run twice before the mutants and once after the last reset; mutant: 2 failed: [figure-held-with-both-signs] assert True is False; [0-fall] ZeroDivisionError.",
+   "test": "tests/test_gap_t11_verify_claims_1_v.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[figure-held-with-both-signs]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1248:11:cond:if-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed gap. When no cited entry holds the digits the original returns None (check 2 refuses the figure), the mutant adds a false D6 line 'a cited entry holds it as a rise'. The sentence stays refused through check 2, but the words check alone flips from no problem to a refusal with a false reason; applied and run, it fails with an assertion.",
+   "evidence": "original: 7 passed, run twice before the mutants and once after the last reset; mutant: 1 failed [figure-no-entry-holds], assert True is False; said('iOS declined 99.99%.') on the original is [].",
+   "test": "tests/test_gap_t11_verify_claims_1_v.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[figure-no-entry-holds]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1255:51:cmp:GtE->Gt",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Could not refute. The only figure the change skips starts exactly where the first one ends (scan does return such pairs: '5%6%' gives 14-16 and 16-18); a figure starts with a digit, sign or currency sign, never whitespace, so '\\s+to\\s+' cannot fullmatch a span that begins with it, and the original's empty span cannot match either, so both fall through to the same rate-term and change-entry code (then is not used afterwards).",
+   "evidence": "Own differential run of _directions on the real ledger of the case: 10010 readings (random direction words x 25 figure forms incl. +0, -0, 0.5, adjacent figures like 5%6% and $5$6, from/to templates, rate-term and change entries edited to +-0.0, +-0.5, +-1, +-5, +-12.07, plus hostile strings): identical hash 0ac9af062441eb45 (the mix has 437 'order of from A to B' refusals and adjacent-figure templates); control mutants differ.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1256:11:cond:if-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed gap. Without the guard the order of 'from A' and the next figure is read even when no 'to' joins them, so 'fell from 5.0% and 12.07%' is refused as an order disagreement (with one figure it raises AttributeError on None); the original falls through to the change entry and accepts. Applied and run: fails with an assertion on from-no-to.",
+   "evidence": "original: 7 passed, run twice before the mutants and once after the last reset; mutant: 1 failed [from-no-to], assert True is False (the first agent's extra from-one-figure param fails with AttributeError but adds nothing to the batch, so I left it out).",
+   "test": "tests/test_gap_t11_verify_claims_1_v.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[from-no-to]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1256:28:boolop:And->Or",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed gap. With 'or' the branch is entered whenever a second figure exists, with no 'to' needed, and crashes on None.start when there is none, so 'fell from 5.0% and 12.07%' is refused as with the if-True mutant. Applied and run: fails with an assertion on from-no-to.",
+   "evidence": "original: 7 passed, run twice before the mutants and once after the last reset; mutant: 1 failed [from-no-to], assert True is False.",
+   "test": "tests/test_gap_t11_verify_claims_1_v.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[from-no-to]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1257:56:cmp:Lt->LtE",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed gap. The three-way compare gives 0 for equal figures, which agrees with no word; with <= equal figures give -1 and 'fell from 12.07% to 12.07%' is accepted as a fall. Applied and run: fails with an assertion on from-A-to-A (the design text says 'the order of the figures of a from A to B').",
+   "evidence": "original: 7 passed, run twice before the mutants and once after the last reset; mutant: 1 failed [from-A-to-A], assert False is True. Control in the differential run: this mutant changes the hash.",
+   "test": "tests/test_gap_t11_verify_claims_1_v.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[from-A-to-A]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1264:55:arith:Mult->Div",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Could not refute. sign is exactly 1 or -1 and entry.value is a finite float (Fact.__post_init__ refuses nan, inf and, through math.isfinite, an int above 1e308; the only producer is float(text) in computed_table.number_fact), and v / 1 and v / -1 are exact in IEEE floats, so value / sign is bit for bit value * sign and '> 0' is the same for 0.0, -0.0 and subnormals. No entry without a value reaches the line (guarded by 'is not None').",
+   "evidence": "Own differential run of _directions on the real ledger of the case: 10010 readings (random direction words x 25 figure forms incl. +0, -0, 0.5, adjacent figures like 5%6% and $5$6, from/to templates, rate-term and change entries edited to +-0.0, +-0.5, +-1, +-5, +-12.07, plus hostile strings): identical hash 0ac9af062441eb45 (425 'disagrees with a cited rate term' cases among them); control mutants differ.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1280:55:arith:Mult->Div",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Could not refute. Same argument as 1264:55: wrong is filtered by value / sign <= 0 over finite float values and sign in {1, -1}, which is the same bit pattern as value * sign, so '<= 0' agrees for every value including -0.0. The ledger has no other source of values (no reader sets one, a ledger is never read back from a file).",
+   "evidence": "Own differential run of _directions on the real ledger of the case: 10010 readings (random direction words x 25 figure forms incl. +0, -0, 0.5, adjacent figures like 5%6% and $5$6, from/to templates, rate-term and change entries edited to +-0.0, +-0.5, +-1, +-5, +-12.07, plus hostile strings): identical hash 0ac9af062441eb45 (367 'says a rise, but E74 ...' and 33 'says a fall' refusals among them); control mutants differ.",
+   "test": ""
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1280:65:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed gap. With <= 1 a change entry that moves a little in the word's direction (0 < value*sign <= 1) counts as contradicting it, so 'iOS rose' is refused against a cited change of +0.50. I kept only the 'rose' param of the first agent's symmetric pair, which kills the mutant alone; applied and run, it fails with an assertion.",
+   "evidence": "original: 7 passed, run twice before the mutants and once after the last reset; mutant: 1 failed [change-of-half-a-point-is-a-rise], assert True is False. Control in the differential run: this mutant changes the hash.",
+   "test": "tests/test_gap_t11_verify_claims_1_v.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[change-of-half-a-point-is-a-rise]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1293:7:cond:if-False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Could not refute. With no direction word the mutant goes on, but the generator over the empty hits yields nothing, so dict.fromkeys and the comprehension give [] exactly like the early return. The only extra work is scan(plain), which is total on any str (its float() and Decimal calls cannot raise; a 5000-digit number gives inf) and runs on the same sentence in the figures check anyway; scanned_text(plain), the other hostile-text call, runs before the early return in both versions.",
+   "evidence": "Own differential run of _directions on the real ledger of the case: 10010 readings (random direction words x 25 figure forms incl. +0, -0, 0.5, adjacent figures like 5%6% and $5$6, from/to templates, rate-term and change entries edited to +-0.0, +-0.5, +-1, +-5, +-12.07, plus hostile strings): identical hash 0ac9af062441eb45, including 10000 mostly hostile no-direction-word strings (1e999, 5000 digits, character references, blanks, unicode digits); no exception in either version.",
+   "test": ""
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t11/out/t11-verify-claims-1/test_gap_t11_verify_claims_1_v.py",
+ "notes": "Verified. The first agent's 10-param test passed on the original twice and failed on all 11 gap mutants; I trimmed it to 7 params (dropped from-one-figure, plus-zero-is-a-rise and change-of-minus-half-a-point-is-a-fall: each killed only mutants that another kept param kills) and re-proved: 7 passed on the original three times (twice before the mutant runs and once after the last reset), and each of the 11 gap mutants fails the intended param (assertion; 1246:49 also ZeroDivisionError on 0-fall). The 5 equivalents resisted a second, independent differential run (10010 readings, same hash as the original; two killable control mutants change it). Unverified: the float argument assumes ledger values stay finite floats (true today by Fact.__post_init__); equivalence of 1293:7 rests on scan being total, argued from code and fuzz, not proven."
+}

@@ -1,0 +1,114 @@
+[
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:112:38:elem:delete-2",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:112:79:elem:delete-8",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:128:28:elem:delete-0",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:254:21:cond:ifexp-False",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:257:45:bool:True->False",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:383:28:int:1->0",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:480:31:cond:comp-True",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:480:51:boolop:And->Or",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:505:16:str:append-X",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:527:58:int:0->1",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:527:85:cmp:Gt->GtE",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:529:21:cond:ifexp-False",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:529:21:cond:ifexp-True",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:584:43:cond:comp-True",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:633:39:str:append-X",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:652:55:cond:ifexp-True",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:710:62:boolop:Or->And",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:735:11:cond:comp-True",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:736:8:boolop:And->Or",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:769:34:cond:ifexp-False",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:769:34:cond:ifexp-True",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:769:63:int:0->1",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:771:38:boolop:And->Or",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:771:7:cond:if-False",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:772:8:call:pass",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:773:7:cond:if-False",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:774:8:call:pass",
+  "file": "test_pins_verify_binding.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:775:65:cond:comp-True",
+  "file": "test_pins_verify_binding.py"
+ }
+]

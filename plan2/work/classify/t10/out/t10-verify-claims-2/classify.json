@@ -1,0 +1,37 @@
+{
+  "batch": "t10-verify-claims-2",
+  "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t10/out/t10-verify-claims-2/test_gap_t10_verify_claims_2.py",
+  "notes": "Two equivalents, two gaps. One parametrized test (two rows) in test_gap_t10_verify_claims_2.py kills both gaps; each mutant is killed by its own row. Equivalence of 1187 was checked on the 165 gate entries of the case and 8 data-recipe fixtures (every short-name hit is a gate.unread entry) and by a 522-sentence differential that hashes identically on original and on both mutants 1187 and 1189. Equivalence of 1189 was also fuzzed (200000 strings, 0 differences). Unverified: a hand-made gate.state or gate.rival entry whose text holds a check short name would separate 1187; no code path writes one.",
+  "verdicts": [
+    {
+      "id": "analyst_iv_diagnose/verify_claims.py:1187:49:boolop:And->Or",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "In the elif branch the family is never check, and `gate` is the only family with a statistic `unread` (locations.py: gate stats state, rival, unread), so `and` versus `or` differs only for gate.state and gate.rival entries whose text holds a check short name. Those texts are built in gates.py from fixed phrases, event ids `evN` (generated in file order), cause kinds, predicts words, read sources and the UNREAD_PHRASES, none of which contains a SHORT_NAMES value; only gate.unread lists short names.",
+      "evidence": "Scan of all 165 gate entries of the fixtures `case` and the 8 data recipes: 43 hold a short name, all 43 are stat unread, none is state or rival. Differential: 522 (sentence, cited check/gate/lifecycle entries) combinations through check_claims give the same sha256 (ade6dc9e...4702) on the original and with this mutant applied."
+    },
+    {
+      "id": "analyst_iv_diagnose/verify_claims.py:1189:38:cond:comp-True",
+      "verdict": "equivalent",
+      "severity": "none",
+      "why": "The only element the filter can drop is the empty string, which `SHORT_NAMES.get(name, \"\")` gives for the check entries named `(all)` (the totals); the two callers are `_lifecycle`, which tests membership of `late-arriving data` (an extra \"\" changes nothing), and `_causes`, which runs `_pattern((\"\",)).sub(\" \", plain)`. That pattern is `(?<!\\w)(?:)(?!\\w)`: it only inserts a space between two non-word characters (or at an end), and every phrase of the cause search joins its words with `[\\s-]+` and its gap words with `\\w+`, so an extra space can neither break nor create a match, and `plain` is used for nothing else afterwards.",
+      "evidence": "Fuzz: 200000 random strings built from the 95 cause forms and 22 separators give identical `_used(_SEARCH['cause'], s)` with and without the empty-pattern substitution (0 differences). Differential: the same 522-combination check_claims run (including sentences that cite the `check.(all)` entries) hashes identically on the original and with this mutant."
+    },
+    {
+      "id": "analyst_iv_diagnose/verify_claims.py:1224:48:cmp:GtE->Gt",
+      "verdict": "gap",
+      "severity": "minor",
+      "why": "`f.start >= hit.end()` lets a figure that starts exactly where the direction word ends count as the figure after it; with `>` it is skipped. A direction word followed at once by a currency sign (`rose$8`, the only figure that can start there, since a sign or digit cannot) is then no longer read beside its figure and falls through to the change entry of the segment, so a refusal appears that the spaced form `rose $8` does not give.",
+      "evidence": "tests/test_gap_t10_verify_claims_2.py::test_a_figure_that_touches_its_direction_word_is_read_beside_it[figure-touches-word-after]. original: 2 passed (run twice); mutant: 1 failed, 1 passed, `assert True is False` with found = [\"D6 direction: 'rose' says a rise, but E74 holds the change of platform=iOS as a fall\"].",
+      "test": "tests/test_gap_t10_verify_claims_2.py::test_a_figure_that_touches_its_direction_word_is_read_beside_it[figure-touches-word-after]"
+    },
+    {
+      "id": "analyst_iv_diagnose/verify_claims.py:1225:57:cmp:LtE->Lt",
+      "verdict": "gap",
+      "severity": "result",
+      "why": "`f.end <= hit.start()` lets a figure that ends exactly where an `up`, `down`, `higher`, `lower`, `above`, `below`, `rise(s)` or `fall(s)` starts count as the figure before it; with `<` a figure written without a space (`-8%up`, `8%higher`) is ignored, the word is treated as a noun and the sign check is skipped. A direction word that contradicts the sign of its figure is then accepted.",
+      "evidence": "tests/test_gap_t10_verify_claims_2.py::test_a_figure_that_touches_its_direction_word_is_read_beside_it[figure-touches-word-before]. original: 2 passed (run twice); mutant: 1 failed, 1 passed, `assert False is True` with found = [] (original gives \"D6 direction: 'up' disagrees with the sign of -8%\").",
+      "test": "tests/test_gap_t10_verify_claims_2.py::test_a_figure_that_touches_its_direction_word_is_read_beside_it[figure-touches-word-before]"
+    }
+  ]
+}

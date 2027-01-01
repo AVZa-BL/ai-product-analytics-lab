@@ -1,0 +1,17 @@
+PASSES  test_pins_draft.py | ..                                                                       [100%]
+PASSES  test_pins_repair.py | .                                                                        [100%]
+PASSES  test_pins_report.py | .....                                                                    [100%]
+KILLS  analyst_iv_diagnose/draft.py:415:7:cond:if-True | test_pins_draft.py | 1 failing: test_an_answer_without_the_expect_key_is_a_violation_and_no_
+KILLS  analyst_iv_diagnose/draft.py:614:27:elem:delete-0 | test_pins_draft.py | 1 failing: test_the_statement_block_is_a_heading_the_gate_lines_and_a_b
+KILLS  analyst_iv_diagnose/draft.py:614:77:elem:delete-2 | test_pins_draft.py | 1 failing: test_the_statement_block_is_a_heading_the_gate_lines_and_a_b
+KILLS  analyst_iv_diagnose/repair.py:140:18:cmp:Gt->GtE | test_pins_repair.py | 1 failing: test_exactly_forty_problems_go_back_whole_with_no_line_about
+KILLS  analyst_iv_diagnose/report.py:236:43:boolop:And->Or | test_pins_report.py | 1 failing: test_a_run_check_of_an_open_event_reads_the_sign_of_the_head
+KILLS  analyst_iv_diagnose/report.py:236:61:int:0->1 | test_pins_report.py | 1 failing: test_a_run_check_of_an_open_event_reads_the_sign_of_the_head
+KILLS  analyst_iv_diagnose/report.py:258:11:cond:if-True | test_pins_report.py | 1 failing: test_an_investigation_that_names_an_event_is_not_followed_by
+KILLS  analyst_iv_diagnose/report.py:258:29:boolop:And->Or | test_pins_report.py | 1 failing: test_an_investigation_that_names_an_event_is_not_followed_by
+KILLS  analyst_iv_diagnose/report.py:264:55:boolop:Or->And | test_pins_report.py | 1 failing: test_a_run_check_of_an_open_event_reads_the_sign_of_the_head
+KILLS  analyst_iv_diagnose/report.py:379:53:elem:delete-1 | test_pins_report.py | 1 failing: test_the_mapping_of_the_json_of_a_run_that_stopped_before_it
+KILLS  analyst_iv_diagnose/report.py:379:63:elem:delete-2 | test_pins_report.py | 1 failing: test_the_mapping_of_the_json_of_a_run_that_stopped_before_it
+KILLS  analyst_iv_diagnose/report.py:379:72:elem:delete-3 | test_pins_report.py | 1 failing: test_the_mapping_of_the_json_of_a_run_that_stopped_before_it
+KILLS  analyst_iv_diagnose/report.py:527:69:int:438->439 | test_pins_report.py | 1 failing: test_the_files_are_written_as_plain_files_under_the_umask
+designated 13 not killed 0 idle 0

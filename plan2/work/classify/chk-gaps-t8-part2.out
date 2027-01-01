@@ -1,0 +1,12 @@
+KILLS  analyst_iv_diagnose/verify_binding.py:1288:37:cmp:Lt->LtE | test_the_refusal_of_a_frame_says_what_stands_where_the_frame | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_binding.py:1292:70:arith:Add->Sub | test_the_line_that_refuses_a_frame_quotes_the_30_characters_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_binding.py:1292:72:int:30->31 | test_the_line_that_refuses_a_frame_quotes_the_30_characters_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_binding.py:1305:38:cmp:GtE->Gt | test_the_refusal_of_a_frame_says_what_stands_where_the_frame | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_binding.py:1309:46:arith:Add->Sub | test_the_line_that_refuses_a_frame_quotes_the_30_characters_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_binding.py:1309:48:int:30->31 | test_the_line_that_refuses_a_frame_quotes_the_30_characters_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_binding.py:1328:83:cmp:Eq->NotEq | test_a_retention_metric_is_one_the_ledger_defines_by_a_defin | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_binding.py:1337:55:boolop:And->Or | test_only_a_cited_brief_paragraph_lends_its_words_to_a_quota | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_binding.py:1357:30:arith:Sub->Add | test_the_line_that_counts_the_rest_says_how_many_and_has_the | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_binding.py:1358:75:int:0->1 | test_the_line_that_counts_the_rest_says_how_many_and_has_the | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+gap rows 10 not confirmed 0
+t8 part2 exit 0

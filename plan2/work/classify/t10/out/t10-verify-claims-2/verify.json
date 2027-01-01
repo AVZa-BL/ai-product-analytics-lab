@@ -1,0 +1,43 @@
+{
+  "batch": "t10-verify-claims-2",
+  "test_file": "",
+  "notes": "All four verdicts of the first agent stand (changed = false everywhere). I wrote no test of my own: the first agent file test_gap_t10_verify_claims_2.py is confirmed unchanged (2 passes on the original, each gap row fails on its own mutant with a behavioural assertion). Unverified: the 1187 equivalence rests on the ledger only ever coming from the pipeline (gate_facts), because a hand-made gate.state or gate.rival entry that names a check would separate the mutant.",
+  "results": [
+    {
+      "id": "analyst_iv_diagnose/verify_claims.py:1187:49:boolop:And->Or",
+      "final_verdict": "equivalent",
+      "changed": false,
+      "severity": "none",
+      "reason": "In the elif branch the family is never check. The stat unread exists only in the gate family (locations.py line 310), so and-versus-or differs only for a gate.state or gate.rival entry whose text holds a check short name. gates.py writes those two texts only from fixed constants, cause kinds, predicts words, read sources, the UNREAD_PHRASES and generated event ids (ev1, ev2, ...; changelog.py), and a scan of all of those finds no SHORT_NAMES value. The ledger comes only from the pipeline (gate_facts), no entry point reads one from a file.",
+      "evidence": "Scan of 83 constants and phrases of gates.py and hypotheses.py: 0 contain a short name. Over the 19 fixtures (case, data recipes, ledger recipes; 6610 entries, 345 gate entries) _named_checks on every single entry gives the same list for the original and the mutant logic (0 differences); the 115 gate.state and 115 gate.rival entries hold no short name, only the 97 of 115 gate.unread entries do. A 400-sentence end-to-end run through check_claims (cites of check, gate and (all) entries, 203 D12 refusals) hashes identically on the original and with the real mutant applied (b82a9911...).",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/verify_claims.py:1189:38:cond:comp-True",
+      "final_verdict": "equivalent",
+      "changed": false,
+      "severity": "none",
+      "reason": "The filter can only drop the empty string that SHORT_NAMES.get(name, '') gives for the check.name=(all) totals entries. _lifecycle only tests membership of a non-empty short name, so an extra '' changes nothing. _causes then runs the pattern (?<!\\w)(?:)(?!\\w) with sub(' ', plain), which only inserts a space between two non-word characters or at an edge. Every cause form is letters joined by [\\s-]+ (95 forms, only letters and single spaces), so an inserted space can neither break nor create a match, and _used normalises the separators; plain is used for nothing else afterwards.",
+      "evidence": "60000 random strings (cause forms, 32 separators incl. combining marks, zero-width, hyphens, nbsp) through the real _causes with and without the unfiltered list, with 0 to 3 cited (all) checks: 0 differences. 20000 random unicode strings, _used(_SEARCH['cause'], s) versus after the empty-pattern substitution: 0 differences. The 400-sentence check_claims run hashes identically on the original and with the real mutant applied.",
+      "test": ""
+    },
+    {
+      "id": "analyst_iv_diagnose/verify_claims.py:1224:48:cmp:GtE->Gt",
+      "final_verdict": "gap",
+      "changed": false,
+      "severity": "minor",
+      "reason": "A figure that starts exactly where the direction word ends is read as the figure after it with >=, and skipped with >. Only a currency sign can start a figure there (probe of 15 words x 18 tails: only $, euro and pound do), so the input is rose$8. With the mutant the word is no longer read beside its figure and falls to the segment change entry, giving a D6 refusal that the spaced form does not get (contract row D6 direction: a figure directly after the word). The test is the first agent row figure-touches-word-after, one row of a minimal parametrized test that reuses said and refused.",
+      "evidence": "tests/test_gap_t10_verify_claims_2.py passes twice on the original (2 passed each). With the mutant applied, figure-touches-word-after fails: assert True is False, found = [\"D6 direction: 'rose' says a rise, but E74 holds the change of platform=iOS as a fall\"]; the other row passes. Original gives [] for 'iOS rose$8.'.",
+      "test": "tests/test_gap_t10_verify_claims_2.py::test_a_figure_that_touches_its_direction_word_is_read_beside_it[figure-touches-word-after]"
+    },
+    {
+      "id": "analyst_iv_diagnose/verify_claims.py:1225:57:cmp:LtE->Lt",
+      "final_verdict": "gap",
+      "changed": false,
+      "severity": "result",
+      "reason": "A figure that ends exactly where an up, down, higher, lower, above, below, rise(s) or fall(s) starts (-8%up, 8%higher) is the figure before the word with <=, and ignored with <. The word is then treated as a noun and the sign check is skipped, so a direction word that contradicts its figure is accepted, which the contract row D6 direction forbids. The test is the first agent row figure-touches-word-before of the same parametrized test.",
+      "evidence": "tests/test_gap_t10_verify_claims_2.py passes twice on the original. With the mutant applied, figure-touches-word-before fails: assert False is True, found = [] (the original gives \"D6 direction: 'up' disagrees with the sign of -8%\" for 'iOS was -8%up.'); the other row passes.",
+      "test": "tests/test_gap_t10_verify_claims_2.py::test_a_figure_that_touches_its_direction_word_is_read_beside_it[figure-touches-word-before]"
+    }
+  ]
+}

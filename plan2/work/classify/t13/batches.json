@@ -1,0 +1,53 @@
+[
+ {
+  "name": "t13-verify-reasons-1",
+  "module": "analyst_iv_diagnose/verify_reasons.py",
+  "functions": [
+   "<module>",
+   "_Logged",
+   "_action",
+   "_event",
+   "_investigates",
+   "_reason",
+   "_scope",
+   "_stands",
+   "_unchecked"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_reasons.py:88:88:bool:True->False",
+   "analyst_iv_diagnose/verify_reasons.py:97:18:bool:True->False",
+   "analyst_iv_diagnose/verify_reasons.py:122:26:str:append-X",
+   "analyst_iv_diagnose/verify_reasons.py:123:42:str:append-X",
+   "analyst_iv_diagnose/verify_reasons.py:133:39:cond:ifexp-True",
+   "analyst_iv_diagnose/verify_reasons.py:204:16:elem:delete-0",
+   "analyst_iv_diagnose/verify_reasons.py:250:42:boolop:Or->And",
+   "analyst_iv_diagnose/verify_reasons.py:293:15:cond:if-True",
+   "analyst_iv_diagnose/verify_reasons.py:314:79:cond:comp-True",
+   "analyst_iv_diagnose/verify_reasons.py:322:26:int:0->1",
+   "analyst_iv_diagnose/verify_reasons.py:327:14:cmp:Gt->GtE",
+   "analyst_iv_diagnose/verify_reasons.py:327:16:int:0->1"
+  ]
+ },
+ {
+  "name": "t13-verify-reasons-2",
+  "module": "analyst_iv_diagnose/verify_reasons.py",
+  "functions": [
+   "_holds",
+   "_installs_allowed"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_reasons.py:338:46:cond:comp-True",
+   "analyst_iv_diagnose/verify_reasons.py:338:58:cmp:Eq->NotEq",
+   "analyst_iv_diagnose/verify_reasons.py:339:7:cond:if-False",
+   "analyst_iv_diagnose/verify_reasons.py:339:16:elem:delete-0",
+   "analyst_iv_diagnose/verify_reasons.py:339:38:elem:delete-1",
+   "analyst_iv_diagnose/verify_reasons.py:340:15:return:return-None",
+   "analyst_iv_diagnose/verify_reasons.py:437:89:int:1->0",
+   "analyst_iv_diagnose/verify_reasons.py:453:58:boolop:And->Or",
+   "analyst_iv_diagnose/verify_reasons.py:456:51:cond:ifexp-False",
+   "analyst_iv_diagnose/verify_reasons.py:456:51:cond:ifexp-True",
+   "analyst_iv_diagnose/verify_reasons.py:456:60:cmp:Is->IsNot",
+   "analyst_iv_diagnose/verify_reasons.py:458:49:cond:comp-True"
+  ]
+ }
+]

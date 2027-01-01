@@ -1,0 +1,91 @@
+{
+ "batch": "t12-verify-gates-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:33:33:elem:delete-1",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t12_verify_gates_1.py::test_a_d1_sentence_that_cites_a_premise_entry_of_the_headline_is_told_its_one_fault[the-direction-of-the-headline]",
+   "why": "_HEADLINE_STATS lists the brief's size_ and direction_ entries; without direction_ a sentence of the other metric that cites premise.direction_agrees is no longer refused as 'premise entry of another metric' (D18). Only size_agrees was ever tested for this rule.",
+   "evidence": "original: 5 passed (four runs); mutant: 1 failed ([the-direction-of-the-headline]), assert [] == ['D18 premise entry of another metric: E203 (the sentence declares D1 retention of installs; the headline is Daily active players)']"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:40:11:return:return-None",
+   "verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t12_verify_gates_1.py::test_a_product_action_is_told_the_smallest_p_of_the_range",
+   "why": "_shown writes the smallest p into the D8 line of a product action, and problem lines go back to the model (repair.py:139) and into the attempt log (report.py:435); the mutant writes 'p_min is None' for every value. Tests assert only the start of the line, so the value was never read.",
+   "evidence": "original: 5 passed; mutant: 1 failed, assert 'D8 product action needs p_min <= p_min_act (0.1): p_min is 0.1010' in ['D8 product action needs p_min <= p_min_act (0.1): p_min is None']. Same test kills 40:25."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:40:25:cond:ifexp-True",
+   "verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t12_verify_gates_1.py::test_a_product_action_is_told_the_smallest_p_of_the_range",
+   "why": "The mutant always prints 'not read', so a p_min that was read (0.1010) is reported to the model as not read; the value is data in a feedback line, not wording.",
+   "evidence": "original: 5 passed; mutant: 1 failed, assert '... p_min is 0.1010' in ['D8 product action needs p_min <= p_min_act (0.1): p_min is not read']. Same test kills 40:11."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:73:7:cond:if-True",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The guard skips the loop for actions that no failed check asks for: the body builds mends = failed checks whose action equals the sentence's action, which is empty unless a failed check has a non-mending action. Failed checks only come from run_checks (quality.py:137-161, _check sets action only when failed): window_shape is always passed and late_arriving_data is always not_checkable ('never fails', contract 6), so every failed check has rerun_when_complete or fix_tracking.",
+   "evidence": "differential run over check_gates, 33,280 sentence cases on gates the pipeline can produce (failed subsets of the five failable checks, late_arriving_data always not_checkable, n/p_min pairs with p_min = 1/(n+1) or (0, None), positions, all 7 actions and none, describes/hypothesis, 4 cite sets): original and mutant give the same output hash 9c602da03a18a1a0. Only a hand-built Gates with a failed late_arriving_data and action provide_data differs (1,556 problems against 1,496), a state no run produces."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:111:7:cond:if-True",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t12_verify_gates_1.py::test_only_a_provide_data_sentence_needs_a_reason_to_ask_for_data",
+   "why": "The reasons-for-data test (n below n_min, p_min above p_reference, a cited unread check) belongs to provide_data alone; with `if True` every sentence of a run with a long history (n >= 19, p_min <= 0.05) that cites no unread check is refused with D8 provide_data. The suite never checked a non-provide_data sentence on such a range (its ranges had n 12 or p_min above 5%).",
+   "evidence": "original: 5 passed; mutant: 1 failed, assert ['D8 provide_data needs n below n_min (4), p_min above p_reference (0.05) or a cited check that could not run: n = 19, p_min is 0.0500'] == []"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:113:51:cond:comp-False",
+   "verdict": "unreachable",
+   "severity": "none",
+   "why": "The union adds the names of checks whose action is provide_data; a check carries an action only when failed (quality._check, gates._check_of) and the only such check is late_arriving_data, which run_checks builds as not_checkable on every run and the contract says never fails, so its name is already in the set of not_checkable checks. The added set is always empty.",
+   "evidence": "differential run over check_gates, 33,280 sentence cases on gates the pipeline can produce (failed subsets of the five failable checks, late_arriving_data always not_checkable, n/p_min pairs with p_min = 1/(n+1) or (0, None), positions, all 7 actions and none, describes/hypothesis, 4 cite sets): original and mutant give the same output hash 9c602da03a18a1a0. Only a hand-built Gates with late_arriving_data failed differs (1,512 problems against 1,496)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:113:76:str:append-X",
+   "verdict": "unreachable",
+   "severity": "none",
+   "why": "Same dead operand as 113:51: no check of any reachable Gates has action provide_data (late_arriving_data is never failed, quality.py:157-161), so comparing with 'provide_dataX' selects the same empty set.",
+   "evidence": "differential run over check_gates, 33,280 sentence cases on gates the pipeline can produce (failed subsets of the five failable checks, late_arriving_data always not_checkable, n/p_min pairs with p_min = 1/(n+1) or (0, None), positions, all 7 actions and none, describes/hypothesis, 4 cite sets): original and mutant give the same output hash 9c602da03a18a1a0. Only a hand-built Gates with late_arriving_data failed differs (1,512 against 1,496)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:115:23:cmp:Lt->LtE",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The two readings differ only at n == n_min (4), where the mutant skips the D8 line. A readable range has p_min = Fraction(1, n + 1) (rank.py:96), so n = 4 gives 0.2 above p_reference and `far` is already true; an unread range has n = 0 and p_min None (gates.py:589), so no reachable pair has n == n_min with p_min at most 5% or None.",
+   "evidence": "differential run over check_gates, 33,280 sentence cases on gates the pipeline can produce (failed subsets of the five failable checks, late_arriving_data always not_checkable, n/p_min pairs with p_min = 1/(n+1) or (0, None), positions, all 7 actions and none, describes/hypothesis, 4 cite sets): original and mutant give the same output hash 9c602da03a18a1a0. The hand-built pairs (4, 1/20) and (4, None) differ (248 problems against 224), which no range can give. Unverified: a Gates built by hand with those pairs."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:144:7:cond:if-True",
+   "verdict": "gap",
+   "severity": "format",
+   "test": "tests/test_gap_t12_verify_gates_1.py::test_a_d1_sentence_that_cites_a_premise_entry_of_the_headline_is_told_its_one_fault[outside-the-premise-one-line]",
+   "why": "The own-metric rule is for premise sentences (D18: a premise sentence cites the entries of its own metric); with `if True` a sentence outside the premise section that cites a premise entry of the headline gets a second D18 line 'premise entry of another metric' beside the section line, and the model is told a fault it does not have. The refusal is the same, the problem list is not.",
+   "evidence": "original: 5 passed; mutant: 1 failed ([outside-the-premise-one-line]), assert [D18 lines] == ['D18 premise entries are cited only in the premise section: E202'], left contains one more item: 'D18 premise entry of another metric: E202 (the sentence declares D1 retention of installs; the headline is Daily active players)'"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:144:37:boolop:And->Or",
+   "verdict": "gap",
+   "severity": "format",
+   "test": "tests/test_gap_t12_verify_gates_1.py::test_a_d1_sentence_that_cites_a_premise_entry_of_the_headline_is_told_its_one_fault[outside-the-premise-one-line]",
+   "why": "With `or` the metric rule also runs for a sentence outside the premise section whenever a headline exists (every run with a range entry), the same extra D18 line as 144:7. The headline-is-None guard of the original is not pinned by any surviving mutant.",
+   "evidence": "original: 5 passed; mutant: 1 failed ([outside-the-premise-one-line]), the same 'left contains one more item' D18 other-metric line as 144:7. Same test kills 144:7."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:153:39:boolop:Or->And",
+   "verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t12_verify_gates_1.py::test_a_d1_sentence_that_cites_a_premise_entry_of_the_headline_is_told_its_one_fault[the-size-of-the-headline]",
+   "why": "`declared` names the metric the sentence declares in the D18 line that goes back to the model; with `and` a declared metric is written as 'none' (and an undeclared one as None). It is a value in the feedback line, not wording, and the tests read only the start of the line.",
+   "evidence": "original: 5 passed; mutant: 2 failed ([the-size-of-the-headline], [the-direction-of-the-headline]), 'D18 premise entry of another metric: E202 (the sentence declares none; the headline is Daily active players)' != '... declares D1 retention of installs; ...'"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t12/out/t12-verify-gates-1/test_gap_t12_verify_gates_1.py",
+ "notes": "Test file: 3 test functions (5 cases) kill 7 mutants (33, 40:11, 40:25, 111, 144:7, 144:37, 153); each proven on the original (5 passed, run four times, the last after ruff check and format) and on each mutant, with a failing assertion about the behaviour. The 4 other survivors (73, 113:51, 113:76, 115) rest on invariants of the pipeline (late_arriving_data never fails; p_min = 1/(n+1)); each holds for every Gates that run_checks and rank produce and was compared over 33,280 cases, but a hand-built Gates with a failed late_arriving_data, or with n = n_min and p_min at most 5% or None, would tell the mutants from the original. Scratch copy src verified identical to the sandbox after the last reset."
+}

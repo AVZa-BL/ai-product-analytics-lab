@@ -1,0 +1,80 @@
+[
+ {
+  "name": "g1-cohorts-quality",
+  "modules": [
+   "cohorts.py",
+   "quality.py"
+  ],
+  "n": 33,
+  "n_record": 0
+ },
+ {
+  "name": "g2-tables",
+  "modules": [
+   "tables.py",
+   "computed_table.py",
+   "decompose.py"
+  ],
+  "n": 24,
+  "n_record": 0
+ },
+ {
+  "name": "g3-diagnose",
+  "modules": [
+   "diagnose.py"
+  ],
+  "n": 30,
+  "n_record": 6
+ },
+ {
+  "name": "g4-draft-repair-report",
+  "modules": [
+   "draft.py",
+   "repair.py",
+   "report.py"
+  ],
+  "n": 25,
+  "n_record": 12
+ },
+ {
+  "name": "g5-hypotheses-premise",
+  "modules": [
+   "hypotheses.py",
+   "premise.py",
+   "ledger.py",
+   "rank.py",
+   "cli.py"
+  ],
+  "n": 27,
+  "n_record": 2
+ },
+ {
+  "name": "g6-small",
+  "modules": [
+   "events.py",
+   "figures.py",
+   "gates.py",
+   "readers/docx.py",
+   "readers/retention.py",
+   "readers/table.py"
+  ],
+  "n": 24,
+  "n_record": 0
+ },
+ {
+  "name": "g7-binding-a",
+  "modules": [
+   "verify_binding.py"
+  ],
+  "n": 28,
+  "n_record": 0
+ },
+ {
+  "name": "g8-binding-b",
+  "modules": [
+   "verify_binding.py"
+  ],
+  "n": 28,
+  "n_record": 0
+ }
+]

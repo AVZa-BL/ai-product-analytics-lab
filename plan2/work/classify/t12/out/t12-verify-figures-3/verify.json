@@ -1,0 +1,34 @@
+{
+ "batch": "t12-verify-figures-3",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t12/out/t12-verify-figures-3/test_gap_t12_verify_figures_3_v.py",
+ "notes": "Consolidated test file is the _v file (both gap tests; supersedes the first agent file). Its D3 test uses the locations that the readers really write ('line N', 'table T, row R, column C') instead of the legacy test cell 'B3 (row 3, ...)', which no reader gives a parsed entry. Run twice on the original: 4 passed each time. Mutant 552: a-header-line and a-word-table-cell fail with assert 0 == True. Mutant 581: the count-line test fails, code is a functools.partial. Mutant 518: verdict equivalent kept after a new differential run (136 lines, identical). Scratch copy removed.",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:518:24:elem:delete-1",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "test": "",
+   "reason": "Tried to refute it. The key (words, None) or (words,) is consumed only by in_each_reading (verify_figures.py:520-527), which tests `key not in said` and calls `said.update`, and `said` is a set local to each call; wrong_words feeds only the call at line 540, so every key has one shape and two keys are equal exactly when their words are equal, in both versions. The set is never iterated, so hash order cannot leak, and the key is never printed, stored or compared with the keys of wrong_figures (another call, another `said`). A new differential run over 5 texts x 2 cite sets x 2 sections (repeated 'ten percent', doubled, twice, half, a third, one in five, a dozen, nine hundred players, braille blank and zero-width character so that two readings exist) gave identical output on original and mutant.",
+   "evidence": "verify_figures.py:516-527, 540 (only consumer of wrong_words, `said` per call); differential: 136 output lines each, 84 of them spelled-quantity lines, diff empty, no exception."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:552:67:cond:comp-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t12_verify_figures_3_v.py::test_D3_leaves_out_the_quotation_of_a_brief_paragraph_only",
+   "reason": "Confirmed. Contract D3 exempts only a verbatim quotation of a cited brief paragraph; the premise readers also give parsed header lines ('line N') and Word table cells ('table T, row R, column C') and the mutant removes their quotations from the scan as well (verify_claims.py:1429 and verify_binding.py:1337 keep the same 'para' filter). I rewrote the first agent test with those real locations (its 'B3 (row 3, ...)' parsed cell is not written by any reader); it passes on the original twice and fails on the mutant for the header line and the table cell.",
+   "evidence": "original: 4 passed, run twice (a-brief-paragraph, a-header-line, a-word-table-cell, count test). mutant 552: a-header-line and a-word-table-cell fail, `assert 0 == True` where 0 = len([]): no D2 'figure: 0.3 pp cannot be compared' line where the original gives one."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:581:44:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "test": "tests/test_gap_t12_verify_figures_3_v.py::test_the_line_that_counts_the_rest_has_the_code_of_the_first_line_that_is_not_said",
+   "reason": "Confirmed. The count line must carry the rule code of the first line not said; the mutant uses the message-writer partial as the code, which prints '[functools.partial(...)]' in the feedback line and reaches report.py:452 (json) and tables.py:1020 (', '.join of codes). The existing cap test (test_verify_figures.py:858) only checks that the last line ends with the count text, so it passes on the mutant; the new test makes the 21st line a D4 among twenty D2 lines, so it also pins that the code is that of line 21. It is small and repeats no other test.",
+   "evidence": "original: 4 passed, run twice. mutant 581: AssertionError '[functools.partial(<function check_figures.<locals>.hedged ...)] S1: and 1 more ...' != '[D4] S1: and 1 more (not listed; mend the ones above first)'."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+[
+ {
+  "name": "t11-verify-claims-1",
+  "module": "analyst_iv_diagnose/verify_claims.py",
+  "functions": [
+   "_contrary",
+   "_directions"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_claims.py:1235:24:cmp:Lt->LtE",
+   "analyst_iv_diagnose/verify_claims.py:1235:26:int:0->1",
+   "analyst_iv_diagnose/verify_claims.py:1236:29:cmp:Lt->LtE",
+   "analyst_iv_diagnose/verify_claims.py:1236:31:int:0->1",
+   "analyst_iv_diagnose/verify_claims.py:1236:45:int:0->1",
+   "analyst_iv_diagnose/verify_claims.py:1246:11:cond:if-False",
+   "analyst_iv_diagnose/verify_claims.py:1246:49:arith:Mult->Div",
+   "analyst_iv_diagnose/verify_claims.py:1248:11:cond:if-True",
+   "analyst_iv_diagnose/verify_claims.py:1255:51:cmp:GtE->Gt",
+   "analyst_iv_diagnose/verify_claims.py:1256:11:cond:if-True",
+   "analyst_iv_diagnose/verify_claims.py:1256:28:boolop:And->Or",
+   "analyst_iv_diagnose/verify_claims.py:1257:56:cmp:Lt->LtE",
+   "analyst_iv_diagnose/verify_claims.py:1264:55:arith:Mult->Div",
+   "analyst_iv_diagnose/verify_claims.py:1280:55:arith:Mult->Div",
+   "analyst_iv_diagnose/verify_claims.py:1280:65:int:0->1",
+   "analyst_iv_diagnose/verify_claims.py:1293:7:cond:if-False"
+  ]
+ },
+ {
+  "name": "t11-verify-claims-2",
+  "module": "analyst_iv_diagnose/verify_claims.py",
+  "functions": [
+   "_agreement",
+   "check_claims"
+  ],
+  "ids": [
+   "analyst_iv_diagnose/verify_claims.py:1329:50:boolop:And->Or",
+   "analyst_iv_diagnose/verify_claims.py:1452:22:cmp:Gt->GtE",
+   "analyst_iv_diagnose/verify_claims.py:1455:54:int:0->1"
+  ]
+ }
+]

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:233:23:elem:delete-0",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:269:38:boolop:Or->And",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:364:50:cond:ifexp-False",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:364:55:cmp:Eq->NotEq",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:364:63:str:append-X",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:383:54:cond:comp-True",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:386:31:cond:ifexp-True",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:386:49:cmp:Lt->LtE",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:386:51:int:0->1",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:391:17:cond:ifexp-False",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:410:14:elem:delete-0",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:410:21:elem:delete-1",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:410:69:elem:delete-2",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:418:38:str:append-X",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:418:62:elem:delete-1",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:429:67:cond:ifexp-True",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:481:19:elem:delete-0",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:485:24:cmp:Is->IsNot",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:488:32:cmp:LtE->Lt",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:511:31:cond:ifexp-True",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:511:50:boolop:And->Or",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:511:61:cmp:Lt->LtE",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:511:63:int:0->1",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:589:19:elem:delete-0",
+  "file": "test_pins_diagnose.py"
+ }
+]

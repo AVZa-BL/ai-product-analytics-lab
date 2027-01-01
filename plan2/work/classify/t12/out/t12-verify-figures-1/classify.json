@@ -1,0 +1,101 @@
+{
+ "batch": "t12-verify-figures-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:150:12:int:1->0",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The values of _DIRECTION are read only as `_DIRECTION[word] < 0` (judge line 438, turned line 416) and `sign < 0` (_FALLS); verify_claims imports the dict only for `word in`. 0 and 1 are both non-negative, so `rose` is read as a rise exactly as before.",
+   "evidence": "Differential check_figures dump, original vs mutant: 2773 cases (11 direction words, before and after the figure, both entry signs, signed, zero and unsigned figures), 0 differ. The new test file passes on this mutant (4 passed), as expected."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:151:14:int:1->0",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The values of _DIRECTION are read only as `_DIRECTION[word] < 0` (judge line 438, turned line 416) and `sign < 0` (_FALLS); verify_claims imports the dict only for `word in`. 0 and 1 are both non-negative, so `gained` is read as a rise exactly as before.",
+   "evidence": "Differential check_figures dump, original vs mutant: 2773 cases (11 direction words, before and after the figure, both entry signs, signed, zero and unsigned figures), 0 differ. The new test file passes on this mutant (4 passed), as expected."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:152:10:int:1->0",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The values of _DIRECTION are read only as `_DIRECTION[word] < 0` (judge line 438, turned line 416) and `sign < 0` (_FALLS); verify_claims imports the dict only for `word in`. 0 and 1 are both non-negative, so `up` is read as a rise exactly as before.",
+   "evidence": "Differential check_figures dump, original vs mutant: 2773 cases (11 direction words, before and after the figure, both entry signs, signed, zero and unsigned figures), 0 differ. The new test file passes on this mutant (4 passed), as expected."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:153:13:int:1->0",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The values of _DIRECTION are read only as `_DIRECTION[word] < 0` (judge line 438, turned line 416) and `sign < 0` (_FALLS); verify_claims imports the dict only for `word in`. 0 and 1 are both non-negative, so `above` is read as a rise exactly as before.",
+   "evidence": "Differential check_figures dump, original vs mutant: 2773 cases (11 direction words, before and after the figure, both entry signs, signed, zero and unsigned figures), 0 differ. The new test file passes on this mutant (4 passed), as expected."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:156:69:cmp:Lt->LtE",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "_DIRECTION holds only -1 and 1, so `sign <= 0`, `sign < 1` and `sign < 0` pick the same words (fell, dropped, lost, down, below) and _FALLS is the same string. Its only use is the advice text of _near_miss.",
+   "evidence": "Differential dump includes verify_figures._FALLS and the negative-entry advice: 0 of 2773 cases differ; _FALLS is identical. The new test file passes on this mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:156:71:int:0->1",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "_DIRECTION holds only -1 and 1, so `sign <= 0`, `sign < 1` and `sign < 0` pick the same words (fell, dropped, lost, down, below) and _FALLS is the same string. Its only use is the advice text of _near_miss.",
+   "evidence": "Differential dump includes verify_figures._FALLS and the negative-entry advice: 0 of 2773 cases differ; _FALLS is identical. The new test file passes on this mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:224:24:cmp:Lt->LtE",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "`value <= 0` differs from `value < 0` only for a figure of value 0 (or -0.0) with no plus sign. `figures.agrees` does not see the sign of a zero (Decimal -0 == 0), so `wanted` and `reverse` agree with exactly the same sources, `matches` is the same and `turned` needs a reverse match that the empty `matches` excludes. NaN and inf are not <= 0.",
+   "evidence": "Brute force: 80 sentence figures (zero and small, every unit) x 100 zero sources (+0.0/-0.0, five units): flipping the sign of a zero figure changes agrees() in 0 cases. Differential check_figures dump with 11 zero-valued entries x 11 zero figures x 11 words x 2 positions: 0 of 2773 differ."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:224:26:int:0->1",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "`value < 1` makes every positive figure under 1 (0.50%, 0.4 pp) count as signed, so the direction word is not read: `fell 0.40%` over an entry of +0.40 passes, and `fell 0.50%` over -0.50 is refused. All existing direction rows use figures of 1 or more, so none noticed.",
+   "evidence": "tests/test_gap_t12_verify_figures_1.py::test_D2_a_figure_under_one_after_a_direction_word_is_a_magnitude_of_that_direction: original 2 passed (whole file 4 passed, run twice); mutant 2 failed: row a-fall-under-one 'assert 1 == 0' (figure: 0.50% is not -0.50 (E19)), row a-rise-under-one-after-fell-is-refused 'assert 0 == 1' (direction line missing). Differential: 23 of 2773 cases differ.",
+   "test": "tests/test_gap_t12_verify_figures_1.py::test_D2_a_figure_under_one_after_a_direction_word_is_a_magnitude_of_that_direction"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:264:27:cmp:Lt->LtE",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "`other.value <= 0` differs from `< 0` only for a source of value 0. _near_miss is called only from `refused`, when no cited source agrees with the figure (or its flip), and for a zero source `agrees(flip(figure), other)` implies `agrees(figure, other)`, so line 264 is never reached with a zero source.",
+   "evidence": "Brute force over 80 sentence figures x 100 zero sources (five units, +0.0/-0.0): agrees(flip, zero source) and not agrees(figure, zero source) occurs 0 times. Differential dump with zero entries of every unit: 0 of 2773 differ."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:284:7:cond:if-False",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "Without the `stat == description` guard, any event-family entry whose text holds ` | ` is cut like a description and loses its figures. The changelog reader keeps a `rollout_share` cell as written (only scope and text are checked for a bar), so a cell such as `25% | staged` reaches the ledger and its figure becomes unquotable. Rare input, so minor; the effect is a false D2 refusal of an honest quote.",
+   "evidence": "tests/test_gap_t12_verify_figures_1.py::test_D2_only_the_id_and_the_name_of_an_event_description_are_no_figures_of_its_entry[a-bar-in-a-rollout-share]: original passes (whole file 4 passed, twice); mutant 1 failed: assert ['[D2] S1: figure: 25% is not a figure of any cited entry; quote the figure as the evidence writes it'] == []. Checked end to end: a changelog row with rollout_share `7 | 12 players` gives that exact entry text.",
+   "test": "tests/test_gap_t12_verify_figures_1.py::test_D2_only_the_id_and_the_name_of_an_event_description_are_no_figures_of_its_entry"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:287:19:int:0->1",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The first element of the tuple that _event returns (the id) is never read: _without_event_name and _names use `event[1]` only, and the id is taken out by `fields[0] = \" \"`. `fields[1]` cannot fail because the conditional expression already needs len(fields) > 1.",
+   "evidence": "grep: _event is called only in _names and _without_event_name, both read event[1] only. Differential over builder-shaped event entries: 0 of 160 differ (and 0 of 54 for withheld ones)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:287:62:cmp:Gt->GtE",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "Differs only for a description entry whose text has one field (no ` | `). computed_table._events always writes `id | days | kind | scope | text` (the reader refuses ` | ` in scope and text), so the only one-field description is a withheld entry with text `''`, for which the mutant also yields no figure and no name (event[1] is '' and is not added to the held names).",
+   "evidence": "Differential over builder-shaped descriptions, start, end and rollout_share entries: 0 of 160 differ; over withheld event entries (Ledger.withhold, text ''): 0 of 54 differ. Only a hand-made bar-less description (not producible by the pipeline) differs."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:297:25:int:1->0",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "`fields[-0]` is the first field, already set to a blank, so the whole description text after the name is replaced by a blank: no figure of an event's description (`Price cut: 20% off`, `iOS 3.4: fixes 12 crashes`) can be quoted. The only event in the tests (`iOS 3.4: new tutorial and SDK update`) holds no figure after its name.",
+   "evidence": "tests/test_gap_t12_verify_figures_1.py::test_D2_only_the_id_and_the_name_of_an_event_description_are_no_figures_of_its_entry[a-figure-of-the-description-text]: original passes (whole file 4 passed, twice); mutant 1 failed: assert ['[D2] S1: figure: 12 is not a figure of any cited entry; it is a figure of E22, ...'] == []. Differential: 112 of 160 cases differ.",
+   "test": "tests/test_gap_t12_verify_figures_1.py::test_D2_only_the_id_and_the_name_of_an_event_description_are_no_figures_of_its_entry"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t12/out/t12-verify-figures-1/test_gap_t12_verify_figures_1.py",
+ "notes": "3 gaps, 10 equivalent. One new file, 2 parametrized tests (4 cases), run 2x on the original (pass) and against every mutant of the batch: kills 224:26 (both rows), 284 (rollout row) and 297 (description row), passes on the 10 equivalents. Unverified: the equivalence of 264:27 and 224:24 rests on a brute-force grid of 80 x 100 figure/source pairs plus the reading of agrees(), not on a proof; the full suite was not run."
+}

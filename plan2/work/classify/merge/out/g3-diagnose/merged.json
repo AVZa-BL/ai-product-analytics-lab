@@ -1,0 +1,261 @@
+{
+ "group": "g3-diagnose",
+ "files": [
+  "test_pins_diagnose.py"
+ ],
+ "dispositions": [
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:104:18:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "frozen=True of DiagnoseRequest: a frozen= change of a dataclass line; evidence-only by the merge policy (record_flag)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:104:32:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "kw_only=True of DiagnoseRequest: a kw_only= change of a dataclass line; evidence-only by the merge policy (record_flag)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:115:18:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "frozen=True of DiagnoseResult: a frozen= change of a dataclass line; evidence-only by the merge policy (record_flag)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:115:32:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "kw_only=True of DiagnoseResult: a kw_only= change of a dataclass line; evidence-only by the merge policy (record_flag)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:124:18:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "frozen=True of Prepared: a frozen= change of a dataclass line; evidence-only by the merge policy (record_flag)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:124:32:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "kw_only=True of Prepared: a kw_only= change of a dataclass line; evidence-only by the merge policy (record_flag)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:233:23:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_a_ratio_headline_keeps_its_splits_beside_those_of_the_retention_table"
+   ],
+   "reason": "A ratio headline read beside a retention table must keep its own split entries in the ledger (result)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:269:38:boolop:Or->And",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_a_question_that_stops_the_run_keeps_the_brief_from_the_model"
+   ],
+   "reason": "A question that stops the run after the header was read must keep the brief from the model; it changes what the model is sent (result)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:364:50:cond:ifexp-False",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_a_rate_headline_ranks_the_series_of_a_segment_that_an_event_names"
+   ],
+   "reason": "The range entry of a segment that an event names is lost for a rate headline (result)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:364:55:cmp:Eq->NotEq",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_a_rate_headline_ranks_the_series_of_a_segment_that_an_event_names"
+   ],
+   "reason": "Same line: the rate test kills the inverted comparison (result)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:364:63:str:append-X",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_a_rate_headline_ranks_the_series_of_a_segment_that_an_event_names"
+   ],
+   "reason": "Same line: the rate test kills the misspelt kind (result)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:383:54:cond:comp-True",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_a_total_with_no_range_for_the_current_window_has_no_relation_whatever_its_base_does"
+   ],
+   "reason": "The relation family is written only from the W1 range of the total; without the filter the base range becomes the head (format, contract 4.3/4.9)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:386:31:cond:ifexp-True",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_the_onset_of_an_events_series_is_searched_in_the_direction_of_the_headline[a-rise]",
+    "tests/test_pins_diagnose.py::test_the_onset_of_an_events_series_is_searched_in_the_direction_of_the_headline[no-change-is-read-as-a-rise]"
+   ],
+   "reason": "The direction of an event series' onsets is always fall on the mutant; a rising headline loses its onsets (result)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:386:49:cmp:Lt->LtE",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_the_onset_of_an_events_series_is_searched_in_the_direction_of_the_headline[no-change-is-read-as-a-rise]"
+   ],
+   "reason": "Boundary: a headline change of exactly 0 is read as a rise, not a fall (minor, but a boundary with a reference value)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:386:51:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_the_onset_of_an_events_series_is_searched_in_the_direction_of_the_headline[a-rise]",
+    "tests/test_pins_diagnose.py::test_the_onset_of_an_events_series_is_searched_in_the_direction_of_the_headline[no-change-is-read-as-a-rise]"
+   ],
+   "reason": "Every rise below 100% would be searched as a fall (result)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:391:17:cond:ifexp-False",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_the_total_has_an_installs_lag_for_the_events_read_on_the_total"
+   ],
+   "reason": "The key of the total's installs timing becomes 'None=all', so the installs_lag relation entry is lost (format: a key that events.relations reads)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:410:14:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_windows"
+   ],
+   "reason": "The span set of 1-tuples never matches a 7-day cohort: the retention movement is lost (result)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:410:21:elem:delete-1",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_windows"
+   ],
+   "reason": "Same line: 1-tuples (first,) never match a 7-day cohort (result)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:410:69:elem:delete-2",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_windows"
+   ],
+   "reason": "Without the current window's span the current week cohort is dropped and the rate has no denominator (result)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:418:38:str:append-X",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_windows"
+   ],
+   "reason": "With the grain test never true a stray 7-day cohort that is none of the windows is summed into the base (result)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:418:62:elem:delete-1",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_windows"
+   ],
+   "reason": "A 1-tuple key is never a member of the span set, so every 7-day cell is skipped (result)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:429:67:cond:ifexp-True",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_a_cohort_of_no_installs_counts_nothing_and_does_not_stop_the_run"
+   ],
+   "reason": "A cohort of size 0 would divide by 0 and crash the run instead of storing no value (result)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:481:19:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_an_age_that_no_cohort_has_reached_names_the_first_window_with_none_of_its_cohorts[the-base-window-when-neither-has-reached-the-age]"
+   ],
+   "reason": "Which window the not-reached refusal names is a routing (base before current); pinned by the short fragment 'no cohort of <window> has reached D1', not the sentence (minor, routing of the named window)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:485:24:cmp:Is->IsNot",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_an_age_that_no_cohort_has_reached_names_the_first_window_with_none_of_its_cohorts[a-table-of-total-rows-only]"
+   ],
+   "reason": "The not-reached cause must be read from the total rows; otherwise the refusal falls back to the generic denominator cause. Pinned by the same short fragment (minor, routing between two causes)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:488:32:cmp:LtE->Lt",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_an_age_that_no_cohort_has_reached_names_the_first_window_with_none_of_its_cohorts[seven-day-cohorts]"
+   ],
+   "reason": "Boundary: a 7-day cohort ends exactly on its window's last day (<= vs <), so its cell must count for the window."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:511:31:cond:ifexp-True",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_installs_are_read_above_the_base_week_unless_the_headline_fell[a-rise]",
+    "tests/test_pins_diagnose.py::test_installs_are_read_above_the_base_week_unless_the_headline_fell[no-change]"
+   ],
+   "reason": "The installs would always be read as a fall: the written above/below stat names and the direction swap (result)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:511:50:boolop:And->Or",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_installs_are_read_above_the_base_week_unless_the_headline_fell[a-rise]",
+    "tests/test_pins_diagnose.py::test_installs_are_read_above_the_base_week_unless_the_headline_fell[no-change]"
+   ],
+   "reason": "change is never None, so 'or' makes every headline a fall (result)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:511:61:cmp:Lt->LtE",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_installs_are_read_above_the_base_week_unless_the_headline_fell[no-change]"
+   ],
+   "reason": "Boundary: a change of exactly 0 is read as a rise (format: swaps the written above/below names)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:511:63:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_installs_are_read_above_the_base_week_unless_the_headline_fell[a-rise]",
+    "tests/test_pins_diagnose.py::test_installs_are_read_above_the_base_week_unless_the_headline_fell[no-change]"
+   ],
+   "reason": "A retention change is a fraction of at most 1, so 'change < 1' reads every rise as a fall (result)."
+  },
+  {
+   "id": "analyst_iv_diagnose/diagnose.py:589:19:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_diagnose.py",
+   "tests": [
+    "tests/test_pins_diagnose.py::test_a_segment_value_of_two_columns_is_counted_once_for_each_column_in_what_the_table_holds"
+   ],
+   "reason": "The over-limit question must count (column, value) pairs, as the ledger writes them; counting the value alone halves the count of 60 (result, a count)."
+  }
+ ],
+ "chk": "designated 24 not killed 0 idle 0",
+ "notes": "One file, tests/test_pins_diagnose.py: 15 test cases from 11 test functions. 24 designated mutants, all killed by the file alone, 0 idle; it passes twice on the original, is ruff check and ruff format clean, and runs in about 90 s wall (38 s CPU, of which the case files are built once). The six record_flag rows (frozen/kw_only on DiagnoseRequest, DiagnoseResult, Prepared) are evidence-only by policy, so the first tranche's parametrized record test was dropped. Merged from the four t1-diagnose files; all helpers come from ordinary tests/ files (test_diagnose, test_end_to_end, test_log_pipeline, test_ratio_pipeline, test_retention_pipeline). The signups helper builds its request with test_retention_pipeline.ask instead of a hand-built DiagnoseRequest (same request). Two assertions were shortened to fragments: the not-reached refusal matches 'no cohort of <window> has reached D1' (the as_of part pinned no mutant), and the over-limit question matches 'it holds 60 segment values and 1 age' instead of the whole ending. Judgement calls kept as tests: 481:19 and 485:24 are minor message-routing rows (which window is named; the not-reached cause against the generic denominator cause), pinned only by that short fragment; 386:49 and 511:61 are zero-change boundaries that the contract does not spell out (they pin the code's convention that a change of 0 reads as a rise, shared with series_range). Unverified: the merged file was run against only its own 24 mutants, not against the other mutants of diagnose.py; wording of the refusal beyond the fragment is not pinned here (tests/test_retention_pipeline.py pins it in full)."
+}

@@ -1,0 +1,16 @@
+KILLS  analyst_iv_diagnose/verify_claims.py:1235:24:cmp:Lt->LtE | test_a_direction_word_is_read_at_the_edges_of_its_figure_ord | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1235:26:int:0->1 | test_a_direction_word_is_read_at_the_edges_of_its_figure_ord | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1236:29:cmp:Lt->LtE | test_a_direction_word_is_read_at_the_edges_of_its_figure_ord | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1236:31:int:0->1 | test_a_direction_word_is_read_at_the_edges_of_its_figure_ord | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1246:11:cond:if-False | test_a_direction_word_is_read_at_the_edges_of_its_figure_ord | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1246:49:arith:Mult->Div | test_a_direction_word_is_read_at_the_edges_of_its_figure_ord | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1248:11:cond:if-True | test_a_direction_word_is_read_at_the_edges_of_its_figure_ord | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1256:11:cond:if-True | test_a_direction_word_is_read_at_the_edges_of_its_figure_ord | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1256:28:boolop:And->Or | test_a_direction_word_is_read_at_the_edges_of_its_figure_ord | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1257:56:cmp:Lt->LtE | test_a_direction_word_is_read_at_the_edges_of_its_figure_ord | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1280:65:int:0->1 | test_a_direction_word_is_read_at_the_edges_of_its_figure_ord | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1329:50:boolop:And->Or | test_an_agree_word_leans_on_an_agreement_entry_not_on_a_quot | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+NOKILL  analyst_iv_diagnose/verify_claims.py:1452:22:cmp:Gt->GtE | test_the_count_of_the_lines_left_out_stands_past_the_cap_und | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:1455:54:int:0->1 | test_the_count_of_the_lines_left_out_stands_past_the_cap_und | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+gap rows 14 not confirmed 1
+exit 0

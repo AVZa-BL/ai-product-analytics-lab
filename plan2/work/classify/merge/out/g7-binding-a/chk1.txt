@@ -1,0 +1,30 @@
+PASSES  test_pins_verify_binding.py | ........................                                                 [100%]
+KILLS  analyst_iv_diagnose/verify_binding.py:112:38:elem:delete-2 | test_pins_verify_binding.py | 1 failing: test_an_apposition_may_use_the_small_words_that_join_the_eve
+KILLS  analyst_iv_diagnose/verify_binding.py:112:79:elem:delete-8 | test_pins_verify_binding.py | 1 failing: test_an_apposition_may_use_the_small_words_that_join_the_eve
+KILLS  analyst_iv_diagnose/verify_binding.py:128:28:elem:delete-0 | test_pins_verify_binding.py | 2 failing: test_a_sentence_that_quotes_a_rate_effect_cites_the_mix_effe, test_the_effects_line_names_the_entries_the_sentence_cites[o
+KILLS  analyst_iv_diagnose/verify_binding.py:254:21:cond:ifexp-False | test_pins_verify_binding.py | 1 failing: test_a_problem_line_tells_the_model_what_it_declared_and_wha
+KILLS  analyst_iv_diagnose/verify_binding.py:257:45:bool:True->False | test_pins_verify_binding.py | 2 failing: test_an_event_is_named_in_any_case[the, test_an_event_is_named_in_any_case[the
+KILLS  analyst_iv_diagnose/verify_binding.py:383:28:int:1->0 | test_pins_verify_binding.py | 1 failing: test_a_problem_line_tells_the_model_what_it_declared_and_wha
+KILLS  analyst_iv_diagnose/verify_binding.py:480:31:cond:comp-True | test_pins_verify_binding.py | 1 failing: test_an_enumeration_that_is_true_is_not_refused[only
+KILLS  analyst_iv_diagnose/verify_binding.py:480:51:boolop:And->Or | test_pins_verify_binding.py | 1 failing: test_an_enumeration_that_is_true_is_not_refused[only
+KILLS  analyst_iv_diagnose/verify_binding.py:505:16:str:append-X | test_pins_verify_binding.py | 1 failing: test_an_enumeration_that_is_true_is_not_refused[no
+KILLS  analyst_iv_diagnose/verify_binding.py:527:58:int:0->1 | test_pins_verify_binding.py | 1 failing: test_an_enumeration_that_is_true_is_not_refused[a
+KILLS  analyst_iv_diagnose/verify_binding.py:527:85:cmp:Gt->GtE | test_pins_verify_binding.py | 1 failing: test_an_enumeration_that_is_true_is_not_refused[a
+KILLS  analyst_iv_diagnose/verify_binding.py:529:21:cond:ifexp-False | test_pins_verify_binding.py | 1 failing: test_the_enumeration_sign_line_says_the_verb_the_sentence_wr
+KILLS  analyst_iv_diagnose/verify_binding.py:529:21:cond:ifexp-True | test_pins_verify_binding.py | 1 failing: test_the_enumeration_sign_line_says_the_verb_the_sentence_wr
+KILLS  analyst_iv_diagnose/verify_binding.py:584:43:cond:comp-True | test_pins_verify_binding.py | 1 failing: test_the_share_that_the_words_are_read_against_is_the_first_
+KILLS  analyst_iv_diagnose/verify_binding.py:633:39:str:append-X | test_pins_verify_binding.py | 1 failing: test_a_sentence_about_the_total_is_asked_for_no_range_of_a_s
+KILLS  analyst_iv_diagnose/verify_binding.py:652:55:cond:ifexp-True | test_pins_verify_binding.py | 1 failing: test_only_a_hypothesis_is_asked_for_the_entries_its_predicti
+KILLS  analyst_iv_diagnose/verify_binding.py:710:62:boolop:Or->And | test_pins_verify_binding.py | 2 failing: test_the_effects_line_names_the_entries_the_sentence_cites[n, test_the_effects_line_names_the_entries_the_sentence_cites[o
+KILLS  analyst_iv_diagnose/verify_binding.py:735:11:cond:comp-True | test_pins_verify_binding.py | 1 failing: test_the_two_shares_of_a_sentence_are_those_of_its_declared_
+KILLS  analyst_iv_diagnose/verify_binding.py:736:8:boolop:And->Or | test_pins_verify_binding.py | 1 failing: test_the_two_shares_of_a_sentence_are_those_of_its_declared_
+KILLS  analyst_iv_diagnose/verify_binding.py:769:34:cond:ifexp-False | test_pins_verify_binding.py | 1 failing: test_the_effects_of_the_reversal_form_are_those_of_the_split
+KILLS  analyst_iv_diagnose/verify_binding.py:769:34:cond:ifexp-True | test_pins_verify_binding.py | 2 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a, test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:769:63:int:0->1 | test_pins_verify_binding.py | 1 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:771:38:boolop:And->Or | test_pins_verify_binding.py | 1 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:771:7:cond:if-False | test_pins_verify_binding.py | 2 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a, test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:772:8:call:pass | test_pins_verify_binding.py | 2 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a, test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:773:7:cond:if-False | test_pins_verify_binding.py | 1 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:774:8:call:pass | test_pins_verify_binding.py | 1 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:775:65:cond:comp-True | test_pins_verify_binding.py | 1 failing: test_the_effects_of_the_reversal_form_are_those_of_the_split
+designated 28 not killed 0 idle 0

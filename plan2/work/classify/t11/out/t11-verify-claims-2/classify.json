@@ -1,0 +1,31 @@
+{
+ "batch": "t11-verify-claims-2",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t11/out/t11-verify-claims-2/test_gap_t11_verify_claims_2.py",
+ "notes": "One new file, two test functions (3 test cases), all run twice on the original (3 passed both times) and once per mutant. The boundary case of the second test kills mutant 1452 with an IndexError raised inside check_claims (found[MAX_PROBLEM_LINES] on a list of exactly MAX_PROBLEM_LINES lines), not with an assert; that crash is the mutant's behaviour. The existing test of the cap (test_a_rule_names_at_most_max_problem_lines_words_and_lines_and_counts_the_rest) only checks a substring of 'code message', so it sees neither the code of the count line nor the exact-cap boundary. Unverified: the full suite was not run against the new file (only the new file, on the original and on each mutant).",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1329:50:boolop:And->Or",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t11_verify_claims_2.py::test_an_agree_word_leans_on_an_agreement_entry_not_on_a_quote_that_starts_with_yes",
+   "why": "In _agreement the set of agreement states is meant to come only from premise entries whose stat ends in _agrees; with Or it also takes the text before the first colon of every premise-family entry (and of any _agrees entry). premise.other_metric_text is a verbatim brief quote that _premise_cite allows, so a quote that starts 'yes:' or 'no:' is counted as a verdict and the D18 refusal of an agree or disagree word without an agreement entry is lost.",
+   "evidence": "original: 3 passed (run twice); mutant: 1 failed, assert [] == ['D18 agree or disagree words (\\'is right\\') need a cited agreement entry that says yes']. Contract 8.4/D18: agree words need size_agrees, direction_agrees or other_metric_agrees = yes. Other premise entries cannot reach yes/no (size_brief is a figure, direction/size/other_metric _agrees are already in the original set, cause_* are refused by _premise_cite)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1452:22:cmp:Gt->GtE",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t11_verify_claims_2.py::test_the_count_of_the_lines_left_out_stands_past_the_cap_under_the_code_of_the_first[as-many-lines-as-the-cap-have-no-count]",
+   "why": "With len(found) == MAX_PROBLEM_LINES the original returns the lines and no count line; with >= the branch runs and found[MAX_PROBLEM_LINES] is out of range, so check_claims raises IndexError for a sentence that has exactly MAX_PROBLEM_LINES (20) lines. Existing tests only cap at 2 with sentences of 1 or 3+ lines, never exactly 2.",
+   "evidence": "original: 3 passed (run twice); mutant: param 'as-many-lines-as-the-cap-have-no-count' failed with IndexError: list index out of range at verify_claims.py found[MAX_PROBLEM_LINES] (a crash in the mutant, not an assertion); the other param passed. With the cap monkeypatched to 2 as the neighbouring test does."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1455:54:int:0->1",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t11_verify_claims_2.py::test_the_count_of_the_lines_left_out_stands_past_the_cap_under_the_code_of_the_first[the-count-has-the-code-of-the-first-line-left-out]",
+   "why": "The line that counts the rest must carry the code (D6, D8, D14...) of the first line left out; the mutant takes index 1, the message, so Problem.code becomes a long message text. Existing tests read the problems as 'code message' strings and match only a substring of the message, so the code of the count line is never checked.",
+   "evidence": "original: 3 passed (run twice); mutant: param 'the-count-has-the-code-of-the-first-line-left-out' failed, assert False = all(line.startswith(start)...) where the last line no longer starts with 'D6 and 1 more (not listed'; the boundary param passed."
+  }
+ ]
+}

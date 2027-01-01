@@ -1,3 +1,15 @@
 KILLS  analyst_iv_diagnose/verify_claims.py:376:67:elem:delete-3 | test_a_problem_names_the_phrase_of_the_list_and_not_the_shor | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
 KILLS  analyst_iv_diagnose/verify_claims.py:444:29:elem:delete-1 | test_every_agree_word_of_the_premise_is_met_by_an_agreement_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
 KILLS  analyst_iv_diagnose/verify_claims.py:444:51:elem:delete-3 | test_every_agree_word_of_the_premise_is_met_by_an_agreement_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:453:79:elem:delete-9 | test_rises_beside_no_figure_is_a_noun_and_no_direction | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:456:37:elem:delete-2 | test_the_change_and_the_change_in_pp_of_the_segment_are_what | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:456:66:elem:delete-4 | test_the_change_and_the_change_in_pp_of_the_segment_are_what | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:708:69:cond:comp-True | test_a_time_word_of_the_second_five_is_refused_in_every_kind | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:711:70:cond:comp-True | test_a_verdict_word_is_no_fit_word | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:714:68:cond:comp-True | test_a_coincidence_word_outside_kind_accounts_is_a_frame_wor | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:719:70:cond:comp-True | test_a_hypothesis_that_cites_a_lifecycle_entry_may_write_a_h | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:723:23:elem:delete-0 | test_churn_as_well_as_churned_needs_the_late_arriving_data_c | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:736:47:elem:delete-1 | test_a_sentence_that_writes_mix_effects_is_read_as_if_it_quo | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_claims.py:754:61:elem:delete-2 | test_distinguishable_needs_the_interval_level_entry_cited_be | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+gap rows 13 not confirmed 0
+t9 exit 0

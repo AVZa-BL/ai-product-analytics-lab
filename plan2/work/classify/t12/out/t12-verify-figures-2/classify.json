@@ -1,0 +1,135 @@
+{
+ "batch": "t12-verify-figures-2",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:314:15:cond:if-True",
+   "verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t12_verify_figures_2.py::test_D2_an_empty_name_is_no_name_so_two_backticks_stay_a_code_span",
+   "why": "`if True` adds an empty name for a segment with no `=` (`all`, the usual case), which compiles to the pattern `` `` `` and strips two adjacent backticks from a sentence before its figures are read. A ``12.07%`` code span then loses its marks, the direction word reaches the figure and the code-span advice of the refusal disappears. No test had a double-backtick span.",
+   "evidence": "original: 10 passed (run twice); mutant: 2 failed, [no-segment] and [a-segment-with-no-value], 'assert 0 == 1' (no D2 line said). Also killed: 314:22 (the second parameter)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:314:22:boolop:And->Or",
+   "verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t12_verify_figures_2.py::test_D2_an_empty_name_is_no_name_so_two_backticks_stay_a_code_span[a-segment-with-no-value]",
+   "why": "`equals or value` differs from `equals and value` only for a part like `platform=` (a `=` and no value), because partition gives value only after a `=`; the mutant then adds an empty name and strips `` `` ``. Reachable: decompose builds `f\"{d}={v}\"` for every row.dims and the reader does not refuse an empty dimension cell (not run end to end: unverified).",
+   "evidence": "original: 10 passed; mutant: 1 failed ([a-segment-with-no-value]), 'assert 0 == 1'; [no-segment] still passes, so the test needs the `platform=` ledger entry."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:316:58:int:1->0",
+   "verdict": "unreachable",
+   "severity": "none",
+   "test": "",
+   "why": "The condition only differs when exactly one of the id (`event[0]`) and the name (`event[1]`) of an event description is empty. Every description the pipeline writes is `f\"{event.id} | ...\"` with id `ev{n}` (computed_table._events) and a name read_changelog refuses to leave empty (_NO_NAME), so both are always non-empty and the guard is defensive.",
+   "evidence": "Differential run on hand-built entries: an empty name (`ev5 | ... | : x`) makes the mutant add an empty name (pattern `` `` ``), an empty id makes it skip the name (`iOS 3.4 fell.` is refused), but no entry that computed_table._events or read_changelog can produce has either; the mutant passes tests/test_verify_figures.py and the new test file."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:319:39:cond:comp-True",
+   "verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t12_verify_figures_2.py::test_D2_a_name_with_letters_is_taken_out_alone_and_its_backticks_stay",
+   "why": "With `digits = all names` a name with letters is also matched together with its backticks (`` `iOS` ``), so the backticks are taken out too; the original takes out the name alone and leaves them. Left in the text they stand between `fell` and the figure, so `fell `iOS` 12.07%` is refused; the mutant reads `fell` as the figure's word and accepts it. The design fixes only that a name of digits is taken out between backticks, so this pins an incidental corner.",
+   "evidence": "original: passed; mutant: 1 failed, 'assert 0 == 1' (the refusal line is missing)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:321:81:bool:True->False",
+   "verdict": "gap",
+   "severity": "minor",
+   "test": "tests/test_gap_t12_verify_figures_2.py::test_D2_of_two_names_of_digits_the_longer_is_taken_out_first",
+   "why": "The digit patterns are delimited by backticks, so their order matters only when a name holds a backtick: with the shortest first, `` `1` `` is taken out of `` `1`2` `` and a 2 is left as a figure. Reachable only with a digit-only value that holds a backtick (a CSV cell), so contrived; every other case is order-free.",
+   "evidence": "original: passed; mutant: 1 failed, \"assert ['[D2] S1: figure: 2 is not -3.10 (E1), -4.10 (E2) ...'] == []\"."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:332:19:return:return-None",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t12_verify_figures_2.py::test_D3_a_verbatim_quotation_leaves_a_space_and_any_other_is_read[a-quotation-taken-out-leaves-a-space-between-the-figures]",
+   "why": "re.sub treats a None from the callback as an empty string, so a verbatim quotation is removed with no space and the text on its two sides is glued: `2\"purchase window\"1 days` is read as 21 days and accepted, while the original reads the figures 2 and 1 and refuses both.",
+   "evidence": "original: passed (10 passed, run twice); mutant: 1 failed, 'assert 0 == 2' (no line said)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:333:27:int:0->1",
+   "verdict": "gap",
+   "severity": "result",
+   "test": "tests/test_gap_t12_verify_figures_2.py::test_D3_a_verbatim_quotation_leaves_a_space_and_any_other_is_read[curly-marks-round-a-quotation-that-is-not-verbatim]",
+   "why": "A quotation that is not a verbatim snippet must stay in the text (D3: the rest of the sentence is scanned; elsewhere a quotation is checked like any text). The mutant returns group(1), which is None for curly marks, so a wrong figure inside curly quotation marks of a premise sentence vanishes unchecked (`converted at “4.70%”` against 4.60%); with straight marks it returns the inner text without the marks.",
+   "evidence": "original: passed; mutant: 1 failed, 'assert 0 == 1' (the '4.70% is not 4.60% (E2)' line is missing)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:416:62:cmp:Lt->LtE",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_DIRECTION holds only -1 and 1 (module constant, lines 144-154) and `word` is always one of its keys (_word_for returns a hedge 'below'/'above', or group 1 of _BEFORE/_AFTER, whose alternatives are those keys), so `< 0`, `<= 0` and `< 1` give the same truth value for both values. Differential run over every word, both positions, a fall and a rise entry: same 'direction' and 'figure' lines on mutant and original; the new test file and tests/test_verify_figures.py also pass with the mutant.",
+   "evidence": "verify_figures.py:144-154 (_DIRECTION values -1 and 1) and 414-416; differential diff of messages empty; new file and tests/test_verify_figures.py pass with the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:416:64:int:0->1",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_DIRECTION holds only -1 and 1 (module constant, lines 144-154) and `word` is always one of its keys (_word_for returns a hedge 'below'/'above', or group 1 of _BEFORE/_AFTER, whose alternatives are those keys), so `< 0`, `<= 0` and `< 1` give the same truth value for both values. Differential run over every word, both positions, a fall and a rise entry: same 'direction' and 'figure' lines on mutant and original; the new test file and tests/test_verify_figures.py also pass with the mutant.",
+   "evidence": "same argument: -1 < 1 is True and 1 < 1 is False, as -1 < 0 and 1 < 0; differential diff of messages empty; tests pass with the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:438:68:cmp:Lt->LtE",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_DIRECTION holds only -1 and 1 (module constant, lines 144-154) and `word` is always one of its keys (_word_for returns a hedge 'below'/'above', or group 1 of _BEFORE/_AFTER, whose alternatives are those keys), so `< 0`, `<= 0` and `< 1` give the same truth value for both values. Differential run over every word, both positions, a fall and a rise entry: same 'direction' and 'figure' lines on mutant and original; the new test file and tests/test_verify_figures.py also pass with the mutant.",
+   "evidence": "verify_figures.py:438 with the same _DIRECTION; differential diff of messages empty (both signs of the entry, word before and after the figure); tests pass with the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:438:70:int:0->1",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "_DIRECTION holds only -1 and 1 (module constant, lines 144-154) and `word` is always one of its keys (_word_for returns a hedge 'below'/'above', or group 1 of _BEFORE/_AFTER, whose alternatives are those keys), so `< 0`, `<= 0` and `< 1` give the same truth value for both values. Differential run over every word, both positions, a fall and a rise entry: same 'direction' and 'figure' lines on mutant and original; the new test file and tests/test_verify_figures.py also pass with the mutant.",
+   "evidence": "verify_figures.py:438, values -1 and 1 only; differential diff of messages empty; tests pass with the mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:477:32:arith:Sub->Add",
+   "verdict": "gap",
+   "severity": "format",
+   "test": "tests/test_gap_t12_verify_figures_2.py::test_D3_the_message_names_four_parsed_entries_and_counts_the_rest[5- and 1 more]",
+   "why": "The D3 message says how many parsed entries it leaves unnamed; `len(ids) + 4` writes 'and 9 more' for 5 entries. No test cited more than four parsed entries (MAX_CITES is 16, so it is reachable).",
+   "evidence": "original: passed; mutant: 2 failed ([5- and 1 more], [6- and 2 more]), startswith assertion on the message. Same test kills 477:51 and 477:60."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:477:51:cond:ifexp-False",
+   "verdict": "gap",
+   "severity": "format",
+   "test": "tests/test_gap_t12_verify_figures_2.py::test_D3_the_message_names_four_parsed_entries_and_counts_the_rest[5- and 1 more]",
+   "why": "`if False` drops the count of the parsed entries that the message does not name, so a sentence citing 5 or more parsed entries is told of four only.",
+   "evidence": "original: passed; mutant: 2 failed ([5- and 1 more], [6- and 2 more]), startswith assertion on the message."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:477:60:cmp:Gt->GtE",
+   "verdict": "gap",
+   "severity": "format",
+   "test": "tests/test_gap_t12_verify_figures_2.py::test_D3_the_message_names_four_parsed_entries_and_counts_the_rest[4-]",
+   "why": "At exactly four parsed entries (`_NAMED`) nothing is left out, but the mutant appends 'and 0 more'; only a test with exactly four parsed cites sees it.",
+   "evidence": "original: passed; mutant: 1 failed ([4-]), startswith assertion: the message has ' and 0 more'."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:505:27:elem:delete-0",
+   "verdict": "gap",
+   "severity": "format",
+   "test": "tests/test_gap_t12_verify_figures_2.py::test_D2_a_blank_read_as_nothing_and_as_a_space_gives_a_line_for_each_pair_of_units",
+   "why": "The key of a mixed-unit refusal is its text, so that a later reading of a text with a blank character does not say the same pair again. With the key `(None,)` every later mixed-unit pair is taken for one already said: `1<blank>2% to 3 pp` (12% to 3 pp as one reading, 2% to 3 pp as the other) loses the line of the second pair.",
+   "evidence": "original: passed; mutant: 1 failed, 'assert 2 == 3' (two lines said instead of three)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:505:59:elem:delete-1",
+   "verdict": "equivalent",
+   "severity": "none",
+   "test": "",
+   "why": "The key is only compared and hashed inside `said` of one in_each_reading call; the dropped second element is the constant None, so two mixed keys are equal exactly when their texts are, and a one-element key never equals the two-element keys (text, hedge) of figures. A collision in the original would need a figure text equal to `A to B`, which no figure can have.",
+   "evidence": "Fuzz of 300,000 random texts through figures.scan: no Figure.text contains ' to ' (unit, size and sign words hold no 'to'); differential run and tests/test_verify_figures.py pass with the mutant."
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t12/out/t12-verify-figures-2/test_gap_t12_verify_figures_2.py",
+ "notes": "Test file: 10 test cases in 6 functions; on the original 10 passed (run twice), and each of the 10 gap mutants fails an assertion about behaviour. 10 gap, 5 equivalent (4 direction compares on the constants -1/1, 1 key tuple), 1 unreachable (event id/name guard). Unverified: that an empty dimension cell reaches the ledger as `platform=` end to end (314:22), and 321:81 and 319:39 pin contrived or incidental backtick corners."
+}
