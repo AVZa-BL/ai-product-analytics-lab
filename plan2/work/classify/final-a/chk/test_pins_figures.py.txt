@@ -1,0 +1,9 @@
+PASSES  test_pins_figures.py | ........                                                                 [100%]
+KILLS  analyst_iv_diagnose/figures.py:67:8:int:40->41 | test_pins_figures.py | 1 failing: test_a_hedge_41_characters_before_a_figure_is_not_its_hedge
+KILLS  analyst_iv_diagnose/figures.py:68:18:int:80->81 | test_pins_figures.py | 1 failing: test_a_cell_of_81_digits_is_text_not_a_number
+KILLS  analyst_iv_diagnose/figures.py:276:17:int:65279->65280 | test_pins_figures.py | 1 failing: test_an_unassigned_code_point_after_a_range_of_blanks_is_no_
+KILLS  analyst_iv_diagnose/figures.py:279:18:int:113827->113828 | test_pins_figures.py | 1 failing: test_an_unassigned_code_point_after_a_range_of_blanks_is_no_
+KILLS  analyst_iv_diagnose/figures.py:281:18:int:921599->921600 | test_pins_figures.py | 1 failing: test_an_unassigned_code_point_after_a_range_of_blanks_is_no_
+KILLS  analyst_iv_diagnose/figures.py:381:32:cond:ifexp-True | test_pins_figures.py | 2 failing: test_a_fraction_that_no_float_holds_is_one_figure_without_de, test_a_fraction_that_no_float_holds_is_one_figure_without_de
+KILLS  analyst_iv_diagnose/figures.py:654:41:int:1->0 | test_pins_figures.py | 1 failing: test_a_figure_that_overflows_the_decimal_scale_agrees_with_n
+designated 7 not killed 0 idle 0

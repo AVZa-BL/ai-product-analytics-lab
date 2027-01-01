@@ -1,0 +1,3 @@
+PASSES  test_pins_repair.py | .                                                                        [100%]
+KILLS  analyst_iv_diagnose/repair.py:140:18:cmp:Gt->GtE | test_pins_repair.py | 1 failing: test_exactly_forty_problems_go_back_whole_with_no_line_about
+designated 1 not killed 0 idle 0

@@ -1,0 +1,240 @@
+{
+ "group": "g6-small",
+ "files": [
+  "test_pins_events.py",
+  "test_pins_figures.py",
+  "test_pins_gates.py",
+  "test_pins_readers_docx.py",
+  "test_pins_readers_retention.py",
+  "test_pins_readers_table.py"
+ ],
+ "dispositions": [
+  {
+   "id": "analyst_iv_diagnose/events.py:149:71:cmp:Eq->NotEq",
+   "disposition": "test",
+   "file": "test_pins_events.py",
+   "tests": [
+    "tests/test_pins_events.py::test_n_window_scope_counts_the_listed_events_whose_scope_moved_with_the_net_change"
+   ],
+   "reason": "Result mutant: n_window_scope (fixed by the contract, read by verifier frame F4 slot K2) would count the events whose scope did not move."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:67:8:int:40->41",
+   "disposition": "test",
+   "file": "test_pins_figures.py",
+   "tests": [
+    "tests/test_pins_figures.py::test_a_hedge_41_characters_before_a_figure_is_not_its_hedge"
+   ],
+   "reason": "Boundary of the hedge window: a hedge 41 characters before a figure must not attach to it."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:68:18:int:80->81",
+   "disposition": "test",
+   "file": "test_pins_figures.py",
+   "tests": [
+    "tests/test_pins_figures.py::test_a_cell_of_81_digits_is_text_not_a_number"
+   ],
+   "reason": "Boundary of the longest cell read as a number: 81 digits are text."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:276:17:int:65279->65280",
+   "disposition": "test",
+   "file": "test_pins_figures.py",
+   "tests": [
+    "tests/test_pins_figures.py::test_an_unassigned_code_point_after_a_range_of_blanks_is_no_blank[after-U+FEFF]"
+   ],
+   "reason": "Boundary of the blank set: the unassigned U+FF00 after the range ending at U+FEFF draws something and is no blank."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:279:18:int:113827->113828",
+   "disposition": "test",
+   "file": "test_pins_figures.py",
+   "tests": [
+    "tests/test_pins_figures.py::test_an_unassigned_code_point_after_a_range_of_blanks_is_no_blank[after-U+1BCA3]"
+   ],
+   "reason": "Boundary of the blank set: the unassigned U+1BCA4 after the range ending at U+1BCA3 is no blank."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:281:18:int:921599->921600",
+   "disposition": "test",
+   "file": "test_pins_figures.py",
+   "tests": [
+    "tests/test_pins_figures.py::test_an_unassigned_code_point_after_a_range_of_blanks_is_no_blank[after-U+E0FFF]"
+   ],
+   "reason": "Boundary of the blank set: the unassigned U+E1000 after the range ending at U+E0FFF is no blank."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:381:32:cond:ifexp-True",
+   "disposition": "test",
+   "file": "test_pins_figures.py",
+   "tests": [
+    "tests/test_pins_figures.py::test_a_fraction_that_no_float_holds_is_one_figure_without_decimals[infinite-quotient]",
+    "tests/test_pins_figures.py::test_a_fraction_that_no_float_holds_is_one_figure_without_decimals[nan-quotient]"
+   ],
+   "reason": "Result mutant: a fraction that no float holds (inf or nan) must have 0 decimals and not crash check_figures with a TypeError."
+  },
+  {
+   "id": "analyst_iv_diagnose/figures.py:654:41:int:1->0",
+   "disposition": "test",
+   "file": "test_pins_figures.py",
+   "tests": [
+    "tests/test_pins_figures.py::test_a_figure_that_overflows_the_decimal_scale_agrees_with_nothing"
+   ],
+   "reason": "Fence property (minor row): a figure whose scale overflows the decimal range must be refused and agree with nothing, as 1e999 is; the mutant lets it agree with 3.7 (verifier soundness)."
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:590:31:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_gates.py",
+   "tests": [
+    "tests/test_pins_gates.py::test_a_range_that_no_entry_says_has_no_history_and_no_unusual_base"
+   ],
+   "reason": "Reference value: the unread range view says n 0, which condition 2 prints and diagnosis.json range.n writes."
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:590:88:bool:False->True",
+   "disposition": "test",
+   "file": "test_pins_gates.py",
+   "tests": [
+    "tests/test_pins_gates.py::test_a_range_that_no_entry_says_has_no_history_and_no_unusual_base"
+   ],
+   "reason": "Format of diagnosis.json: the unread range view says base_window_unusual False; the same test kills the n mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:761:40:cond:ifexp-False",
+   "disposition": "test",
+   "file": "test_pins_gates.py",
+   "tests": [
+    "tests/test_pins_gates.py::test_the_gate_line_of_ev5_ends_its_condition_with_this[an-unusual-base-window]"
+   ],
+   "reason": "Format of gate line condition 2: the flag base_window_unusual is printed when the base window is unusual (fragment only)."
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:817:7:cond:if-False",
+   "disposition": "test",
+   "file": "test_pins_gates.py",
+   "tests": [
+    "tests/test_pins_gates.py::test_the_gate_line_of_ev5_ends_its_condition_with_this[no-rival-read]"
+   ],
+   "reason": "Format of condition 7: with no rivals the line must still carry gate.rival (not read); pinned by its ending."
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:824:11:cond:if-True",
+   "disposition": "test",
+   "file": "test_pins_gates.py",
+   "tests": [
+    "tests/test_pins_gates.py::test_the_gate_line_of_ev5_ends_its_condition_with_this[a-refused-rival-needs-no-sentence]"
+   ],
+   "reason": "Format of condition 7: a does_not_fit rival needs no investigate sentence; pinned by the line ending at the fit reading."
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:824:43:str:append-X",
+   "disposition": "test",
+   "file": "test_pins_gates.py",
+   "tests": [
+    "tests/test_pins_gates.py::test_the_gate_line_of_ev5_ends_its_condition_with_this[a-refused-rival-needs-no-sentence]"
+   ],
+   "reason": "Same case as 824:11: the mutant behaves as if-True, so the refused-rival case kills it too."
+  },
+  {
+   "id": "analyst_iv_diagnose/gates.py:849:74:cmp:Gt->GtE",
+   "disposition": "test",
+   "file": "test_pins_gates.py",
+   "tests": [
+    "tests/test_pins_gates.py::test_a_rival_with_one_source_names_it_alone"
+   ],
+   "reason": "Format of gate.rival, a ledger entry the model may cite: one source is named alone, not as an empty alternative."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:29:11:int:20000000->20000001",
+   "disposition": "test",
+   "file": "test_pins_readers_docx.py",
+   "tests": [
+    "tests/test_pins_readers_docx.py::test_a_text_part_one_byte_over_20_mb_is_refused"
+   ],
+   "reason": "Boundary of MAX_PART (printed in the refusal): one byte over 20,000,000 is refused."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:32:26:elem:delete-2",
+   "disposition": "test",
+   "file": "test_pins_readers_docx.py",
+   "tests": [
+    "tests/test_pins_readers_docx.py::test_text_that_a_tracked_move_left_or_arrived_in_is_a_tracked_change[moveFrom]"
+   ],
+   "reason": "w:moveFrom is a tracked change and the file is refused (contract inputs table)."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:32:36:elem:delete-3",
+   "disposition": "test",
+   "file": "test_pins_readers_docx.py",
+   "tests": [
+    "tests/test_pins_readers_docx.py::test_text_that_a_tracked_move_left_or_arrived_in_is_a_tracked_change[moveTo]"
+   ],
+   "reason": "w:moveTo is a tracked change and the file is refused (contract inputs table)."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:55:20:cmp:Gt->GtE",
+   "disposition": "test",
+   "file": "test_pins_readers_docx.py",
+   "tests": [
+    "tests/test_pins_readers_docx.py::test_a_text_part_of_exactly_20_mb_is_read"
+   ],
+   "reason": "Boundary of MAX_PART: a part of exactly 20,000,000 bytes is read."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/docx.py:63:8:elem:delete-4",
+   "disposition": "test",
+   "file": "test_pins_readers_docx.py",
+   "tests": [
+    "tests/test_pins_readers_docx.py::test_a_zip_whose_text_part_is_encrypted_is_refused_as_unreadable"
+   ],
+   "reason": "Error category: an encrypted member raises RuntimeError in zipfile and must become the InputError refusal, not a traceback."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/retention.py:172:51:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_readers_retention.py",
+   "tests": [
+    "tests/test_pins_readers_retention.py::test_a_blank_retained_of_a_cohort_of_no_installs_is_a_missing_cell_not_a_refusal"
+   ],
+   "reason": "Result mutant: a blank retained is a missing cell and never refused against a cohort_size of 0 (contract line 80)."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/table.py:67:13:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_readers_table.py",
+   "tests": [
+    "tests/test_pins_readers_table.py::test_a_refusal_names_the_place_as_a_spreadsheet_does[the-first-record-is-row-1]"
+   ],
+   "reason": "Format of the place of a refusal (module docstring promise): an error in the first record is named row 1; pinned by the place fragment only."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/table.py:83:7:cond:if-True",
+   "disposition": "test",
+   "file": "test_pins_readers_table.py",
+   "tests": [
+    "tests/test_pins_readers_table.py::test_a_delimiter_in_one_name_of_a_wide_header_is_no_other_delimiter"
+   ],
+   "reason": "Result mutant: a valid file with a delimiter in one name of a multi-column header must be read, not refused as another delimiter."
+  },
+  {
+   "id": "analyst_iv_diagnose/readers/table.py:120:40:int:26->27",
+   "disposition": "test",
+   "file": "test_pins_readers_table.py",
+   "tests": [
+    "tests/test_pins_readers_table.py::test_a_refusal_names_the_place_as_a_spreadsheet_does[column-letters-go-past-z]"
+   ],
+   "reason": "Format of the place: column letters past Z (Z, AA, AZ, BA); pinned by the letters fragment only."
+  }
+ ],
+ "changes": [
+  "Checked the 24 ids against rows.json: each has exactly one disposition, all 'test'; no record_flag row and no wording-only minor row, so no evidence-only case is justified.",
+  "Reworded the reason of figures.py:654:41 (minor row) from 'result' to the fence property that qualifies it under the policy; disposition unchanged.",
+  "test_pins_readers_table.py: shortened the fragment 'no name in column Z, AA, AZ, BA' to 'column Z, AA, AZ, BA' (pins the letters, less prose).",
+  "test_pins_readers_table.py: renamed the delimiter test to test_a_delimiter_in_one_name_of_a_wide_header_is_no_other_delimiter and gave it the '-> None' of its siblings (the old name did not fit a 100-column line with the annotation).",
+  "Re-proved all six files with chk_merged.py on a fresh scratch copy; ruff check and ruff format --check clean."
+ ],
+ "issues_left": [],
+ "chk": "test_pins_events.py, test_pins_figures.py, test_pins_gates.py, test_pins_readers_docx.py, test_pins_readers_retention.py, test_pins_readers_table.py (one chk_merged.py run over all six, each file passed twice on the original with the same count): designated 24 not killed 0 idle 0",
+ "notes": "All 24 printed KILLS, no IDLE. Cases per file: events 1, figures 8, gates 5, docx 5, retention 1, table 3 (23 test cases). Kept on purpose: the inf and nan cases of the fraction test (two float classes that no float holds, one reachable value each, both kill 381:32); the exactly-20-MB and 20-MB-plus-one docx parts (read vs refused, killed different mutants); the three blank-range neighbours (one mutant each). Gate-line tests match only the end of a condition (the flag, the gate.rival fragment, the fit reading), never a whole sentence. Unverified: sibling mutants of the edited constants that were not in the survivor list (for example hedge window 40->39) are assumed caught by older tests and were not run against the merged files; each of the events, gates and retention files spends about 30 CPU seconds in the shared case build per process."
+}

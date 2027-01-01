@@ -1,0 +1,316 @@
+{
+ "group": "g1-cohorts-quality",
+ "files": [
+  "test_pins_cohorts.py",
+  "test_pins_quality.py"
+ ],
+ "dispositions": [
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:32:15:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_cohorts.py",
+   "tests": [
+    "tests/test_pins_cohorts.py::test_a_window_with_a_missing_cell_after_one_not_yet_observable_is_missing"
+   ],
+   "reason": "The rank of missing below not-yet-observable decides which state name (missing or not_yet_observable) a window carries to the gates and the ledger; the tie is reachable only through a file that mixes day and week units at one age, which one small case pins."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:33:26:int:1->0",
+   "disposition": "test",
+   "file": "test_pins_cohorts.py",
+   "tests": [
+    "tests/test_pins_cohorts.py::test_a_window_with_a_missing_cell_after_one_not_yet_observable_is_missing"
+   ],
+   "reason": "Same tie of the state ranks as 32:15 from the other side; killed by the same case."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:127:12:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_cohorts.py",
+   "tests": [
+    "tests/test_pins_cohorts.py::test_a_window_of_one_install_has_its_intervals[one-install-in-the-base-week]",
+    "tests/test_pins_cohorts.py::test_a_window_of_one_install_has_its_intervals[one-install-in-the-current-week]"
+   ],
+   "reason": "A cohort of one install is a valid size: a window of one gets its Wilson intervals instead of a ValueError; the direct wilson(1, 1) test was dropped because these two cases kill it end to end."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:170:33:cmp:LtE->Lt",
+   "disposition": "test",
+   "file": "test_pins_cohorts.py",
+   "tests": [
+    "tests/test_pins_cohorts.py::test_the_older_pair_is_made_when_the_table_starts_on_the_last_day_of_the_window_before"
+   ],
+   "reason": "Boundary: the older pair is made when the table starts on the last day of the window before (11-15)."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:182:58:cond:comp-True",
+   "disposition": "test",
+   "file": "test_pins_cohorts.py",
+   "tests": [
+    "tests/test_pins_cohorts.py::test_the_rows_of_a_table_split_two_ways_follow_its_columns_and_add_up_per_dimension"
+   ],
+   "reason": "The rows of a dimension are the rows of that column: a table split by platform and by country adds up per dimension."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:196:32:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_cohorts.py",
+   "tests": [
+    "tests/test_pins_cohorts.py::test_a_window_of_one_install_has_its_intervals[one-install-in-the-base-week]"
+   ],
+   "reason": "Boundary of the size guard of the base week: one install still has its intervals."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:197:35:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_cohorts.py",
+   "tests": [
+    "tests/test_pins_cohorts.py::test_a_window_of_one_install_has_its_intervals[one-install-in-the-current-week]"
+   ],
+   "reason": "Boundary of the size guard of the current week: one install still has its intervals."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:212:24:boolop:Or->And",
+   "disposition": "test",
+   "file": "test_pins_cohorts.py",
+   "tests": [
+    "tests/test_pins_cohorts.py::test_the_size_of_the_base_window_is_not_said_when_a_cohort_of_it_lacks_its_row[a-cohort-of-the-base-week-has-no-row]",
+    "tests/test_pins_cohorts.py::test_the_size_of_the_base_window_is_not_said_when_a_cohort_of_it_lacks_its_row[the-window-before-has-no-row-at-an-age]"
+   ],
+   "reason": "Each operand of the or (no size row for the base window; no row at this age for the older pair) hides the size of the base window; one case each."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:330:11:cond:if-False",
+   "disposition": "test",
+   "file": "test_pins_cohorts.py",
+   "tests": [
+    "tests/test_pins_cohorts.py::test_a_row_is_left_out_of_the_installs_only_when_its_base_week_is_of_nobody[no-installs-in-the-base-week]"
+   ],
+   "reason": "A row whose base week holds no installs is left out (no change from nothing); the mutant divides by zero."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:330:28:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_cohorts.py",
+   "tests": [
+    "tests/test_pins_cohorts.py::test_a_row_is_left_out_of_the_installs_only_when_its_base_week_is_of_nobody[no-installs-in-the-base-week]",
+    "tests/test_pins_cohorts.py::test_a_row_is_left_out_of_the_installs_only_when_its_base_week_is_of_nobody[one-install]"
+   ],
+   "reason": "Boundary of the base total: zero is left out, one is kept."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:378:49:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_cohorts.py",
+   "tests": [
+    "tests/test_pins_cohorts.py::test_the_rows_of_a_table_split_two_ways_follow_its_columns_and_add_up_per_dimension"
+   ],
+   "reason": "Order of the cells and so of the ledger entries: the dimensions follow the order of the columns, then the value."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:415:15:cond:if-True",
+   "disposition": "test",
+   "file": "test_pins_cohorts.py",
+   "tests": [
+    "tests/test_pins_cohorts.py::test_a_day_pair_over_7_day_cohorts_finds_no_cohort_of_its_days"
+   ],
+   "reason": "A one-day window over 7-day cohorts is not whole weeks and falls back to the window as one cohort; the mutant finds no cohort and raises."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:418:19:return:return-None",
+   "disposition": "test",
+   "file": "test_pins_cohorts.py",
+   "tests": [
+    "tests/test_pins_cohorts.py::test_a_day_pair_over_7_day_cohorts_finds_no_cohort_of_its_days"
+   ],
+   "reason": "The fallback cohort is returned; the mutant returns None. Killed at the level of retention_cells, so the slow CLI test of the first tranche was dropped."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:418:21:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_cohorts.py",
+   "tests": [
+    "tests/test_pins_cohorts.py::test_a_day_pair_over_7_day_cohorts_finds_no_cohort_of_its_days"
+   ],
+   "reason": "The fallback cohort is a (first, last) pair; a 1-tuple cannot be unpacked."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:418:33:elem:delete-1",
+   "disposition": "test",
+   "file": "test_pins_cohorts.py",
+   "tests": [
+    "tests/test_pins_cohorts.py::test_a_day_pair_over_7_day_cohorts_finds_no_cohort_of_its_days"
+   ],
+   "reason": "The fallback cohort is a (first, last) pair; a 1-tuple cannot be unpacked."
+  },
+  {
+   "id": "analyst_iv_diagnose/cohorts.py:466:23:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_cohorts.py",
+   "tests": [
+    "tests/test_pins_cohorts.py::test_a_row_the_base_window_lacks_fails_the_sum_and_is_named"
+   ],
+   "reason": "A due row that the base week lacks fails the sum and is named (segment_sum False with absent_row), as one of the current week does."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:251:30:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_the_partial_window_of_a_retention_headline_counts_the_cells_of_both_windows_by_row[the-base-window-is-read-as-the-current-one]"
+   ],
+   "reason": "The partial window of a retention headline reads the cells of both windows; the reason counts 8 cells from 11-22, not 7 from 11-23."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:256:11:cond:comp-False",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_the_partial_window_of_a_retention_headline_counts_the_cells_of_both_windows_by_row[a-row-given-twice-is-two-cells]"
+   ],
+   "reason": "The cells are counted by row of the file: a total row given twice is two cells (the reason says so), not one blank cell; a count that the report prints."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:256:70:elem:delete-1",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_the_partial_window_of_a_retention_headline_counts_the_cells_of_both_windows_by_row[a-row-given-twice-is-two-cells]"
+   ],
+   "reason": "Same count of cells by row as 256:11 (a 1-tuple never matches a cohort); killed by the same case."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:285:34:str:append-X",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_a_table_of_seven_day_cohorts_holds_one_cohort_per_window_for_the_checks[a-row-for-each-window]",
+    "tests/test_pins_quality.py::test_a_table_of_seven_day_cohorts_holds_one_cohort_per_window_for_the_checks[the-cell-of-the-current-week]"
+   ],
+   "reason": "The grain name week selects the 7-day cohorts branch; a table of 7-day cohorts holds one cohort per window."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:285:7:cond:if-False",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_a_table_of_seven_day_cohorts_holds_one_cohort_per_window_for_the_checks[a-row-for-each-window]",
+    "tests/test_pins_quality.py::test_a_table_of_seven_day_cohorts_holds_one_cohort_per_window_for_the_checks[the-cell-of-the-current-week]"
+   ],
+   "reason": "A table of 7-day cohorts is read as one cohort per window, not as seven day cohorts that no cell matches."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:286:15:return:return-None",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_a_table_of_seven_day_cohorts_holds_one_cohort_per_window_for_the_checks[a-row-for-each-window]",
+    "tests/test_pins_quality.py::test_a_table_of_seven_day_cohorts_holds_one_cohort_per_window_for_the_checks[the-cell-of-the-current-week]"
+   ],
+   "reason": "The week branch returns the window as its cohort; the mutant returns None and the checks raise. The hand-built week-table test of the second tranche was dropped (same mutants killed)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:286:17:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_a_table_of_seven_day_cohorts_holds_one_cohort_per_window_for_the_checks[a-row-for-each-window]",
+    "tests/test_pins_quality.py::test_a_table_of_seven_day_cohorts_holds_one_cohort_per_window_for_the_checks[the-cell-of-the-current-week]"
+   ],
+   "reason": "The cohort of the week branch is a (first, last) pair; a 1-tuple cannot be unpacked by the checks."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:286:29:elem:delete-1",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_a_table_of_seven_day_cohorts_holds_one_cohort_per_window_for_the_checks[a-row-for-each-window]",
+    "tests/test_pins_quality.py::test_a_table_of_seven_day_cohorts_holds_one_cohort_per_window_for_the_checks[the-cell-of-the-current-week]"
+   ],
+   "reason": "The cohort of the week branch is a (first, last) pair; a 1-tuple cannot be unpacked by the checks."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:305:50:elem:delete-1",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_rows_complete_reads_the_retention_table_beside_a_breakdown[a-blank-cell]"
+   ],
+   "reason": "With a breakdown beside the retention table, the table's own faults still fail rows_complete (the mutant keeps only the letter-case faults)."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:321:52:cond:comp-True",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_rows_complete_reads_the_retention_table_beside_a_breakdown[a-breakdown-value-in-the-letters-of-all]"
+   ],
+   "reason": "The all row of the table is no segment of a column: a breakdown value written ALL is not a case-only variant of the all row."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:356:35:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_a_retention_table_with_no_all_row_fails_rows_complete_for_both_windows"
+   ],
+   "reason": "A table with no all row fails rows_complete: the total of each cohort is read and found absent."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:357:23:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_a_retention_table_with_no_all_row_fails_rows_complete_for_both_windows"
+   ],
+   "reason": "Both windows are read: the base window supplies 7 of the 14 faults and the first one named."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:395:20:cond:ifexp-False",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_a_retention_table_with_no_all_row_fails_rows_complete_for_both_windows"
+   ],
+   "reason": "The total row is named all in the reason of rows_complete (the reason goes to the ledger, gates and report); the mutant leaks None=all."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:537:58:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_parts_sum_to_total_names_the_first_failure_and_the_breakdowns_before_the_retentions[retention-alone]"
+   ],
+   "reason": "With two failures the first is said (index 0), not the second, and not an IndexError."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:542:29:str:append-X",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_parts_sum_to_total_names_the_first_failure_and_the_breakdowns_before_the_retentions[a-breakdown-that-fails-too-is-said-first]"
+   ],
+   "reason": "The state failed of the breakdown's own check decides that its reason is kept and not replaced by the retention sum's; routes which failure is named."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:543:61:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_parts_sum_to_total_names_the_first_failure_and_the_breakdowns_before_the_retentions[with-a-breakdown-that-adds-up]"
+   ],
+   "reason": "With a breakdown that adds up, the first of the retention failures is said (index 0), not the second."
+  },
+  {
+   "id": "analyst_iv_diagnose/quality.py:576:89:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_quality.py",
+   "tests": [
+    "tests/test_pins_quality.py::test_a_total_row_with_no_parts_does_not_sum"
+   ],
+   "reason": "A period with a (total) row and no parts has parts that add to 0: the total of 1 fails (default 0, not 1)."
+  }
+ ],
+ "chk": "designated 33 not killed 0 idle 0",
+ "notes": "All 33 verified gaps keep disposition test (none has record_flag; none is a wording-only minor). 4 minor rows kept: 32:15 and 33:26 (the rank of missing below not_yet_observable decides the state name that gates and ledger read; one small case with a mixed day/week unit file) and 256:11 and 256:70 (the count of cells in the reason, one case of a test kept for 251:30). 22 test cases in 2 files (11 cohorts, 11 quality), about 45 s together; green on the original four times (two direct runs, two in chk_merged); ruff check and format clean. Cuts of first-tranche tests, each with the mutants still killed in chk_merged (designated 33 not killed 0 idle 0): the direct wilson(1,1) test (127:12 is killed by both size-one window cases); the CLI test of a week table over a day pair (415:15 and the three 418 mutants are killed at retention_cells level by the day-pair test); the hand-built week-table test of t7u quality (285 and 286 mutants are killed by the read_retention week test); the base-week blank case of the t4 quality-2 pair; the two breakdown-beside-retention tests were merged into one parametrized test. Unverified: the week-table test kills the 285/286 mutants in both of its cases, so either case alone would do; both are kept because they reach two different callers of _cohorts (rows_complete and partial_window). The CLAUDE.md done-marker rename of the session chat was left to the orchestrating session."
+}

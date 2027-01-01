@@ -1,0 +1,18 @@
+PASSES  test_pins_cohorts.py | ...........                                                              [100%]
+KILLS  analyst_iv_diagnose/cohorts.py:32:15:int:0->1 | test_pins_cohorts.py | 1 failing: test_a_window_with_a_missing_cell_after_one_not_yet_observab
+KILLS  analyst_iv_diagnose/cohorts.py:33:26:int:1->0 | test_pins_cohorts.py | 1 failing: test_a_window_with_a_missing_cell_after_one_not_yet_observab
+KILLS  analyst_iv_diagnose/cohorts.py:127:12:int:0->1 | test_pins_cohorts.py | 2 failing: test_a_window_of_one_install_has_its_intervals[one-install-i, test_a_window_of_one_install_has_its_intervals[one-install-i
+KILLS  analyst_iv_diagnose/cohorts.py:170:33:cmp:LtE->Lt | test_pins_cohorts.py | 1 failing: test_the_older_pair_is_made_when_the_table_starts_on_the_las
+KILLS  analyst_iv_diagnose/cohorts.py:182:58:cond:comp-True | test_pins_cohorts.py | 1 failing: test_the_rows_of_a_table_split_two_ways_follow_its_columns_a
+KILLS  analyst_iv_diagnose/cohorts.py:196:32:int:0->1 | test_pins_cohorts.py | 1 failing: test_a_window_of_one_install_has_its_intervals[one-install-i
+KILLS  analyst_iv_diagnose/cohorts.py:197:35:int:0->1 | test_pins_cohorts.py | 1 failing: test_a_window_of_one_install_has_its_intervals[one-install-i
+KILLS  analyst_iv_diagnose/cohorts.py:212:24:boolop:Or->And | test_pins_cohorts.py | 3 failing: test_the_size_of_the_base_window_is_not_said_when_a_cohort_o, test_the_size_of_the_base_window_is_not_said_when_a_cohort_o, test_a_day_pair_over_7_day_cohorts_finds_no_cohort_of_its_da
+KILLS  analyst_iv_diagnose/cohorts.py:330:11:cond:if-False | test_pins_cohorts.py | 1 failing: test_a_row_is_left_out_of_the_installs_only_when_its_base_we
+KILLS  analyst_iv_diagnose/cohorts.py:330:28:int:0->1 | test_pins_cohorts.py | 2 failing: test_a_row_is_left_out_of_the_installs_only_when_its_base_we, test_a_row_is_left_out_of_the_installs_only_when_its_base_we
+KILLS  analyst_iv_diagnose/cohorts.py:378:49:elem:delete-0 | test_pins_cohorts.py | 1 failing: test_the_rows_of_a_table_split_two_ways_follow_its_columns_a
+KILLS  analyst_iv_diagnose/cohorts.py:415:15:cond:if-True | test_pins_cohorts.py | 1 failing: test_a_day_pair_over_7_day_cohorts_finds_no_cohort_of_its_da
+KILLS  analyst_iv_diagnose/cohorts.py:418:19:return:return-None | test_pins_cohorts.py | 1 failing: test_a_day_pair_over_7_day_cohorts_finds_no_cohort_of_its_da
+KILLS  analyst_iv_diagnose/cohorts.py:418:21:elem:delete-0 | test_pins_cohorts.py | 1 failing: test_a_day_pair_over_7_day_cohorts_finds_no_cohort_of_its_da
+KILLS  analyst_iv_diagnose/cohorts.py:418:33:elem:delete-1 | test_pins_cohorts.py | 1 failing: test_a_day_pair_over_7_day_cohorts_finds_no_cohort_of_its_da
+KILLS  analyst_iv_diagnose/cohorts.py:466:23:elem:delete-0 | test_pins_cohorts.py | 1 failing: test_a_row_the_base_window_lacks_fails_the_sum_and_is_named
+designated 16 not killed 0 idle 0

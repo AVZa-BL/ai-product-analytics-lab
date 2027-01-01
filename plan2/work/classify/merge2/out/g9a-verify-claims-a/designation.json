@@ -1,0 +1,90 @@
+[
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:376:67:elem:delete-3",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:444:29:elem:delete-1",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:444:51:elem:delete-3",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:453:79:elem:delete-9",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:456:37:elem:delete-2",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:456:66:elem:delete-4",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:708:69:cond:comp-True",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:711:70:cond:comp-True",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:714:68:cond:comp-True",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:719:70:cond:comp-True",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:723:23:elem:delete-0",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:736:47:elem:delete-1",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:754:61:elem:delete-2",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:898:18:elem:delete-1",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1029:11:cond:if-False",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1029:11:cond:if-True",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1029:16:cmp:Eq->NotEq",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1029:31:str:append-X",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1049:68:boolop:And->Or",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1086:29:boolop:And->Or",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1087:58:cmp:Lt->LtE",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1097:80:int:3->4",
+  "file": "test_pins_verify_claims.py"
+ }
+]

@@ -12,3 +12,15 @@ KILLS  analyst_iv_diagnose/diagnose.py:391:17:cond:ifexp-False | test_pins_diagn
 KILLS  analyst_iv_diagnose/diagnose.py:410:14:elem:delete-0 | test_pins_diagnose.py | 1 failing: test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_wi
 KILLS  analyst_iv_diagnose/diagnose.py:410:21:elem:delete-1 | test_pins_diagnose.py | 1 failing: test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_wi
 KILLS  analyst_iv_diagnose/diagnose.py:410:69:elem:delete-2 | test_pins_diagnose.py | 1 failing: test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_wi
+KILLS  analyst_iv_diagnose/diagnose.py:418:38:str:append-X | test_pins_diagnose.py | 1 failing: test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_wi
+KILLS  analyst_iv_diagnose/diagnose.py:418:62:elem:delete-1 | test_pins_diagnose.py | 1 failing: test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_wi
+KILLS  analyst_iv_diagnose/diagnose.py:429:67:cond:ifexp-True | test_pins_diagnose.py | 1 failing: test_a_cohort_of_no_installs_counts_nothing_and_does_not_sto
+KILLS  analyst_iv_diagnose/diagnose.py:481:19:elem:delete-0 | test_pins_diagnose.py | 1 failing: test_an_age_that_no_cohort_has_reached_names_the_first_windo
+KILLS  analyst_iv_diagnose/diagnose.py:485:24:cmp:Is->IsNot | test_pins_diagnose.py | 1 failing: test_an_age_that_no_cohort_has_reached_names_the_first_windo
+KILLS  analyst_iv_diagnose/diagnose.py:488:32:cmp:LtE->Lt | test_pins_diagnose.py | 1 failing: test_an_age_that_no_cohort_has_reached_names_the_first_windo
+KILLS  analyst_iv_diagnose/diagnose.py:511:31:cond:ifexp-True | test_pins_diagnose.py | 2 failing: test_installs_are_read_above_the_base_week_unless_the_headli, test_installs_are_read_above_the_base_week_unless_the_headli
+KILLS  analyst_iv_diagnose/diagnose.py:511:50:boolop:And->Or | test_pins_diagnose.py | 2 failing: test_installs_are_read_above_the_base_week_unless_the_headli, test_installs_are_read_above_the_base_week_unless_the_headli
+KILLS  analyst_iv_diagnose/diagnose.py:511:61:cmp:Lt->LtE | test_pins_diagnose.py | 1 failing: test_installs_are_read_above_the_base_week_unless_the_headli
+KILLS  analyst_iv_diagnose/diagnose.py:511:63:int:0->1 | test_pins_diagnose.py | 2 failing: test_installs_are_read_above_the_base_week_unless_the_headli, test_installs_are_read_above_the_base_week_unless_the_headli
+KILLS  analyst_iv_diagnose/diagnose.py:589:19:elem:delete-0 | test_pins_diagnose.py | 1 failing: test_a_segment_value_of_two_columns_is_counted_once_for_each
+designated 24 not killed 0 idle 0

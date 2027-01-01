@@ -1,0 +1,7 @@
+PASSES  test_pins_readers_docx.py | .....                                                                    [100%]
+KILLS  analyst_iv_diagnose/readers/docx.py:29:11:int:20000000->20000001 | test_pins_readers_docx.py | 1 failing: test_a_text_part_one_byte_over_20_mb_is_refused
+KILLS  analyst_iv_diagnose/readers/docx.py:32:26:elem:delete-2 | test_pins_readers_docx.py | 1 failing: test_text_that_a_tracked_move_left_or_arrived_in_is_a_tracke
+KILLS  analyst_iv_diagnose/readers/docx.py:32:36:elem:delete-3 | test_pins_readers_docx.py | 1 failing: test_text_that_a_tracked_move_left_or_arrived_in_is_a_tracke
+KILLS  analyst_iv_diagnose/readers/docx.py:55:20:cmp:Gt->GtE | test_pins_readers_docx.py | 1 failing: test_a_text_part_of_exactly_20_mb_is_read
+KILLS  analyst_iv_diagnose/readers/docx.py:63:8:elem:delete-4 | test_pins_readers_docx.py | 1 failing: test_a_zip_whose_text_part_is_encrypted_is_refused_as_unread
+designated 5 not killed 0 idle 0

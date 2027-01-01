@@ -1,0 +1,217 @@
+{
+ "group": "g11-reasons",
+ "files": [
+  "test_pins_verify_reasons.py"
+ ],
+ "dispositions": [
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:122:26:str:append-X",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_an_acquisition_reason_may_split_or_break_the_location_by_age[split-by]"
+   ],
+   "reason": "A listed split_by investigation of an acquisition reason is refused under the mutant; severity result."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:123:42:str:append-X",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_an_acquisition_reason_may_split_or_break_the_location_by_age[break-location-by-age]"
+   ],
+   "reason": "A listed break_location_by_age investigation is refused under the mutant; severity result."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:204:16:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_a_hypothesis_with_no_cause_kind_is_refused_for_its_other_faults_too"
+   ],
+   "reason": "With no cause kind the other D15 faults of the sentence (the missing check) are dropped from the repair feedback; severity format, pinned by the line that starts 'D15 a hypothesis needs a check'."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:250:42:boolop:Or->And",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_a_refused_action_names_the_actions_that_the_run_allows[some]",
+    "tests/test_pins_verify_reasons.py::test_a_refused_action_names_the_actions_that_the_run_allows[none]"
+   ],
+   "reason": "The list of allowed actions (and the 'none' fallback) that a refused action names to the model is wrong under 'and'; severity format, pinned on the list itself, not the prose."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:293:15:cond:if-True",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_a_cited_entry_that_a_condition_reads_is_the_one_of_the_event_and_the_parameter[the-overlaps-of-another-event]",
+    "tests/test_pins_verify_reasons.py::test_a_cited_entry_that_a_condition_reads_is_the_one_of_the_event_and_the_parameter[another-parameter-than-L]",
+    "tests/test_pins_verify_reasons.py::test_a_cited_entry_that_a_condition_reads_is_the_one_of_the_event_and_the_parameter[the-gate-of-another-event]",
+    "tests/test_pins_verify_reasons.py::test_a_cited_entry_that_a_condition_reads_is_the_one_of_the_event_and_the_parameter[the-lag-of-another-event]"
+   ],
+   "reason": "_stands ignores its key filters so a cited entry of another event or parameter satisfies conditions 5, the gate cite and the lag cite; severity result, one case per call site (each case also kills only its own dropped-keyword variant, checked by hand)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:314:79:cond:comp-True",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_a_share_of_all_is_held_out_of_new_players"
+   ],
+   "reason": "For the segment all the scope of a holdout is built with two spaces, so the prompt's 'new players' holdout is refused; severity result."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:322:26:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_the_clause_of_what_could_not_be_checked_names_the_phrases_of_the_gate[a-clause-of-no-name-is-no-statement]"
+   ],
+   "reason": "A could-not-be-checked clause with no name is accepted as the statement of what was not checked; severity result."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:327:14:cmp:Gt->GtE",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_the_clause_of_what_could_not_be_checked_names_the_phrases_of_the_gate[a-clause-of-no-name-is-no-statement]"
+   ],
+   "reason": "named >= 0 is always true, so the nameless clause is accepted (same effect as 322:26); severity result."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:327:16:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_the_clause_of_what_could_not_be_checked_names_the_phrases_of_the_gate[one-name-is-enough]"
+   ],
+   "reason": "named > 1 refuses a clause of one name (the only phrase of gate.unread) and raises a false condition 6; severity result."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:338:46:cond:comp-True",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[the-days-of-another-segment-are-not-read]"
+   ],
+   "reason": "_installs_allowed reads the installs of every segment, not of the scope, so a scope with only weeks is taken to allow the statement; severity result."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:338:58:cmp:Eq->NotEq",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[the-days-of-another-segment-are-not-read]"
+   ],
+   "reason": "With != the allowed clause is taken from the other segments, inverting it for a scope whose installs differ; severity result."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:339:16:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[days-below-read]",
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[not-whole]",
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[of-another-segment]"
+   ],
+   "reason": "Without first_day_below_base a scope that fell counts as reading only the weeks, so the daily not-read clause is accepted; severity result."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:339:38:elem:delete-1",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[days-above-read]"
+   ],
+   "reason": "Without first_day_above_base a rising scope counts as reading only the weeks; severity result."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:339:7:cond:if-False",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[days-below-read]",
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[days-above-read]",
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[not-whole]",
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[of-another-segment]"
+   ],
+   "reason": "With if False the statement is never the allowed clause, so the daily not-read clause is accepted where the days are read; severity result."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:437:89:int:1->0",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_the_first_clause_of_a_free_text_action_states_nothing_that_a_later_clause_must"
+   ],
+   "reason": "The first clause of a free-text action must count for none of the required clauses (a slice boundary fixed by the D16 contract and the docstring); minor, kept because it is a boundary and a fence of the free first clause, reachable through an event named log."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:453:58:boolop:And->Or",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[not-whole]",
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[of-another-segment]"
+   ],
+   "reason": "A fitting rival's installs clause must start with the scope's segment and fit the whole shape; with or either half alone counts (neither half is pinned by the existing tests, checked by hand); severity result."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:456:51:cond:ifexp-False",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[days-below-read]",
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[days-above-read]",
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[not-whole]",
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[of-another-segment]"
+   ],
+   "reason": "The repair line writes None where the ledger allows the statement; severity format, pinned by the clause between the backticks, not by the sentence."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:456:51:cond:ifexp-True",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[only-the-weeks-read]"
+   ],
+   "reason": "The repair line always tells the model to write the installs statement, also where only the daily not-read clause is allowed; severity format, pinned by the clause between the backticks."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:456:60:cmp:Is->IsNot",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[days-below-read]",
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[days-above-read]",
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[only-the-weeks-read]",
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[not-whole]",
+    "tests/test_pins_verify_reasons.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[of-another-segment]"
+   ],
+   "reason": "Inverted condition: the repair line names the wrong clause in every case; severity format, pinned by the clause between the backticks."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:458:49:cond:comp-True",
+   "disposition": "test",
+   "file": "test_pins_verify_reasons.py",
+   "tests": [
+    "tests/test_pins_verify_reasons.py::test_the_clause_of_what_could_not_be_checked_names_the_phrases_of_the_gate[a-phrase-named-in-another-clause-is-not-named-as-not-checked]"
+   ],
+   "reason": "A phrase of gate.unread counts as named when any clause holds it, not only a clause of the shape '<names> could not be checked', so condition 6 is not raised; severity result."
+  }
+ ],
+ "changes": [
+  "Gave the two cases of test_an_acquisition_reason_may_split_or_break_the_location_by_age the ids split-by and break-location-by-age (an id with a space made chk_merged.py print a false IDLE for the split_by case).",
+  "Renamed the helper held to gated, because tests/test_verify_reasons.py has an unrelated helper named held (a ledger).",
+  "Cut the two-line docstring of the installs-clause test to one line.",
+  "Kept all 20 dispositions as test (all 20 ids match rows.json; 19 are severity result or format; 437:89 is minor and kept as a slice boundary and a fence of the free first clause)."
+ ],
+ "issues_left": [
+  "The cited-entry test pins the ev= keyword at the overlaps, lag and gate call sites and name=L, but not ev= of the overlaps_in_scope call (verify_reasons.py:435); a hand mutant there survives. It is not one of the 20 designated mutants, so no case was added.",
+  "The local helper relation() repeats a two-line helper that tests/test_log_pipeline.py and tests/test_event_frames.py also define; importing it would pull in a heavy test module."
+ ],
+ "chk": "test_pins_verify_reasons.py: designated 20 not killed 0 idle 0",
+ "notes": "Independent check: the id list equals rows.json (20 of 20, each once); chk_merged.py ran the file twice on the original (20 passed), all 20 designated mutants print KILLS, idle 0. ruff check and ruff format --check clean; the file runs in about 27 seconds. Hand mutants on the merged file plus tests/test_reasons_step5.py and tests/test_verify_reasons.py: dropping ev= at verify_reasons.py:434, 365 or 528, or name=L at 436, fails only its own case of the cited-entry test, so each of the four cases pins a distinct call site that the existing suite leaves unpinned (the designated mutant 293:15 would need one case only; the other three are kept on that evidence). No import from a test_gap_ file. No whole prose sentence is matched: the tests read line heads (typed test, condition 6, D16 action monitor is not allowed), the clause between backticks, or the fragment may be incomplete. Unverified: the whole suite was not re-run, and other mutants on these lines that the tool did not generate were not checked."
+}

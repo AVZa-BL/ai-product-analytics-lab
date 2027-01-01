@@ -165,16 +165,24 @@ def test_a_frame_reads_the_entries_of_the_window_that_its_sentence_declares(
     assert refused(found, f"D13 frame slot: {what} has no entry")
 
 
-def test_the_filter_of_a_sentence_that_declares_no_window_reads_the_installs_of_w1() -> None:
-    assert binding(f"iOS 3.4 {filter_frame()}.", cites=FILTER, windows=None) == []
-
-
-def test_a_sentence_with_no_window_reads_its_installs_statement_in_w1() -> None:
-    found = binding(
-        STATEMENT + ".", [], event=None, kind="describes", section="where", windows=None
-    )
-
-    assert found == []
+@pytest.mark.parametrize(
+    ("text", "cites", "fields"),
+    [
+        pytest.param(
+            f"iOS 3.4 {filter_frame()}.", FILTER, {}, id="the-filter-of-an-event-sentence"
+        ),
+        pytest.param(
+            f"{STATEMENT}.",
+            [],
+            {"event": None, "kind": "describes", "section": "where"},
+            id="a-statement-of-no-event",
+        ),
+    ],
+)
+def test_a_sentence_that_declares_no_window_reads_its_installs_statement_in_w1(
+    text: str, cites: list[str], fields: dict[str, Any]
+) -> None:
+    assert binding(text, cites, windows=None, **fields) == []
 
 
 @pytest.mark.parametrize("kind", ["coincides", "describes"])
@@ -213,17 +221,15 @@ def test_an_installs_statement_whose_first_day_the_ledger_withholds_is_refused()
 
     found = check_binding(report, held, fixture("case").closed)
 
-    assert [p.message for p in found if p.code == "D13"] == [
-        "frame slot: the first day has no entry in the ledger to be read against"
-    ]
+    assert refused(
+        [f"{p.code} {p.message}" for p in found], "D13 frame slot: the first day has no entry"
+    )
 
 
 # --- D13: the lines that go back to the model --------------------------------------------------
 
 
-def test_an_unrecognised_installs_clause_is_refused_with_the_three_shapes_that_can_be_written() -> (
-    None
-):
+def test_an_unrecognised_installs_clause_is_told_the_three_shapes_that_can_be_written() -> None:
     found = binding(f"iOS 3.4 {filter_frame(installs='the installs were fine')}.", cites=FILTER)
 
     (line,) = [line for line in found if line.startswith("D13 installs clause")]
@@ -246,7 +252,7 @@ def test_an_apposition_that_no_comma_closes_is_read_to_the_last_of_its_words() -
 @pytest.mark.parametrize(
     ("text", "said"),
     [
-        ("iOS 3.4.", "no frame at all of D13 stands at ``"),
+        ("iOS 3.4.", "no frame at all of D13"),
         ("iOS 3.4 is dated 2026-11-19 and fell.", "no frame of D13 stands at `fell`"),
         ("iOS 3.4 is dated 2026-11-19,", "`,` follows a frame"),
     ],

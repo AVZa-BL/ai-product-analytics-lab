@@ -1,0 +1,258 @@
+[
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:376:67:elem:delete-3",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:444:29:elem:delete-1",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:444:51:elem:delete-3",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:453:79:elem:delete-9",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:456:37:elem:delete-2",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:456:66:elem:delete-4",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:708:69:cond:comp-True",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:711:70:cond:comp-True",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:714:68:cond:comp-True",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:719:70:cond:comp-True",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:723:23:elem:delete-0",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:736:47:elem:delete-1",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:754:61:elem:delete-2",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:898:18:elem:delete-1",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1029:11:cond:if-False",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1029:11:cond:if-True",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1029:16:cmp:Eq->NotEq",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1029:31:str:append-X",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1049:68:boolop:And->Or",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1086:29:boolop:And->Or",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1087:58:cmp:Lt->LtE",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1097:80:int:3->4",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1113:53:elem:delete-1",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1113:64:str:append-X",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1131:52:cond:ifexp-True",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1151:39:str:append-X",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1151:7:cond:if-False",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1152:8:call:pass",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1224:48:cmp:GtE->Gt",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1225:57:cmp:LtE->Lt",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1235:24:cmp:Lt->LtE",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1235:26:int:0->1",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1236:29:cmp:Lt->LtE",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1236:31:int:0->1",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1246:11:cond:if-False",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1246:49:arith:Mult->Div",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1248:11:cond:if-True",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1256:11:cond:if-True",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1256:28:boolop:And->Or",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1257:56:cmp:Lt->LtE",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1280:65:int:0->1",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1329:50:boolop:And->Or",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1452:22:cmp:Gt->GtE",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_claims.py:1455:54:int:0->1",
+  "file": "test_pins_verify_claims.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:122:26:str:append-X",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:123:42:str:append-X",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:204:16:elem:delete-0",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:250:42:boolop:Or->And",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:293:15:cond:if-True",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:314:79:cond:comp-True",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:322:26:int:0->1",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:327:14:cmp:Gt->GtE",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:327:16:int:0->1",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:338:46:cond:comp-True",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:338:58:cmp:Eq->NotEq",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:339:16:elem:delete-0",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:339:38:elem:delete-1",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:339:7:cond:if-False",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:437:89:int:1->0",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:453:58:boolop:And->Or",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:456:51:cond:ifexp-False",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:456:51:cond:ifexp-True",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:456:60:cmp:Is->IsNot",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:458:49:cond:comp-True",
+  "file": "test_pins_verify_reasons.py"
+ }
+]

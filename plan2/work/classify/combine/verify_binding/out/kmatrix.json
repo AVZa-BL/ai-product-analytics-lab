@@ -1,0 +1,167 @@
+{
+ "analyst_iv_diagnose/verify_binding.py:112:38:elem:delete-2": [
+  "tests/test_pins_verify_binding.py::test_an_apposition_may_use_the_small_words_that_join_the_events_own[the]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:112:79:elem:delete-8": [
+  "tests/test_pins_verify_binding.py::test_an_apposition_may_use_the_small_words_that_join_the_events_own[on]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:128:28:elem:delete-0": [
+  "tests/test_pins_verify_binding.py::test_the_effects_line_names_the_entries_the_sentence_cites[a-rate-effect]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:254:21:cond:ifexp-False": [
+  "tests/test_pins_verify_binding.py::test_a_problem_line_tells_the_model_what_it_declared_and_what_is_allowed[a-declared-field-that-is-none]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:257:45:bool:True->False": [
+  "tests/test_pins_verify_binding.py::test_a_problem_line_tells_the_model_what_it_declared_and_what_is_allowed[an-event-named-by-its-name-in-another-case]",
+  "tests/test_pins_verify_binding.py::test_a_problem_line_tells_the_model_what_it_declared_and_what_is_allowed[an-event-named-by-its-id-in-another-case]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:383:28:int:1->0": [
+  "tests/test_pins_verify_binding.py::test_a_problem_line_tells_the_model_what_it_declared_and_what_is_allowed[the-one-entry-a-section-cites]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:480:31:cond:comp-True": [
+  "tests/test_pins_verify_binding.py::test_a_line_is_given_only_where_its_rule_reads[a-true-enumeration-only-the-own-change-of-a-segment-is-read]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:480:51:boolop:And->Or": [
+  "tests/test_pins_verify_binding.py::test_a_line_is_given_only_where_its_rule_reads[a-true-enumeration-only-the-own-change-of-a-segment-is-read]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:505:16:str:append-X": [
+  "tests/test_pins_verify_binding.py::test_a_line_is_given_only_where_its_rule_reads[a-true-enumeration-no-split-at-an-age-is-read]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:527:58:int:0->1": [
+  "tests/test_pins_verify_binding.py::test_a_line_is_given_only_where_its_rule_reads[a-true-enumeration-a-segment-at-zero-has-not-fallen]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:527:85:cmp:Gt->GtE": [
+  "tests/test_pins_verify_binding.py::test_a_line_is_given_only_where_its_rule_reads[a-true-enumeration-a-segment-at-zero-has-not-risen]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:529:21:cond:ifexp-False": [
+  "tests/test_pins_verify_binding.py::test_a_problem_line_tells_the_model_what_it_declared_and_what_is_allowed[the-verb-of-an-enumeration-that-fell]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:529:21:cond:ifexp-True": [
+  "tests/test_pins_verify_binding.py::test_a_problem_line_tells_the_model_what_it_declared_and_what_is_allowed[the-verb-of-an-enumeration-that-rose]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:584:43:cond:comp-True": [
+  "tests/test_pins_verify_binding.py::test_a_line_is_given_only_where_its_rule_reads[the-words-are-read-against-the-first-share-that-is-not-withheld]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:633:39:str:append-X": [
+  "tests/test_pins_verify_binding.py::test_a_line_is_given_only_where_its_rule_reads[a-sentence-about-the-total-is-asked-for-no-range-of-a-segment]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:652:55:cond:ifexp-True": [
+  "tests/test_pins_verify_binding.py::test_a_line_is_given_only_where_its_rule_reads[only-a-hypothesis-is-asked-for-the-entries-its-prediction-reads]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:710:62:boolop:Or->And": [
+  "tests/test_pins_verify_binding.py::test_the_effects_line_names_the_entries_the_sentence_cites[none]",
+  "tests/test_pins_verify_binding.py::test_the_effects_line_names_the_entries_the_sentence_cites[a-rate-effect]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:735:11:cond:comp-True": [
+  "tests/test_pins_verify_binding.py::test_a_line_is_given_only_where_its_rule_reads[the-two-shares-are-those-of-the-declared-segment]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:736:8:boolop:And->Or": [
+  "tests/test_pins_verify_binding.py::test_a_line_is_given_only_where_its_rule_reads[the-two-shares-are-those-of-the-declared-segment]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:769:34:cond:ifexp-False": [
+  "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects_of_its_split[the-effects-of-another-split-than-the-reversal-entry's]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:769:34:cond:ifexp-True": [
+  "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects_of_its_split[no-reversal-entry]",
+  "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects_of_its_split[no-reversal-entry-and-one-effect]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:769:63:int:0->1": [
+  "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects_of_its_split[no-reversal-entry-and-one-effect]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:771:38:boolop:And->Or": [
+  "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects_of_its_split[another-statistic-of-the-movement]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:771:7:cond:if-False": [
+  "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects_of_its_split[another-statistic-of-the-movement]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:772:8:call:pass": [
+  "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects_of_its_split[another-statistic-of-the-movement]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:773:7:cond:if-False": [
+  "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects_of_its_split[no-reversal-entry]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:774:8:call:pass": [
+  "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects_of_its_split[no-reversal-entry]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:775:65:cond:comp-True": [
+  "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects_of_its_split[the-effects-of-another-split-than-the-reversal-entry's]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:776:8:call:pass": [
+  "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects_of_its_split[the-effects-of-another-split-than-the-reversal-entry's]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:803:27:cmp:Lt->LtE": [
+  "tests/test_pins_verify_binding.py::test_a_rate_term_of_zero_is_no_contradiction_of_the_word_rose_of_the_reversal_form"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:835:39:boolop:And->Or": [
+  "tests/test_pins_verify_binding.py::test_a_retention_sentence_cites_the_definition_entry_and_no_other_of_the_retention"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:889:11:cond:if-False": [
+  "tests/test_pins_verify_binding.py::test_a_frame_is_refused_where_the_entry_of_a_slot_is_not_the_one_it_reads[the-lag-of-a-relation-is-written-for-W1-only]",
+  "tests/test_pins_verify_binding.py::test_a_frame_is_refused_where_the_entry_of_a_slot_is_not_the_one_it_reads[the-counts-of-the-candidates-are-written-for-W1-only]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:889:60:elem:delete-0": [
+  "tests/test_pins_verify_binding.py::test_a_frame_is_refused_where_the_entry_of_a_slot_is_not_the_one_it_reads[the-lag-of-a-relation-is-written-for-W1-only]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:889:83:str:append-X": [
+  "tests/test_pins_verify_binding.py::test_a_frame_is_refused_where_the_entry_of_a_slot_is_not_the_one_it_reads[the-counts-of-the-candidates-are-written-for-W1-only]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:985:7:cond:if-False": [
+  "tests/test_pins_verify_binding.py::test_a_frame_is_refused_where_the_entry_of_a_slot_is_not_the_one_it_reads[the-date-of-an-f6-frame-is-the-date-of-the-event]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1047:7:cond:if-False": [
+  "tests/test_pins_verify_binding.py::test_a_refusal_of_a_frame_says_what_the_model_can_write_and_what_stands_where_it_fails[an-unrecognised-installs-clause-is-told-the-three-shapes]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1067:83:boolop:Or->And": [
+  "tests/test_pins_verify_binding.py::test_an_installs_statement_is_read_in_the_window_and_the_series_that_holds_it[filter-with-no-window]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1109:8:call:pass": [
+  "tests/test_pins_verify_binding.py::test_an_installs_statement_whose_first_day_the_ledger_withholds_is_refused"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1134:64:cond:comp-True": [
+  "tests/test_pins_verify_binding.py::test_the_contrast_frame_reads_the_contrast_of_the_event_for_a_sentence_of_no_segment"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1233:25:elem:delete-0": [
+  "tests/test_pins_verify_binding.py::test_an_installs_statement_is_read_in_the_window_and_the_series_that_holds_it[installs-clause-of-a-describes-sentence]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1233:48:str:append-X": [
+  "tests/test_pins_verify_binding.py::test_an_installs_statement_is_read_in_the_window_and_the_series_that_holds_it[installs-clause-of-a-coincides-sentence]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1238:89:boolop:Or->And": [
+  "tests/test_pins_verify_binding.py::test_an_installs_statement_is_read_in_the_window_and_the_series_that_holds_it[statement-of-no-event-with-no-window]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1272:29:cond:ifexp-False": [
+  "tests/test_pins_verify_binding.py::test_an_apposition_that_no_comma_closes_is_read_to_the_last_of_its_words"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-False": [
+  "tests/test_pins_verify_binding.py::test_a_refusal_of_a_frame_says_what_the_model_can_write_and_what_stands_where_it_fails[a-word-that-is-no-frame]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-True": [
+  "tests/test_pins_verify_binding.py::test_a_refusal_of_a_frame_says_what_the_model_can_write_and_what_stands_where_it_fails[nothing-after-the-name]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1288:37:cmp:Lt->LtE": [
+  "tests/test_pins_verify_binding.py::test_a_refusal_of_a_frame_says_what_the_model_can_write_and_what_stands_where_it_fails[nothing-after-the-name]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1292:70:arith:Add->Sub": [
+  "tests/test_pins_verify_binding.py::test_a_refusal_of_a_frame_says_what_the_model_can_write_and_what_stands_where_it_fails[a-word-that-is-no-frame]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1305:38:cmp:GtE->Gt": [
+  "tests/test_pins_verify_binding.py::test_a_refusal_of_a_frame_says_what_the_model_can_write_and_what_stands_where_it_fails[a-join-that-ends-the-sentence]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1309:46:arith:Add->Sub": [
+  "tests/test_pins_verify_binding.py::test_a_refusal_of_a_frame_says_what_the_model_can_write_and_what_stands_where_it_fails[a-join-that-ends-the-sentence]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1328:83:cmp:Eq->NotEq": [
+  "tests/test_pins_verify_binding.py::test_a_retention_metric_is_one_the_ledger_defines_by_a_definition_entry[a-metric-with-a-definition-entry]",
+  "tests/test_pins_verify_binding.py::test_a_retention_metric_is_one_the_ledger_defines_by_a_definition_entry[a-metric-with-none]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1337:55:boolop:And->Or": [
+  "tests/test_pins_verify_binding.py::test_only_a_cited_brief_paragraph_lends_its_words_to_a_quotation[a-quotation-of-a-cited-event-is-checked-like-any-text]",
+  "tests/test_pins_verify_binding.py::test_only_a_cited_brief_paragraph_lends_its_words_to_a_quotation[a-cite-the-ledger-lacks-is-for-the-evidence-check]"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1357:30:arith:Sub->Add": [
+  "tests/test_pins_verify_binding.py::test_the_line_that_counts_the_rest_says_how_many_and_has_the_code_of_the_first_left_out"
+ ],
+ "analyst_iv_diagnose/verify_binding.py:1358:75:int:0->1": [
+  "tests/test_pins_verify_binding.py::test_the_line_that_counts_the_rest_says_how_many_and_has_the_code_of_the_first_left_out"
+ ]
+}

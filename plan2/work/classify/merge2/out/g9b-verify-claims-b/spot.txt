@@ -1,0 +1,19 @@
+== analyst_iv_diagnose/verify_claims.py:1246:11:cond:if-False
+applied analyst_iv_diagnose/verify_claims.py:1246:11:cond:if-False
+FAILED tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[0-fall]
+FAILED tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[figure-held-with-both-signs]
+reset 1 file(s)
+== analyst_iv_diagnose/verify_claims.py:1246:49:arith:Mult->Div
+applied analyst_iv_diagnose/verify_claims.py:1246:49:arith:Mult->Div
+FAILED tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[0-fall]
+FAILED tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[figure-held-with-both-signs]
+reset 1 file(s)
+== analyst_iv_diagnose/verify_claims.py:1131:52:cond:ifexp-True
+applied analyst_iv_diagnose/verify_claims.py:1131:52:cond:ifexp-True
+FAILED tests/test_pins_verify_claims.py::test_the_d19_phrases_are_refused_at_their_contrast_and_binomial_edges[binomial-noise-only-opens-its-own-line]
+reset 1 file(s)
+== analyst_iv_diagnose/verify_claims.py:1151:7:cond:if-False
+applied analyst_iv_diagnose/verify_claims.py:1151:7:cond:if-False
+FAILED tests/test_pins_verify_claims.py::test_the_d19_phrases_are_refused_at_their_contrast_and_binomial_edges[the-phrase-is-refused-beside-a-contrast]
+reset 1 file(s)
+SPOTDONE

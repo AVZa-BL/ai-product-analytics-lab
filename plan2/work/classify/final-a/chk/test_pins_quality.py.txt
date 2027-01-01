@@ -1,0 +1,17 @@
+PASSES  test_pins_quality.py | .........                                                                [100%]
+KILLS  analyst_iv_diagnose/quality.py:251:30:elem:delete-0 | test_pins_quality.py | 1 failing: test_the_partial_window_of_a_retention_headline_counts_the_c
+KILLS  analyst_iv_diagnose/quality.py:285:34:str:append-X | test_pins_quality.py | 1 failing: test_a_table_of_seven_day_cohorts_holds_one_cohort_per_windo
+KILLS  analyst_iv_diagnose/quality.py:285:7:cond:if-False | test_pins_quality.py | 1 failing: test_a_table_of_seven_day_cohorts_holds_one_cohort_per_windo
+KILLS  analyst_iv_diagnose/quality.py:286:15:return:return-None | test_pins_quality.py | 1 failing: test_a_table_of_seven_day_cohorts_holds_one_cohort_per_windo
+KILLS  analyst_iv_diagnose/quality.py:286:17:elem:delete-0 | test_pins_quality.py | 1 failing: test_a_table_of_seven_day_cohorts_holds_one_cohort_per_windo
+KILLS  analyst_iv_diagnose/quality.py:286:29:elem:delete-1 | test_pins_quality.py | 1 failing: test_a_table_of_seven_day_cohorts_holds_one_cohort_per_windo
+KILLS  analyst_iv_diagnose/quality.py:305:50:elem:delete-1 | test_pins_quality.py | 1 failing: test_rows_complete_reads_the_retention_table_beside_a_breakd
+KILLS  analyst_iv_diagnose/quality.py:321:52:cond:comp-True | test_pins_quality.py | 1 failing: test_rows_complete_reads_the_retention_table_beside_a_breakd
+KILLS  analyst_iv_diagnose/quality.py:356:35:elem:delete-0 | test_pins_quality.py | 1 failing: test_a_retention_table_with_no_all_row_fails_rows_complete_f
+KILLS  analyst_iv_diagnose/quality.py:357:23:elem:delete-0 | test_pins_quality.py | 1 failing: test_a_retention_table_with_no_all_row_fails_rows_complete_f
+KILLS  analyst_iv_diagnose/quality.py:395:20:cond:ifexp-False | test_pins_quality.py | 1 failing: test_a_retention_table_with_no_all_row_fails_rows_complete_f
+KILLS  analyst_iv_diagnose/quality.py:537:58:int:0->1 | test_pins_quality.py | 1 failing: test_parts_sum_to_total_names_the_first_failure_and_the_brea
+KILLS  analyst_iv_diagnose/quality.py:542:29:str:append-X | test_pins_quality.py | 1 failing: test_parts_sum_to_total_names_the_first_failure_and_the_brea
+KILLS  analyst_iv_diagnose/quality.py:543:61:int:0->1 | test_pins_quality.py | 1 failing: test_parts_sum_to_total_names_the_first_failure_and_the_brea
+KILLS  analyst_iv_diagnose/quality.py:576:89:int:0->1 | test_pins_quality.py | 1 failing: test_a_total_row_with_no_parts_does_not_sum
+designated 15 not killed 0 idle 0

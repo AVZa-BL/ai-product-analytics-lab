@@ -1,0 +1,27 @@
+[
+ {
+  "name": "g9a-verify-claims-a",
+  "modules": [
+   "verify_claims.py"
+  ],
+  "n": 22,
+  "n_record": 0
+ },
+ {
+  "name": "g9b-verify-claims-b",
+  "modules": [
+   "verify_claims.py"
+  ],
+  "n": 22,
+  "n_record": 0
+ },
+ {
+  "name": "g10-figures-gates",
+  "modules": [
+   "verify_figures.py",
+   "verify_gates.py"
+  ],
+  "n": 22,
+  "n_record": 0
+ }
+]

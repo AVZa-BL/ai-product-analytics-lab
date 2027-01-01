@@ -1,0 +1,47 @@
+PASSES  test_pins_verify_claims.py | ..................................                                       [100%]
+KILLS  analyst_iv_diagnose/verify_claims.py:376:67:elem:delete-3 | test_pins_verify_claims.py | 1 failing: test_a_problem_names_the_phrase_of_the_list_and_not_the_shor
+KILLS  analyst_iv_diagnose/verify_claims.py:444:29:elem:delete-1 | test_pins_verify_claims.py | 1 failing: test_every_agree_word_of_the_premise_is_met_by_an_agreement_
+KILLS  analyst_iv_diagnose/verify_claims.py:444:51:elem:delete-3 | test_pins_verify_claims.py | 1 failing: test_every_agree_word_of_the_premise_is_met_by_an_agreement_
+KILLS  analyst_iv_diagnose/verify_claims.py:453:79:elem:delete-9 | test_pins_verify_claims.py | 1 failing: test_a_direction_word_is_read_against_its_figure_or_the_chan
+KILLS  analyst_iv_diagnose/verify_claims.py:456:37:elem:delete-2 | test_pins_verify_claims.py | 1 failing: test_a_direction_word_is_read_against_its_figure_or_the_chan
+KILLS  analyst_iv_diagnose/verify_claims.py:456:66:elem:delete-4 | test_pins_verify_claims.py | 1 failing: test_a_direction_word_is_read_against_its_figure_or_the_chan
+KILLS  analyst_iv_diagnose/verify_claims.py:708:69:cond:comp-True | test_pins_verify_claims.py | 1 failing: test_a_word_of_a_split_list_is_refused_once_and_under_its_ow
+KILLS  analyst_iv_diagnose/verify_claims.py:711:70:cond:comp-True | test_pins_verify_claims.py | 1 failing: test_a_word_of_a_split_list_is_refused_once_and_under_its_ow
+KILLS  analyst_iv_diagnose/verify_claims.py:714:68:cond:comp-True | test_pins_verify_claims.py | 1 failing: test_a_word_of_a_split_list_is_refused_once_and_under_its_ow
+KILLS  analyst_iv_diagnose/verify_claims.py:719:70:cond:comp-True | test_pins_verify_claims.py | 1 failing: test_a_hypothesis_that_cites_a_lifecycle_entry_may_write_a_h
+KILLS  analyst_iv_diagnose/verify_claims.py:723:23:elem:delete-0 | test_pins_verify_claims.py | 1 failing: test_churn_as_well_as_churned_needs_the_late_arriving_data_c
+KILLS  analyst_iv_diagnose/verify_claims.py:736:47:elem:delete-1 | test_pins_verify_claims.py | 1 failing: test_a_sentence_that_writes_mix_effects_is_read_as_if_it_quo
+KILLS  analyst_iv_diagnose/verify_claims.py:754:61:elem:delete-2 | test_pins_verify_claims.py | 1 failing: test_the_d19_phrases_are_read_at_their_contrast_interval_and
+KILLS  analyst_iv_diagnose/verify_claims.py:898:18:elem:delete-1 | test_pins_verify_claims.py | 1 failing: test_a_looks_phrase_needs_the_m_entry_as_well_as_the_k_entry
+KILLS  analyst_iv_diagnose/verify_claims.py:1029:11:cond:if-False | test_pins_verify_claims.py | 1 failing: test_a_word_of_a_split_list_is_refused_once_and_under_its_ow
+KILLS  analyst_iv_diagnose/verify_claims.py:1029:11:cond:if-True | test_pins_verify_claims.py | 1 failing: test_a_word_of_a_split_list_is_refused_once_and_under_its_ow
+KILLS  analyst_iv_diagnose/verify_claims.py:1029:16:cmp:Eq->NotEq | test_pins_verify_claims.py | 2 failing: test_a_word_of_a_split_list_is_refused_once_and_under_its_ow, test_a_word_of_a_split_list_is_refused_once_and_under_its_ow
+KILLS  analyst_iv_diagnose/verify_claims.py:1029:31:str:append-X | test_pins_verify_claims.py | 1 failing: test_a_word_of_a_split_list_is_refused_once_and_under_its_ow
+KILLS  analyst_iv_diagnose/verify_claims.py:1049:68:boolop:And->Or | test_pins_verify_claims.py | 1 failing: test_an_absence_form_reads_only_the_onset_day_count_of_the_c
+KILLS  analyst_iv_diagnose/verify_claims.py:1086:29:boolop:And->Or | test_pins_verify_claims.py | 1 failing: test_the_d19_phrases_are_read_at_their_contrast_interval_and
+KILLS  analyst_iv_diagnose/verify_claims.py:1087:58:cmp:Lt->LtE | test_pins_verify_claims.py | 1 failing: test_the_d19_phrases_are_read_at_their_contrast_interval_and
+KILLS  analyst_iv_diagnose/verify_claims.py:1097:80:int:3->4 | test_pins_verify_claims.py | 1 failing: test_the_d19_phrases_are_read_at_their_contrast_interval_and
+KILLS  analyst_iv_diagnose/verify_claims.py:1113:53:elem:delete-1 | test_pins_verify_claims.py | 1 failing: test_the_d19_phrases_are_read_at_their_contrast_interval_and
+KILLS  analyst_iv_diagnose/verify_claims.py:1113:64:str:append-X | test_pins_verify_claims.py | 1 failing: test_the_d19_phrases_are_read_at_their_contrast_interval_and
+KILLS  analyst_iv_diagnose/verify_claims.py:1131:52:cond:ifexp-True | test_pins_verify_claims.py | 1 failing: test_the_d19_phrases_are_read_at_their_contrast_interval_and
+KILLS  analyst_iv_diagnose/verify_claims.py:1151:39:str:append-X | test_pins_verify_claims.py | 1 failing: test_the_d19_phrases_are_read_at_their_contrast_interval_and
+KILLS  analyst_iv_diagnose/verify_claims.py:1151:7:cond:if-False | test_pins_verify_claims.py | 1 failing: test_the_d19_phrases_are_read_at_their_contrast_interval_and
+KILLS  analyst_iv_diagnose/verify_claims.py:1152:8:call:pass | test_pins_verify_claims.py | 1 failing: test_the_d19_phrases_are_read_at_their_contrast_interval_and
+KILLS  analyst_iv_diagnose/verify_claims.py:1224:48:cmp:GtE->Gt | test_pins_verify_claims.py | 1 failing: test_a_direction_word_is_read_against_its_figure_or_the_chan
+KILLS  analyst_iv_diagnose/verify_claims.py:1225:57:cmp:LtE->Lt | test_pins_verify_claims.py | 1 failing: test_a_direction_word_is_read_against_its_figure_or_the_chan
+KILLS  analyst_iv_diagnose/verify_claims.py:1235:24:cmp:Lt->LtE | test_pins_verify_claims.py | 1 failing: test_a_direction_word_is_read_against_its_figure_or_the_chan
+KILLS  analyst_iv_diagnose/verify_claims.py:1235:26:int:0->1 | test_pins_verify_claims.py | 1 failing: test_a_direction_word_is_read_against_its_figure_or_the_chan
+KILLS  analyst_iv_diagnose/verify_claims.py:1236:29:cmp:Lt->LtE | test_pins_verify_claims.py | 1 failing: test_a_direction_word_is_read_against_its_figure_or_the_chan
+KILLS  analyst_iv_diagnose/verify_claims.py:1236:31:int:0->1 | test_pins_verify_claims.py | 1 failing: test_a_direction_word_is_read_against_its_figure_or_the_chan
+KILLS  analyst_iv_diagnose/verify_claims.py:1246:11:cond:if-False | test_pins_verify_claims.py | 2 failing: test_a_direction_word_is_read_against_its_figure_or_the_chan, test_a_direction_word_is_read_against_its_figure_or_the_chan
+KILLS  analyst_iv_diagnose/verify_claims.py:1246:49:arith:Mult->Div | test_pins_verify_claims.py | 2 failing: test_a_direction_word_is_read_against_its_figure_or_the_chan, test_a_direction_word_is_read_against_its_figure_or_the_chan
+KILLS  analyst_iv_diagnose/verify_claims.py:1248:11:cond:if-True | test_pins_verify_claims.py | 1 failing: test_a_direction_word_is_read_against_its_figure_or_the_chan
+KILLS  analyst_iv_diagnose/verify_claims.py:1256:11:cond:if-True | test_pins_verify_claims.py | 1 failing: test_a_direction_word_is_read_against_its_figure_or_the_chan
+KILLS  analyst_iv_diagnose/verify_claims.py:1256:28:boolop:And->Or | test_pins_verify_claims.py | 1 failing: test_a_direction_word_is_read_against_its_figure_or_the_chan
+KILLS  analyst_iv_diagnose/verify_claims.py:1257:56:cmp:Lt->LtE | test_pins_verify_claims.py | 1 failing: test_a_direction_word_is_read_against_its_figure_or_the_chan
+KILLS  analyst_iv_diagnose/verify_claims.py:1280:65:int:0->1 | test_pins_verify_claims.py | 2 failing: test_a_direction_word_is_read_against_its_figure_or_the_chan, test_a_direction_word_is_read_against_its_figure_or_the_chan
+KILLS  analyst_iv_diagnose/verify_claims.py:1329:50:boolop:And->Or | test_pins_verify_claims.py | 1 failing: test_an_agree_word_leans_on_an_agreement_entry_not_on_a_quot
+KILLS  analyst_iv_diagnose/verify_claims.py:1452:22:cmp:Gt->GtE | test_pins_verify_claims.py | 1 failing: test_the_count_of_the_lines_left_out_stands_past_the_cap_und
+KILLS  analyst_iv_diagnose/verify_claims.py:1455:54:int:0->1 | test_pins_verify_claims.py | 1 failing: test_the_count_of_the_lines_left_out_stands_past_the_cap_und
+IDLE tests/test_pins_verify_claims.py::test_every_agree_word_of_the_premise_is_met_by_an_agreement_that_says_yes[is correct]
+designated 44 not killed 0 idle 1

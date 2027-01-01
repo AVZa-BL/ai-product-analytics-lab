@@ -182,6 +182,7 @@ OWNER_QUESTIONS = DATA / "owner_questions.json"
 MEASURED = DATA / "measured.json"
 REPLAY_JSON = DATA / "replay.json"
 REVIEW_JSON = DATA / "review.json"
+MUTATION_RUN_JSON = DATA / "mutation_run.json"
 
 OPTIONAL_PARTS = {"62-review": REVIEW_JSON}
 MEASURE_SCHEMA = 3

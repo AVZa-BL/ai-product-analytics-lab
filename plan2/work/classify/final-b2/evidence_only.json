@@ -1,0 +1,17 @@
+[
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1264:58:int:30->31",
+  "reason": "Minor and a width only: the `begins with` line quotes 30 characters of the sentence and one more shows the model the same place; neither the contract nor the design fixes the width, and only a character count of quoted prose could pin it.",
+  "group": "combine/verify_binding/out"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1292:72:int:30->31",
+  "reason": "Minor and a width only: the `stands at` excerpt is 31 characters instead of 30; the contract does not fix the width, nothing breaks or is missed, and a test could only count characters of quoted prose (the wrong-slice mutant 1292:70 is pinned).",
+  "group": "combine/verify_binding/out"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1309:48:int:30->31",
+  "reason": "Minor and a width only: the `follows a frame` excerpt is 31 characters instead of 30; the contract does not fix the width, nothing breaks or is missed, and a test could only count characters of quoted prose (the wrong-slice mutant 1309:46 is pinned).",
+  "group": "combine/verify_binding/out"
+ }
+]

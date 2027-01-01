@@ -1,0 +1,31 @@
+PASSES  test_pins_events.py | .                                                                        [100%]
+PASSES  test_pins_figures.py | ........                                                                 [100%]
+PASSES  test_pins_gates.py | .....                                                                    [100%]
+PASSES  test_pins_readers_docx.py | .....                                                                    [100%]
+PASSES  test_pins_readers_retention.py | .                                                                        [100%]
+PASSES  test_pins_readers_table.py | ...                                                                      [100%]
+KILLS  analyst_iv_diagnose/events.py:149:71:cmp:Eq->NotEq | test_pins_events.py | 1 failing: test_n_window_scope_counts_the_listed_events_whose_scope_mov
+KILLS  analyst_iv_diagnose/figures.py:67:8:int:40->41 | test_pins_figures.py | 1 failing: test_a_hedge_41_characters_before_a_figure_is_not_its_hedge
+KILLS  analyst_iv_diagnose/figures.py:68:18:int:80->81 | test_pins_figures.py | 1 failing: test_a_cell_of_81_digits_is_text_not_a_number
+KILLS  analyst_iv_diagnose/figures.py:276:17:int:65279->65280 | test_pins_figures.py | 1 failing: test_an_unassigned_code_point_after_a_range_of_blanks_is_no_
+KILLS  analyst_iv_diagnose/figures.py:279:18:int:113827->113828 | test_pins_figures.py | 1 failing: test_an_unassigned_code_point_after_a_range_of_blanks_is_no_
+KILLS  analyst_iv_diagnose/figures.py:281:18:int:921599->921600 | test_pins_figures.py | 1 failing: test_an_unassigned_code_point_after_a_range_of_blanks_is_no_
+KILLS  analyst_iv_diagnose/figures.py:381:32:cond:ifexp-True | test_pins_figures.py | 2 failing: test_a_fraction_that_no_float_holds_is_one_figure_without_de, test_a_fraction_that_no_float_holds_is_one_figure_without_de
+KILLS  analyst_iv_diagnose/figures.py:654:41:int:1->0 | test_pins_figures.py | 1 failing: test_a_figure_that_overflows_the_decimal_scale_agrees_with_n
+KILLS  analyst_iv_diagnose/gates.py:590:31:int:0->1 | test_pins_gates.py | 1 failing: test_a_range_that_no_entry_says_has_no_history_and_no_unusua
+KILLS  analyst_iv_diagnose/gates.py:590:88:bool:False->True | test_pins_gates.py | 1 failing: test_a_range_that_no_entry_says_has_no_history_and_no_unusua
+KILLS  analyst_iv_diagnose/gates.py:761:40:cond:ifexp-False | test_pins_gates.py | 1 failing: test_the_gate_line_of_ev5_ends_its_condition_with_this[an-un
+KILLS  analyst_iv_diagnose/gates.py:817:7:cond:if-False | test_pins_gates.py | 1 failing: test_the_gate_line_of_ev5_ends_its_condition_with_this[no-ri
+KILLS  analyst_iv_diagnose/gates.py:824:11:cond:if-True | test_pins_gates.py | 1 failing: test_the_gate_line_of_ev5_ends_its_condition_with_this[a-ref
+KILLS  analyst_iv_diagnose/gates.py:824:43:str:append-X | test_pins_gates.py | 1 failing: test_the_gate_line_of_ev5_ends_its_condition_with_this[a-ref
+KILLS  analyst_iv_diagnose/gates.py:849:74:cmp:Gt->GtE | test_pins_gates.py | 1 failing: test_a_rival_with_one_source_names_it_alone
+KILLS  analyst_iv_diagnose/readers/docx.py:29:11:int:20000000->20000001 | test_pins_readers_docx.py | 1 failing: test_a_text_part_one_byte_over_20_mb_is_refused
+KILLS  analyst_iv_diagnose/readers/docx.py:32:26:elem:delete-2 | test_pins_readers_docx.py | 1 failing: test_text_that_a_tracked_move_left_or_arrived_in_is_a_tracke
+KILLS  analyst_iv_diagnose/readers/docx.py:32:36:elem:delete-3 | test_pins_readers_docx.py | 1 failing: test_text_that_a_tracked_move_left_or_arrived_in_is_a_tracke
+KILLS  analyst_iv_diagnose/readers/docx.py:55:20:cmp:Gt->GtE | test_pins_readers_docx.py | 1 failing: test_a_text_part_of_exactly_20_mb_is_read
+KILLS  analyst_iv_diagnose/readers/docx.py:63:8:elem:delete-4 | test_pins_readers_docx.py | 1 failing: test_a_zip_whose_text_part_is_encrypted_is_refused_as_unread
+KILLS  analyst_iv_diagnose/readers/retention.py:172:51:int:0->1 | test_pins_readers_retention.py | 1 failing: test_a_blank_retained_of_a_cohort_of_no_installs_is_a_missin
+KILLS  analyst_iv_diagnose/readers/table.py:67:13:int:0->1 | test_pins_readers_table.py | 1 failing: test_a_refusal_names_the_place_as_a_spreadsheet_does[the-fir
+KILLS  analyst_iv_diagnose/readers/table.py:83:7:cond:if-True | test_pins_readers_table.py | 1 failing: test_a_delimiter_in_one_name_of_a_wide_header_is_no_other_de
+KILLS  analyst_iv_diagnose/readers/table.py:120:40:int:26->27 | test_pins_readers_table.py | 1 failing: test_a_refusal_names_the_place_as_a_spreadsheet_does[column-
+designated 24 not killed 0 idle 0

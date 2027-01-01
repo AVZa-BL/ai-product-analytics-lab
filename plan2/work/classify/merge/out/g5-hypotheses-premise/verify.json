@@ -1,0 +1,248 @@
+{
+ "group": "g5-hypotheses-premise",
+ "files": [
+  "test_pins_cli.py",
+  "test_pins_hypotheses.py",
+  "test_pins_premise.py",
+  "test_pins_rank.py"
+ ],
+ "dispositions": [
+  {
+   "id": "analyst_iv_diagnose/cli.py:223:7:cond:if-True",
+   "disposition": "test",
+   "file": "test_pins_cli.py",
+   "tests": [
+    "tests/test_pins_cli.py::test_a_run_that_is_not_a_replay_has_no_replay_origin"
+   ],
+   "reason": "A run without --replay must write replay_origin null; the no-model run alone kills it, so the first agent's live-model row (same branch, same mutant) is dropped."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:338:67:bool:True->False",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_acquisition_is_read_in_the_scope_of_an_event_that_has_no_relation"
+   ],
+   "reason": "The acquisition rival of an event with no relation is read from the installs of its scope, a result of the fit."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:443:36:elem:delete-1",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_the_installs_fit_the_sign_of_the_movement_whichever_entry_and_unit_it_has[a-headline-with-no-percent]"
+   ],
+   "reason": "A headline with only a change entry (over a base of 0) still gives the net change: a result of the installs fit."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:513:60:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_new_players_move_with_a_headline_that_moved_by_less_than_one_percent"
+   ],
+   "reason": "The lifecycle verdict is the sign of the product, not its size: a result at a boundary of 0."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:529:13:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_a_fit_names_the_entries_it_read_in_the_order_it_read_them[installs]"
+   ],
+   "reason": "The reads of an installs fit are printed in the fit line, in the order the contract names them; the movement entry is one of them."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:529:19:elem:delete-1",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_a_fit_names_the_entries_it_read_in_the_order_it_read_them[installs]"
+   ],
+   "reason": "The reads of an installs fit are printed in the fit line; the installs change entry is one of them."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:538:18:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_a_fit_names_the_entries_it_read_in_the_order_it_read_them[installs]"
+   ],
+   "reason": "The reads of an installs fit that prints its timing include the first-day entry."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:538:28:elem:delete-1",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_a_fit_names_the_entries_it_read_in_the_order_it_read_them[installs]"
+   ],
+   "reason": "The reads of an installs fit that prints its timing include the count-of-days entry."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:538:35:elem:delete-2",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_a_fit_names_the_entries_it_read_in_the_order_it_read_them[installs]"
+   ],
+   "reason": "The reads of an installs fit that prints its timing include the window-length entry."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:543:32:arith:Mult->Div",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_a_headline_that_did_not_move_has_no_sign_for_a_fit_to_share[installs]"
+   ],
+   "reason": "A headline that rounds to 0.00 has no sign, so the installs fit says does_not_fit and does not divide by zero."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:543:53:cmp:Gt->GtE",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_a_headline_that_did_not_move_has_no_sign_for_a_fit_to_share[installs]"
+   ],
+   "reason": "A zero movement shares no sign with installs that moved by 10% or more: does_not_fit, not fits."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:543:55:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_the_installs_fit_the_sign_of_the_movement_whichever_entry_and_unit_it_has[a-movement-in-points]"
+   ],
+   "reason": "A movement in points (product under 1) with installs moving the same way is still fits: the sign decides."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:595:7:cond:if-False",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_the_rate_of_a_segment_is_cannot_say_when_an_entry_it_reads_is_missing[the-movement-is-withheld]"
+   ],
+   "reason": "A withheld headline movement makes the rate fit cannot_say; the mutant dereferences None."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:613:33:arith:Mult->Div",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_a_headline_that_did_not_move_has_no_sign_for_a_fit_to_share[contrast]"
+   ],
+   "reason": "A contrast against a movement of 0.00 has sign 0 and is cannot_say; the mutant divides by zero."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:615:12:cmp:Gt->GtE",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_a_headline_that_did_not_move_has_no_sign_for_a_fit_to_share[contrast]"
+   ],
+   "reason": "Sign 0 with an interval that excludes zero is not the same sign: the state stays cannot_say."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:617:14:cmp:Lt->LtE",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_a_headline_that_did_not_move_has_no_sign_for_a_fit_to_share[contrast]"
+   ],
+   "reason": "Sign 0 is not an opposite sign: the contrast must not say does_not_fit (it would close a gate condition)."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:675:22:boolop:Or->And",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_the_rate_of_a_segment_is_cannot_say_when_an_entry_it_reads_is_missing[a-cell-with-no-interval]"
+   ],
+   "reason": "A segment with a rate change and a cell state but no Newcombe interval is cannot_say; the mutant crashes on None."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:691:13:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_a_fit_names_the_entries_it_read_in_the_order_it_read_them[rate-term]"
+   ],
+   "reason": "The reads of a rate-term fit name the movement entry first, as the fit line prints them."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:691:19:elem:delete-1",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_a_fit_names_the_entries_it_read_in_the_order_it_read_them[rate-term]"
+   ],
+   "reason": "The reads of a rate-term fit name the term entry second, as the fit line prints them."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:698:49:arith:Mult->Div",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_a_headline_that_did_not_move_has_no_sign_for_a_fit_to_share[rate-term]"
+   ],
+   "reason": "A net change of 0 has no sign to share with a rate term: does_not_fit, and no division by zero."
+  },
+  {
+   "id": "analyst_iv_diagnose/hypotheses.py:698:70:cmp:Gt->GtE",
+   "disposition": "test",
+   "file": "test_pins_hypotheses.py",
+   "tests": [
+    "tests/test_pins_hypotheses.py::test_a_headline_that_did_not_move_has_no_sign_for_a_fit_to_share[rate-term]"
+   ],
+   "reason": "A product of 0 is not the movement's sign: does_not_fit, not 'same sign, size not read'."
+  },
+  {
+   "id": "analyst_iv_diagnose/ledger.py:63:18:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "record_flag row (frozen= change of a dataclass line); evidence only, no test."
+  },
+  {
+   "id": "analyst_iv_diagnose/ledger.py:80:18:bool:True->False",
+   "disposition": "evidence-only",
+   "reason": "record_flag row (frozen= change of a dataclass line); evidence only, no test."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:46:8:elem:delete-0",
+   "disposition": "evidence-only",
+   "reason": "Severity is format, but the deleted paragraph is static prose of the model's system prompt (its role and never-a-judgement rule): the code routes no different text to different cases, the contract and design docs do not fix the wording (it occurs only in premise.py), and a test could only match prose; the merge policy makes such prompt wording a gap only where the text is routed."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:57:8:elem:delete-3",
+   "disposition": "evidence-only",
+   "reason": "Minor mutant that deletes one static sentence of the model's system prompt (one JSON object of five fields): no routing of text, the five fields are pinned by the field lines and enforced by the json_schema output format and the parse and repair loop, so a test could only match prose."
+  },
+  {
+   "id": "analyst_iv_diagnose/premise.py:274:22:str:append-X",
+   "disposition": "test",
+   "file": "test_pins_premise.py",
+   "tests": [
+    "tests/test_pins_premise.py::test_a_direction_word_that_rose_agrees_with_a_positive_change"
+   ],
+   "reason": "The sign key positive holds the up words: a rise against a positive change must read yes, which the verdict word of the agreement rules reads."
+  },
+  {
+   "id": "analyst_iv_diagnose/rank.py:224:54:cmp:Lt->LtE",
+   "disposition": "test",
+   "file": "test_pins_rank.py",
+   "tests": [
+    "tests/test_pins_rank.py::test_a_change_of_exactly_0_is_searched_as_a_rise"
+   ],
+   "reason": "A change of exactly 0 is searched for an onset as a rise (the rule diagnose.py uses for the headline relations); a boundary."
+  }
+ ],
+ "changes": [
+  "No file changed: the four merged files were re-proved as they were (all 27 row ids checked against rows.json, each has exactly one disposition; 23 test, 4 evidence-only).",
+  "Sharpened the reason of the evidence-only row premise.py:46:8 (severity format): static system-prompt paragraph, no routing, wording not fixed by the contract or design, so the prompt-wording exception of the merge policy applies."
+ ],
+ "issues_left": [
+  "Deleting the premise role paragraph (premise.py:46) or the one-JSON-object sentence (premise.py:57) stays uncaught by design (prompt wording, no routing).",
+  "frozen=False on Entry (ledger.py:63) and InputRecord (ledger.py:80) stays uncaught by design (record_flag rows, evidence only)."
+ ],
+ "chk": "test_pins_*.py (whole group, 4 files): designated 23 not killed 0 idle 0",
+ "notes": "Independent re-proof in a fresh scratch copy: the 4 files pass on the original (chk_merged runs each twice: 1, 11, 1, 1 tests), ruff check and ruff format --check are clean, every designated mutant printed KILLS with exactly one failing test, and no IDLE case remains, so every parametrize case of the three parametrized hypotheses tests kills at least one mutant (installs-sign: a-headline-with-no-percent 443:36, a-movement-in-points 543:55; no-sign: installs 543:32/543:53, contrast 613:33/615:12/617:14, rate-term 698:49/698:70; reads: installs 529/538 elems, rate-term 691 elems; missing entry: the-movement-is-withheld 595:7, a-cell-with-no-interval 675:22). No test matches a whole prose sentence; nothing imports from test_gap_*; helpers come from test_cli, test_premise, test_rank, test_gate_states_retention and test_lifecycle_pipeline. The live-model cli row and the premise instruction-fragment test were correctly dropped (same mutant killed by the no-model run; both prompt mutants evidence-only)."
+}

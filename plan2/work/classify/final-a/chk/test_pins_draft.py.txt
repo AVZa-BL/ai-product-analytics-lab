@@ -1,0 +1,5 @@
+PASSES  test_pins_draft.py | ..                                                                       [100%]
+KILLS  analyst_iv_diagnose/draft.py:415:7:cond:if-True | test_pins_draft.py | 1 failing: test_an_answer_without_the_expect_key_is_a_violation_and_no_
+KILLS  analyst_iv_diagnose/draft.py:614:27:elem:delete-0 | test_pins_draft.py | 1 failing: test_the_statement_block_is_a_heading_the_gate_lines_and_a_b
+KILLS  analyst_iv_diagnose/draft.py:614:77:elem:delete-2 | test_pins_draft.py | 1 failing: test_the_statement_block_is_a_heading_the_gate_lines_and_a_b
+designated 3 not killed 0 idle 0

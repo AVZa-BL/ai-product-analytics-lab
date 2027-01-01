@@ -1,0 +1,626 @@
+[
+ {
+  "id": "analyst_iv_diagnose/cohorts.py:32:15:int:0->1",
+  "file": "test_pins_cohorts.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/cohorts.py:33:26:int:1->0",
+  "file": "test_pins_cohorts.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/cohorts.py:127:12:int:0->1",
+  "file": "test_pins_cohorts.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/cohorts.py:170:33:cmp:LtE->Lt",
+  "file": "test_pins_cohorts.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/cohorts.py:182:58:cond:comp-True",
+  "file": "test_pins_cohorts.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/cohorts.py:196:32:int:0->1",
+  "file": "test_pins_cohorts.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/cohorts.py:197:35:int:0->1",
+  "file": "test_pins_cohorts.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/cohorts.py:212:24:boolop:Or->And",
+  "file": "test_pins_cohorts.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/cohorts.py:330:11:cond:if-False",
+  "file": "test_pins_cohorts.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/cohorts.py:330:28:int:0->1",
+  "file": "test_pins_cohorts.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/cohorts.py:378:49:elem:delete-0",
+  "file": "test_pins_cohorts.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/cohorts.py:415:15:cond:if-True",
+  "file": "test_pins_cohorts.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/cohorts.py:418:19:return:return-None",
+  "file": "test_pins_cohorts.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/cohorts.py:418:21:elem:delete-0",
+  "file": "test_pins_cohorts.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/cohorts.py:418:33:elem:delete-1",
+  "file": "test_pins_cohorts.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/cohorts.py:466:23:elem:delete-0",
+  "file": "test_pins_cohorts.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/quality.py:251:30:elem:delete-0",
+  "file": "test_pins_quality.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/quality.py:285:34:str:append-X",
+  "file": "test_pins_quality.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/quality.py:285:7:cond:if-False",
+  "file": "test_pins_quality.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/quality.py:286:15:return:return-None",
+  "file": "test_pins_quality.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/quality.py:286:17:elem:delete-0",
+  "file": "test_pins_quality.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/quality.py:286:29:elem:delete-1",
+  "file": "test_pins_quality.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/quality.py:305:50:elem:delete-1",
+  "file": "test_pins_quality.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/quality.py:321:52:cond:comp-True",
+  "file": "test_pins_quality.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/quality.py:356:35:elem:delete-0",
+  "file": "test_pins_quality.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/quality.py:357:23:elem:delete-0",
+  "file": "test_pins_quality.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/quality.py:395:20:cond:ifexp-False",
+  "file": "test_pins_quality.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/quality.py:537:58:int:0->1",
+  "file": "test_pins_quality.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/quality.py:542:29:str:append-X",
+  "file": "test_pins_quality.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/quality.py:543:61:int:0->1",
+  "file": "test_pins_quality.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/quality.py:576:89:int:0->1",
+  "file": "test_pins_quality.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/computed_table.py:232:40:cond:ifexp-False",
+  "file": "test_pins_computed_table.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/computed_table.py:388:19:boolop:Or->And",
+  "file": "test_pins_computed_table.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/computed_table.py:482:12:elem:delete-0",
+  "file": "test_pins_computed_table.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/computed_table.py:484:12:elem:delete-2",
+  "file": "test_pins_computed_table.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/computed_table.py:484:32:elem:delete-3",
+  "file": "test_pins_computed_table.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/computed_table.py:559:11:cond:comp-True",
+  "file": "test_pins_computed_table.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/decompose.py:546:63:int:1->0",
+  "file": "test_pins_decompose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/decompose.py:632:55:int:0->1",
+  "file": "test_pins_decompose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:418:22:elem:delete-0",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:476:36:cond:ifexp-False",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:533:69:cond:ifexp-True",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:570:11:cond:if-True",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:608:47:cond:comp-True",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:609:11:cond:if-True",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:642:50:cond:ifexp-True",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:746:7:cond:if-True",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:778:22:cond:ifexp-False",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:778:47:str:append-X",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:1065:85:cond:ifexp-True",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:233:23:elem:delete-0",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:269:38:boolop:Or->And",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:364:50:cond:ifexp-False",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:364:55:cmp:Eq->NotEq",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:364:63:str:append-X",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:383:54:cond:comp-True",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:386:31:cond:ifexp-True",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:386:49:cmp:Lt->LtE",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:386:51:int:0->1",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:391:17:cond:ifexp-False",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:410:14:elem:delete-0",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:410:21:elem:delete-1",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:410:69:elem:delete-2",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:418:38:str:append-X",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:418:62:elem:delete-1",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:429:67:cond:ifexp-True",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:481:19:elem:delete-0",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:485:24:cmp:Is->IsNot",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:488:32:cmp:LtE->Lt",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:511:31:cond:ifexp-True",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:511:50:boolop:And->Or",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:511:61:cmp:Lt->LtE",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:511:63:int:0->1",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:589:19:elem:delete-0",
+  "file": "test_pins_diagnose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/draft.py:415:7:cond:if-True",
+  "file": "test_pins_draft.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/draft.py:614:27:elem:delete-0",
+  "file": "test_pins_draft.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/draft.py:614:77:elem:delete-2",
+  "file": "test_pins_draft.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/repair.py:140:18:cmp:Gt->GtE",
+  "file": "test_pins_repair.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/report.py:236:43:boolop:And->Or",
+  "file": "test_pins_report.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/report.py:236:61:int:0->1",
+  "file": "test_pins_report.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/report.py:258:11:cond:if-True",
+  "file": "test_pins_report.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/report.py:258:29:boolop:And->Or",
+  "file": "test_pins_report.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/report.py:264:55:boolop:Or->And",
+  "file": "test_pins_report.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/report.py:379:53:elem:delete-1",
+  "file": "test_pins_report.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/report.py:379:63:elem:delete-2",
+  "file": "test_pins_report.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/report.py:379:72:elem:delete-3",
+  "file": "test_pins_report.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/report.py:527:69:int:438->439",
+  "file": "test_pins_report.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/cli.py:223:7:cond:if-True",
+  "file": "test_pins_cli.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:338:67:bool:True->False",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:443:36:elem:delete-1",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:513:60:int:0->1",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:529:13:elem:delete-0",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:529:19:elem:delete-1",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:538:18:elem:delete-0",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:538:28:elem:delete-1",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:538:35:elem:delete-2",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:543:32:arith:Mult->Div",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:543:53:cmp:Gt->GtE",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:543:55:int:0->1",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:595:7:cond:if-False",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:613:33:arith:Mult->Div",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:615:12:cmp:Gt->GtE",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:617:14:cmp:Lt->LtE",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:675:22:boolop:Or->And",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:691:13:elem:delete-0",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:691:19:elem:delete-1",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:698:49:arith:Mult->Div",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:698:70:cmp:Gt->GtE",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/premise.py:274:22:str:append-X",
+  "file": "test_pins_premise.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/rank.py:224:54:cmp:Lt->LtE",
+  "file": "test_pins_rank.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/events.py:149:71:cmp:Eq->NotEq",
+  "file": "test_pins_events.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/figures.py:67:8:int:40->41",
+  "file": "test_pins_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/figures.py:68:18:int:80->81",
+  "file": "test_pins_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/figures.py:276:17:int:65279->65280",
+  "file": "test_pins_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/figures.py:279:18:int:113827->113828",
+  "file": "test_pins_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/figures.py:281:18:int:921599->921600",
+  "file": "test_pins_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/figures.py:381:32:cond:ifexp-True",
+  "file": "test_pins_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/figures.py:654:41:int:1->0",
+  "file": "test_pins_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/gates.py:590:31:int:0->1",
+  "file": "test_pins_gates.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/gates.py:590:88:bool:False->True",
+  "file": "test_pins_gates.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/gates.py:761:40:cond:ifexp-False",
+  "file": "test_pins_gates.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/gates.py:817:7:cond:if-False",
+  "file": "test_pins_gates.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/gates.py:824:11:cond:if-True",
+  "file": "test_pins_gates.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/gates.py:824:43:str:append-X",
+  "file": "test_pins_gates.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/gates.py:849:74:cmp:Gt->GtE",
+  "file": "test_pins_gates.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/readers/docx.py:29:11:int:20000000->20000001",
+  "file": "test_pins_readers_docx.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/readers/docx.py:32:26:elem:delete-2",
+  "file": "test_pins_readers_docx.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/readers/docx.py:32:36:elem:delete-3",
+  "file": "test_pins_readers_docx.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/readers/docx.py:55:20:cmp:Gt->GtE",
+  "file": "test_pins_readers_docx.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/readers/docx.py:63:8:elem:delete-4",
+  "file": "test_pins_readers_docx.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/readers/retention.py:172:51:int:0->1",
+  "file": "test_pins_readers_retention.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/readers/table.py:67:13:int:0->1",
+  "file": "test_pins_readers_table.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/readers/table.py:83:7:cond:if-True",
+  "file": "test_pins_readers_table.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/readers/table.py:120:40:int:26->27",
+  "file": "test_pins_readers_table.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_figures.py:224:26:int:0->1",
+  "file": "test_pins_verify_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_figures.py:284:7:cond:if-False",
+  "file": "test_pins_verify_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_figures.py:297:25:int:1->0",
+  "file": "test_pins_verify_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_figures.py:314:15:cond:if-True",
+  "file": "test_pins_verify_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_figures.py:314:22:boolop:And->Or",
+  "file": "test_pins_verify_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_figures.py:319:39:cond:comp-True",
+  "file": "test_pins_verify_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_figures.py:321:81:bool:True->False",
+  "file": "test_pins_verify_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_figures.py:332:19:return:return-None",
+  "file": "test_pins_verify_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_figures.py:333:27:int:0->1",
+  "file": "test_pins_verify_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_figures.py:477:32:arith:Sub->Add",
+  "file": "test_pins_verify_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_figures.py:477:51:cond:ifexp-False",
+  "file": "test_pins_verify_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_figures.py:477:60:cmp:Gt->GtE",
+  "file": "test_pins_verify_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_figures.py:505:27:elem:delete-0",
+  "file": "test_pins_verify_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_figures.py:552:67:cond:comp-True",
+  "file": "test_pins_verify_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_figures.py:581:44:int:0->1",
+  "file": "test_pins_verify_figures.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_gates.py:33:33:elem:delete-1",
+  "file": "test_pins_verify_gates.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_gates.py:40:11:return:return-None",
+  "file": "test_pins_verify_gates.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_gates.py:40:25:cond:ifexp-True",
+  "file": "test_pins_verify_gates.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_gates.py:111:7:cond:if-True",
+  "file": "test_pins_verify_gates.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_gates.py:144:37:boolop:And->Or",
+  "file": "test_pins_verify_gates.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_gates.py:144:7:cond:if-True",
+  "file": "test_pins_verify_gates.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_gates.py:153:39:boolop:Or->And",
+  "file": "test_pins_verify_gates.py"
+ }
+]

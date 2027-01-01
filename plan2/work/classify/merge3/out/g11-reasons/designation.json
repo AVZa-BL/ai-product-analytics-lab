@@ -1,0 +1,82 @@
+[
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:122:26:str:append-X",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:123:42:str:append-X",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:204:16:elem:delete-0",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:250:42:boolop:Or->And",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:293:15:cond:if-True",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:314:79:cond:comp-True",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:322:26:int:0->1",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:327:14:cmp:Gt->GtE",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:327:16:int:0->1",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:338:46:cond:comp-True",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:338:58:cmp:Eq->NotEq",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:339:16:elem:delete-0",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:339:38:elem:delete-1",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:339:7:cond:if-False",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:437:89:int:1->0",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:453:58:boolop:And->Or",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:456:51:cond:ifexp-False",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:456:51:cond:ifexp-True",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:456:60:cmp:Is->IsNot",
+  "file": "test_pins_verify_reasons.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_reasons.py:458:49:cond:comp-True",
+  "file": "test_pins_verify_reasons.py"
+ }
+]

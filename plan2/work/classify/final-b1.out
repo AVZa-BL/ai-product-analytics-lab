@@ -1,0 +1,3 @@
+test_pins_verify_reasons.py | designated 20 not killed 0 idle 0
+test_pins_verify_claims.py | designated 44 not killed 0 idle 0
+final_chk done

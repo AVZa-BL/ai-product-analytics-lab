@@ -1,0 +1,112 @@
+{
+ "batch": "t13-verify-reasons-1",
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t13/out/t13-verify-reasons-1/test_gap_t13_verify_reasons_1.py",
+ "notes": "All 12 verdicts of the first agent confirmed (9 gaps, 3 equivalents), none changed. I wrote no test of my own: the first agent file is kept unchanged as the proven file (12 cases pass on the original in two runs; every gap mutant was applied, fails at least one case on an assertion about behaviour, and the scratch src was reset and diffed against the sandbox after each). Minimality: no case is redundant (the 4 cite cases pin four different call sites of _stands; the some and none cases pin the list and the `none` fallback). Two of the tests (split/break rows and the no-cause-kind case) could instead be rows of the existing test_a_reason_is_typed_as_the_cause_table_says parametrization in tests/test_verify_reasons.py (None phrase means no problem line at all; the no-cause-kind case needs two assertions, so it would stay separate), if the merger prefers fewer functions. Unverified: the whole suite was not run (by rule); the 314 test sets the gate scope of ev5 to all by hand, so it does not exercise the binding check.",
+ "results": [
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:88:88:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Tried to refute: _NAMES is read only by _unchecked, which removes each phrase with a word-bounded re.subn, so the order matters only if two of the 14 phrases overlap in a word-aligned way. The only such pair is 'partial window' / 'window shape' (shared word 'window'); on 'partial window shape' either order leaves 'shape' or 'partial' behind, no phrase begins with 'shape' or ends with 'partial', so _GLUE never fullmatches in either order. Equal-length phrases keep their input order in both sorts (stable).",
+   "evidence": "Own differential of _unchecked, longest-first vs shortest-first, over 359,080 clauses (all 1 to 3 phrase combinations with 4 glues, with 'could not be checked' before and after, plus 300,000 random 1 to 8 token clauses from phrases and the words partial/window/shape): 0 differences. Character-level overlap scan: the only word-aligned pair is partial window / window shape. The gap test file plus test_verify_reasons.py and test_reasons_step5.py pass with the mutant applied."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:97:18:bool:True->False",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Tried to refute: frozen=True only forbids attribute assignment and gives a __hash__ (frozen=False with eq leaves __hash__ None). _Logged is private, built once in _log and read by attribute only (.kind, .text, through cause_kind_of, admits_instrumentation and line 523 to 524); it is never assigned to, hashed, used as a set member or dict key, or passed to a cached function (cause_kind_of and admits_instrumentation have no cache; the log dict itself is unhashable). No other module imports it.",
+   "evidence": "grep of _Logged, _log, cause_kind_of, admits_instrumentation in src and tests: no hash, cache, setattr or import outside verify_reasons.py. Gap tests plus the two reason test files pass with the mutant applied."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:122:26:str:append-X",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed. With the mutant a reason whose check is `split_by <dimension>` is refused as 'not an investigation of cause kind' although the cause table lists split_by for that kind; the verb of a model-written check is compared to the literal. Only negative split_by cases were tested before.",
+   "evidence": "Original: 12 passed in the file, twice. Mutant: only [split_by platform] fails, with 'D15 check split_by platform is not an investigation of cause kind acquisition' as the extra line in `assert [...] == []`. Scratch src reset after.",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_reason_may_split_or_break_the_location_by_age_where_its_cause_kind_lists_it[split_by platform]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:123:42:str:append-X",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed. Same as the split_by row for break_location_by_age: a listed investigation is refused under the mutant; only the negative case (instrumentation) existed. The two rows are separate cases in one parametrized test, and each kills only its own mutant.",
+   "evidence": "Original passes twice. Mutant: only [break_location_by_age] fails, 'D15 check break_location_by_age is not an investigation of cause kind acquisition' in the list that must be [].",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_reason_may_split_or_break_the_location_by_age_where_its_cause_kind_lists_it[break_location_by_age]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:133:39:cond:ifexp-True",
+   "final_verdict": "equivalent",
+   "changed": false,
+   "severity": "none",
+   "reason": "Tried to refute: the guard changes the lookup only when sentence.event is falsy. None gives log.get(None) = None (all keys are str). The empty string would need a '' event id: the only Sentence constructor in src is draft._sentence, which takes event from _used(...) of a value that must be one of closed.events plus 'none'; closed.events are gate event ids, and the ids are `ev{n}` (readers/changelog.py). So '' cannot reach the line, and the log never has a '' key.",
+   "evidence": "Read draft._options/_one_of/_used, gates line 712 (ev=event.id), changelog Event(id=f'ev{len(events)+1}'). Gap tests plus test_verify_reasons.py and test_reasons_step5.py pass with the mutant applied."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:204:16:elem:delete-0",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "reason": "Confirmed. With no cause kind, _reason returns only 'a hypothesis needs a cause kind' and drops the shape, check, product-check and lag-frame lines collected before; the original keeps them. The sentence is still refused, but the repair feedback to the model is shorter (draft's own wording: 'listing all its faults').",
+   "evidence": "Original passes twice. Mutant: assert refused(['D15 a hypothesis needs a cause kind'], 'D15 a hypothesis needs a check') is False. Test uses REASON with cause_kind and check both None.",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_hypothesis_with_no_cause_kind_is_refused_for_its_other_faults_too"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:250:42:boolop:Or->And",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "format",
+   "reason": "Confirmed. `join(actions) and 'none'` gives 'none' when actions exist and '' when none do, so the 'this run allows <list>' tail of the refusal, which is fed back to the model as a problem line, names the wrong actions. Both cases of the parametrized test fail independently and pin two branches (the list and the `none` fallback).",
+   "evidence": "Original passes twice. Mutant: [some] line ends 'this run allows none' instead of 'investigate, run_check'; [none] line ends 'this run allows ' (empty).",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_refused_action_names_the_actions_that_the_run_allows[some]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:293:15:cond:if-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed. _stands ignores its key filters, so an entry of another event or another parameter satisfies the conditions that read it: overlaps of another event, a parameter other than L, the gate entry of another event, the lag of another event. One case per call site, so each key filter is pinned.",
+   "evidence": "Original passes twice. Mutant: all 4 cases fail, each 'no problem begins with <expected D16 line>' (the mutant gives 'condition 5: state ...' or only a D5 line instead of 'condition 5: cite', 'gate entry is not cited', 'the lag is not cited').",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_cited_entry_that_a_condition_reads_is_the_one_of_the_event_and_the_parameter"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:314:79:cond:comp-True",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed and reachable: for segment `all` (an event with an empty scope has gate.scope all, events/changelog Scope.text) the mutant builds 'new  players' with two spaces, so a holdout written as the prompt says ('new players' for all, draft.py) fails the shape regex and is refused. The test sets the ev5 gate scope to all by hand because the case has no global release, and check_reasons is run alone, as a unit.",
+   "evidence": "Original passes twice. Mutant: 'shape: write `Run a holdout of iOS 3.4 for <share>% of new  players for <weeks> weeks`...' is the extra problem on the sentence.",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_share_of_all_is_held_out_of_new_players"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:322:26:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed. With named starting at 1 a clause `could not be checked` with no check name and no unread phrase counts as the statement of what could not be checked instead of being refused as no frame or statement. Killed with 327:14 by one test.",
+   "evidence": "Original passes twice. Mutant: 'no problem begins with D16 typed test: a clause that is no frame or statement; the problems are: []'.",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_clause_of_no_name_that_could_not_be_checked_is_no_statement"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:327:14:cmp:Gt->GtE",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed. `named >= 0` is always true, the same effect as 322:26: a nameless could-not-be-checked clause is accepted.",
+   "evidence": "Original passes twice. Mutant: same failure as 322:26 (no refusal line, problems []).",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_clause_of_no_name_that_could_not_be_checked_is_no_statement"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:327:16:int:0->1",
+   "final_verdict": "gap",
+   "changed": false,
+   "severity": "result",
+   "reason": "Confirmed. `named > 1` needs two names, so `partial window could not be checked` (one name, the only phrase of gate.unread) is refused as no frame or statement and also raises a false condition 6. Every existing row names five phrases, so one name was never tested.",
+   "evidence": "Original passes twice. Mutant: extra problems \"typed test: a clause that is no frame or statement: 'partial window could not be checked.'\" and a condition 6 line, in the list that must be [].",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_clause_of_one_name_that_could_not_be_checked_is_a_statement"
+  }
+ ]
+}

@@ -1,0 +1,264 @@
+{
+ "group": "g8-binding-b",
+ "files": [
+  "test_pins_verify_binding.py"
+ ],
+ "dispositions": [
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:776:8:call:pass",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_the_effects_of_the_reversal_form_are_those_of_the_split_of_its_reversal_entry"
+   ],
+   "reason": "Result: the line that says both effects of the reversal form are those of the split of its reversal entry is the only D10 line that refuses effects of another split."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:803:27:cmp:Lt->LtE",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_a_rate_term_of_zero_is_no_contradiction_of_the_word_rose_of_the_reversal_form"
+   ],
+   "reason": "Boundary: a rate term of exactly 0 is no contradiction of `rose` (the `< 0` edge); the [fell] side of the same edge kills no designated mutant, so it was dropped as idle."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:835:39:boolop:And->Or",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_a_retention_sentence_cites_the_definition_entry_and_no_other_of_the_retention"
+   ],
+   "reason": "Result: a retention entry other than the definition must not satisfy D19's 'the definition entry is cited'."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:889:11:cond:if-False",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_a_frame_reads_the_entries_of_the_window_that_its_sentence_declares[the lag of a relation]",
+    "tests/test_pins_verify_binding.py::test_a_frame_reads_the_entries_of_the_window_that_its_sentence_declares[the counts of the candidates]"
+   ],
+   "reason": "Minor but an error category: without the window key a W0 sentence reads the W1 entries and the D13 'has no entry' lines vanish; pinned by the short phrase that starts the D13 slot line."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:889:60:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_a_frame_reads_the_entries_of_the_window_that_its_sentence_declares[the lag of a relation]"
+   ],
+   "reason": "Minor but the entries read by key: the relation family must be read in the window the sentence declares (lag case)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:889:83:str:append-X",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_a_frame_reads_the_entries_of_the_window_that_its_sentence_declares[the counts of the candidates]"
+   ],
+   "reason": "Minor but the entries read by key: the candidates family must be read in the window the sentence declares (counts case)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:985:7:cond:if-False",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_the_date_of_an_f6_frame_is_the_date_of_the_event"
+   ],
+   "reason": "Result: an F6 sentence with a date other than the event's must be refused."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1047:7:cond:if-False",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_an_unrecognised_installs_clause_is_told_the_three_shapes_that_can_be_written"
+   ],
+   "reason": "Format: the code routes an unrecognised installs clause to the line that offers the three shapes the contract lists; pinned by three short fragments, not the sentence."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1067:83:boolop:Or->And",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_a_sentence_that_declares_no_window_reads_its_installs_statement_in_w1[the-filter-of-an-event-sentence]"
+   ],
+   "reason": "Result: a filter of a sentence that declares no window must read the installs of W1, not no window."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1109:8:call:pass",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_an_installs_statement_whose_first_day_the_ledger_withholds_is_refused"
+   ],
+   "reason": "Result: an installs statement whose first-day entry is withheld is refused by this line alone."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1134:64:cond:comp-True",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_the_contrast_frame_reads_the_contrast_of_the_event_for_a_sentence_of_no_segment"
+   ],
+   "reason": "Result: a contrast frame of a sentence with no segment falls back to the contrast of the event."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1233:25:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_the_installs_clause_of_an_event_sentence_is_read_in_the_series_of_its_frames[describes]"
+   ],
+   "reason": "Result: the installs clause of a describes event sentence is read once, in the series of its frames."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1233:48:str:append-X",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_the_installs_clause_of_an_event_sentence_is_read_in_the_series_of_its_frames[coincides]"
+   ],
+   "reason": "Result: the installs clause of a coincides event sentence is read once, in the series of its frames."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1238:89:boolop:Or->And",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_a_sentence_that_declares_no_window_reads_its_installs_statement_in_w1[a-statement-of-no-event]"
+   ],
+   "reason": "Result: a standalone installs statement of a sentence that declares no window is read in W1."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1264:58:int:30->31",
+   "disposition": "evidence-only",
+   "reason": "Minor and a width only: the `begins with` line quotes 30 characters of the sentence and one more shows the model the same place; neither the contract nor the design fixes the width, and only a character count of quoted prose could pin it."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1272:29:cond:ifexp-False",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_an_apposition_that_no_comma_closes_is_read_to_the_last_of_its_words"
+   ],
+   "reason": "Format: an apposition that no comma closes is read to its last word, so no false `frame apposition` line is written."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-False",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_the_refusal_of_a_frame_says_what_stands_where_the_frame_fails[a word that is no frame]"
+   ],
+   "reason": "Routing of a model-bound repair line: a word that is no frame is told as `no frame of D13`, pinned by a short fragment with the quoted word."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-True",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_the_refusal_of_a_frame_says_what_stands_where_the_frame_fails[nothing after the name]"
+   ],
+   "reason": "Routing of a model-bound repair line: nothing after the name is told as `no frame at all`, pinned by a short fragment."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1288:37:cmp:Lt->LtE",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_the_refusal_of_a_frame_says_what_stands_where_the_frame_fails[nothing after the name]"
+   ],
+   "reason": "Routing of a model-bound repair line: at pos == len(text) the line says `no frame at all` (edge of the `pos < len` test)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1292:70:arith:Add->Sub",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_the_refusal_of_a_frame_says_what_stands_where_the_frame_fails[a word that is no frame]"
+   ],
+   "reason": "Meaning: the `stands at` line must quote the text that stands at the failure point (the short tail `fell`), not an empty or wrong slice."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1292:72:int:30->31",
+   "disposition": "evidence-only",
+   "reason": "Minor and a width only: the `stands at` excerpt is 31 characters instead of 30; the contract does not fix the width, nothing breaks or is missed, and a test could only count characters of quoted prose (the wrong-slice mutant 1292:70 is pinned)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1305:38:cmp:GtE->Gt",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_the_refusal_of_a_frame_says_what_stands_where_the_frame_fails[a join that ends the sentence]"
+   ],
+   "reason": "Routing of a model-bound repair line: a join that ends the sentence gets the `follows a frame` line, not the `no frame at all` line."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1309:46:arith:Add->Sub",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_the_refusal_of_a_frame_says_what_stands_where_the_frame_fails[a join that ends the sentence]"
+   ],
+   "reason": "Meaning: the `follows a frame` line must quote the text after the frame (`,`), not an empty or wrong slice."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1309:48:int:30->31",
+   "disposition": "evidence-only",
+   "reason": "Minor and a width only: the `follows a frame` excerpt is 31 characters instead of 30; the contract does not fix the width, nothing breaks or is missed, and a test could only count characters of quoted prose (the wrong-slice mutant 1309:46 is pinned)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1328:83:cmp:Eq->NotEq",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_a_retention_metric_is_one_the_ledger_defines_by_a_definition_entry[a-metric-with-a-definition-entry]",
+    "tests/test_pins_verify_binding.py::test_a_retention_metric_is_one_the_ledger_defines_by_a_definition_entry[a-metric-with-none]"
+   ],
+   "reason": "Minor but a key other code reads: D19 reads a sentence about a retention metric only when the ledger holds that metric's `definition` entry; both sides kept because each fails differently if the filter is removed or inverted."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1337:55:boolop:And->Or",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_only_a_cited_brief_paragraph_lends_its_words_to_a_quotation[a-quotation-of-a-cited-event-is-checked-like-any-text]",
+    "tests/test_pins_verify_binding.py::test_only_a_cited_brief_paragraph_lends_its_words_to_a_quotation[a-cite-the-ledger-lacks-is-for-the-evidence-check]"
+   ],
+   "reason": "Result: only a cited brief paragraph lends its words to a quotation; the two cases pin different effects (a cited event's quotation is checked like text; a cite the ledger lacks is no crash)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1357:30:arith:Sub->Add",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_the_line_that_counts_the_rest_says_how_many_and_has_the_code_of_the_first_left_out"
+   ],
+   "reason": "Format: the count N of the line that counts the problems beyond the cap, pinned through more_lines(N) rather than by its wording."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_binding.py:1358:75:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_verify_binding.py",
+   "tests": [
+    "tests/test_pins_verify_binding.py::test_the_line_that_counts_the_rest_says_how_many_and_has_the_code_of_the_first_left_out"
+   ],
+   "reason": "Format: the code of the line that counts the rest is the code of the first line left out (read by the repair loop and the report)."
+  }
+ ],
+ "changes": [
+  "Merged the two no-window tests (filter of an event sentence, standalone installs statement) into one parametrized test, test_a_sentence_that_declares_no_window_reads_its_installs_statement_in_w1, with two ids; they pin the same `windows or W1` fallback at two places and kill 1067:83 and 1238:89 as before.",
+  "First-day test: replaced the whole-message equality (a whole prose sentence) by the short fragment `D13 frame slot: the first day has no entry`; it still kills 1109:8.",
+  "Renamed the installs-clause test to test_an_unrecognised_installs_clause_is_told_the_three_shapes_that_can_be_written (the old name made ruff format wrap the return type).",
+  "Shortened the first fragment of the frame-refusal test from `no frame at all of D13 stands at ``` to `no frame at all of D13` (the empty quote pinned nothing)."
+ ],
+ "issues_left": [
+  "g7-binding-a also lists verify_binding.py, so its test_pins_verify_binding.py has to be combined with this one (helpers bound, cited and the imports are local to this file).",
+  "The merged file was run only against the 25 designated mutants of this group, not against the mutants of g7-binding-a or the whole mutant set.",
+  "The three evidence-only 30-to-31 excerpt widths (1264:58, 1292:72, 1309:48) are not run against any test; the wrong-slice mutants 1292:70 and 1309:46 of the same excerpts are pinned."
+ ],
+ "chk": "test_pins_verify_binding.py: designated 25 not killed 0 idle 0",
+ "notes": "All 28 ids of rows.json have exactly one disposition (25 test, 3 evidence-only; no row has record_flag true). Judged independently: the three evidence-only rows change only the width of a quoted excerpt (30 to 31 characters) that neither the contract nor the design fixes, so a test could only count characters of quoted prose; kept evidence-only. The two-case tests (1328:83 the definition entry of D19, 1337:55 the quotation of a cited paragraph) were kept: each case pins one side of the predicate (D19 reads a metric that has a definition entry and none without it; a cited event is no paragraph, and an id the ledger lacks is no crash) and each kills the designated mutant. Final file: 22 test cases, ruff check and ruff format clean, green on the original (chk runs it twice, 22 passed), about 80 s under CPU load. Re-proved with chk_merged.py: PASSES on the original, KILLS for all 25 designated mutants, no IDLE (output in chk_v.txt)."
+}

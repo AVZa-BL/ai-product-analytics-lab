@@ -1,0 +1,100 @@
+{
+ "batch": "t13-verify-reasons-1",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:88:88:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "_NAMES is only consumed by _unchecked, which removes each phrase with a word-bounded re.subn; the order of removal matters only when one phrase contains or overlaps another. None of the 14 phrases is a word-bounded substring of another, and the one word-level overlap ('partial window' and 'window shape', at 'window') leaves 'shape' or 'partial' behind in either order, so _GLUE never fullmatches.",
+   "evidence": "Differential run of _unchecked with _NAMES longest-first vs shortest-first over 354,204 clauses (every sequence of up to 4 tokens from the 14 names, 'could not be checked', 'and', ',', 'partial', 'window', 'shape', 'partial window shape', plus 150,000 random 5 to 9 token clauses): 0 differences. Overlap scan of the 14 phrases found no substring pair."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:97:18:bool:True->False",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "frozen=True only blocks attribute assignment and adds __hash__. _Logged is built once in _log and only read (`.kind` through cause_kind_of and line 534, `.text` through admits_instrumentation); it is never assigned to, hashed, put in a set or dict key, cached, copied or compared.",
+   "evidence": "grep of every use of _Logged/`log[...]`/`log.get(...)` in src and tests (7 hits, all in verify_reasons.py: the class, _log, and the type hints of _event/_reason/_product); hypotheses.py has no cache/lru_cache/hash/setattr."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:122:26:str:append-X",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "A reason whose check is `split_by <dimension>` is refused as `not an investigation of cause kind` under the mutant although the cause table lists split_by for that kind; no test asserted the D15 lines of a split_by reason (the D16 helper d16() filters them out).",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_reason_may_split_or_break_the_location_by_age_where_its_cause_kind_lists_it[split_by platform]",
+   "evidence": "original: 12 passed (two runs of the file); mutant: 1 failed, assert ['D15 check split_by platform is not an investigation of cause kind acquisition'] == []. Same test is the only one that fails for this mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:123:42:str:append-X",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "A reason whose check is `break_location_by_age` is refused as `not an investigation of cause kind` under the mutant although the cause table lists it for acquisition; only the negative case (instrumentation) was tested.",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_reason_may_split_or_break_the_location_by_age_where_its_cause_kind_lists_it[break_location_by_age]",
+   "evidence": "original: 12 passed (two runs); mutant: 1 failed, assert ['D15 check break_location_by_age is not an investigation of cause kind acquisition'] == []."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:133:39:cond:ifexp-True",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "The guard only changes the value when sentence.event is falsy and log holds that key: None gives log.get(None) = None (all keys are strings), and the empty string would need an event id '' in the ledger. Event ids are generated as `ev{n}` (readers/changelog.py:111) and parse_report accepts only `none` (None) or a member of closed.events for `event`, so '' cannot reach the line.",
+   "evidence": "Differential run of _event over 6 cause kinds x (None + every logged event id) = 42 inputs on the original and on the mutant: identical output (same sha256 of the results). The only input that could differ is event='' with a '' key in the log, which parse_report refuses (draft._says checks membership in closed.events)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:204:16:elem:delete-0",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "When cause_kind is missing, _reason returns only `a hypothesis needs a cause kind` and drops the shape, frame, missing-check and product-check lines collected before; the sentence is still refused, but the model gets fewer problem lines in the repair feedback. Existing test asserted only the cause-kind line.",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_hypothesis_with_no_cause_kind_is_refused_for_its_other_faults_too",
+   "evidence": "original: 12 passed (two runs); mutant: 1 failed, assert refused(['D15 a hypothesis needs a cause kind'], 'D15 a hypothesis needs a check') is False."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:250:42:boolop:Or->And",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "The refusal line of an action the gates do not allow ends `this run allows <list>`; with `and` the list is replaced by `none` when some actions are allowed and is empty when none is, so the repair feedback to the model names the wrong actions. Tests matched only the start `D16 action X is not allowed`.",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_refused_action_names_the_actions_that_the_run_allows[some] and [none]",
+   "evidence": "original: 12 passed (two runs); mutant: 2 failed, [some] endswith('this run allows investigate, run_check') False (line ends 'this run allows none'), [none] endswith('this run allows none') False (line ends 'this run allows '). Problem lines go to the model (repair._feedback_lines), so this is model-facing data, not prose."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:293:15:cond:if-True",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "_stands ignores its key filters, so an entry of another event (relation overlaps, overlaps_in_scope, lag_start, gate state/unread) or another parameter than L is taken for the one the sentence must cite; conditions 5, the gate-entry cite and the lag cite are satisfied by a foreign entry.",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_cited_entry_that_a_condition_reads_is_the_one_of_the_event_and_the_parameter (4 cases)",
+   "evidence": "original: 12 passed (two runs); mutant: 4 failed (the-overlaps-of-another-event, another-parameter-than-L, the-gate-of-another-event, the-lag-of-another-event), each 'no problem begins with ...' (the mutant gives `condition 5: state ...` or no D16 line instead of `condition 5: cite`, `the event's gate entry is not cited`, `the lag is not cited`)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:314:79:cond:comp-True",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "For the segment `all` (or none) _scope gives `new  players` with two spaces instead of `new players`, so a correctly written holdout/ramp/experiment of an event in the whole player base fails the shape regex and is refused (`shape: write ... new  players ...`). The contract/prompt says `new players` for all.",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_share_of_all_is_held_out_of_new_players",
+   "evidence": "original: 12 passed (two runs); mutant: 1 failed, assert ['shape: write `Run a holdout of iOS 3.4 for <share>% of new  players for <weeks> weeks`, ...'] == []."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:322:26:int:0->1",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "With named starting at 1, `named > 0` is always true, so a clause `could not be checked` with no check name and no unread phrase counts as the statement of what could not be checked (and would discharge condition 6 for an empty gate.unread or hide a no-frame clause).",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_clause_of_no_name_that_could_not_be_checked_is_no_statement",
+   "evidence": "original: 12 passed (two runs); mutant: 1 failed, 'no problem begins with D16 typed test: a clause that is no frame or statement; the problems are: []'. Killed together with 327:14."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:327:14:cmp:Gt->GtE",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "`named >= 0` is always true: same effect as starting named at 1, a clause with no name is accepted as a could-not-be-checked statement.",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_clause_of_no_name_that_could_not_be_checked_is_no_statement",
+   "evidence": "original: 12 passed (two runs); mutant: 1 failed, same assertion (no problem begins with the no-frame-or-statement phrase; problems: [])."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:327:16:int:0->1",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "`named > 1` needs two names, so a clause with exactly one name (`partial window could not be checked`), which is valid when gate.unread holds one phrase, is refused as `no frame or statement` and raises a false `condition 6` for the phrase. Every existing row names 5 phrases.",
+   "test": "tests/test_gap_t13_verify_reasons_1.py::test_a_clause_of_one_name_that_could_not_be_checked_is_a_statement",
+   "evidence": "original: 12 passed (two runs); mutant: 1 failed, assert [\"typed test: a clause that is no frame or statement: 'partial window could not be checked.'\", <condition 6 line>] == []."
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t13/out/t13-verify-reasons-1/test_gap_t13_verify_reasons_1.py",
+ "notes": "9 gaps (7 tests in 12 test cases, one file), 3 equivalent. All 12 new cases pass on the original (run twice) and each gap mutant fails at least one of them with an assertion; the scratch src was reset after every mutant. Not run: the whole suite (by rule), so interaction with other tests is unverified beyond this file. The 314 test replaces the scope of ev5 to `all` by hand in the gates, since the case has no open release of the whole player base; binding would refuse segment `all` for an iOS event but this check is run alone."
+}

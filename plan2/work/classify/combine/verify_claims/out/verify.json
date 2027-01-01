@@ -1,0 +1,377 @@
+{
+ "name": "verify_claims",
+ "file": "tests/test_pins_verify_claims.py",
+ "lines": 372,
+ "test_functions": 13,
+ "dispositions": [
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:376:67:elem:delete-3",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_problem_names_the_phrase_of_the_list_and_not_the_shorter_word_inside_it"
+   ],
+   "reason": "Format: the D10 problem line quotes the matched listed form, so dropping the form \"pure mix\" makes it quote \"pure\"; the test pins the quoted phrase."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:444:29:elem:delete-1",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_every_agree_word_of_the_premise_is_met_by_an_agreement_that_says_yes[is-correct]"
+   ],
+   "reason": "Result: \"is correct\" is an agree word of D18; without it a premise sentence with it is refused as a disagree word against an agreement that says yes."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:444:51:elem:delete-3",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_every_agree_word_of_the_premise_is_met_by_an_agreement_that_says_yes[matches]"
+   ],
+   "reason": "Result: \"matches\" is an agree word of D18; without it an allowed premise sentence is refused as a disagree word against yes."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:453:79:elem:delete-9",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[rises-beside-no-figure-is-a-noun-and-no-direction]"
+   ],
+   "reason": "Result: \"rises\" reads as a direction only beside a figure; without it a noun use is refused as a D6 direction."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:456:37:elem:delete-2",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_the_change_and_the_change_in_pp_of_the_segment_are_what_a_direction_word_is_read_against[change_pp]"
+   ],
+   "reason": "Result: change_pp is a statistic a direction word is read against; without it a sentence citing only it is refused as needing the change entry."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:456:66:elem:delete-4",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_the_change_and_the_change_in_pp_of_the_segment_are_what_a_direction_word_is_read_against[change]"
+   ],
+   "reason": "Result: change is a statistic a direction word is read against; without it a sentence citing only it is refused as needing the change entry."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:708:69:cond:comp-True",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-time-word]"
+   ],
+   "reason": "Format: with every time word in the after search a 'when' word also gets an after-rule line; the test pins that exactly one D6 time word line is given."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:711:70:cond:comp-True",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-verdict-word]"
+   ],
+   "reason": "Format: with every verdict form in the fit search a verdict word gets a second, wrong D15 fit-word line beside its D14 line; the test pins one line under D14."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:714:68:cond:comp-True",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-coincidence-word]"
+   ],
+   "reason": "Format: with coincidence words in the share search a coincidence word gets a D9 share-word line beside its D13 frame-word line; the test pins one line under its own rule."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:719:70:cond:comp-True",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_hypothesis_that_cites_a_lifecycle_entry_may_write_a_hypothesis_only_form"
+   ],
+   "reason": "Result: with the hypothesis-only forms in the lifecycle search a hypothesis citing a lifecycle entry is refused for a form the contract lets it write."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:723:23:elem:delete-0",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_churn_as_well_as_churned_needs_the_late_arriving_data_check"
+   ],
+   "reason": "Result: \"churn\" (not only \"churned\") needs the late-arriving data check; without it no D19 line is given."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:736:47:elem:delete-1",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_sentence_that_writes_mix_effects_is_read_as_if_it_quoted_one"
+   ],
+   "reason": "Result: \"mix effects\" (plural) makes D10 read the sentence as about an effect; without it the refused phrase is no longer found."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:754:61:elem:delete-2",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_the_d19_phrases_are_read_at_their_contrast_interval_and_negator_edges[distinguishable-needs-the-interval-level-entry]"
+   ],
+   "reason": "Result: interval_level is an entry that distinguishable needs cited beside the two ends; without it the missing-entry refusal disappears."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:898:18:elem:delete-1",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_looks_phrase_needs_the_m_entry_as_well_as_the_k_entry"
+   ],
+   "reason": "Result: K of M looks exceeded needs both looks entries to need no range entry; with the k entry alone the original refuses and the mutant accepts."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1029:11:cond:if-False",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-share-word]",
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-coincidence-word]"
+   ],
+   "reason": "Minor, kept as a routing pin of the text sent to the model: only a coincidence word is told that the frames of D13 may hold it (share word: not); pinned by the fragment 'outside the frames of D13' present or absent, not a whole sentence."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1029:11:cond:if-True",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-share-word]",
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-coincidence-word]"
+   ],
+   "reason": "Minor, kept as a routing pin of the text sent to the model: only a coincidence word is told that the frames of D13 may hold it (share word: not); pinned by the fragment 'outside the frames of D13' present or absent, not a whole sentence."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1029:16:cmp:Eq->NotEq",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-share-word]",
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-coincidence-word]"
+   ],
+   "reason": "Minor, kept as a routing pin of the text sent to the model: only a coincidence word is told that the frames of D13 may hold it (share word: not); pinned by the fragment 'outside the frames of D13' present or absent, not a whole sentence."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1029:31:str:append-X",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-share-word]",
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-coincidence-word]"
+   ],
+   "reason": "Minor, kept as a routing pin of the text sent to the model: only a coincidence word is told that the frames of D13 may hold it (share word: not); pinned by the fragment 'outside the frames of D13' present or absent, not a whole sentence."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1049:68:boolop:And->Or",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_an_absence_form_reads_only_the_onset_day_count_of_the_candidates_it_cites"
+   ],
+   "reason": "Result: an absence form reads only the n_on_onset_day count of the candidates it cites; with \"or\" any other candidates entry joins the counts."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1086:29:boolop:And->Or",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_the_d19_phrases_are_read_at_their_contrast_interval_and_negator_edges[a-withheld-low-end-beside-a-held-high-end-of-another-window-says-nothing]"
+   ],
+   "reason": "Result: a withheld end beside a held end says nothing; with \"or\" the blank text reaches Fraction and check_claims crashes."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1087:58:cmp:Lt->LtE",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_the_d19_phrases_are_read_at_their_contrast_interval_and_negator_edges[an-interval-that-ends-at-0-as-printed-holds-0]"
+   ],
+   "reason": "Result: an interval whose printed high end is 0 holds 0 (as the gates read it); with <= the wording is no longer refused."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1097:80:int:3->4",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_the_d19_phrases_are_read_at_their_contrast_interval_and_negator_edges[a-negator-four-words-before-the-phrase-is-not-read]"
+   ],
+   "reason": "Result: a negator counts only in the three words before the phrase (a limit); the fourth word back must not be read."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1113:53:elem:delete-1",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_the_d19_phrases_are_read_at_their_contrast_interval_and_negator_edges[a-stem-word-is-read-beside-a-contrast-cite-alone]"
+   ],
+   "reason": "The stem word `distinguish` is read in a sentence that cites a contrast entry and no retention entry (doc of D19); the contrast family must stay in the `about` tuple."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1113:64:str:append-X",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_the_d19_phrases_are_read_at_their_contrast_interval_and_negator_edges[a-stem-word-is-read-beside-a-contrast-cite-alone]"
+   ],
+   "reason": "Same tuple as 1113:53: a misspelt `contrast` family matches nothing, so the stem is no longer read beside a contrast cite."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1131:52:cond:ifexp-True",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_the_d19_phrases_are_read_at_their_contrast_interval_and_negator_edges[binomial-noise-only-opens-its-own-line]"
+   ],
+   "reason": "The lead that opens a D19 problem line is `binomial noise only` for a sentence without the `distinguishable` phrase; the rows of the rules assert such line starts."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1151:39:str:append-X",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_the_d19_phrases_are_read_at_their_contrast_interval_and_negator_edges[the-phrase-is-refused-beside-a-contrast]"
+   ],
+   "reason": "The first two D19 phrases are refused beside a contrast (its interval is its own); a misspelt family lets the refusal vanish."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1151:7:cond:if-False",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_the_d19_phrases_are_read_at_their_contrast_interval_and_negator_edges[the-phrase-is-refused-beside-a-contrast]"
+   ],
+   "reason": "The contrast refusal of the D19 phrases: without the condition no D19 line is given for a sentence that is clean but for one contrast cite."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1152:8:call:pass",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_the_d19_phrases_are_read_at_their_contrast_interval_and_negator_edges[the-phrase-is-refused-beside-a-contrast]"
+   ],
+   "reason": "The contrast need is the only fault of that sentence, so dropping the need drops the whole D19 line."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1224:48:cmp:GtE->Gt",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[figure-touches-word-after]"
+   ],
+   "reason": "Boundary: a figure that starts exactly where the direction word ends (rose$8) is the figure after the word."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1225:57:cmp:LtE->Lt",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[figure-touches-word-before]"
+   ],
+   "reason": "Boundary: a figure that ends exactly where the direction word starts (-8%up) is the figure before the word, so a disagreeing sign is refused."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1235:24:cmp:Lt->LtE",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[0-fall]"
+   ],
+   "reason": "Boundary at zero: an unsigned 0 after a direction word is not a signed figure, so `declined 0%` against a held 0 is accepted."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1235:26:int:0->1",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[0-fall]"
+   ],
+   "reason": "Boundary at zero: the threshold is 0, not 1, so the unsigned 0 of `declined 0%` is not read as signed."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1236:29:cmp:Lt->LtE",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[plus-zero-is-no-fall]"
+   ],
+   "reason": "Boundary at zero: a plus-signed 0 is non-negative (a rise), so `fell +0%` is refused."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1236:31:int:0->1",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[plus-zero-is-no-fall]"
+   ],
+   "reason": "Boundary at zero: a plus-signed 0 is not below 1, so `fell +0%` stays refused."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1246:11:cond:if-False",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[figure-held-with-both-signs]",
+    "tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[0-fall]"
+   ],
+   "reason": "A figure that an entry holds with the word's own sign is accepted (also a 0 held as -0 == 0), not refused with a false `holds it as a rise`."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1246:49:arith:Mult->Div",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[figure-held-with-both-signs]",
+    "tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[0-fall]"
+   ],
+   "reason": "The signed figure is sign * value: a division is another number and raises ZeroDivisionError at 0."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1248:11:cond:if-True",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[figure-no-entry-holds]"
+   ],
+   "reason": "When no cited entry holds the digits the words check gives no line (check 2 refuses the figure); the mutant adds a false D6 reason."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1256:11:cond:if-True",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[from-no-to]"
+   ],
+   "reason": "The order of `from A` and the next figure is read only when a `to` joins them."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1256:28:boolop:And->Or",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[from-no-to]"
+   ],
+   "reason": "Both conditions (a second figure and a `to` between) are needed to read the order of from A to B."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1257:56:cmp:Lt->LtE",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[from-A-to-A]"
+   ],
+   "reason": "Equal figures in `from A to A` agree with no direction word, so `fell from 12.07% to 12.07%` is refused."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1280:65:int:0->1",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_direction_word_is_read_at_the_edges_of_its_figure_order_and_change[change-of-half-a-point-is-a-rise]",
+    "tests/test_pins_verify_claims.py::test_the_change_and_the_change_in_pp_of_the_segment_are_what_a_direction_word_is_read_against[change_pp]"
+   ],
+   "reason": "Boundary at zero: a change entry of +0.50 moves in the word's direction, so `iOS rose` is accepted against it. (In the combined file the change_pp case of the change-statistic test also fails on this mutant.)"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1329:50:boolop:And->Or",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_an_agree_word_leans_on_an_agreement_entry_not_on_a_quote_that_starts_with_yes"
+   ],
+   "reason": "Only premise entries whose stat ends in `_agrees` give a verdict; the other metric's quote starting with `yes:` must not."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1452:22:cmp:Gt->GtE",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_the_count_of_the_lines_left_out_stands_past_the_cap_under_the_code_of_the_first[as-many-lines-as-the-cap-have-no-count]"
+   ],
+   "reason": "Limit: exactly MAX_PROBLEM_LINES lines keep their lines and add no count line (the mutant raises IndexError)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1455:54:int:0->1",
+   "disposition": "test",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_the_count_of_the_lines_left_out_stands_past_the_cap_under_the_code_of_the_first[the-count-has-the-code-of-the-first-line-left-out]"
+   ],
+   "reason": "The count line takes the code of the first line left out (written out in Problem.code), not the code of its message."
+  }
+ ],
+ "changes": [
+  "Checked the lists: the 44 ids of rows.json, dispositions.json, designation.json and the result are the same set, each with exactly one disposition, all 'test', equal to dispositions.json. No disposition changed.",
+  "Read the file against the rules: no whole-sentence prose match (only line-start phrases through refused(), the 'outside the frames of D13' fragment, the 'D6 and 1 more' count lead and the D19 leads IN_WORDS/STEM taken from the ordinary test_retention_words.py), one set of imports and helpers, no assignment to a name of another test module, no import of a test_gap_*/test_pins_* file; the only patch is monkeypatch.setattr (undone by the fixture). Left as it was.",
+  "Cut the three-line docstring of the D6 edge test (its case ids say the same) and shortened the two-line docstring of the D19 test to one line (ruff E501 fixed by a shorter wording). No test logic changed.",
+  "Checked that every node id of the dispositions' tests lists exists in the collected file (34 cases, none missing).",
+  "Re-proved on the final file: pytest of the file together with test_verify_claims, test_claims_b, test_event_frames and test_retention_words in one process: 597 passed (37.8 s); chk_merged.py: passes twice on the original with the same count (34), 44 of 44 designated mutants KILLS, 0 not killed, 0 IDLE; the file alone runs in about 30 s; ruff check and ruff format --check clean."
+ ],
+ "chk": "designated 44 not killed 0 idle 0",
+ "issues_left": [],
+ "notes": "Unverified: only the 44 designated mutants were run against the combined file (no other mutants of verify_claims.py, no full suite). Judged and kept: the D6 case figure-held-with-both-signs kills only mutants that the 0-fall case also kills (1246:11, 1246:49), and change-of-half-a-point kills only 1280:65, which the change_pp case also kills. Both are kept because each pins a distinct input (a non-zero figure held with both signs; an explicit +0.50 change entry) where the other kills by a zero-value or fixture accident; dropping either leaves the kill count unchanged. The file is the one proved, in out/."
+}

@@ -1,0 +1,556 @@
+[
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:112:38:elem:delete-2",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_an_apposition_may_use_the_small_words_that_join_the_events_own[the]"
+  ],
+  "reason": "The closed list of small words that may join an apposition: without `the` a correct apposition ('the new tutorial') is falsely refused by D13; the refusal of a correct sentence is observable.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:112:79:elem:delete-8",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_an_apposition_may_use_the_small_words_that_join_the_events_own[on]"
+  ],
+  "reason": "Same list: without `on` the apposition 'a tutorial on SDK update' is falsely refused; same parametrized test as `the`.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:128:28:elem:delete-0",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_effects_line_names_the_entries_the_sentence_cites[a rate effect]"
+  ],
+  "reason": "Result: D10 cites both effects of one split; without mix_effect_pp in the set a sentence that cites only a rate effect is not refused (the mutant also drops the id from the line). Policy: result, so test.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:254:21:cond:ifexp-False",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_a_problem_line_tells_the_model_what_it_declared_and_what_is_allowed[a field that is none]"
+  ],
+  "reason": "The problem line sent to the model writes an unset declared field as the contract's own word `none` (contract 321), not Python None; a short fragment 'declares none' pins it.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:257:45:bool:True->False",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_an_event_is_named_in_any_case[the name]",
+   "tests/test_pins_verify_binding.py::test_an_event_is_named_in_any_case[the id]"
+  ],
+  "reason": "Result: the D5 fence on an event named in another case ('us thanksgiving', 'EV6') is lost when the default ignore_case is False; name and id are looked up by separate calls.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:383:28:int:1->0",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_a_problem_line_tells_the_model_what_it_declared_and_what_is_allowed[the one entry a section cites]"
+  ],
+  "reason": "The line tells the model which entry it may cite (the value, not the key); pinned by the fragment 'other than its L', not by the whole sentence.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:480:31:cond:comp-True",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_an_enumeration_that_is_true_is_not_refused[only the own change of a segment is read]"
+  ],
+  "reason": "Result: an enumeration reads only the own_change_pct entries; a contribution entry of the declared segment must not count as one more segment that fell.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:480:51:boolop:And->Or",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_an_enumeration_that_is_true_is_not_refused[only the own change of a segment is read]"
+  ],
+  "reason": "Result: the same filter with And->Or; same case.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:505:16:str:append-X",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_an_enumeration_that_is_true_is_not_refused[no split at an age is read]"
+  ],
+  "reason": "Key `age` that the ledger's locations carry: an age-bearing split under the headline's metric with an (other) group must not be read by the enumeration (reachable end to end, per the verifier).",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:527:58:int:0->1",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_an_enumeration_that_is_true_is_not_refused[a segment at zero has not fallen]"
+  ],
+  "reason": "Result: a segment at exactly 0 has not fallen, so the true enumeration 'the only platform that fell' is not refused.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:527:85:cmp:Gt->GtE",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_an_enumeration_that_is_true_is_not_refused[a segment at zero has not risen]"
+  ],
+  "reason": "Result: the zero boundary of the rose side; a flat segment has not risen.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:529:21:cond:ifexp-False",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_enumeration_sign_line_says_the_verb_the_sentence_wrote[fell]"
+  ],
+  "reason": "The enumeration sign line names the verb the sentence wrote (the direction sent to the model); routing pinned by the fragment 'not the only one that fell'.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:529:21:cond:ifexp-True",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_enumeration_sign_line_says_the_verb_the_sentence_wrote[rose]"
+  ],
+  "reason": "Same routing for `rose`; same test.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:584:43:cond:comp-True",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_share_that_the_words_are_read_against_is_the_first_that_is_not_withheld"
+  ],
+  "reason": "Withheld-share fence: the words are read against the first share that is not withheld; reachable with two dimension columns whose dim=value strings coincide (the verifier refuted the equivalence).",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:633:39:str:append-X",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_a_sentence_about_the_total_is_asked_for_no_range_of_a_segment"
+  ],
+  "reason": "Reference value `all` (the total): a sentence that declares the total is asked for no segment range (D11).",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:652:55:cond:ifexp-True",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_only_a_hypothesis_is_asked_for_the_entries_its_prediction_reads"
+  ],
+  "reason": "Kind gate: D5 asks for the entries that `predicts` reads only of a hypothesis; another kind with predicts is D15's to refuse.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:710:62:boolop:Or->And",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_effects_line_names_the_entries_the_sentence_cites[none]",
+   "tests/test_pins_verify_binding.py::test_the_effects_line_names_the_entries_the_sentence_cites[a rate effect]"
+  ],
+  "reason": "Format: the D10 both-effects line ends with the ids of the effects cited, or `none`; the ids are content sent back to the model.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:735:11:cond:comp-True",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_two_shares_of_a_sentence_are_those_of_its_declared_segment"
+  ],
+  "reason": "Result: the two shares of D10 are those of the declared segment; the shares of another segment must not satisfy the rule.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:736:8:boolop:And->Or",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_two_shares_of_a_sentence_are_those_of_its_declared_segment"
+  ],
+  "reason": "Result: the same filter with And->Or; same test.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:769:34:cond:ifexp-False",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_effects_of_the_reversal_form_are_those_of_the_split_of_its_reversal_entry"
+  ],
+  "reason": "Result: the effects of the reversal form are those of the split of its reversal entry; the effects of another split beside it are refused.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:769:34:cond:ifexp-True",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects[no reversal entry]",
+   "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects[no reversal entry and one effect]"
+  ],
+  "reason": "Result: with no reversal entry the form is refused (the mutant crashes with IndexError instead).",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:769:63:int:0->1",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects[no reversal entry and one effect]"
+  ],
+  "reason": "Result: with no reversal entry and one effect the form is refused (the mutant reads effects[1] and crashes).",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:771:38:boolop:And->Or",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects[another statistic of the movement]"
+  ],
+  "reason": "Result: only the movement's change_pp is the overall change of D10; another movement statistic does not satisfy the cite.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:771:7:cond:if-False",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects[another statistic of the movement]"
+  ],
+  "reason": "Result: the overall change is a required cite of the reversal form (D10).",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:772:8:call:pass",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects[another statistic of the movement]"
+  ],
+  "reason": "Result: the reversal form without the overall change is refused with a D10 reversal-form line.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:773:7:cond:if-False",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects[no reversal entry]"
+  ],
+  "reason": "Result: the reversal entry must be cited (D10); a sentence that cites all else passes every check without it.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:774:8:call:pass",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_reversal_form_needs_the_change_the_reversal_entry_and_both_effects[no reversal entry]"
+  ],
+  "reason": "Result: the reversal form without its entry is refused with a D10 reversal-form line.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:775:65:cond:comp-True",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_effects_of_the_reversal_form_are_those_of_the_split_of_its_reversal_entry"
+  ],
+  "reason": "Result: the effects counted are those of the split of the reversal entry, not of any split.",
+  "part": "g7-binding-a"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:776:8:call:pass",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_effects_of_the_reversal_form_are_those_of_the_split_of_its_reversal_entry"
+  ],
+  "reason": "Result: the line that says both effects of the reversal form are those of the split of its reversal entry is the only D10 line that refuses effects of another split.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:803:27:cmp:Lt->LtE",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_a_rate_term_of_zero_is_no_contradiction_of_the_word_rose_of_the_reversal_form"
+  ],
+  "reason": "Boundary: a rate term of exactly 0 is no contradiction of `rose` (the `< 0` edge); the [fell] side of the same edge kills no designated mutant, so it was dropped as idle.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:835:39:boolop:And->Or",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_a_retention_sentence_cites_the_definition_entry_and_no_other_of_the_retention"
+  ],
+  "reason": "Result: a retention entry other than the definition must not satisfy D19's 'the definition entry is cited'.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:889:11:cond:if-False",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_a_frame_reads_the_entries_of_the_window_that_its_sentence_declares[the lag of a relation]",
+   "tests/test_pins_verify_binding.py::test_a_frame_reads_the_entries_of_the_window_that_its_sentence_declares[the counts of the candidates]"
+  ],
+  "reason": "Minor but an error category: without the window key a W0 sentence reads the W1 entries and the D13 'has no entry' lines vanish; pinned by the short phrase that starts the D13 slot line.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:889:60:elem:delete-0",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_a_frame_reads_the_entries_of_the_window_that_its_sentence_declares[the lag of a relation]"
+  ],
+  "reason": "Minor but the entries read by key: the relation family must be read in the window the sentence declares (lag case).",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:889:83:str:append-X",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_a_frame_reads_the_entries_of_the_window_that_its_sentence_declares[the counts of the candidates]"
+  ],
+  "reason": "Minor but the entries read by key: the candidates family must be read in the window the sentence declares (counts case).",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:985:7:cond:if-False",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_date_of_an_f6_frame_is_the_date_of_the_event"
+  ],
+  "reason": "Result: an F6 sentence with a date other than the event's must be refused.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1047:7:cond:if-False",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_an_unrecognised_installs_clause_is_told_the_three_shapes_that_can_be_written"
+  ],
+  "reason": "Format: the code routes an unrecognised installs clause to the line that offers the three shapes the contract lists; pinned by three short fragments, not the sentence.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1067:83:boolop:Or->And",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_a_sentence_that_declares_no_window_reads_its_installs_statement_in_w1[the-filter-of-an-event-sentence]"
+  ],
+  "reason": "Result: a filter of a sentence that declares no window must read the installs of W1, not no window.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1109:8:call:pass",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_an_installs_statement_whose_first_day_the_ledger_withholds_is_refused"
+  ],
+  "reason": "Result: an installs statement whose first-day entry is withheld is refused by this line alone.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1134:64:cond:comp-True",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_contrast_frame_reads_the_contrast_of_the_event_for_a_sentence_of_no_segment"
+  ],
+  "reason": "Result: a contrast frame of a sentence with no segment falls back to the contrast of the event.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1233:25:elem:delete-0",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_installs_clause_of_an_event_sentence_is_read_in_the_series_of_its_frames[describes]"
+  ],
+  "reason": "Result: the installs clause of a describes event sentence is read once, in the series of its frames.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1233:48:str:append-X",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_installs_clause_of_an_event_sentence_is_read_in_the_series_of_its_frames[coincides]"
+  ],
+  "reason": "Result: the installs clause of a coincides event sentence is read once, in the series of its frames.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1238:89:boolop:Or->And",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_a_sentence_that_declares_no_window_reads_its_installs_statement_in_w1[a-statement-of-no-event]"
+  ],
+  "reason": "Result: a standalone installs statement of a sentence that declares no window is read in W1.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1264:58:int:30->31",
+  "disposition": "evidence-only",
+  "reason": "Minor and a width only: the `begins with` line quotes 30 characters of the sentence and one more shows the model the same place; neither the contract nor the design fixes the width, and only a character count of quoted prose could pin it.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1272:29:cond:ifexp-False",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_an_apposition_that_no_comma_closes_is_read_to_the_last_of_its_words"
+  ],
+  "reason": "Format: an apposition that no comma closes is read to its last word, so no false `frame apposition` line is written.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-False",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_refusal_of_a_frame_says_what_stands_where_the_frame_fails[a word that is no frame]"
+  ],
+  "reason": "Routing of a model-bound repair line: a word that is no frame is told as `no frame of D13`, pinned by a short fragment with the quoted word.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-True",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_refusal_of_a_frame_says_what_stands_where_the_frame_fails[nothing after the name]"
+  ],
+  "reason": "Routing of a model-bound repair line: nothing after the name is told as `no frame at all`, pinned by a short fragment.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1288:37:cmp:Lt->LtE",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_refusal_of_a_frame_says_what_stands_where_the_frame_fails[nothing after the name]"
+  ],
+  "reason": "Routing of a model-bound repair line: at pos == len(text) the line says `no frame at all` (edge of the `pos < len` test).",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1292:70:arith:Add->Sub",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_refusal_of_a_frame_says_what_stands_where_the_frame_fails[a word that is no frame]"
+  ],
+  "reason": "Meaning: the `stands at` line must quote the text that stands at the failure point (the short tail `fell`), not an empty or wrong slice.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1292:72:int:30->31",
+  "disposition": "evidence-only",
+  "reason": "Minor and a width only: the `stands at` excerpt is 31 characters instead of 30; the contract does not fix the width, nothing breaks or is missed, and a test could only count characters of quoted prose (the wrong-slice mutant 1292:70 is pinned).",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1305:38:cmp:GtE->Gt",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_refusal_of_a_frame_says_what_stands_where_the_frame_fails[a join that ends the sentence]"
+  ],
+  "reason": "Routing of a model-bound repair line: a join that ends the sentence gets the `follows a frame` line, not the `no frame at all` line.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1309:46:arith:Add->Sub",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_refusal_of_a_frame_says_what_stands_where_the_frame_fails[a join that ends the sentence]"
+  ],
+  "reason": "Meaning: the `follows a frame` line must quote the text after the frame (`,`), not an empty or wrong slice.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1309:48:int:30->31",
+  "disposition": "evidence-only",
+  "reason": "Minor and a width only: the `follows a frame` excerpt is 31 characters instead of 30; the contract does not fix the width, nothing breaks or is missed, and a test could only count characters of quoted prose (the wrong-slice mutant 1309:46 is pinned).",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1328:83:cmp:Eq->NotEq",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_a_retention_metric_is_one_the_ledger_defines_by_a_definition_entry[a-metric-with-a-definition-entry]",
+   "tests/test_pins_verify_binding.py::test_a_retention_metric_is_one_the_ledger_defines_by_a_definition_entry[a-metric-with-none]"
+  ],
+  "reason": "Minor but a key other code reads: D19 reads a sentence about a retention metric only when the ledger holds that metric's `definition` entry; both sides kept because each fails differently if the filter is removed or inverted.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1337:55:boolop:And->Or",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_only_a_cited_brief_paragraph_lends_its_words_to_a_quotation[a-quotation-of-a-cited-event-is-checked-like-any-text]",
+   "tests/test_pins_verify_binding.py::test_only_a_cited_brief_paragraph_lends_its_words_to_a_quotation[a-cite-the-ledger-lacks-is-for-the-evidence-check]"
+  ],
+  "reason": "Result: only a cited brief paragraph lends its words to a quotation; the two cases pin different effects (a cited event's quotation is checked like text; a cite the ledger lacks is no crash).",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1357:30:arith:Sub->Add",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_line_that_counts_the_rest_says_how_many_and_has_the_code_of_the_first_left_out"
+  ],
+  "reason": "Format: the count N of the line that counts the problems beyond the cap, pinned through more_lines(N) rather than by its wording.",
+  "part": "g8-binding-b"
+ },
+ {
+  "id": "analyst_iv_diagnose/verify_binding.py:1358:75:int:0->1",
+  "disposition": "test",
+  "file": "test_pins_verify_binding.py",
+  "tests": [
+   "tests/test_pins_verify_binding.py::test_the_line_that_counts_the_rest_says_how_many_and_has_the_code_of_the_first_left_out"
+  ],
+  "reason": "Format: the code of the line that counts the rest is the code of the first line left out (read by the repair loop and the report).",
+  "part": "g8-binding-b"
+ }
+]

@@ -1,0 +1,9 @@
+PASSES  test_pins_gates.py | .....                                                                    [100%]
+KILLS  analyst_iv_diagnose/gates.py:590:31:int:0->1 | test_pins_gates.py | 1 failing: test_a_range_that_no_entry_says_has_no_history_and_no_unusua
+KILLS  analyst_iv_diagnose/gates.py:590:88:bool:False->True | test_pins_gates.py | 1 failing: test_a_range_that_no_entry_says_has_no_history_and_no_unusua
+KILLS  analyst_iv_diagnose/gates.py:761:40:cond:ifexp-False | test_pins_gates.py | 1 failing: test_the_gate_line_of_ev5_ends_its_condition_with_this[an-un
+KILLS  analyst_iv_diagnose/gates.py:817:7:cond:if-False | test_pins_gates.py | 1 failing: test_the_gate_line_of_ev5_ends_its_condition_with_this[no-ri
+KILLS  analyst_iv_diagnose/gates.py:824:11:cond:if-True | test_pins_gates.py | 1 failing: test_the_gate_line_of_ev5_ends_its_condition_with_this[a-ref
+KILLS  analyst_iv_diagnose/gates.py:824:43:str:append-X | test_pins_gates.py | 1 failing: test_the_gate_line_of_ev5_ends_its_condition_with_this[a-ref
+KILLS  analyst_iv_diagnose/gates.py:849:74:cmp:Gt->GtE | test_pins_gates.py | 1 failing: test_a_rival_with_one_source_names_it_alone
+designated 7 not killed 0 idle 0

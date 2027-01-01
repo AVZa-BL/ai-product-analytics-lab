@@ -1,0 +1,22 @@
+KILLS  analyst_iv_diagnose/verify_reasons.py:122:26:str:append-X | test_a_reason_may_split_or_break_the_location_by_age_where_i | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:123:42:str:append-X | test_a_reason_may_split_or_break_the_location_by_age_where_i | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:204:16:elem:delete-0 | test_a_hypothesis_with_no_cause_kind_is_refused_for_its_othe | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:250:42:boolop:Or->And | test_a_refused_action_names_the_actions_that_the_run_allows[ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:293:15:cond:if-True | test_a_cited_entry_that_a_condition_reads_is_the_one_of_the_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:314:79:cond:comp-True | test_a_share_of_all_is_held_out_of_new_players | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:322:26:int:0->1 | test_a_clause_of_no_name_that_could_not_be_checked_is_no_sta | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:327:14:cmp:Gt->GtE | test_a_clause_of_no_name_that_could_not_be_checked_is_no_sta | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:327:16:int:0->1 | test_a_clause_of_one_name_that_could_not_be_checked_is_a_sta | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:338:46:cond:comp-True | test_a_rival_that_fits_is_told_the_installs_clause_that_the_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:338:58:cmp:Eq->NotEq | test_a_rival_that_fits_is_told_the_installs_clause_that_the_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:339:7:cond:if-False | test_a_rival_that_fits_is_told_the_installs_clause_that_the_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:339:16:elem:delete-0 | test_a_rival_that_fits_is_told_the_installs_clause_that_the_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:339:38:elem:delete-1 | test_a_rival_that_fits_is_told_the_installs_clause_that_the_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:437:89:int:1->0 | test_the_first_clause_of_a_free_text_action_states_nothing_t | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:453:58:boolop:And->Or | test_a_rival_that_fits_is_told_the_installs_clause_that_the_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:456:51:cond:ifexp-False | test_a_rival_that_fits_is_told_the_installs_clause_that_the_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:456:51:cond:ifexp-True | test_a_rival_that_fits_is_told_the_installs_clause_that_the_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:456:60:cmp:Is->IsNot | test_a_rival_that_fits_is_told_the_installs_clause_that_the_ | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLS  analyst_iv_diagnose/verify_reasons.py:458:49:cond:comp-True | test_a_phrase_of_what_was_not_checked_is_named_in_its_own_cl | !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+gap rows 20 not confirmed 0
+exit 0

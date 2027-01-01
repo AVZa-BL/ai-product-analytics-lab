@@ -17,7 +17,6 @@ from tests.test_verify_binding import (
     EVENT5,
     IOS,
     MOVE,
-    NEW_FROM_DEFINITION,
     VARIANTS,
     M,
     ledger,
@@ -149,26 +148,16 @@ def test_the_enumeration_sign_line_says_the_verb_the_sentence_wrote(
     assert f"not the only one that {verb}" in said[0]
 
 
-def test_a_sentence_that_quotes_a_rate_effect_cites_the_mix_effect_too() -> None:
-    found = lines(
-        "By platform, D1 retention of installs has a marginal rate effect of +0.91 pp.",
-        [split("all", "rate_effect_pp", metric=D1, age="1"), NEW_FROM_DEFINITION],
-        metric=D1,
-        segment="all",
-        age=1,
-    )
-
-    assert len([line for line in found if line.startswith("D10 both effects")]) == 1
-
-
 @pytest.mark.parametrize(
-    "cited", [[], [split("all", "mix_effect_pp", metric=D1, age="1")]], ids=["none", "one"]
+    "cited",
+    [[], [split("all", "rate_effect_pp", metric=D1, age="1")]],
+    ids=["none", "a rate effect"],
 )
 def test_the_effects_line_names_the_entries_the_sentence_cites(cited: list[str]) -> None:
-    """The line that asks for both effects ends with the ids of the effects cited, or `none`."""
+    """A rate effect cited alone is refused; the line ends with the ids cited, or `none`."""
     ids = {entry.location: entry.id for entry in ledger("rich")}
 
-    found = lines("A mix effect of -2.99 pp.", cited, metric=D1, segment="all", age=1)
+    found = lines("A rate effect of +0.91 pp.", cited, metric=D1, segment="all", age=1)
 
     (said,) = [line for line in found if line.startswith("D10 both effects")]
     assert said.endswith(f"it cites {', '.join(ids[c] for c in cited) or 'none'}")
@@ -239,13 +228,11 @@ def without(*gone: str) -> list[str]:
 @pytest.mark.parametrize(
     "cites",
     [
-        without(cite("change_pp")),
         [c.replace('stat="change_pp"', 'stat="current"') for c in REVERSAL["cites"]],
         without(cite("reversal")),
         without(cite("reversal"), cite("rate_effect_pp")),
     ],
     ids=[
-        "no overall change",
         "another statistic of the movement",
         "no reversal entry",
         "no reversal entry and one effect",

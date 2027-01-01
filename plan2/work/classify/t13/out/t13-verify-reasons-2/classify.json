@@ -1,0 +1,102 @@
+{
+ "batch": "t13-verify-reasons-2",
+ "verdicts": [
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:338:46:cond:comp-True",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "_installs_allowed reads the installs entries of every segment instead of those of the event's scope (gate.scope), so a ledger that reads the days of another segment but only the weeks of the scope is taken to allow the statement, and the clause `the daily installs of the scope were not read` is refused. No existing fixture has a scope whose installs entries differ from the other segments' (case, weekcohorts, noinstalls are symmetric).",
+   "evidence": "original: 8 passed (run twice); mutant: 1 failed, assert ['typed test', 'installs statement: ... write `iOS installs ...`'] == [] in the row ios_weeks_only (also kills 338:58).",
+   "test": "tests/test_gap_t13_verify_reasons_2.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[the-days-of-another-segment-are-not-read]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:338:58:cmp:Eq->NotEq",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "The filter keeps the entries of the other segments instead of the scope's, so in the ios_weeks_only ledger (days read for all and Android, only weeks for iOS) the mutant allows the statement where the original allows the daily clause. Every existing fixture treats the three segments alike, which hides the inversion.",
+   "evidence": "original: 8 passed; mutant: 1 failed, assert ['typed test', 'installs statement: ...'] == [] (ios_weeks_only row).",
+   "test": "tests/test_gap_t13_verify_reasons_2.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[the-days-of-another-segment-are-not-read]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:339:7:cond:if-False",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "With `if False` the statement is never the allowed clause, so in a ledger that reads the days (case) the action may say `the daily installs of the scope were not read` and a fitting rival is told to write that clause. No existing D16 row puts a not-read clause against a ledger that allows the statement.",
+   "evidence": "original: 8 passed; mutant: 4 failed (days-below-read: [] == ['typed test','installs statement...'], days-above-read, not-whole, of-another-segment).",
+   "test": "tests/test_gap_t13_verify_reasons_2.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[days-below-read]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:339:16:elem:delete-0",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "Without first_day_below_base only a ledger with first_day_above_base counts as reading the days; the case ledger (a fall, below base) is then taken to read only the weeks and the daily not-read clause is accepted.",
+   "evidence": "original: 8 passed; mutant: 3 failed (days-below-read: assert [] == ['typed test','installs statement: ... write `iOS installs ...`'], not-whole, of-another-segment).",
+   "test": "tests/test_gap_t13_verify_reasons_2.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[days-below-read]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:339:38:elem:delete-1",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "Without first_day_above_base a ledger where the scope's installs rose (the `rise` recipe: only above-base entries for iOS) is taken to read only the weeks, so the daily not-read clause is accepted and the statement is not required.",
+   "evidence": "original: 8 passed; mutant: 1 failed, assert [] == ['typed test', 'installs statement: ...'] in the row days-above-read.",
+   "test": "tests/test_gap_t13_verify_reasons_2.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[days-above-read]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:340:15:return:return-None",
+   "verdict": "equivalent",
+   "severity": "none",
+   "why": "_installs_allowed has exactly two callers (verify_reasons.py lines 358 and 450) and both pass its result straight to `_NOT_READ.get(...)`, whose keys are only `daily` and `none`; `.get('statement')` and `.get(None)` are both None. It is private, imported nowhere else (verify_binding has its own function of the same name), so the changed return value is not observable.",
+   "evidence": "Differential run of the 6 ledgers x 3 clauses x typed/free matrix (check_reasons) on the original and the mutant: 43 output lines, identical; direct call on the case ledger: original 'statement', mutant None, and _NOT_READ.get gives None for both. The new test file passes on the mutant (8 passed)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:437:89:int:1->0",
+   "verdict": "gap",
+   "severity": "minor",
+   "why": "The contract says each of the counts, the caveat, the installs clause and the unread phrases stands in a clause after the first, the first clause of a free-text action being free. With [0:] the first clause counts too. It matters only when the event's name (the text before the first colon of its log entry, any non-empty text) occurs once in a required clause, e.g. an event called `log`, so that `the log may be incomplete` can itself be the first clause: the original asks for it again after the first clause, the mutant is satisfied. A typed run_check cannot reach it (its first clause starts `Run a`).",
+   "evidence": "original: 8 passed; mutant: 1 failed, assert [] == ['condition 5: say that the log may be incomplete'].",
+   "test": "tests/test_gap_t13_verify_reasons_2.py::test_the_first_clause_of_a_free_text_action_states_nothing_that_a_later_clause_must"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:453:58:boolop:And->Or",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "A clause that only starts with `<segment> installs ` (`iOS installs were fine`) or only fits the statement's shape for another segment (`Android installs fell ...`) is taken as the installs statement of a fitting rival, so the condition raises no `installs statement` line; the original needs both the scope's segment and the whole shape. The `_statements` line about the clause still appears in both, which hid it.",
+   "evidence": "original: 8 passed; mutant: 2 failed, assert ['typed test'] == ['typed test', 'installs statement: ... write `iOS installs ...`'] (rows not-whole and of-another-segment).",
+   "test": "tests/test_gap_t13_verify_reasons_2.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[not-whole]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:456:51:cond:ifexp-False",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "The problem line of an unstated fitting rival says what to write; with `if False` it always writes not_read, which is None where the ledger allows the statement, so the repair prompt says write `None`. The line goes to the model, so its content is a gap, not prose.",
+   "evidence": "original: 8 passed; mutant: 4 failed, assert [... 'installs statement: a rival fits, so write `None`'] == [... write `iOS installs ...`] (days-below-read, days-above-read, not-whole, of-another-segment).",
+   "test": "tests/test_gap_t13_verify_reasons_2.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[days-below-read]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:456:51:cond:ifexp-True",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "With `if True` the line always says to write `<segment> installs ...`, also where the ledger reads only the weeks and allows `the daily installs of the scope were not read`; no existing test reads the written clause of that line for the daily or none states.",
+   "evidence": "original: 8 passed; mutant: 1 failed, assert [..., 'installs statement: ... write `iOS installs ...`'] == [..., '... write `the daily installs of the scope were not read`'] (only-the-weeks-read).",
+   "test": "tests/test_gap_t13_verify_reasons_2.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[only-the-weeks-read]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:456:60:cmp:Is->IsNot",
+   "verdict": "gap",
+   "severity": "format",
+   "why": "The condition is inverted: where the ledger allows the statement (not_read None) the line says write `None`, and where a not-read clause is allowed it says write `<segment> installs ...`. Killed by the same rows that read the written clause.",
+   "evidence": "original: 8 passed; mutant: 3 failed (days-below-read and days-above-read: write `None` instead of `iOS installs ...`; only-the-weeks-read: `iOS installs ...` instead of the daily clause).",
+   "test": "tests/test_gap_t13_verify_reasons_2.py::test_a_rival_that_fits_is_told_the_installs_clause_that_the_ledger_allows_for_the_scope[days-below-read]"
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_reasons.py:458:49:cond:comp-True",
+   "verdict": "gap",
+   "severity": "result",
+   "why": "With `if True` a phrase of gate.unread counts as named when any clause after the first holds it, not only a clause of the shape `<names> could not be checked`, so condition 6 is not raised for a phrase that stands in a clause of its own. Existing rows only remove the phrase from the whole text.",
+   "evidence": "original: 8 passed; mutant: 1 failed, 'no problem begins with D16 condition 6; the problems are: [D16 typed test: a clause that is no frame or statement: partial window was logged]'.",
+   "test": "tests/test_gap_t13_verify_reasons_2.py::test_a_phrase_of_what_was_not_checked_is_named_in_its_own_clause_and_not_in_another"
+  }
+ ],
+ "test_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/classify/t13/out/t13-verify-reasons-2/test_gap_t13_verify_reasons_2.py",
+ "notes": "One new file, 3 tests (8 cases): a parametrized matrix (ledger x clause) on check_reasons kills 10 of the 12 mutants (338:46, 338:58, 339:7, 339:16, 339:38, 453:58, 456:51 x2, 456:60); the first-clause test kills 437:89; the phrase test kills 458:49. 340:15 is equivalent (result only read through _NOT_READ.get). Original passes 8/8 twice; each killing mutant fails with an AssertionError on behaviour. Unverified: 437:89 is reachable only by an event whose name occurs in a required clause (the test sets gate.name by dataclasses.replace, not through the change-log reader); 456 lines are judged a gap because the line is a repair instruction that goes to the model, severity format. Not run: the whole suite."
+}

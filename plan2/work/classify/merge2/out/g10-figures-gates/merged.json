@@ -1,0 +1,209 @@
+{
+ "group": "g10-figures-gates",
+ "files": [
+  "test_pins_verify_figures.py",
+  "test_pins_verify_gates.py"
+ ],
+ "dispositions": [
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:224:26:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_verify_figures.py",
+   "tests": [
+    "tests/test_pins_verify_figures.py::test_D2_a_figure_under_one_after_a_direction_word_is_a_magnitude_of_that_direction"
+   ],
+   "reason": "Result: a positive figure under 1 must not count as signed, or the direction word is not read; one refuse-side case (`fell 0.40%` over a rise of 0.40) kills it, the accept side of the first tranche was dropped as it kills the same mutant."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:284:7:cond:if-False",
+   "disposition": "test",
+   "file": "test_pins_verify_figures.py",
+   "tests": [
+    "tests/test_pins_verify_figures.py::test_D2_only_the_id_and_the_name_of_an_event_description_are_no_figures_of_its_entry[a-bar-in-a-rollout-share]"
+   ],
+   "reason": "Minor but pins the stat key `description` that computed_table writes: without the guard a rollout_share entry is cut like a description and an honest quote of 25% gets a false D2 refusal."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:297:25:int:1->0",
+   "disposition": "test",
+   "file": "test_pins_verify_figures.py",
+   "tests": [
+    "tests/test_pins_verify_figures.py::test_D2_only_the_id_and_the_name_of_an_event_description_are_no_figures_of_its_entry[a-figure-of-the-description-text]"
+   ],
+   "reason": "Result: `fields[-0]` blanks the whole description text, so no figure of an event description (12 crashes) can be quoted; the contract says only id and name are taken out."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:314:15:cond:if-True",
+   "disposition": "test",
+   "file": "test_pins_verify_figures.py",
+   "tests": [
+    "tests/test_pins_verify_figures.py::test_D2_a_name_is_taken_out_with_its_backticks_only_when_it_is_digits[a-segment-with-no-value-is-no-name]"
+   ],
+   "reason": "Minor fence of the name rule: an empty name strips the marks of ``12.07%`` so a wrongly signed figure is accepted; the single empty-segment case kills it, so the separate `all`-segment case of the first tranche was dropped as redundant."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:314:22:boolop:And->Or",
+   "disposition": "test",
+   "file": "test_pins_verify_figures.py",
+   "tests": [
+    "tests/test_pins_verify_figures.py::test_D2_a_name_is_taken_out_with_its_backticks_only_when_it_is_digits[a-segment-with-no-value-is-no-name]"
+   ],
+   "reason": "Minor fence of the name rule: a segment with an empty value (reachable from an empty CSV dimension cell) must not give an empty name that strips backticks and lets a wrongly signed figure pass."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:319:39:cond:comp-True",
+   "disposition": "test",
+   "file": "test_pins_verify_figures.py",
+   "tests": [
+    "tests/test_pins_verify_figures.py::test_D2_a_name_is_taken_out_with_its_backticks_only_when_it_is_digits[a-name-with-letters-keeps-its-backticks]"
+   ],
+   "reason": "Minor boundary of the rule (letters versus digits only): a name with letters must leave its backticks, else `fell `iOS` 12.07%` loses the mark that separates the word from the figure and a wrong sign is accepted."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:321:81:bool:True->False",
+   "disposition": "test",
+   "file": "test_pins_verify_figures.py",
+   "tests": [
+    "tests/test_pins_verify_figures.py::test_D2_a_name_is_taken_out_with_its_backticks_only_when_it_is_digits[of-two-names-of-digits-the-longer-goes-first]"
+   ],
+   "reason": "Minor but the docstring writes out the order (the longest first); shortest-first leaves a 2 as a figure of an honest quote of a digit name that holds a backtick."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:332:19:return:return-None",
+   "disposition": "test",
+   "file": "test_pins_verify_figures.py",
+   "tests": [
+    "tests/test_pins_verify_figures.py::test_D3_a_verbatim_quotation_leaves_a_space_and_any_other_is_read[a-quotation-taken-out-leaves-a-space-between-the-figures]"
+   ],
+   "reason": "Result: a taken-out quotation must leave a space, or the digits on its two sides glue into 21 and a wrong figure is accepted."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:333:27:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_verify_figures.py",
+   "tests": [
+    "tests/test_pins_verify_figures.py::test_D3_a_verbatim_quotation_leaves_a_space_and_any_other_is_read[curly-marks-round-a-quotation-that-is-not-verbatim]"
+   ],
+   "reason": "Result: a non-verbatim quotation in curly marks must be kept, or the wrong figure inside it vanishes unchecked from a premise sentence."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:477:32:arith:Sub->Add",
+   "disposition": "test",
+   "file": "test_pins_verify_figures.py",
+   "tests": [
+    "tests/test_pins_verify_figures.py::test_D3_the_message_names_four_parsed_entries_and_counts_the_rest[the-fifth-is-counted]"
+   ],
+   "reason": "Format: the D3 message counts the parsed entries it does not name; pinned by the number in `and N more`, not by the sentence."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:477:51:cond:ifexp-False",
+   "disposition": "test",
+   "file": "test_pins_verify_figures.py",
+   "tests": [
+    "tests/test_pins_verify_figures.py::test_D3_the_message_names_four_parsed_entries_and_counts_the_rest[the-fifth-is-counted]"
+   ],
+   "reason": "Format: the D3 message must count the unnamed parsed entries from the fifth on; same case as 477:32 (the six-entry case of the first tranche was dropped as it kills the same mutants)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:477:60:cmp:Gt->GtE",
+   "disposition": "test",
+   "file": "test_pins_verify_figures.py",
+   "tests": [
+    "tests/test_pins_verify_figures.py::test_D3_the_message_names_four_parsed_entries_and_counts_the_rest[four-are-all-named]"
+   ],
+   "reason": "Format: at exactly four parsed entries (_NAMED) the message must say no count; the four-entry case is the only one that sees `>=`."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:505:27:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_verify_figures.py",
+   "tests": [
+    "tests/test_pins_verify_figures.py::test_D2_a_blank_read_as_nothing_and_as_a_space_gives_a_line_for_each_pair_of_units"
+   ],
+   "reason": "Format: the repair feedback has one line for each mixed-unit pair of the readings of a blank character; with key (None,) the line of `2% to 3 pp` is lost."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:552:67:cond:comp-True",
+   "disposition": "test",
+   "file": "test_pins_verify_figures.py",
+   "tests": [
+    "tests/test_pins_verify_figures.py::test_D3_only_the_quotation_of_a_brief_paragraph_is_left_out_of_the_scan"
+   ],
+   "reason": "Result: contract D3 exempts only a verbatim quotation of a cited brief paragraph; a Word table cell keeps its quotation in the scan (the header-line case of the first tranche was dropped, same code path)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_figures.py:581:44:int:0->1",
+   "disposition": "test",
+   "file": "test_pins_verify_figures.py",
+   "tests": [
+    "tests/test_pins_verify_figures.py::test_the_line_that_counts_the_rest_has_the_code_of_the_first_line_that_is_not_said"
+   ],
+   "reason": "Result: the line that counts the rest carries the rule code of the first line not said (D4 here), not the message-writer partial; pinned by the code and the count, not the whole sentence."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:33:33:elem:delete-1",
+   "disposition": "test",
+   "file": "test_pins_verify_gates.py",
+   "tests": [
+    "tests/test_pins_verify_gates.py::test_a_d1_sentence_that_cites_a_premise_entry_of_the_headline_is_told_its_one_fault[the-direction-of-the-headline-in-a-sentence-of-another-metric]"
+   ],
+   "reason": "Result: without direction_ in _HEADLINE_STATS a D1 premise sentence citing the headline's direction is no longer refused as D18 other metric (only size_ was pinned by the suite)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:40:11:return:return-None",
+   "disposition": "test",
+   "file": "test_pins_verify_gates.py",
+   "tests": [
+    "tests/test_pins_verify_gates.py::test_a_product_action_is_told_the_smallest_p_of_the_range"
+   ],
+   "reason": "Minor, but the code routes the value of p_min into the D8 feedback line to the model; pinned by the fragment `p_min is 0.1010`, not by the sentence."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:40:25:cond:ifexp-True",
+   "disposition": "test",
+   "file": "test_pins_verify_gates.py",
+   "tests": [
+    "tests/test_pins_verify_gates.py::test_a_product_action_is_told_the_smallest_p_of_the_range"
+   ],
+   "reason": "Minor, routing of text by case (`not read` versus the value of p_min); the same fragment kills it, and the `not read` branch is already in the existing None row."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:111:7:cond:if-True",
+   "disposition": "test",
+   "file": "test_pins_verify_gates.py",
+   "tests": [
+    "tests/test_pins_verify_gates.py::test_only_a_provide_data_sentence_needs_a_reason_to_ask_for_data"
+   ],
+   "reason": "Result: the reasons-for-data test belongs to provide_data alone; with if True a hypothesis on a long history with a small p_min is wrongly refused with D8."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:144:37:boolop:And->Or",
+   "disposition": "test",
+   "file": "test_pins_verify_gates.py",
+   "tests": [
+    "tests/test_pins_verify_gates.py::test_a_d1_sentence_that_cites_a_premise_entry_of_the_headline_is_told_its_one_fault[outside-the-premise-section-the-metric-is-not-asked]"
+   ],
+   "reason": "Format: the own-metric rule must not run outside the premise section when a headline exists; the model would be told a fault it does not have (one D18 line expected)."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:144:7:cond:if-True",
+   "disposition": "test",
+   "file": "test_pins_verify_gates.py",
+   "tests": [
+    "tests/test_pins_verify_gates.py::test_a_d1_sentence_that_cites_a_premise_entry_of_the_headline_is_told_its_one_fault[outside-the-premise-section-the-metric-is-not-asked]"
+   ],
+   "reason": "Format: same row as 144:37; with if True a D1 sentence outside the premise section gets an extra D18 other-metric line."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_gates.py:153:39:boolop:Or->And",
+   "disposition": "test",
+   "file": "test_pins_verify_gates.py",
+   "tests": [
+    "tests/test_pins_verify_gates.py::test_a_d1_sentence_that_cites_a_premise_entry_of_the_headline_is_told_its_one_fault[the-direction-of-the-headline-in-a-sentence-of-another-metric]"
+   ],
+   "reason": "Minor, but the code routes different text by case (the declared metric versus `none`) into the feedback line; pinned by the short fragment `declares <metric>`, not the whole line."
+  }
+ ],
+ "chk": "figures file: designated 15 not killed 0 idle 0; gates file: designated 7 not killed 0 idle 0",
+ "notes": "All 22 mutants stay disposition test (none evidence-only): the 8 minor ones change a verdict of the verifier (backtick name rules, stat key description) or route different text to different cases in a feedback line, pinned by short fragments. 17 test cases in 2 files (the first tranche had 22); dropped as redundant: the accept side of the under-one row, the `all`-segment empty-name row (the empty-value segment row kills both 314 mutants), the six-entry D3 row, the paragraph and header-line rows of the quotation test. Gates file takes about 85 s because the existing `case` fixture loads on first use. Not verified: the merged files were run per file (chk_merged --only-file), not as one chk run over both; no full-suite run; coverage not measured."
+}

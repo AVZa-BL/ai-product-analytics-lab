@@ -1,0 +1,3 @@
+PASSES  test_pins_premise.py | .                                                                        [100%]
+KILLS  analyst_iv_diagnose/premise.py:274:22:str:append-X | test_pins_premise.py | 1 failing: test_a_direction_word_that_rose_agrees_with_a_positive_chang
+designated 1 not killed 0 idle 0

@@ -1,0 +1,94 @@
+[
+ {
+  "id": "analyst_iv_diagnose/cli.py:223:7:cond:if-True",
+  "file": "test_pins_cli.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:338:67:bool:True->False",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:443:36:elem:delete-1",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:513:60:int:0->1",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:529:13:elem:delete-0",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:529:19:elem:delete-1",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:538:18:elem:delete-0",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:538:28:elem:delete-1",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:538:35:elem:delete-2",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:543:32:arith:Mult->Div",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:543:53:cmp:Gt->GtE",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:543:55:int:0->1",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:595:7:cond:if-False",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:613:33:arith:Mult->Div",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:615:12:cmp:Gt->GtE",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:617:14:cmp:Lt->LtE",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:675:22:boolop:Or->And",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:691:13:elem:delete-0",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:691:19:elem:delete-1",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:698:49:arith:Mult->Div",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/hypotheses.py:698:70:cmp:Gt->GtE",
+  "file": "test_pins_hypotheses.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/premise.py:274:22:str:append-X",
+  "file": "test_pins_premise.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/rank.py:224:54:cmp:Lt->LtE",
+  "file": "test_pins_rank.py"
+ }
+]

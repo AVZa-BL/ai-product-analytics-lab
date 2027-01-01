@@ -1,0 +1,392 @@
+{
+ "modules": {
+  "cli.py": {
+   "gap-format": 1,
+   "judged": 1,
+   "killed": 85,
+   "mutants": 86,
+   "survived": 1
+  },
+  "cohorts.py": {
+   "equivalent": 15,
+   "gap-format": 1,
+   "gap-minor": 2,
+   "gap-result": 13,
+   "judged": 37,
+   "killed": 351,
+   "mutants": 388,
+   "survived": 37,
+   "unreachable": 6
+  },
+  "computed_table.py": {
+   "equivalent": 9,
+   "gap-format": 1,
+   "gap-result": 5,
+   "judged": 16,
+   "killed": 617,
+   "mutants": 633,
+   "survived": 16,
+   "unreachable": 1
+  },
+  "decompose.py": {
+   "equivalent": 18,
+   "gap-minor": 1,
+   "gap-result": 2,
+   "judged": 24,
+   "killed": 335,
+   "mutants": 359,
+   "survived": 24,
+   "unreachable": 3
+  },
+  "diagnose.py": {
+   "equivalent": 8,
+   "gap-format": 3,
+   "gap-minor": 4,
+   "gap-minor+record": 6,
+   "gap-result": 17,
+   "judged": 39,
+   "killed": 325,
+   "mutants": 364,
+   "survived": 39,
+   "unreachable": 1
+  },
+  "draft.py": {
+   "equivalent": 6,
+   "error": 2,
+   "gap-format": 2,
+   "gap-minor+record": 6,
+   "gap-result": 1,
+   "judged": 15,
+   "killed": 377,
+   "mutants": 394,
+   "survived": 15
+  },
+  "errors.py": {
+   "equivalent": 1,
+   "judged": 1,
+   "mutants": 1,
+   "survived": 1
+  },
+  "events.py": {
+   "equivalent": 7,
+   "gap-result": 1,
+   "judged": 8,
+   "killed": 108,
+   "mutants": 116,
+   "survived": 8
+  },
+  "fence.py": {
+   "killed": 2,
+   "mutants": 2
+  },
+  "figures.py": {
+   "equivalent": 24,
+   "error": 25,
+   "gap-minor": 6,
+   "gap-result": 1,
+   "judged": 33,
+   "killed": 310,
+   "mutants": 368,
+   "survived": 33,
+   "unpinned-text": 2
+  },
+  "gates.py": {
+   "equivalent": 14,
+   "gap-format": 6,
+   "gap-result": 1,
+   "judged": 22,
+   "killed": 725,
+   "mutants": 747,
+   "survived": 22,
+   "unreachable": 1
+  },
+  "header.py": {
+   "equivalent": 10,
+   "judged": 10,
+   "killed": 160,
+   "mutants": 170,
+   "survived": 10
+  },
+  "hypotheses.py": {
+   "equivalent": 10,
+   "error": 4,
+   "gap-format": 7,
+   "gap-result": 13,
+   "judged": 39,
+   "killed": 422,
+   "mutants": 465,
+   "survived": 39,
+   "unreachable": 9
+  },
+  "inputs.py": {
+   "equivalent": 2,
+   "judged": 4,
+   "killed": 85,
+   "mutants": 89,
+   "survived": 4,
+   "unreachable": 2
+  },
+  "ledger.py": {
+   "equivalent": 3,
+   "gap-minor+record": 2,
+   "judged": 5,
+   "killed": 54,
+   "mutants": 59,
+   "survived": 5
+  },
+  "lifecycle.py": {
+   "equivalent": 2,
+   "judged": 2,
+   "killed": 39,
+   "mutants": 41,
+   "survived": 2
+  },
+  "locations.py": {
+   "equivalent": 4,
+   "judged": 8,
+   "killed": 313,
+   "mutants": 321,
+   "survived": 8,
+   "unreachable": 4
+  },
+  "parameters.py": {
+   "equivalent": 1,
+   "judged": 2,
+   "killed": 106,
+   "mutants": 108,
+   "survived": 2,
+   "unreachable": 1
+  },
+  "periods.py": {
+   "equivalent": 4,
+   "judged": 4,
+   "killed": 64,
+   "mutants": 68,
+   "survived": 4
+  },
+  "premise.py": {
+   "equivalent": 2,
+   "error": 1,
+   "gap-format": 1,
+   "gap-minor": 1,
+   "gap-result": 1,
+   "judged": 9,
+   "killed": 127,
+   "mutants": 137,
+   "survived": 9,
+   "unreachable": 4
+  },
+  "problems.py": {
+   "judged": 4,
+   "killed": 3,
+   "mutants": 7,
+   "survived": 4,
+   "unreachable": 4
+  },
+  "quality.py": {
+   "equivalent": 14,
+   "gap-format": 3,
+   "gap-minor": 2,
+   "gap-result": 12,
+   "judged": 40,
+   "killed": 490,
+   "mutants": 530,
+   "survived": 40,
+   "unreachable": 9
+  },
+  "quotes.py": {
+   "error": 4,
+   "killed": 22,
+   "mutants": 26
+  },
+  "rank.py": {
+   "equivalent": 9,
+   "gap-result": 1,
+   "judged": 10,
+   "killed": 124,
+   "mutants": 134,
+   "survived": 10
+  },
+  "readers/breakdown.py": {
+   "equivalent": 4,
+   "judged": 5,
+   "killed": 130,
+   "mutants": 135,
+   "survived": 5,
+   "unreachable": 1
+  },
+  "readers/changelog.py": {
+   "equivalent": 1,
+   "judged": 6,
+   "killed": 118,
+   "mutants": 124,
+   "survived": 6,
+   "unreachable": 5
+  },
+  "readers/docx.py": {
+   "equivalent": 3,
+   "gap-result": 5,
+   "judged": 8,
+   "killed": 67,
+   "mutants": 75,
+   "survived": 8
+  },
+  "readers/players.py": {
+   "equivalent": 1,
+   "judged": 1,
+   "killed": 61,
+   "mutants": 62,
+   "survived": 1
+  },
+  "readers/retention.py": {
+   "equivalent": 5,
+   "gap-result": 1,
+   "judged": 7,
+   "killed": 128,
+   "mutants": 135,
+   "survived": 7,
+   "unreachable": 1
+  },
+  "readers/table.py": {
+   "equivalent": 2,
+   "gap-format": 2,
+   "gap-result": 1,
+   "judged": 5,
+   "killed": 69,
+   "mutants": 75,
+   "survived": 5,
+   "timeout": 1
+  },
+  "readers/text.py": {
+   "equivalent": 1,
+   "error": 2,
+   "judged": 1,
+   "killed": 16,
+   "mutants": 19,
+   "survived": 1
+  },
+  "repair.py": {
+   "gap-format": 1,
+   "gap-minor+record": 6,
+   "judged": 8,
+   "killed": 35,
+   "mutants": 43,
+   "survived": 8,
+   "unpinned-text": 1
+  },
+  "report.py": {
+   "equivalent": 5,
+   "gap-format": 6,
+   "gap-minor": 1,
+   "gap-result": 2,
+   "judged": 19,
+   "killed": 377,
+   "mutants": 396,
+   "survived": 19,
+   "unreachable": 5
+  },
+  "tables.py": {
+   "equivalent": 11,
+   "error": 1,
+   "gap-format": 7,
+   "gap-minor": 6,
+   "gap-result": 2,
+   "judged": 29,
+   "killed": 751,
+   "mutants": 781,
+   "survived": 29,
+   "unpinned-text": 1,
+   "unreachable": 2
+  },
+  "verify.py": {
+   "judged": 2,
+   "killed": 22,
+   "mutants": 26,
+   "survived": 2,
+   "timeout": 2,
+   "unreachable": 2
+  },
+  "verify_binding.py": {
+   "equivalent": 16,
+   "error": 14,
+   "gap-format": 5,
+   "gap-minor": 24,
+   "gap-result": 27,
+   "judged": 77,
+   "killed": 1037,
+   "mutants": 1128,
+   "survived": 77,
+   "unreachable": 5
+  },
+  "verify_claims.py": {
+   "equivalent": 52,
+   "error": 28,
+   "gap-format": 6,
+   "gap-minor": 5,
+   "gap-result": 33,
+   "judged": 98,
+   "killed": 1191,
+   "mutants": 1317,
+   "survived": 98,
+   "unreachable": 2
+  },
+  "verify_evidence.py": {
+   "killed": 82,
+   "mutants": 82
+  },
+  "verify_figures.py": {
+   "equivalent": 16,
+   "gap-format": 4,
+   "gap-minor": 5,
+   "gap-result": 6,
+   "judged": 32,
+   "killed": 367,
+   "mutants": 399,
+   "survived": 32,
+   "unreachable": 1
+  },
+  "verify_gates.py": {
+   "equivalent": 2,
+   "gap-format": 2,
+   "gap-minor": 3,
+   "gap-result": 2,
+   "judged": 11,
+   "killed": 150,
+   "mutants": 161,
+   "survived": 11,
+   "unreachable": 2
+  },
+  "verify_reasons.py": {
+   "equivalent": 4,
+   "gap-format": 5,
+   "gap-minor": 1,
+   "gap-result": 14,
+   "judged": 24,
+   "killed": 533,
+   "mutants": 557,
+   "survived": 24
+  },
+  "vocab.py": {
+   "killed": 7,
+   "killed-by-whole-suite": 7,
+   "mutants": 7
+  }
+ },
+ "problems": [],
+ "total": {
+  "equivalent": 286,
+  "error": 81,
+  "gap-format": 63,
+  "gap-minor": 61,
+  "gap-minor+record": 20,
+  "gap-result": 161,
+  "judged": 666,
+  "killed": 10385,
+  "killed-by-whole-suite": 7,
+  "mutants": 11135,
+  "survived": 666,
+  "timeout": 3,
+  "unpinned-text": 4,
+  "unreachable": 71
+ }
+}

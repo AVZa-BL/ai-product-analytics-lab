@@ -1,0 +1,78 @@
+[
+ {
+  "id": "analyst_iv_diagnose/computed_table.py:232:40:cond:ifexp-False",
+  "file": "test_pins_computed_table.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/computed_table.py:388:19:boolop:Or->And",
+  "file": "test_pins_computed_table.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/computed_table.py:482:12:elem:delete-0",
+  "file": "test_pins_computed_table.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/computed_table.py:484:12:elem:delete-2",
+  "file": "test_pins_computed_table.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/computed_table.py:484:32:elem:delete-3",
+  "file": "test_pins_computed_table.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/computed_table.py:559:11:cond:comp-True",
+  "file": "test_pins_computed_table.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/decompose.py:546:63:int:1->0",
+  "file": "test_pins_decompose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/decompose.py:632:55:int:0->1",
+  "file": "test_pins_decompose.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:418:22:elem:delete-0",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:476:36:cond:ifexp-False",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:533:69:cond:ifexp-True",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:570:11:cond:if-True",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:608:47:cond:comp-True",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:609:11:cond:if-True",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:642:50:cond:ifexp-True",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:746:7:cond:if-True",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:778:22:cond:ifexp-False",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:778:47:str:append-X",
+  "file": "test_pins_tables.py"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:1065:85:cond:ifexp-True",
+  "file": "test_pins_tables.py"
+ }
+]

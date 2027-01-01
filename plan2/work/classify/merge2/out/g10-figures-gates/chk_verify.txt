@@ -1,0 +1,25 @@
+PASSES  test_pins_verify_figures.py | .............                                                            [100%]
+PASSES  test_pins_verify_gates.py | ....                                                                     [100%]
+KILLS  analyst_iv_diagnose/verify_figures.py:224:26:int:0->1 | test_pins_verify_figures.py | 1 failing: test_D2_a_figure_under_one_after_a_direction_word_is_a_magni
+KILLS  analyst_iv_diagnose/verify_figures.py:284:7:cond:if-False | test_pins_verify_figures.py | 1 failing: test_D2_only_the_id_and_the_name_of_an_event_description_are
+KILLS  analyst_iv_diagnose/verify_figures.py:297:25:int:1->0 | test_pins_verify_figures.py | 1 failing: test_D2_only_the_id_and_the_name_of_an_event_description_are
+KILLS  analyst_iv_diagnose/verify_figures.py:314:15:cond:if-True | test_pins_verify_figures.py | 1 failing: test_D2_a_name_is_taken_out_with_its_backticks_only_when_it_
+KILLS  analyst_iv_diagnose/verify_figures.py:314:22:boolop:And->Or | test_pins_verify_figures.py | 1 failing: test_D2_a_name_is_taken_out_with_its_backticks_only_when_it_
+KILLS  analyst_iv_diagnose/verify_figures.py:319:39:cond:comp-True | test_pins_verify_figures.py | 1 failing: test_D2_a_name_is_taken_out_with_its_backticks_only_when_it_
+KILLS  analyst_iv_diagnose/verify_figures.py:321:81:bool:True->False | test_pins_verify_figures.py | 1 failing: test_D2_a_name_is_taken_out_with_its_backticks_only_when_it_
+KILLS  analyst_iv_diagnose/verify_figures.py:332:19:return:return-None | test_pins_verify_figures.py | 1 failing: test_D3_a_verbatim_quotation_leaves_a_space_and_any_other_is
+KILLS  analyst_iv_diagnose/verify_figures.py:333:27:int:0->1 | test_pins_verify_figures.py | 1 failing: test_D3_a_verbatim_quotation_leaves_a_space_and_any_other_is
+KILLS  analyst_iv_diagnose/verify_figures.py:477:32:arith:Sub->Add | test_pins_verify_figures.py | 1 failing: test_D3_the_message_names_four_parsed_entries_and_counts_the
+KILLS  analyst_iv_diagnose/verify_figures.py:477:51:cond:ifexp-False | test_pins_verify_figures.py | 1 failing: test_D3_the_message_names_four_parsed_entries_and_counts_the
+KILLS  analyst_iv_diagnose/verify_figures.py:477:60:cmp:Gt->GtE | test_pins_verify_figures.py | 1 failing: test_D3_the_message_names_four_parsed_entries_and_counts_the
+KILLS  analyst_iv_diagnose/verify_figures.py:505:27:elem:delete-0 | test_pins_verify_figures.py | 1 failing: test_D2_a_blank_read_as_nothing_and_as_a_space_gives_a_line_
+KILLS  analyst_iv_diagnose/verify_figures.py:552:67:cond:comp-True | test_pins_verify_figures.py | 1 failing: test_D3_only_the_quotation_of_a_brief_paragraph_is_left_out_
+KILLS  analyst_iv_diagnose/verify_figures.py:581:44:int:0->1 | test_pins_verify_figures.py | 1 failing: test_the_line_that_counts_the_rest_has_the_code_of_the_first
+KILLS  analyst_iv_diagnose/verify_gates.py:33:33:elem:delete-1 | test_pins_verify_gates.py | 1 failing: test_a_d1_sentence_that_cites_a_premise_entry_of_the_headlin
+KILLS  analyst_iv_diagnose/verify_gates.py:40:11:return:return-None | test_pins_verify_gates.py | 1 failing: test_a_product_action_is_told_the_smallest_p_of_the_range
+KILLS  analyst_iv_diagnose/verify_gates.py:40:25:cond:ifexp-True | test_pins_verify_gates.py | 1 failing: test_a_product_action_is_told_the_smallest_p_of_the_range
+KILLS  analyst_iv_diagnose/verify_gates.py:111:7:cond:if-True | test_pins_verify_gates.py | 1 failing: test_only_a_provide_data_sentence_needs_a_reason_to_ask_for_
+KILLS  analyst_iv_diagnose/verify_gates.py:144:37:boolop:And->Or | test_pins_verify_gates.py | 1 failing: test_a_d1_sentence_that_cites_a_premise_entry_of_the_headlin
+KILLS  analyst_iv_diagnose/verify_gates.py:144:7:cond:if-True | test_pins_verify_gates.py | 1 failing: test_a_d1_sentence_that_cites_a_premise_entry_of_the_headlin
+KILLS  analyst_iv_diagnose/verify_gates.py:153:39:boolop:Or->And | test_pins_verify_gates.py | 1 failing: test_a_d1_sentence_that_cites_a_premise_entry_of_the_headlin
+designated 22 not killed 0 idle 0

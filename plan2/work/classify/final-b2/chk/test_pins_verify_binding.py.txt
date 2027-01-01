@@ -1,0 +1,55 @@
+PASSES  test_pins_verify_binding.py | ...........................................                              [100%]
+KILLS  analyst_iv_diagnose/verify_binding.py:112:38:elem:delete-2 | test_pins_verify_binding.py | 1 failing: test_an_apposition_may_use_the_small_words_that_join_the_eve
+KILLS  analyst_iv_diagnose/verify_binding.py:112:79:elem:delete-8 | test_pins_verify_binding.py | 1 failing: test_an_apposition_may_use_the_small_words_that_join_the_eve
+KILLS  analyst_iv_diagnose/verify_binding.py:128:28:elem:delete-0 | test_pins_verify_binding.py | 1 failing: test_the_effects_line_names_the_entries_the_sentence_cites[a
+KILLS  analyst_iv_diagnose/verify_binding.py:254:21:cond:ifexp-False | test_pins_verify_binding.py | 1 failing: test_a_problem_line_tells_the_model_what_it_declared_and_wha
+KILLS  analyst_iv_diagnose/verify_binding.py:257:45:bool:True->False | test_pins_verify_binding.py | 2 failing: test_a_problem_line_tells_the_model_what_it_declared_and_wha, test_a_problem_line_tells_the_model_what_it_declared_and_wha
+KILLS  analyst_iv_diagnose/verify_binding.py:383:28:int:1->0 | test_pins_verify_binding.py | 1 failing: test_a_problem_line_tells_the_model_what_it_declared_and_wha
+KILLS  analyst_iv_diagnose/verify_binding.py:480:31:cond:comp-True | test_pins_verify_binding.py | 1 failing: test_a_line_is_given_only_where_its_rule_reads[a-true-enumer
+KILLS  analyst_iv_diagnose/verify_binding.py:480:51:boolop:And->Or | test_pins_verify_binding.py | 1 failing: test_a_line_is_given_only_where_its_rule_reads[a-true-enumer
+KILLS  analyst_iv_diagnose/verify_binding.py:505:16:str:append-X | test_pins_verify_binding.py | 1 failing: test_a_line_is_given_only_where_its_rule_reads[a-true-enumer
+KILLS  analyst_iv_diagnose/verify_binding.py:527:58:int:0->1 | test_pins_verify_binding.py | 1 failing: test_a_line_is_given_only_where_its_rule_reads[a-true-enumer
+KILLS  analyst_iv_diagnose/verify_binding.py:527:85:cmp:Gt->GtE | test_pins_verify_binding.py | 1 failing: test_a_line_is_given_only_where_its_rule_reads[a-true-enumer
+KILLS  analyst_iv_diagnose/verify_binding.py:529:21:cond:ifexp-False | test_pins_verify_binding.py | 1 failing: test_a_problem_line_tells_the_model_what_it_declared_and_wha
+KILLS  analyst_iv_diagnose/verify_binding.py:529:21:cond:ifexp-True | test_pins_verify_binding.py | 1 failing: test_a_problem_line_tells_the_model_what_it_declared_and_wha
+KILLS  analyst_iv_diagnose/verify_binding.py:584:43:cond:comp-True | test_pins_verify_binding.py | 1 failing: test_a_line_is_given_only_where_its_rule_reads[the-words-are
+KILLS  analyst_iv_diagnose/verify_binding.py:633:39:str:append-X | test_pins_verify_binding.py | 1 failing: test_a_line_is_given_only_where_its_rule_reads[a-sentence-ab
+KILLS  analyst_iv_diagnose/verify_binding.py:652:55:cond:ifexp-True | test_pins_verify_binding.py | 1 failing: test_a_line_is_given_only_where_its_rule_reads[only-a-hypoth
+KILLS  analyst_iv_diagnose/verify_binding.py:710:62:boolop:Or->And | test_pins_verify_binding.py | 2 failing: test_the_effects_line_names_the_entries_the_sentence_cites[n, test_the_effects_line_names_the_entries_the_sentence_cites[a
+KILLS  analyst_iv_diagnose/verify_binding.py:735:11:cond:comp-True | test_pins_verify_binding.py | 1 failing: test_a_line_is_given_only_where_its_rule_reads[the-two-share
+KILLS  analyst_iv_diagnose/verify_binding.py:736:8:boolop:And->Or | test_pins_verify_binding.py | 1 failing: test_a_line_is_given_only_where_its_rule_reads[the-two-share
+KILLS  analyst_iv_diagnose/verify_binding.py:769:34:cond:ifexp-False | test_pins_verify_binding.py | 1 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:769:34:cond:ifexp-True | test_pins_verify_binding.py | 2 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a, test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:769:63:int:0->1 | test_pins_verify_binding.py | 1 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:771:38:boolop:And->Or | test_pins_verify_binding.py | 1 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:771:7:cond:if-False | test_pins_verify_binding.py | 1 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:772:8:call:pass | test_pins_verify_binding.py | 1 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:773:7:cond:if-False | test_pins_verify_binding.py | 1 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:774:8:call:pass | test_pins_verify_binding.py | 1 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:775:65:cond:comp-True | test_pins_verify_binding.py | 1 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:776:8:call:pass | test_pins_verify_binding.py | 1 failing: test_the_reversal_form_needs_the_change_the_reversal_entry_a
+KILLS  analyst_iv_diagnose/verify_binding.py:803:27:cmp:Lt->LtE | test_pins_verify_binding.py | 1 failing: test_a_rate_term_of_zero_is_no_contradiction_of_the_word_ros
+KILLS  analyst_iv_diagnose/verify_binding.py:835:39:boolop:And->Or | test_pins_verify_binding.py | 1 failing: test_a_retention_sentence_cites_the_definition_entry_and_no_
+KILLS  analyst_iv_diagnose/verify_binding.py:889:11:cond:if-False | test_pins_verify_binding.py | 2 failing: test_a_frame_is_refused_where_the_entry_of_a_slot_is_not_the, test_a_frame_is_refused_where_the_entry_of_a_slot_is_not_the
+KILLS  analyst_iv_diagnose/verify_binding.py:889:60:elem:delete-0 | test_pins_verify_binding.py | 1 failing: test_a_frame_is_refused_where_the_entry_of_a_slot_is_not_the
+KILLS  analyst_iv_diagnose/verify_binding.py:889:83:str:append-X | test_pins_verify_binding.py | 1 failing: test_a_frame_is_refused_where_the_entry_of_a_slot_is_not_the
+KILLS  analyst_iv_diagnose/verify_binding.py:985:7:cond:if-False | test_pins_verify_binding.py | 1 failing: test_a_frame_is_refused_where_the_entry_of_a_slot_is_not_the
+KILLS  analyst_iv_diagnose/verify_binding.py:1047:7:cond:if-False | test_pins_verify_binding.py | 1 failing: test_a_refusal_of_a_frame_says_what_the_model_can_write_and_
+KILLS  analyst_iv_diagnose/verify_binding.py:1067:83:boolop:Or->And | test_pins_verify_binding.py | 1 failing: test_an_installs_statement_is_read_in_the_window_and_the_ser
+KILLS  analyst_iv_diagnose/verify_binding.py:1109:8:call:pass | test_pins_verify_binding.py | 1 failing: test_an_installs_statement_whose_first_day_the_ledger_withho
+KILLS  analyst_iv_diagnose/verify_binding.py:1134:64:cond:comp-True | test_pins_verify_binding.py | 1 failing: test_the_contrast_frame_reads_the_contrast_of_the_event_for_
+KILLS  analyst_iv_diagnose/verify_binding.py:1233:25:elem:delete-0 | test_pins_verify_binding.py | 1 failing: test_an_installs_statement_is_read_in_the_window_and_the_ser
+KILLS  analyst_iv_diagnose/verify_binding.py:1233:48:str:append-X | test_pins_verify_binding.py | 1 failing: test_an_installs_statement_is_read_in_the_window_and_the_ser
+KILLS  analyst_iv_diagnose/verify_binding.py:1238:89:boolop:Or->And | test_pins_verify_binding.py | 1 failing: test_an_installs_statement_is_read_in_the_window_and_the_ser
+KILLS  analyst_iv_diagnose/verify_binding.py:1272:29:cond:ifexp-False | test_pins_verify_binding.py | 1 failing: test_an_apposition_that_no_comma_closes_is_read_to_the_last_
+KILLS  analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-False | test_pins_verify_binding.py | 1 failing: test_a_refusal_of_a_frame_says_what_the_model_can_write_and_
+KILLS  analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-True | test_pins_verify_binding.py | 1 failing: test_a_refusal_of_a_frame_says_what_the_model_can_write_and_
+KILLS  analyst_iv_diagnose/verify_binding.py:1288:37:cmp:Lt->LtE | test_pins_verify_binding.py | 1 failing: test_a_refusal_of_a_frame_says_what_the_model_can_write_and_
+KILLS  analyst_iv_diagnose/verify_binding.py:1292:70:arith:Add->Sub | test_pins_verify_binding.py | 1 failing: test_a_refusal_of_a_frame_says_what_the_model_can_write_and_
+KILLS  analyst_iv_diagnose/verify_binding.py:1305:38:cmp:GtE->Gt | test_pins_verify_binding.py | 1 failing: test_a_refusal_of_a_frame_says_what_the_model_can_write_and_
+KILLS  analyst_iv_diagnose/verify_binding.py:1309:46:arith:Add->Sub | test_pins_verify_binding.py | 1 failing: test_a_refusal_of_a_frame_says_what_the_model_can_write_and_
+KILLS  analyst_iv_diagnose/verify_binding.py:1328:83:cmp:Eq->NotEq | test_pins_verify_binding.py | 2 failing: test_a_retention_metric_is_one_the_ledger_defines_by_a_defin, test_a_retention_metric_is_one_the_ledger_defines_by_a_defin
+KILLS  analyst_iv_diagnose/verify_binding.py:1337:55:boolop:And->Or | test_pins_verify_binding.py | 2 failing: test_only_a_cited_brief_paragraph_lends_its_words_to_a_quota, test_only_a_cited_brief_paragraph_lends_its_words_to_a_quota
+KILLS  analyst_iv_diagnose/verify_binding.py:1357:30:arith:Sub->Add | test_pins_verify_binding.py | 1 failing: test_the_line_that_counts_the_rest_says_how_many_and_has_the
+KILLS  analyst_iv_diagnose/verify_binding.py:1358:75:int:0->1 | test_pins_verify_binding.py | 1 failing: test_the_line_that_counts_the_rest_says_how_many_and_has_the
+designated 53 not killed 0 idle 0

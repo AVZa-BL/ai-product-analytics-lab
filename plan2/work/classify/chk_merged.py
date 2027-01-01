@@ -32,8 +32,11 @@ def cls(*a, timeout=1800):
 
 
 def nodes(f):
-    p = cls("test", D, "--collect-only", "-q", f"tests/{f}")
-    return [l.strip() for l in p.stdout.splitlines() if "::" in l]
+    # cls.py already adds one -q; a second one makes pytest print "file: count" and no node ids
+    p = cls("test", D, "--collect-only", f"tests/{f}")
+    ids = [l.strip() for l in p.stdout.splitlines() if "::" in l]
+    assert ids, "no node ids collected for " + f + ": " + p.stdout[-300:]
+    return ids
 
 
 files = sorted({d["file"] for d in des})

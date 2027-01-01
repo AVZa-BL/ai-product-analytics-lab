@@ -1,0 +1,23 @@
+{
+ "test_pins_cohorts.py": 16,
+ "test_pins_quality.py": 15,
+ "test_pins_computed_table.py": 6,
+ "test_pins_decompose.py": 2,
+ "test_pins_tables.py": 11,
+ "test_pins_diagnose.py": 24,
+ "test_pins_draft.py": 3,
+ "test_pins_repair.py": 1,
+ "test_pins_report.py": 9,
+ "test_pins_cli.py": 1,
+ "test_pins_hypotheses.py": 20,
+ "test_pins_premise.py": 1,
+ "test_pins_rank.py": 1,
+ "test_pins_events.py": 1,
+ "test_pins_figures.py": 7,
+ "test_pins_gates.py": 7,
+ "test_pins_readers_docx.py": 5,
+ "test_pins_readers_retention.py": 1,
+ "test_pins_readers_table.py": 3,
+ "test_pins_verify_figures.py": 15,
+ "test_pins_verify_gates.py": 7
+}

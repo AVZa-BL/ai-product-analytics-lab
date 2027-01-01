@@ -1,0 +1,22 @@
+test_pins_cli.py | designated 1 not killed 0 idle 0
+test_pins_computed_table.py | designated 6 not killed 0 idle 0
+test_pins_decompose.py | designated 2 not killed 0 idle 0
+test_pins_cohorts.py | designated 16 not killed 0 idle 0
+test_pins_draft.py | designated 3 not killed 0 idle 0
+test_pins_events.py | designated 1 not killed 0 idle 0
+test_pins_figures.py | designated 7 not killed 0 idle 0
+test_pins_gates.py | designated 7 not killed 0 idle 0
+test_pins_diagnose.py | designated 24 not killed 0 idle 0
+test_pins_premise.py | designated 1 not killed 0 idle 0
+test_pins_hypotheses.py | designated 20 not killed 0 idle 0
+test_pins_rank.py | designated 1 not killed 0 idle 0
+test_pins_readers_docx.py | designated 5 not killed 0 idle 0
+test_pins_quality.py | designated 15 not killed 0 idle 0
+test_pins_readers_table.py | designated 3 not killed 0 idle 0
+test_pins_repair.py | designated 1 not killed 0 idle 0
+test_pins_readers_retention.py | designated 1 not killed 0 idle 0
+test_pins_report.py | designated 9 not killed 0 idle 0
+test_pins_verify_figures.py | designated 15 not killed 0 idle 0
+test_pins_tables.py | designated 11 not killed 0 idle 0
+test_pins_verify_gates.py | designated 7 not killed 0 idle 0
+final_chk done

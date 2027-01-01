@@ -638,8 +638,150 @@ def part_mutation_table(ctx: common.Ctx) -> str:
                          "built tasks that are not on the earlier base"),
         "requoted_tasks": ", ".join(tlink(ctx, t) for t in requoted),
         "earlier_base_first": tlink(ctx, span[0]), "earlier_base_last": tlink(ctx, span[-1]), "run_again": again_links,
+        "tool_run_link": common.anchor_link("_" + _RUN_HEADING + "_", _RUN_HEADING),
     }
-    return render(ctx, "close-mutation", extra)
+    text = render(ctx, "close-mutation", extra)
+    if common.MUTATION_RUN_JSON.exists():
+        text += "\n\n" + part_mutation_run(ctx)
+    return text
+
+
+# The run of a mutation tool over the finished package (data/mutation_run.json, made by the builder of the build's scratch
+# tools): the counts, a table for each module and every change that no test refuses, grouped by the kind of the verdict.
+_KIND_TEXT = {
+    "equivalent": "Equivalent: no input and no caller can tell the change from the original.",
+    "unreachable": "Unreachable: the changed line runs only under a guard that no entry point of the package can make true.",
+    "unpinned_text": "Unpinned text: a sentence of the prompt that the command sends to a model, which no test reads on purpose.",
+    "evidence_other": "Gap with no test: behaviour that no test executes, left untested because a test could only pin a detail that the contract does not fix.",
+    "evidence_record": "Gap with no test: a flag of a record class (`frozen`, `kw_only`, `slots`) changed; what it changes is the error of an assignment that nothing in the package makes.",
+}
+_KIND_ORDER = ("equivalent", "unreachable", "unpinned_text", "evidence_other", "evidence_record")
+
+
+def _squeeze(text: str, width: int) -> str:
+    one = re.sub(r"\s+", " ", text).strip().replace("{{", "{ {").replace("}}", "} }")
+    return one if len(one) <= width else one[: width - 3] + "..."
+
+
+def _fence_of(text: str) -> str:
+    run = max((len(m) for m in re.findall(r"`+", text)), default=0)
+    return "`" * max(3, run + 1)
+
+
+def _fenced(text: str) -> str:
+    fence = _fence_of(text)
+    return f"{fence}text\n{text}\n{fence}"
+
+
+_RUN_HEADING = "Mutation run over the finished tree"
+
+
+def _run_marks(ctx: common.Ctx) -> dict[str, Any]:
+    """The link to the tool-made run and the counts that other parts quote (registered under the same names as part 61's)."""
+    data = common.read_json(common.MUTATION_RUN_JSON)
+    how = " (data/mutation_run.json)"
+    return {
+        "tool_run_link": common.anchor_link("_" + _RUN_HEADING + "_", _RUN_HEADING),
+        "run_recorded_n": N(ctx, "mrun_recorded", data["recorded"], "changes recorded" + how),
+        "run_error_n": N(ctx, "mrun_error", data["error"], "changes after which the selected test files could not be imported" + how),
+        "run_timeout_n": N(ctx, "mrun_timeout", data["timeout"], "changes that made the selected tests run into the time limit" + how),
+        "run_left_n": N(ctx, "mrun_left", len(data["left"]), "survivors with no test after the pins" + how),
+        "run_equivalent_n": N(ctx, "mrun_equivalent", data["equivalent"], "survivors judged equivalent" + how),
+    }
+
+
+def part_mutation_run(ctx: common.Ctx) -> str:
+    data = common.read_json(common.MUTATION_RUN_JSON)
+    by_file = ctx.measured["tests_by_file"]
+    pins = {f: n for f, n in by_file.items() if re.fullmatch(r"tests/test_pins_[a-z_]+\.py", f)}
+    if not pins:
+        raise ValueError("data/mutation_run.json exists but the built tree has no tests/test_pins_*.py: add the pin files to the "
+                         "sandbox before the plan is assembled")
+    pin_task = "T36"
+    quoted = (common.SECTIONS / f"{pin_task}.md").read_text(encoding="utf-8")
+    if missing := sorted(f for f in pins if f.split("/")[-1] not in quoted):
+        raise ValueError(f"{pin_task} does not quote the pin files {missing}; add them to its template before the plan is assembled")
+    mods = data["modules"]
+    killed = data["first_pass_killed"] + data["confirm_killed"] + data["suite_killed"]
+    weak = data["timeout"] + data["error"]
+    gaps = data["pinned"] + data["evidence_record"] + data["evidence_other"]
+    left = len(data["left"])
+    if data["survivors"] != data["pinned"] + left or data["survivors"] != data["equivalent"] + data["unreachable"] + data["unpinned_text"] + gaps:
+        raise ValueError("data/mutation_run.json: the survivors do not add up")
+    if sum(data["gap_by_severity"].values()) != gaps:
+        raise ValueError("data/mutation_run.json: the gaps by severity do not add up")
+    if data["recorded"] != killed + weak + data["survivors"]:
+        raise ValueError("data/mutation_run.json: the end states do not add up to the changes recorded")
+    a = lambda name, value, how, digits=None: N(ctx, f"mrun_{name}", value, f"{how} (data/mutation_run.json)", digits)  # noqa: E731
+    strict_before = 100 * killed / data["recorded"]
+    strict_after = 100 * (killed + data["pinned"]) / data["recorded"]
+    loose_after = 100 * (killed + data["pinned"] + weak) / data["recorded"]
+    headline = table(
+        ["End state of a change", "Changes"],
+        [["Refused by a failing test (the first run of the selected tests, the run of the whole suite, or a whole-suite run of a line no test reaches alone)", str(a("killed", killed, "changes killed by a test"))],
+         ["Refused by a time-out of the selected tests (a loop that never ends)", str(a("timeout", data["timeout"], "changes that made the selected tests run into the time limit"))],
+         ["Refused by an import error (no test file of the selected tests could be imported)", str(a("error", data["error"], "changes after which the selected test files could not be imported"))],
+         ["Survived, judged a gap, and now pinned by a new test", str(a("pinned", data["pinned"], "gaps that a test of the pin files kills"))],
+         ["Survived, judged equivalent", str(a("equivalent", data["equivalent"], "survivors judged equivalent"))],
+         ["Survived, judged unreachable", str(a("unreachable", data["unreachable"], "survivors judged unreachable"))],
+         ["Survived, judged unpinned text", str(a("unpinned_text", data["unpinned_text"], "survivors judged unpinned text"))],
+         ["Survived, judged a gap, and left without a test", str(a("gaps_left", data["evidence_record"] + data["evidence_other"], "gaps with no test"))],
+         ["**All changes tried**", f"**{a('recorded', data['recorded'], 'changes recorded')}**"]])
+    mod_lines = [f"{'module':<24}{'tried':>7}{'killed':>8}{'time-out':>9}{'error':>7}{'survived':>9}{'pinned':>8}{'left':>6}"]
+    for m, c in mods.items():
+        kd = c.get("killed_first", 0) + c.get("killed_confirm", 0) + c.get("killed_suite", 0)
+        lf = c.get("equivalent", 0) + c.get("unreachable", 0) + c.get("unpinned_text", 0) + c.get("evidence_other", 0) + c.get("evidence_record", 0)
+        mod_lines.append(f"{m:<24}{c['mutants']:>7}{kd:>8}{c.get('timeout', 0):>9}{c.get('error', 0):>7}{c.get('survived', 0):>9}"
+                         f"{c.get('pinned', 0):>8}{lf:>6}")
+    tot = {k: sum(c.get(k, 0) for c in mods.values()) for k in ("mutants", "timeout", "error", "survived", "pinned")}
+    mod_lines.append(f"{'all':<24}{tot['mutants']:>7}{killed:>8}{tot['timeout']:>9}{tot['error']:>7}{tot['survived']:>9}{tot['pinned']:>8}{left:>6}")
+    lists = []
+    for kind in _KIND_ORDER:
+        rows = [x for x in data["left"] if x["kind"] == kind]
+        if not rows:
+            continue
+        lines = [f"{x['module']}:{x['line']}:{x['col']} {x['operator']} {x['variant']}   {_squeeze(x['original'], 70)}  ->  {_squeeze(x['mutated'], 70)}"
+                 for x in rows]
+        lists.append(f"**{_KIND_TEXT[kind]}** ({len(rows)} changes.)\n\n" + _fenced("\n".join(lines)))
+    sev = data["pinned_by_severity"]
+    gap_sev = data["gap_by_severity"]
+    rec = data["record_flags"]
+    extra = {
+        "run_modules": a("modules", len(mods), "modules of the package with at least one change"),
+        "run_generated": a("generated", data["generated"], "changes the tool generated"),
+        "run_recorded": a("recorded", data["recorded"], "changes recorded"),
+        "run_dropped": a("dropped", data["dropped_by_line_cap"], "changes left out by the limit on one line"),
+        "run_headline": headline,
+        "run_pin_task": tlink(ctx, pin_task),
+        "run_suite_killed": a("suite_killed", data["suite_killed"], "changes killed by a whole-suite run on a line that no selected test reaches"),
+        "run_survivors": a("survivors", data["survivors"], "changes that no selected test refused, each then run against the whole suite"),
+        "run_equivalent_text": a("equivalent_text", data["equivalent"], "survivors judged equivalent"),
+        "run_unreachable_text": a("unreachable_text", data["unreachable"], "survivors judged unreachable"),
+        "run_unpinned_text": a("unpinned_text_text", data["unpinned_text"], "survivors judged unpinned text"),
+        "run_gaps": a("gaps", gaps, "survivors judged a gap"),
+        "run_gap_result": a("gap_result", gap_sev["result"], "gaps of severity result"),
+        "run_gap_format": a("gap_format", gap_sev["format"], "gaps of severity format"),
+        "run_gap_minor": a("gap_minor", gap_sev["minor"], "gaps of severity minor"),
+        "run_pinned_text": a("pinned_text", data["pinned"], "gaps pinned by a test"),
+        "run_pin_files": a("pin_files", len(pins), "test files tests/test_pins_*.py of the built tree"),
+        "run_pin_tests": a("pin_tests", sum(pins.values()), "tests collected in those files"),
+        "run_pinned_result": a("pinned_result", sev["result"], "pinned gaps of severity result"),
+        "run_pinned_format": a("pinned_format", sev["format"], "pinned gaps of severity format"),
+        "run_pinned_minor": a("pinned_minor", sev["minor"], "pinned gaps of severity minor"),
+        "run_gaps_left": a("gaps_left_text", data["evidence_record"] + data["evidence_other"], "gaps with no test"),
+        "run_record_gap": a("record_gap", data["evidence_record"], "gaps left without a test on the line of a record flag"),
+        "run_evidence_other": a("evidence_other", data["evidence_other"], "other gaps left without a test"),
+        "run_record_all": a("record_all", rec["all"], "survivors on the line of a record class with frozen, kw_only or slots"),
+        "run_record_equivalent": a("record_equivalent", rec["equivalent"], "of those, judged equivalent"),
+        "run_record_unreachable": a("record_unreachable", rec["unreachable"], "of those, judged unreachable"),
+        "run_share_strict_before": a("share_strict_before", round(strict_before, 1), "killed / recorded, in percent", 1),
+        "run_share_strict_after": a("share_strict_after", round(strict_after, 1), "(killed + pinned) / recorded, in percent", 1),
+        "run_share_loose_after": a("share_loose_after", round(loose_after, 1), "(killed + pinned + time-out + error) / recorded, in percent", 1),
+        "run_left": a("left", left, "survivors with no test after the pins"),
+        "run_module_table": _fenced("\n".join(mod_lines)),
+        "run_left_lists": "\n\n".join(lists),
+    }
+    return render(ctx, "close-mutation-run", extra)
 
 
 # ------------------------------------------------------------------------------------------------ the questions
@@ -1807,6 +1949,7 @@ def part_not_verified(ctx: common.Ctx) -> str:
     span, _ = _heavy_range(ctx)
     un_first, un_last = _unreviewed(ctx, reviews)
     extra = {
+        **_run_marks(ctx),
         "tasks_link": common.anchor_link("*What each task could not check*", "What each task could not check"),
         "owner_link": common.anchor_link("*Decisions for the owner*", "Decisions for the owner"),
         "review_link": common.anchor_link("*Reviews made while building*", "Reviews made while building"),

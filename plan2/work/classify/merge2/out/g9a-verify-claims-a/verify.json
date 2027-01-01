@@ -1,0 +1,219 @@
+{
+ "group": "g9a-verify-claims-a",
+ "files": [
+  "test_pins_verify_claims.py"
+ ],
+ "dispositions": [
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:376:67:elem:delete-3",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_problem_names_the_phrase_of_the_list_and_not_the_shorter_word_inside_it"
+   ],
+   "reason": "Format: the D10 problem line quotes the matched listed form, so dropping the form \"pure mix\" makes it quote \"pure\"; the test pins the quoted phrase."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:444:29:elem:delete-1",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_every_agree_word_of_the_premise_is_met_by_an_agreement_that_says_yes[is correct]"
+   ],
+   "reason": "Result: \"is correct\" is an agree word of D18; without it a premise sentence with it is refused as a disagree word against an agreement that says yes."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:444:51:elem:delete-3",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_every_agree_word_of_the_premise_is_met_by_an_agreement_that_says_yes[matches]"
+   ],
+   "reason": "Result: \"matches\" is an agree word of D18; without it an allowed premise sentence is refused as a disagree word against yes."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:453:79:elem:delete-9",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_rises_beside_no_figure_is_a_noun_and_no_direction"
+   ],
+   "reason": "Result: \"rises\" reads as a direction only beside a figure; without it a noun use is refused as a D6 direction."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:456:37:elem:delete-2",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_the_change_and_the_change_in_pp_of_the_segment_are_what_a_direction_word_is_read_against[change_pp]"
+   ],
+   "reason": "Result: change_pp is a statistic a direction word is read against; without it a sentence citing only it is refused as needing the change entry."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:456:66:elem:delete-4",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_the_change_and_the_change_in_pp_of_the_segment_are_what_a_direction_word_is_read_against[change]"
+   ],
+   "reason": "Result: change is a statistic a direction word is read against; without it a sentence citing only it is refused as needing the change entry."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:708:69:cond:comp-True",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-time-word]"
+   ],
+   "reason": "Format: with every time word in the after search a 'when' word also gets an after-rule line; the test pins that exactly one D6 time word line is given."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:711:70:cond:comp-True",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-verdict-word]"
+   ],
+   "reason": "Format: with every verdict form in the fit search a verdict word gets a second, wrong D15 fit-word line beside its D14 line; the test pins one line under D14."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:714:68:cond:comp-True",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-coincidence-word]"
+   ],
+   "reason": "Format: with coincidence words in the share search a coincidence word gets a D9 share-word line beside its D13 frame-word line; the test pins one line under its own rule."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:719:70:cond:comp-True",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_hypothesis_that_cites_a_lifecycle_entry_may_write_a_hypothesis_only_form"
+   ],
+   "reason": "Result: with the hypothesis-only forms in the lifecycle search a hypothesis citing a lifecycle entry is refused for a form the contract lets it write."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:723:23:elem:delete-0",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_churn_as_well_as_churned_needs_the_late_arriving_data_check"
+   ],
+   "reason": "Result: \"churn\" (not only \"churned\") needs the late-arriving data check; without it no D19 line is given."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:736:47:elem:delete-1",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_sentence_that_writes_mix_effects_is_read_as_if_it_quoted_one"
+   ],
+   "reason": "Result: \"mix effects\" (plural) makes D10 read the sentence as about an effect; without it the refused phrase is no longer found."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:754:61:elem:delete-2",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_distinguishable_needs_the_interval_level_entry_cited_beside_the_two_ends"
+   ],
+   "reason": "Result: interval_level is an entry that distinguishable needs cited beside the two ends; without it the missing-entry refusal disappears."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:898:18:elem:delete-1",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_looks_phrase_needs_the_m_entry_as_well_as_the_k_entry"
+   ],
+   "reason": "Result: K of M looks exceeded needs both looks entries to need no range entry; with the k entry alone the original refuses and the mutant accepts."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1029:11:cond:if-False",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-share-word]",
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-coincidence-word]"
+   ],
+   "reason": "Minor, kept as a routing pin of the text sent to the model: only a coincidence word is told that the frames of D13 may hold it (share word: not); pinned by the fragment 'outside the frames of D13' present or absent, not a whole sentence."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1029:11:cond:if-True",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-share-word]",
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-coincidence-word]"
+   ],
+   "reason": "Minor, kept as a routing pin of the text sent to the model: only a coincidence word is told that the frames of D13 may hold it (share word: not); pinned by the fragment 'outside the frames of D13' present or absent, not a whole sentence."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1029:16:cmp:Eq->NotEq",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-share-word]",
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-coincidence-word]"
+   ],
+   "reason": "Minor, kept as a routing pin of the text sent to the model: only a coincidence word is told that the frames of D13 may hold it (share word: not); pinned by the fragment 'outside the frames of D13' present or absent, not a whole sentence."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1029:31:str:append-X",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-share-word]",
+    "tests/test_pins_verify_claims.py::test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule[a-coincidence-word]"
+   ],
+   "reason": "Minor, kept as a routing pin of the text sent to the model: only a coincidence word is told that the frames of D13 may hold it (share word: not); pinned by the fragment 'outside the frames of D13' present or absent, not a whole sentence."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1049:68:boolop:And->Or",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_an_absence_form_reads_only_the_onset_day_count_of_the_candidates_it_cites"
+   ],
+   "reason": "Result: an absence form reads only the n_on_onset_day count of the candidates it cites; with \"or\" any other candidates entry joins the counts."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1086:29:boolop:And->Or",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_withheld_low_end_beside_a_held_high_end_of_another_window_says_nothing"
+   ],
+   "reason": "Result: a withheld end beside a held end says nothing; with \"or\" the blank text reaches Fraction and check_claims crashes."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1087:58:cmp:Lt->LtE",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_an_interval_that_ends_at_0_as_printed_holds_0"
+   ],
+   "reason": "Result: an interval whose printed high end is 0 holds 0 (as the gates read it); with <= the wording is no longer refused."
+  },
+  {
+   "id": "analyst_iv_diagnose/verify_claims.py:1097:80:int:3->4",
+   "disposition": "test",
+   "file": "test_pins_verify_claims.py",
+   "tests": [
+    "tests/test_pins_verify_claims.py::test_a_negator_four_words_before_the_phrase_is_not_read"
+   ],
+   "reason": "Result: a negator counts only in the three words before the phrase (a limit); the fourth word back must not be read."
+  }
+ ],
+ "changes": [
+  "Merged the three tests of the split word lists (time word 708, verdict word 711, share/coincidence word 714 and 1029) into one parametrized test with 4 cases (test_a_word_of_a_split_list_is_refused_once_and_under_its_own_rule); the fragment 'outside the frames of D13' is now asserted present only for the D13 frame-word rule, so the whole-sentence-free routing pin of the four 1029 mutants is kept.",
+  "Dropped the 'is refused in every kind' fragment match of the time word test (the count of one D6 time word line alone kills mutant 708).",
+  "Checked all 22 ids of rows.json against the dispositions (exactly one each, all 'test'); no record_flag row, no wording-only row; kept the four minor 1029 rows as tests (the code routes different text to different cases, pinned by a short fragment).",
+  "Re-ran ruff (clean), the file twice on the original (19 passed each) and chk_merged.py from a clean copy."
+ ],
+ "chk": "designated 22 not killed 0 idle 0 (chk_verify.out, file test_pins_verify_claims.py)",
+ "issues_left": [],
+ "notes": "One file test_pins_verify_claims.py: 14 test functions, 19 cases, ruff clean, passes on the original (19 passed, run twice by hand and by chk_merged), every designated mutant KILLS, no IDLE case. Judgement call kept from the first agent: the four minor verify_claims.py:1029 rows are tests, not evidence-only, because they change which text is routed to which word (a coincidence word is told about the frames of D13, a share word is not), pinned by a short fragment and not by a whole sentence; a reviewer who counts repair feedback as prose would call them evidence-only, and then the fragment assertion and the frames check in the split-list test would go (the 708, 711 and 714 cases would stay). Unverified: the cut cases and first-tranche tests that were not verified gaps of this group were not run against mutants beyond the designated ones. A first chk_merged run was stopped because I started a second one on the same copy by mistake (the runs collided); the result above is from one clean run."
+}

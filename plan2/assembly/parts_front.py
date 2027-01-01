@@ -381,6 +381,9 @@ def _earlier_base_text(ctx) -> str:
 
 
 def _checked_text(ctx) -> str:
+    import parts_close
+
+    _run_marks = parts_close._run_marks
     gate = ctx.last_gate()
     if not gate or not (gate["gate_pass"] and gate["ruff_clean"]):
         raise ValueError("the newest gate output is not a pass: the box would say more than it shows")
@@ -391,7 +394,9 @@ def _checked_text(ctx) -> str:
             "quotes of a file that a later task quotes again or deletes are not. "
             f"{ctx.n('mutations_total')} deliberate changes to the code were tried against the tests of each task and "
             f"{ctx.n('mutations_caught')} were refused by at least one test; "
-            f"{_earlier_base_text(ctx)} ([*{EVIDENCE}*](#{common.slug(EVIDENCE)})).")
+            f"{_earlier_base_text(ctx)} ([*{EVIDENCE}*](#{common.slug(EVIDENCE)})). A tool then made "
+            f"{_run_marks(ctx)['run_recorded_n']} further changes by rule to the finished package, and "
+            f"{_run_marks(ctx)['run_left_n']} of them are refused by no test, each listed by change.")
     if ctx.replay:
         r = ctx.replay
         text += (f" A whole-plan replay on {r['date']} typed the files and commands of "
@@ -974,7 +979,7 @@ def _proves_text(ctx) -> str:
                   "repository, give the quoted outputs and a passing suite.")
     return (replay + " What it proves is that the plan is complete and consistent: every file is there, every command "
             "gives what is quoted, the suite and the linter pass. It does not prove that the tests guard what they "
-            "should (the mutation table is the only evidence of that, and it is partial), that the design is right, that a "
+            "should (the mutation table and the run of a tool after it are the evidence of that, and both are partial), that the design is right, that a "
             "model behaves as the replay files assume (the live run does that), that real data behaves like the synthetic "
             "case, or that the CI job works on GitHub or any platform but Linux.")
 

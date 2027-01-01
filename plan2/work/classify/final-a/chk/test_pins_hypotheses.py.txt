@@ -1,0 +1,22 @@
+PASSES  test_pins_hypotheses.py | ...........                                                              [100%]
+KILLS  analyst_iv_diagnose/hypotheses.py:338:67:bool:True->False | test_pins_hypotheses.py | 1 failing: test_acquisition_is_read_in_the_scope_of_an_event_that_has_n
+KILLS  analyst_iv_diagnose/hypotheses.py:443:36:elem:delete-1 | test_pins_hypotheses.py | 1 failing: test_the_installs_fit_the_sign_of_the_movement_whichever_ent
+KILLS  analyst_iv_diagnose/hypotheses.py:513:60:int:0->1 | test_pins_hypotheses.py | 1 failing: test_new_players_move_with_a_headline_that_moved_by_less_tha
+KILLS  analyst_iv_diagnose/hypotheses.py:529:13:elem:delete-0 | test_pins_hypotheses.py | 1 failing: test_a_fit_names_the_entries_it_read_in_the_order_it_read_th
+KILLS  analyst_iv_diagnose/hypotheses.py:529:19:elem:delete-1 | test_pins_hypotheses.py | 1 failing: test_a_fit_names_the_entries_it_read_in_the_order_it_read_th
+KILLS  analyst_iv_diagnose/hypotheses.py:538:18:elem:delete-0 | test_pins_hypotheses.py | 1 failing: test_a_fit_names_the_entries_it_read_in_the_order_it_read_th
+KILLS  analyst_iv_diagnose/hypotheses.py:538:28:elem:delete-1 | test_pins_hypotheses.py | 1 failing: test_a_fit_names_the_entries_it_read_in_the_order_it_read_th
+KILLS  analyst_iv_diagnose/hypotheses.py:538:35:elem:delete-2 | test_pins_hypotheses.py | 1 failing: test_a_fit_names_the_entries_it_read_in_the_order_it_read_th
+KILLS  analyst_iv_diagnose/hypotheses.py:543:32:arith:Mult->Div | test_pins_hypotheses.py | 1 failing: test_a_headline_that_did_not_move_has_no_sign_for_a_fit_to_s
+KILLS  analyst_iv_diagnose/hypotheses.py:543:53:cmp:Gt->GtE | test_pins_hypotheses.py | 1 failing: test_a_headline_that_did_not_move_has_no_sign_for_a_fit_to_s
+KILLS  analyst_iv_diagnose/hypotheses.py:543:55:int:0->1 | test_pins_hypotheses.py | 1 failing: test_the_installs_fit_the_sign_of_the_movement_whichever_ent
+KILLS  analyst_iv_diagnose/hypotheses.py:595:7:cond:if-False | test_pins_hypotheses.py | 1 failing: test_the_rate_of_a_segment_is_cannot_say_when_an_entry_it_re
+KILLS  analyst_iv_diagnose/hypotheses.py:613:33:arith:Mult->Div | test_pins_hypotheses.py | 1 failing: test_a_headline_that_did_not_move_has_no_sign_for_a_fit_to_s
+KILLS  analyst_iv_diagnose/hypotheses.py:615:12:cmp:Gt->GtE | test_pins_hypotheses.py | 1 failing: test_a_headline_that_did_not_move_has_no_sign_for_a_fit_to_s
+KILLS  analyst_iv_diagnose/hypotheses.py:617:14:cmp:Lt->LtE | test_pins_hypotheses.py | 1 failing: test_a_headline_that_did_not_move_has_no_sign_for_a_fit_to_s
+KILLS  analyst_iv_diagnose/hypotheses.py:675:22:boolop:Or->And | test_pins_hypotheses.py | 1 failing: test_the_rate_of_a_segment_is_cannot_say_when_an_entry_it_re
+KILLS  analyst_iv_diagnose/hypotheses.py:691:13:elem:delete-0 | test_pins_hypotheses.py | 1 failing: test_a_fit_names_the_entries_it_read_in_the_order_it_read_th
+KILLS  analyst_iv_diagnose/hypotheses.py:691:19:elem:delete-1 | test_pins_hypotheses.py | 1 failing: test_a_fit_names_the_entries_it_read_in_the_order_it_read_th
+KILLS  analyst_iv_diagnose/hypotheses.py:698:49:arith:Mult->Div | test_pins_hypotheses.py | 1 failing: test_a_headline_that_did_not_move_has_no_sign_for_a_fit_to_s
+KILLS  analyst_iv_diagnose/hypotheses.py:698:70:cmp:Gt->GtE | test_pins_hypotheses.py | 1 failing: test_a_headline_that_did_not_move_has_no_sign_for_a_fit_to_s
+designated 20 not killed 0 idle 0

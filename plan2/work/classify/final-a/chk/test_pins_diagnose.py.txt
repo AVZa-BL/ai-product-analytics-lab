@@ -1,0 +1,26 @@
+PASSES  test_pins_diagnose.py | ...............                                                          [100%]
+KILLS  analyst_iv_diagnose/diagnose.py:233:23:elem:delete-0 | test_pins_diagnose.py | 1 failing: test_a_ratio_headline_keeps_its_splits_beside_those_of_the_r
+KILLS  analyst_iv_diagnose/diagnose.py:269:38:boolop:Or->And | test_pins_diagnose.py | 1 failing: test_a_question_that_stops_the_run_keeps_the_brief_from_the_
+KILLS  analyst_iv_diagnose/diagnose.py:364:50:cond:ifexp-False | test_pins_diagnose.py | 1 failing: test_a_rate_headline_ranks_the_series_of_a_segment_that_an_e
+KILLS  analyst_iv_diagnose/diagnose.py:364:55:cmp:Eq->NotEq | test_pins_diagnose.py | 1 failing: test_a_rate_headline_ranks_the_series_of_a_segment_that_an_e
+KILLS  analyst_iv_diagnose/diagnose.py:364:63:str:append-X | test_pins_diagnose.py | 1 failing: test_a_rate_headline_ranks_the_series_of_a_segment_that_an_e
+KILLS  analyst_iv_diagnose/diagnose.py:383:54:cond:comp-True | test_pins_diagnose.py | 1 failing: test_a_total_with_no_range_for_the_current_window_has_no_rel
+KILLS  analyst_iv_diagnose/diagnose.py:386:31:cond:ifexp-True | test_pins_diagnose.py | 2 failing: test_the_onset_of_an_events_series_is_searched_in_the_direct, test_the_onset_of_an_events_series_is_searched_in_the_direct
+KILLS  analyst_iv_diagnose/diagnose.py:386:49:cmp:Lt->LtE | test_pins_diagnose.py | 1 failing: test_the_onset_of_an_events_series_is_searched_in_the_direct
+KILLS  analyst_iv_diagnose/diagnose.py:386:51:int:0->1 | test_pins_diagnose.py | 2 failing: test_the_onset_of_an_events_series_is_searched_in_the_direct, test_the_onset_of_an_events_series_is_searched_in_the_direct
+KILLS  analyst_iv_diagnose/diagnose.py:391:17:cond:ifexp-False | test_pins_diagnose.py | 1 failing: test_the_total_has_an_installs_lag_for_the_events_read_on_th
+KILLS  analyst_iv_diagnose/diagnose.py:410:14:elem:delete-0 | test_pins_diagnose.py | 1 failing: test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_wi
+KILLS  analyst_iv_diagnose/diagnose.py:410:21:elem:delete-1 | test_pins_diagnose.py | 1 failing: test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_wi
+KILLS  analyst_iv_diagnose/diagnose.py:410:69:elem:delete-2 | test_pins_diagnose.py | 1 failing: test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_wi
+KILLS  analyst_iv_diagnose/diagnose.py:418:38:str:append-X | test_pins_diagnose.py | 1 failing: test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_wi
+KILLS  analyst_iv_diagnose/diagnose.py:418:62:elem:delete-1 | test_pins_diagnose.py | 1 failing: test_a_seven_day_cohort_counts_only_when_it_is_one_of_the_wi
+KILLS  analyst_iv_diagnose/diagnose.py:429:67:cond:ifexp-True | test_pins_diagnose.py | 1 failing: test_a_cohort_of_no_installs_counts_nothing_and_does_not_sto
+KILLS  analyst_iv_diagnose/diagnose.py:481:19:elem:delete-0 | test_pins_diagnose.py | 1 failing: test_an_age_that_no_cohort_has_reached_names_the_first_windo
+KILLS  analyst_iv_diagnose/diagnose.py:485:24:cmp:Is->IsNot | test_pins_diagnose.py | 1 failing: test_an_age_that_no_cohort_has_reached_names_the_first_windo
+KILLS  analyst_iv_diagnose/diagnose.py:488:32:cmp:LtE->Lt | test_pins_diagnose.py | 1 failing: test_an_age_that_no_cohort_has_reached_names_the_first_windo
+KILLS  analyst_iv_diagnose/diagnose.py:511:31:cond:ifexp-True | test_pins_diagnose.py | 2 failing: test_installs_are_read_above_the_base_week_unless_the_headli, test_installs_are_read_above_the_base_week_unless_the_headli
+KILLS  analyst_iv_diagnose/diagnose.py:511:50:boolop:And->Or | test_pins_diagnose.py | 2 failing: test_installs_are_read_above_the_base_week_unless_the_headli, test_installs_are_read_above_the_base_week_unless_the_headli
+KILLS  analyst_iv_diagnose/diagnose.py:511:61:cmp:Lt->LtE | test_pins_diagnose.py | 1 failing: test_installs_are_read_above_the_base_week_unless_the_headli
+KILLS  analyst_iv_diagnose/diagnose.py:511:63:int:0->1 | test_pins_diagnose.py | 2 failing: test_installs_are_read_above_the_base_week_unless_the_headli, test_installs_are_read_above_the_base_week_unless_the_headli
+KILLS  analyst_iv_diagnose/diagnose.py:589:19:elem:delete-0 | test_pins_diagnose.py | 1 failing: test_a_segment_value_of_two_columns_is_counted_once_for_each
+designated 24 not killed 0 idle 0

@@ -23,14 +23,10 @@ from tests.case_data import edited, file_set
 from tests.test_diagnose import ask as ask_case
 from tests.test_diagnose import lines_without
 from tests.test_end_to_end import Recording, saved
-from tests.test_log_pipeline import RATIO_DAYS, ratio_run
+from tests.test_log_pipeline import RATIO_DAYS, ratio_run, texts
 from tests.test_ratio_pipeline import D1, RATIO_HEADER, entries_of, written
 from tests.test_ratio_pipeline import M as RATE
 from tests.test_retention_pipeline import DAU, ask, headline_files, scratch, six_weeks
-
-
-def texts(ledger):
-    return {entry.location: entry.text for entry in ledger}
 
 
 def test_a_ratio_headline_keeps_its_splits_beside_those_of_the_retention_table(tmp_path):

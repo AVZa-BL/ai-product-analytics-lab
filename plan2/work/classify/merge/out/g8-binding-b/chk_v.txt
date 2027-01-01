@@ -16,3 +16,12 @@ KILLS  analyst_iv_diagnose/verify_binding.py:1238:89:boolop:Or->And | test_pins_
 KILLS  analyst_iv_diagnose/verify_binding.py:1272:29:cond:ifexp-False | test_pins_verify_binding.py | 1 failing: test_an_apposition_that_no_comma_closes_is_read_to_the_last_
 KILLS  analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-False | test_pins_verify_binding.py | 1 failing: test_the_refusal_of_a_frame_says_what_stands_where_the_frame
 KILLS  analyst_iv_diagnose/verify_binding.py:1288:33:cond:ifexp-True | test_pins_verify_binding.py | 1 failing: test_the_refusal_of_a_frame_says_what_stands_where_the_frame
+KILLS  analyst_iv_diagnose/verify_binding.py:1288:37:cmp:Lt->LtE | test_pins_verify_binding.py | 1 failing: test_the_refusal_of_a_frame_says_what_stands_where_the_frame
+KILLS  analyst_iv_diagnose/verify_binding.py:1292:70:arith:Add->Sub | test_pins_verify_binding.py | 1 failing: test_the_refusal_of_a_frame_says_what_stands_where_the_frame
+KILLS  analyst_iv_diagnose/verify_binding.py:1305:38:cmp:GtE->Gt | test_pins_verify_binding.py | 1 failing: test_the_refusal_of_a_frame_says_what_stands_where_the_frame
+KILLS  analyst_iv_diagnose/verify_binding.py:1309:46:arith:Add->Sub | test_pins_verify_binding.py | 1 failing: test_the_refusal_of_a_frame_says_what_stands_where_the_frame
+KILLS  analyst_iv_diagnose/verify_binding.py:1328:83:cmp:Eq->NotEq | test_pins_verify_binding.py | 2 failing: test_a_retention_metric_is_one_the_ledger_defines_by_a_defin, test_a_retention_metric_is_one_the_ledger_defines_by_a_defin
+KILLS  analyst_iv_diagnose/verify_binding.py:1337:55:boolop:And->Or | test_pins_verify_binding.py | 2 failing: test_only_a_cited_brief_paragraph_lends_its_words_to_a_quota, test_only_a_cited_brief_paragraph_lends_its_words_to_a_quota
+KILLS  analyst_iv_diagnose/verify_binding.py:1357:30:arith:Sub->Add | test_pins_verify_binding.py | 1 failing: test_the_line_that_counts_the_rest_says_how_many_and_has_the
+KILLS  analyst_iv_diagnose/verify_binding.py:1358:75:int:0->1 | test_pins_verify_binding.py | 1 failing: test_the_line_that_counts_the_rest_says_how_many_and_has_the
+designated 25 not killed 0 idle 0

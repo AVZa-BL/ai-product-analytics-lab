@@ -1,0 +1,147 @@
+[
+ {
+  "id": "analyst_iv_diagnose/quality.py:256:11:cond:comp-False",
+  "reason": "Minor: with the mutant the only change is that a total row given twice at the headline age is counted once, not twice, in the count of the partial_window reason ('2 cells; first: ...' becomes the single-cell reason); state, check name and cohort named are unchanged, such a file already fails rows_complete as repeated, and the contract does not fix that count, so a test could only pin a quirk of a message count.",
+  "group": "merge/out/g1-cohorts-quality"
+ },
+ {
+  "id": "analyst_iv_diagnose/quality.py:256:70:elem:delete-1",
+  "reason": "Minor: with the mutant the only change is that a total row given twice at the headline age is counted once, not twice, in the count of the partial_window reason ('2 cells; first: ...' becomes the single-cell reason); state, check name and cohort named are unchanged, such a file already fails rows_complete as repeated, and the contract does not fix that count, so a test could only pin a quirk of a message count.",
+  "group": "merge/out/g1-cohorts-quality"
+ },
+ {
+  "id": "analyst_iv_diagnose/decompose.py:350:66:cond:comp-True",
+  "reason": "Minor: the mutant only adds keys (platform=...) to the typed Analysis.denominators of a funnel; every consumer reads denominators through the keys of daily, so no ledger entry, table or file differs and no key that other code reads changes.",
+  "group": "merge/out/g2-tables"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:615:32:cond:ifexp-False",
+  "reason": "Minor: only a dimension column literally named (crossed), the reserved key of the crossed split, changes the printed cell name; the output of such a file is already degenerate (its own split merges into the crossed table), so a test would pin an accident of display and nothing that other code or a file reads.",
+  "group": "merge/out/g2-tables"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:725:15:return:return-None",
+  "reason": "Minor: retention_tables is annotated list[str] and the only caller, report._blocks, drops a falsy block, so the report is byte-identical; only a direct caller that spreads the result could see None, and no boundary, value, key or category changes; the project configures no type checker, so the list[str] annotation is not enforced, but nothing that is printed, read or keyed changes.",
+  "group": "merge/out/g2-tables"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:810:15:return:return-None",
+  "reason": "Minor: contrast_table returns None instead of [] for an empty run; report._blocks drops a falsy block so the report is byte-identical, and no boundary, value, key or category changes; the project configures no type checker, so the list[str] annotation is not enforced, but nothing that is printed, read or keyed changes.",
+  "group": "merge/out/g2-tables"
+ },
+ {
+  "id": "analyst_iv_diagnose/tables.py:897:15:return:return-None",
+  "reason": "Minor: events_table returns None instead of [] for a run with no log; report._blocks drops a falsy block so the report is byte-identical, and no boundary, value, key or category changes; the project configures no type checker, so the list[str] annotation is not enforced, but nothing that is printed, read or keyed changes.",
+  "group": "merge/out/g2-tables"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:104:18:bool:True->False",
+  "reason": "frozen=True of DiagnoseRequest: a frozen= change of a dataclass line; evidence-only by the merge policy (record_flag).",
+  "group": "merge/out/g3-diagnose"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:104:32:bool:True->False",
+  "reason": "kw_only=True of DiagnoseRequest: a kw_only= change of a dataclass line; evidence-only by the merge policy (record_flag).",
+  "group": "merge/out/g3-diagnose"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:115:18:bool:True->False",
+  "reason": "frozen=True of DiagnoseResult: a frozen= change of a dataclass line; evidence-only by the merge policy (record_flag).",
+  "group": "merge/out/g3-diagnose"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:115:32:bool:True->False",
+  "reason": "kw_only=True of DiagnoseResult: a kw_only= change of a dataclass line; evidence-only by the merge policy (record_flag).",
+  "group": "merge/out/g3-diagnose"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:124:18:bool:True->False",
+  "reason": "frozen=True of Prepared: a frozen= change of a dataclass line; evidence-only by the merge policy (record_flag).",
+  "group": "merge/out/g3-diagnose"
+ },
+ {
+  "id": "analyst_iv_diagnose/diagnose.py:124:32:bool:True->False",
+  "reason": "kw_only=True of Prepared: a kw_only= change of a dataclass line; evidence-only by the merge policy (record_flag).",
+  "group": "merge/out/g3-diagnose"
+ },
+ {
+  "id": "analyst_iv_diagnose/draft.py:123:18:bool:True->False",
+  "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test.",
+  "group": "merge/out/g4-draft-repair-report"
+ },
+ {
+  "id": "analyst_iv_diagnose/draft.py:179:18:bool:True->False",
+  "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test.",
+  "group": "merge/out/g4-draft-repair-report"
+ },
+ {
+  "id": "analyst_iv_diagnose/draft.py:191:18:bool:True->False",
+  "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test.",
+  "group": "merge/out/g4-draft-repair-report"
+ },
+ {
+  "id": "analyst_iv_diagnose/draft.py:220:18:bool:True->False",
+  "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test.",
+  "group": "merge/out/g4-draft-repair-report"
+ },
+ {
+  "id": "analyst_iv_diagnose/draft.py:235:18:bool:True->False",
+  "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test.",
+  "group": "merge/out/g4-draft-repair-report"
+ },
+ {
+  "id": "analyst_iv_diagnose/draft.py:243:18:bool:True->False",
+  "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test.",
+  "group": "merge/out/g4-draft-repair-report"
+ },
+ {
+  "id": "analyst_iv_diagnose/repair.py:38:18:bool:True->False",
+  "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test.",
+  "group": "merge/out/g4-draft-repair-report"
+ },
+ {
+  "id": "analyst_iv_diagnose/repair.py:38:32:bool:True->False",
+  "reason": "record_flag row (kw_only= change of a dataclass line): source builds these records by keyword only, so nothing is missed without a test.",
+  "group": "merge/out/g4-draft-repair-report"
+ },
+ {
+  "id": "analyst_iv_diagnose/repair.py:48:18:bool:True->False",
+  "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test.",
+  "group": "merge/out/g4-draft-repair-report"
+ },
+ {
+  "id": "analyst_iv_diagnose/repair.py:48:32:bool:True->False",
+  "reason": "record_flag row (kw_only= change of a dataclass line): source builds these records by keyword only, so nothing is missed without a test.",
+  "group": "merge/out/g4-draft-repair-report"
+ },
+ {
+  "id": "analyst_iv_diagnose/repair.py:56:18:bool:True->False",
+  "reason": "record_flag row (frozen= change of a dataclass line): no source code assigns to or hashes these records, so nothing is missed without a test.",
+  "group": "merge/out/g4-draft-repair-report"
+ },
+ {
+  "id": "analyst_iv_diagnose/repair.py:56:32:bool:True->False",
+  "reason": "record_flag row (kw_only= change of a dataclass line): source builds these records by keyword only, so nothing is missed without a test.",
+  "group": "merge/out/g4-draft-repair-report"
+ },
+ {
+  "id": "analyst_iv_diagnose/ledger.py:63:18:bool:True->False",
+  "reason": "record_flag row (frozen= change of a dataclass line); evidence only, no test.",
+  "group": "merge/out/g5-hypotheses-premise"
+ },
+ {
+  "id": "analyst_iv_diagnose/ledger.py:80:18:bool:True->False",
+  "reason": "record_flag row (frozen= change of a dataclass line); evidence only, no test.",
+  "group": "merge/out/g5-hypotheses-premise"
+ },
+ {
+  "id": "analyst_iv_diagnose/premise.py:46:8:elem:delete-0",
+  "reason": "Severity is format, but the deleted paragraph is static prose of the model's system prompt (its role and never-a-judgement rule): the code routes no different text to different cases, the contract and design docs do not fix the wording (it occurs only in premise.py), and a test could only match prose; the merge policy makes such prompt wording a gap only where the text is routed.",
+  "group": "merge/out/g5-hypotheses-premise"
+ },
+ {
+  "id": "analyst_iv_diagnose/premise.py:57:8:elem:delete-3",
+  "reason": "Minor mutant that deletes one static sentence of the model's system prompt (one JSON object of five fields): no routing of text, the five fields are pinned by the field lines and enforced by the json_schema output format and the parse and repair loop, so a test could only match prose.",
+  "group": "merge/out/g5-hypotheses-premise"
+ }
+]

@@ -6,7 +6,7 @@ Over {{tasks_with_records}} tasks, {{mutations_total}} changes were tried: {{mut
 
 {{mutation_table}}
 
-The changes of {{earlier_base_first}} to {{earlier_base_last}} were tried on a larger base that the plan was first written against, before it was moved onto slice 1 as it stands on main. On the final tree only some of them were tried a second time (the tasks {{run_again}}); the counts of the others are those of the earlier base, and nothing in this document says that the same changes would be refused by the tests of the final tree. A mutation run over the final tree, made by a tool and not by hand, would replace them; it is listed under what is not verified.
+The changes of {{earlier_base_first}} to {{earlier_base_last}} were tried on a larger base that the plan was first written against, before it was moved onto slice 1 as it stands on main. On the final tree only some of them were tried a second time (the tasks {{run_again}}); the counts of the others are those of the earlier base, and nothing in this document says that the same changes would be refused by the tests of the final tree. A run over the final tree, made by a tool and not by hand, is reported after these lists ({{tool_run_link}}); it does not replace these counts, since it does not make the changes that these records name.
 
 The others, {{own_build_n}} tasks, were tried when their own task was built, on the tree as that task left it ("its own build" in the table), and later tasks changed that tree. {{requoted_n}} of them created a source file that a later task changes ({{requoted_tasks}}): for those the plan does not show that the refused changes are still refused after the later change.
 

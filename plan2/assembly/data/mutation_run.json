@@ -1,0 +1,4331 @@
+{
+ "confirm_killed": 57,
+ "dropped_by_line_cap": 1245,
+ "equivalent": 286,
+ "error": 81,
+ "evidence_other": 12,
+ "evidence_record": 20,
+ "first_pass_killed": 10321,
+ "gap_by_severity": {
+  "format": 63,
+  "minor": 81,
+  "result": 161
+ },
+ "generated": 12380,
+ "left": [
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 35,
+   "module": "cohorts.py",
+   "mutated": "4",
+   "operator": "int",
+   "original": "3",
+   "variant": "3->4"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 42,
+   "module": "cohorts.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 42,
+   "module": "cohorts.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 51,
+   "module": "cohorts.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 51,
+   "module": "cohorts.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 77,
+   "module": "cohorts.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 77,
+   "module": "cohorts.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 93,
+   "module": "cohorts.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 93,
+   "module": "cohorts.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 42,
+   "kind": "equivalent",
+   "line": 276,
+   "module": "cohorts.py",
+   "mutated": "8",
+   "operator": "int",
+   "original": "7",
+   "variant": "7->8"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 381,
+   "module": "cohorts.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 21,
+   "kind": "equivalent",
+   "line": 415,
+   "module": "cohorts.py",
+   "mutated": "weeks or not rest",
+   "operator": "boolop",
+   "original": "weeks and not rest",
+   "variant": "And->Or"
+  },
+  {
+   "col": 63,
+   "kind": "equivalent",
+   "line": 452,
+   "module": "cohorts.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 17,
+   "kind": "equivalent",
+   "line": 456,
+   "module": "cohorts.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 50,
+   "kind": "equivalent",
+   "line": 496,
+   "module": "cohorts.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "part is not None",
+   "variant": "comp-True"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 50,
+   "module": "computed_table.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 50,
+   "module": "computed_table.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 37,
+   "kind": "equivalent",
+   "line": 121,
+   "module": "computed_table.py",
+   "mutated": "0",
+   "operator": "int",
+   "original": "1",
+   "variant": "1->0"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 163,
+   "module": "computed_table.py",
+   "mutated": "loc.kind == \"parameters\" or loc.keys[\"stat\"] == \"value\"",
+   "operator": "boolop",
+   "original": "loc.kind == \"parameters\" and loc.keys[\"stat\"] == \"value\"",
+   "variant": "And->Or"
+  },
+  {
+   "col": 17,
+   "kind": "equivalent",
+   "line": 283,
+   "module": "computed_table.py",
+   "mutated": "True",
+   "operator": "bool",
+   "original": "False",
+   "variant": "False->True"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 284,
+   "module": "computed_table.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 13,
+   "kind": "equivalent",
+   "line": 470,
+   "module": "computed_table.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 13,
+   "kind": "equivalent",
+   "line": 539,
+   "module": "computed_table.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 28,
+   "kind": "equivalent",
+   "line": 809,
+   "module": "computed_table.py",
+   "mutated": "cell.wilson_base or cell.wilson_current or cell.newcombe",
+   "operator": "boolop",
+   "original": "cell.wilson_base and cell.wilson_current and cell.newcombe",
+   "variant": "And->Or"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 35,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 35,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 51,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 51,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 62,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 62,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 80,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 80,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 93,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 93,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 101,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 101,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 111,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 111,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 125,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 125,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 44,
+   "kind": "equivalent",
+   "line": 215,
+   "module": "decompose.py",
+   "mutated": "i not in moved",
+   "operator": "cmp",
+   "original": "i in moved",
+   "variant": "In->NotIn"
+  },
+  {
+   "col": 21,
+   "kind": "equivalent",
+   "line": 571,
+   "module": "decompose.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 7,
+   "kind": "equivalent",
+   "line": 238,
+   "module": "diagnose.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "table is not None",
+   "variant": "if-True"
+  },
+  {
+   "col": 50,
+   "kind": "equivalent",
+   "line": 364,
+   "module": "diagnose.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "kind == \"rate\"",
+   "variant": "ifexp-True"
+  },
+  {
+   "col": 68,
+   "kind": "equivalent",
+   "line": 381,
+   "module": "diagnose.py",
+   "mutated": "(*ranges,)",
+   "operator": "elem",
+   "original": "(*computed.ranges, *ranges)",
+   "variant": "delete-0"
+  },
+  {
+   "col": 60,
+   "kind": "equivalent",
+   "line": 387,
+   "module": "diagnose.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "head.onset is not None",
+   "variant": "ifexp-True"
+  },
+  {
+   "col": 41,
+   "kind": "equivalent",
+   "line": 410,
+   "module": "diagnose.py",
+   "mutated": "(windows.base, windows.current)",
+   "operator": "elem",
+   "original": "(windows.before, windows.base, windows.current)",
+   "variant": "delete-0"
+  },
+  {
+   "col": 27,
+   "kind": "equivalent",
+   "line": 428,
+   "module": "diagnose.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "column is None",
+   "variant": "ifexp-False"
+  },
+  {
+   "col": 67,
+   "kind": "equivalent",
+   "line": 429,
+   "module": "diagnose.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "cell.cohort_size",
+   "variant": "ifexp-False"
+  },
+  {
+   "col": 48,
+   "kind": "equivalent",
+   "line": 603,
+   "module": "diagnose.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 123,
+   "module": "draft.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 179,
+   "module": "draft.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 191,
+   "module": "draft.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 220,
+   "module": "draft.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 235,
+   "module": "draft.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 243,
+   "module": "draft.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 8,
+   "kind": "equivalent",
+   "line": 20,
+   "module": "errors.py",
+   "mutated": "pass",
+   "operator": "call",
+   "original": "super().__init__(message)",
+   "variant": "pass"
+  },
+  {
+   "col": 75,
+   "kind": "equivalent",
+   "line": 29,
+   "module": "events.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 33,
+   "module": "events.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 33,
+   "module": "events.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 52,
+   "module": "events.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 52,
+   "module": "events.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 64,
+   "module": "events.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 64,
+   "module": "events.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 75,
+   "module": "figures.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 75,
+   "module": "figures.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 9,
+   "kind": "equivalent",
+   "line": 265,
+   "module": "figures.py",
+   "mutated": "174",
+   "operator": "int",
+   "original": "0x00AD",
+   "variant": "173->174"
+  },
+  {
+   "col": 9,
+   "kind": "equivalent",
+   "line": 267,
+   "module": "figures.py",
+   "mutated": "1565",
+   "operator": "int",
+   "original": "0x061C",
+   "variant": "1564->1565"
+  },
+  {
+   "col": 8,
+   "kind": "equivalent",
+   "line": 271,
+   "module": "figures.py",
+   "mutated": "(\n        (0x00AD, 0x00AD),  # soft hyphen\n        (0x034F, 0x034F),  # combining grapheme joiner\n        (0x061C, 0x061C),  # Arabic letter mark\n        (0x115F, 0x1160),  # Hangul choseong and jungseong fillers\n        (0x17B4, 0x17B5),  # Khmer inherent vowels\n        (0x180B, 0x180F),  # Mongolian free variation selectors and vowel separator\n        (0x202A, 0x202E),  # embeddings and override...",
+   "operator": "elem",
+   "original": "(\n        (0x00AD, 0x00AD),  # soft hyphen\n        (0x034F, 0x034F),  # combining grapheme joiner\n        (0x061C, 0x061C),  # Arabic letter mark\n        (0x115F, 0x1160),  # Hangul choseong and jungseong fillers\n        (0x17B4, 0x17B5),  # Khmer inherent vowels\n        (0x180B, 0x180F),  # Mongolian free variation selectors and vowel separator\n        (0x200B, 0x200F),  # zero-width space and jo...",
+   "variant": "delete-6"
+  },
+  {
+   "col": 9,
+   "kind": "equivalent",
+   "line": 271,
+   "module": "figures.py",
+   "mutated": "8204",
+   "operator": "int",
+   "original": "0x200B",
+   "variant": "8203->8204"
+  },
+  {
+   "col": 8,
+   "kind": "equivalent",
+   "line": 272,
+   "module": "figures.py",
+   "mutated": "(\n        (0x00AD, 0x00AD),  # soft hyphen\n        (0x034F, 0x034F),  # combining grapheme joiner\n        (0x061C, 0x061C),  # Arabic letter mark\n        (0x115F, 0x1160),  # Hangul choseong and jungseong fillers\n        (0x17B4, 0x17B5),  # Khmer inherent vowels\n        (0x180B, 0x180F),  # Mongolian free variation selectors and vowel separator\n        (0x200B, 0x200F),  # zero-width space and jo...",
+   "operator": "elem",
+   "original": "(\n        (0x00AD, 0x00AD),  # soft hyphen\n        (0x034F, 0x034F),  # combining grapheme joiner\n        (0x061C, 0x061C),  # Arabic letter mark\n        (0x115F, 0x1160),  # Hangul choseong and jungseong fillers\n        (0x17B4, 0x17B5),  # Khmer inherent vowels\n        (0x180B, 0x180F),  # Mongolian free variation selectors and vowel separator\n        (0x200B, 0x200F),  # zero-width space and jo...",
+   "variant": "delete-7"
+  },
+  {
+   "col": 9,
+   "kind": "equivalent",
+   "line": 272,
+   "module": "figures.py",
+   "mutated": "8235",
+   "operator": "int",
+   "original": "0x202A",
+   "variant": "8234->8235"
+  },
+  {
+   "col": 9,
+   "kind": "equivalent",
+   "line": 273,
+   "module": "figures.py",
+   "mutated": "8289",
+   "operator": "int",
+   "original": "0x2060",
+   "variant": "8288->8289"
+  },
+  {
+   "col": 8,
+   "kind": "equivalent",
+   "line": 276,
+   "module": "figures.py",
+   "mutated": "(\n        (0x00AD, 0x00AD),  # soft hyphen\n        (0x034F, 0x034F),  # combining grapheme joiner\n        (0x061C, 0x061C),  # Arabic letter mark\n        (0x115F, 0x1160),  # Hangul choseong and jungseong fillers\n        (0x17B4, 0x17B5),  # Khmer inherent vowels\n        (0x180B, 0x180F),  # Mongolian free variation selectors and vowel separator\n        (0x200B, 0x200F),  # zero-width space and jo...",
+   "operator": "elem",
+   "original": "(\n        (0x00AD, 0x00AD),  # soft hyphen\n        (0x034F, 0x034F),  # combining grapheme joiner\n        (0x061C, 0x061C),  # Arabic letter mark\n        (0x115F, 0x1160),  # Hangul choseong and jungseong fillers\n        (0x17B4, 0x17B5),  # Khmer inherent vowels\n        (0x180B, 0x180F),  # Mongolian free variation selectors and vowel separator\n        (0x200B, 0x200F),  # zero-width space and jo...",
+   "variant": "delete-11"
+  },
+  {
+   "col": 9,
+   "kind": "equivalent",
+   "line": 276,
+   "module": "figures.py",
+   "mutated": "65280",
+   "operator": "int",
+   "original": "0xFEFF",
+   "variant": "65279->65280"
+  },
+  {
+   "col": 17,
+   "kind": "equivalent",
+   "line": 278,
+   "module": "figures.py",
+   "mutated": "65529",
+   "operator": "int",
+   "original": "0xFFF8",
+   "variant": "65528->65529"
+  },
+  {
+   "col": 8,
+   "kind": "equivalent",
+   "line": 279,
+   "module": "figures.py",
+   "mutated": "(\n        (0x00AD, 0x00AD),  # soft hyphen\n        (0x034F, 0x034F),  # combining grapheme joiner\n        (0x061C, 0x061C),  # Arabic letter mark\n        (0x115F, 0x1160),  # Hangul choseong and jungseong fillers\n        (0x17B4, 0x17B5),  # Khmer inherent vowels\n        (0x180B, 0x180F),  # Mongolian free variation selectors and vowel separator\n        (0x200B, 0x200F),  # zero-width space and jo...",
+   "operator": "elem",
+   "original": "(\n        (0x00AD, 0x00AD),  # soft hyphen\n        (0x034F, 0x034F),  # combining grapheme joiner\n        (0x061C, 0x061C),  # Arabic letter mark\n        (0x115F, 0x1160),  # Hangul choseong and jungseong fillers\n        (0x17B4, 0x17B5),  # Khmer inherent vowels\n        (0x180B, 0x180F),  # Mongolian free variation selectors and vowel separator\n        (0x200B, 0x200F),  # zero-width space and jo...",
+   "variant": "delete-14"
+  },
+  {
+   "col": 9,
+   "kind": "equivalent",
+   "line": 279,
+   "module": "figures.py",
+   "mutated": "113825",
+   "operator": "int",
+   "original": "0x1BCA0",
+   "variant": "113824->113825"
+  },
+  {
+   "col": 8,
+   "kind": "equivalent",
+   "line": 280,
+   "module": "figures.py",
+   "mutated": "(\n        (0x00AD, 0x00AD),  # soft hyphen\n        (0x034F, 0x034F),  # combining grapheme joiner\n        (0x061C, 0x061C),  # Arabic letter mark\n        (0x115F, 0x1160),  # Hangul choseong and jungseong fillers\n        (0x17B4, 0x17B5),  # Khmer inherent vowels\n        (0x180B, 0x180F),  # Mongolian free variation selectors and vowel separator\n        (0x200B, 0x200F),  # zero-width space and jo...",
+   "operator": "elem",
+   "original": "(\n        (0x00AD, 0x00AD),  # soft hyphen\n        (0x034F, 0x034F),  # combining grapheme joiner\n        (0x061C, 0x061C),  # Arabic letter mark\n        (0x115F, 0x1160),  # Hangul choseong and jungseong fillers\n        (0x17B4, 0x17B5),  # Khmer inherent vowels\n        (0x180B, 0x180F),  # Mongolian free variation selectors and vowel separator\n        (0x200B, 0x200F),  # zero-width space and jo...",
+   "variant": "delete-15"
+  },
+  {
+   "col": 9,
+   "kind": "equivalent",
+   "line": 280,
+   "module": "figures.py",
+   "mutated": "119156",
+   "operator": "int",
+   "original": "0x1D173",
+   "variant": "119155->119156"
+  },
+  {
+   "col": 37,
+   "kind": "equivalent",
+   "line": 304,
+   "module": "figures.py",
+   "mutated": "8",
+   "operator": "int",
+   "original": "7",
+   "variant": "7->8"
+  },
+  {
+   "col": 36,
+   "kind": "equivalent",
+   "line": 394,
+   "module": "figures.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 58,
+   "kind": "equivalent",
+   "line": 419,
+   "module": "figures.py",
+   "mutated": "0",
+   "operator": "int",
+   "original": "1",
+   "variant": "1->0"
+  },
+  {
+   "col": 19,
+   "kind": "equivalent",
+   "line": 454,
+   "module": "figures.py",
+   "mutated": "0",
+   "operator": "int",
+   "original": "1",
+   "variant": "1->0"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 465,
+   "module": "figures.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 465,
+   "module": "figures.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 7,
+   "kind": "equivalent",
+   "line": 603,
+   "module": "figures.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "not math.isfinite(points.value)",
+   "variant": "if-False"
+  },
+  {
+   "col": 86,
+   "kind": "equivalent",
+   "line": 718,
+   "module": "figures.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "match[\"word\"]",
+   "variant": "comp-True"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 268,
+   "module": "gates.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 268,
+   "module": "gates.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 278,
+   "module": "gates.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 278,
+   "module": "gates.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 289,
+   "module": "gates.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 289,
+   "module": "gates.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 298,
+   "module": "gates.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 298,
+   "module": "gates.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 318,
+   "module": "gates.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 318,
+   "module": "gates.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 70,
+   "kind": "equivalent",
+   "line": 382,
+   "module": "gates.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "check.action",
+   "variant": "comp-True"
+  },
+  {
+   "col": 34,
+   "kind": "equivalent",
+   "line": 621,
+   "module": "gates.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "fit.predicts == \"new_players_move_with_movement\"",
+   "variant": "comp-True"
+  },
+  {
+   "col": 15,
+   "kind": "equivalent",
+   "line": 633,
+   "module": "gates.py",
+   "mutated": "return None",
+   "operator": "return",
+   "original": "return \"retention\"",
+   "variant": "return-None"
+  },
+  {
+   "col": 19,
+   "kind": "equivalent",
+   "line": 639,
+   "module": "gates.py",
+   "mutated": "return None",
+   "operator": "return",
+   "original": "return \"ratio\"",
+   "variant": "return-None"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 52,
+   "module": "header.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 52,
+   "module": "header.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 66,
+   "module": "header.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 66,
+   "module": "header.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 74,
+   "module": "header.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 74,
+   "module": "header.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 94,
+   "module": "header.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 94,
+   "module": "header.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 103,
+   "module": "header.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 15,
+   "kind": "equivalent",
+   "line": 331,
+   "module": "header.py",
+   "mutated": "return None",
+   "operator": "return",
+   "original": "return False",
+   "variant": "return-None"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 102,
+   "module": "hypotheses.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 102,
+   "module": "hypotheses.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 198,
+   "module": "hypotheses.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 198,
+   "module": "hypotheses.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 210,
+   "module": "hypotheses.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 210,
+   "module": "hypotheses.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 22,
+   "kind": "equivalent",
+   "line": 384,
+   "module": "hypotheses.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "rival",
+   "variant": "ifexp-False"
+  },
+  {
+   "col": 30,
+   "kind": "equivalent",
+   "line": 532,
+   "module": "hypotheses.py",
+   "mutated": "percent <= 0",
+   "operator": "cmp",
+   "original": "percent < 0",
+   "variant": "Lt->LtE"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 532,
+   "module": "hypotheses.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 7,
+   "kind": "equivalent",
+   "line": 664,
+   "module": "hypotheses.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "age is None",
+   "variant": "if-False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 86,
+   "module": "inputs.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 100,
+   "module": "inputs.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 33,
+   "module": "ledger.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 63,
+   "module": "ledger.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 80,
+   "module": "ledger.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 25,
+   "module": "lifecycle.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 25,
+   "module": "lifecycle.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 12,
+   "kind": "equivalent",
+   "line": 368,
+   "module": "locations.py",
+   "mutated": "0",
+   "operator": "int",
+   "original": "1",
+   "variant": "1->0"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 373,
+   "module": "locations.py",
+   "mutated": "equals <= 0",
+   "operator": "cmp",
+   "original": "equals < 0",
+   "variant": "Lt->LtE"
+  },
+  {
+   "col": 20,
+   "kind": "equivalent",
+   "line": 373,
+   "module": "locations.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 16,
+   "kind": "equivalent",
+   "line": 379,
+   "module": "locations.py",
+   "mutated": "rank <= last",
+   "operator": "cmp",
+   "original": "rank < last",
+   "variant": "Lt->LtE"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 35,
+   "module": "parameters.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 25,
+   "module": "periods.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 25,
+   "module": "periods.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 63,
+   "module": "periods.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 63,
+   "module": "periods.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 15,
+   "kind": "equivalent",
+   "line": 172,
+   "module": "premise.py",
+   "mutated": "return None",
+   "operator": "return",
+   "original": "return 0",
+   "variant": "return-None"
+  },
+  {
+   "col": 21,
+   "kind": "equivalent",
+   "line": 251,
+   "module": "premise.py",
+   "mutated": "0",
+   "operator": "int",
+   "original": "1",
+   "variant": "1->0"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 60,
+   "module": "quality.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 60,
+   "module": "quality.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 72,
+   "module": "quality.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 72,
+   "module": "quality.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 20,
+   "kind": "equivalent",
+   "line": 390,
+   "module": "quality.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 61,
+   "kind": "equivalent",
+   "line": 390,
+   "module": "quality.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 63,
+   "kind": "equivalent",
+   "line": 428,
+   "module": "quality.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 19,
+   "kind": "equivalent",
+   "line": 431,
+   "module": "quality.py",
+   "mutated": "day >= last",
+   "operator": "cmp",
+   "original": "day > last",
+   "variant": "Gt->GtE"
+  },
+  {
+   "col": 93,
+   "kind": "equivalent",
+   "line": 508,
+   "module": "quality.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 33,
+   "kind": "equivalent",
+   "line": 516,
+   "module": "quality.py",
+   "mutated": "row.numerator is not None or row.denominator is not None",
+   "operator": "boolop",
+   "original": "row.numerator is not None and row.denominator is not None",
+   "variant": "And->Or"
+  },
+  {
+   "col": 26,
+   "kind": "equivalent",
+   "line": 517,
+   "module": "quality.py",
+   "mutated": "\"numeratorX\"",
+   "operator": "str",
+   "original": "\"numerator\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 56,
+   "kind": "equivalent",
+   "line": 517,
+   "module": "quality.py",
+   "mutated": "\"denominatorX\"",
+   "operator": "str",
+   "original": "\"denominator\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 17,
+   "kind": "equivalent",
+   "line": 646,
+   "module": "quality.py",
+   "mutated": "compared -= 1",
+   "operator": "arith",
+   "original": "compared += 1",
+   "variant": "Add->Sub"
+  },
+  {
+   "col": 33,
+   "kind": "equivalent",
+   "line": 664,
+   "module": "quality.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "isinstance(period, date)",
+   "variant": "ifexp-False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 23,
+   "module": "rank.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 23,
+   "module": "rank.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 37,
+   "module": "rank.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 37,
+   "module": "rank.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 46,
+   "module": "rank.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 46,
+   "module": "rank.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 57,
+   "module": "rank.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 57,
+   "module": "rank.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 19,
+   "kind": "equivalent",
+   "line": 125,
+   "module": "rank.py",
+   "mutated": "return None",
+   "operator": "return",
+   "original": "return False",
+   "variant": "return-None"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 32,
+   "module": "readers/breakdown.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 32,
+   "module": "readers/breakdown.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 45,
+   "module": "readers/breakdown.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 45,
+   "module": "readers/breakdown.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 37,
+   "kind": "equivalent",
+   "line": 108,
+   "module": "readers/changelog.py",
+   "mutated": "start is not None or kind is not None or pairs is not None",
+   "operator": "boolop",
+   "original": "start is not None and kind is not None and pairs is not None",
+   "variant": "And->Or"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 38,
+   "module": "readers/docx.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 38,
+   "module": "readers/docx.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 8,
+   "kind": "equivalent",
+   "line": 62,
+   "module": "readers/docx.py",
+   "mutated": "(\n        zipfile.BadZipFile,\n        zlib.error,  # a damaged deflate stream: the archive is whole, the text part is not\n        KeyError,\n        RuntimeError,\n        SafeElementTree.ParseError,\n        DefusedXmlException,\n    )",
+   "operator": "elem",
+   "original": "(\n        zipfile.BadZipFile,\n        zlib.error,  # a damaged deflate stream: the archive is whole, the text part is not\n        KeyError,\n        NotImplementedError,\n        RuntimeError,\n        SafeElementTree.ParseError,\n        DefusedXmlException,\n    )",
+   "variant": "delete-3"
+  },
+  {
+   "col": 11,
+   "kind": "equivalent",
+   "line": 35,
+   "module": "readers/players.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "text not in days",
+   "variant": "if-True"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 33,
+   "module": "readers/retention.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 33,
+   "module": "readers/retention.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 48,
+   "module": "readers/retention.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 48,
+   "module": "readers/retention.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 11,
+   "kind": "equivalent",
+   "line": 82,
+   "module": "readers/retention.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "cell is not None",
+   "variant": "if-True"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 38,
+   "module": "readers/table.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 38,
+   "module": "readers/table.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 43,
+   "kind": "equivalent",
+   "line": 56,
+   "module": "readers/text.py",
+   "mutated": "\"\\n\\tX\"",
+   "operator": "str",
+   "original": "\"\\n\\t\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 42,
+   "kind": "equivalent",
+   "line": 153,
+   "module": "report.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "_holds(ledger, \"movement\")",
+   "variant": "ifexp-True"
+  },
+  {
+   "col": 11,
+   "kind": "equivalent",
+   "line": 237,
+   "module": "report.py",
+   "mutated": "return None",
+   "operator": "return",
+   "original": "return False",
+   "variant": "return-None"
+  },
+  {
+   "col": 15,
+   "kind": "equivalent",
+   "line": 274,
+   "module": "report.py",
+   "mutated": "return None",
+   "operator": "return",
+   "original": "return []",
+   "variant": "return-None"
+  },
+  {
+   "col": 15,
+   "kind": "equivalent",
+   "line": 324,
+   "module": "report.py",
+   "mutated": "return None",
+   "operator": "return",
+   "original": "return []",
+   "variant": "return-None"
+  },
+  {
+   "col": 58,
+   "kind": "equivalent",
+   "line": 559,
+   "module": "report.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 36,
+   "kind": "equivalent",
+   "line": 181,
+   "module": "tables.py",
+   "mutated": "code < 0xFFFF",
+   "operator": "cmp",
+   "original": "code <= 0xFFFF",
+   "variant": "LtE->Lt"
+  },
+  {
+   "col": 39,
+   "kind": "equivalent",
+   "line": 181,
+   "module": "tables.py",
+   "mutated": "65536",
+   "operator": "int",
+   "original": "0xFFFF",
+   "variant": "65535->65536"
+  },
+  {
+   "col": 7,
+   "kind": "equivalent",
+   "line": 369,
+   "module": "tables.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "text == \"passed\"",
+   "variant": "if-False"
+  },
+  {
+   "col": 22,
+   "kind": "equivalent",
+   "line": 369,
+   "module": "tables.py",
+   "mutated": "\"passedX\"",
+   "operator": "str",
+   "original": "\"passed\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 39,
+   "kind": "equivalent",
+   "line": 523,
+   "module": "tables.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "computed",
+   "variant": "ifexp-False"
+  },
+  {
+   "col": 46,
+   "kind": "equivalent",
+   "line": 601,
+   "module": "tables.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "stat == \"share_of_change\"",
+   "variant": "ifexp-True"
+  },
+  {
+   "col": 19,
+   "kind": "equivalent",
+   "line": 710,
+   "module": "tables.py",
+   "mutated": "low is None and high is None",
+   "operator": "boolop",
+   "original": "low is None or high is None",
+   "variant": "Or->And"
+  },
+  {
+   "col": 43,
+   "kind": "equivalent",
+   "line": 712,
+   "module": "tables.py",
+   "mutated": "low.withheld and high.withheld",
+   "operator": "boolop",
+   "original": "low.withheld or high.withheld",
+   "variant": "Or->And"
+  },
+  {
+   "col": 68,
+   "kind": "equivalent",
+   "line": 884,
+   "module": "tables.py",
+   "mutated": "[*entry.text.split(\" | \", 4), \"\", \"\", \"\", \"\"]",
+   "operator": "elem",
+   "original": "[*entry.text.split(\" | \", 4), \"\", \"\", \"\", \"\", \"\"]",
+   "variant": "delete-1"
+  },
+  {
+   "col": 80,
+   "kind": "equivalent",
+   "line": 884,
+   "module": "tables.py",
+   "mutated": "[*entry.text.split(\" | \", 4), \"\", \"\", \"\", \"\"]",
+   "operator": "elem",
+   "original": "[*entry.text.split(\" | \", 4), \"\", \"\", \"\", \"\", \"\"]",
+   "variant": "delete-4"
+  },
+  {
+   "col": 26,
+   "kind": "equivalent",
+   "line": 905,
+   "module": "tables.py",
+   "mutated": "in_window.withheld and moved.withheld",
+   "operator": "boolop",
+   "original": "in_window.withheld or moved.withheld",
+   "variant": "Or->And"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 209,
+   "module": "verify_binding.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 222,
+   "module": "verify_binding.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 394,
+   "module": "verify_binding.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "sentence.age is None",
+   "variant": "ifexp-False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 878,
+   "module": "verify_binding.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 11,
+   "kind": "equivalent",
+   "line": 900,
+   "module": "verify_binding.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "self.seg is None",
+   "variant": "if-False"
+  },
+  {
+   "col": 23,
+   "kind": "equivalent",
+   "line": 905,
+   "module": "verify_binding.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "self.seg is None",
+   "variant": "ifexp-False"
+  },
+  {
+   "col": 47,
+   "kind": "equivalent",
+   "line": 967,
+   "module": "verify_binding.py",
+   "mutated": "0",
+   "operator": "int",
+   "original": "1",
+   "variant": "1->0"
+  },
+  {
+   "col": 45,
+   "kind": "equivalent",
+   "line": 971,
+   "module": "verify_binding.py",
+   "mutated": "given[\"n\"] and \"0\"",
+   "operator": "boolop",
+   "original": "given[\"n\"] or \"0\"",
+   "variant": "Or->And"
+  },
+  {
+   "col": 28,
+   "kind": "equivalent",
+   "line": 1134,
+   "module": "verify_binding.py",
+   "mutated": "(\"all\",)",
+   "operator": "elem",
+   "original": "(reading.sentence.segment, \"all\")",
+   "variant": "delete-0"
+  },
+  {
+   "col": 52,
+   "kind": "equivalent",
+   "line": 1134,
+   "module": "verify_binding.py",
+   "mutated": "(reading.sentence.segment,)",
+   "operator": "elem",
+   "original": "(reading.sentence.segment, \"all\")",
+   "variant": "delete-1"
+  },
+  {
+   "col": 15,
+   "kind": "equivalent",
+   "line": 1139,
+   "module": "verify_binding.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "seg is None",
+   "variant": "ifexp-False"
+  },
+  {
+   "col": 44,
+   "kind": "equivalent",
+   "line": 1182,
+   "module": "verify_binding.py",
+   "mutated": "(sentence.segment,)",
+   "operator": "elem",
+   "original": "(sentence.segment, \"all\")",
+   "variant": "delete-1"
+  },
+  {
+   "col": 51,
+   "kind": "equivalent",
+   "line": 1188,
+   "module": "verify_binding.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "event.kind",
+   "variant": "ifexp-True"
+  },
+  {
+   "col": 35,
+   "kind": "equivalent",
+   "line": 1272,
+   "module": "verify_binding.py",
+   "mutated": "close <= 0",
+   "operator": "cmp",
+   "original": "close < 0",
+   "variant": "Lt->LtE"
+  },
+  {
+   "col": 37,
+   "kind": "equivalent",
+   "line": 1272,
+   "module": "verify_binding.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 41,
+   "kind": "equivalent",
+   "line": 1273,
+   "module": "verify_binding.py",
+   "mutated": "0",
+   "operator": "int",
+   "original": "1",
+   "variant": "1->0"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 177,
+   "module": "verify_claims.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "equivalent",
+   "line": 177,
+   "module": "verify_claims.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 16,
+   "kind": "equivalent",
+   "line": 194,
+   "module": "verify_claims.py",
+   "mutated": "\"releaseX\"",
+   "operator": "str",
+   "original": "\"release\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 15,
+   "kind": "equivalent",
+   "line": 195,
+   "module": "verify_claims.py",
+   "mutated": "\"updateX\"",
+   "operator": "str",
+   "original": "\"update\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 14,
+   "kind": "equivalent",
+   "line": 196,
+   "module": "verify_claims.py",
+   "mutated": "\"patchX\"",
+   "operator": "str",
+   "original": "\"patch\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 16,
+   "kind": "equivalent",
+   "line": 197,
+   "module": "verify_claims.py",
+   "mutated": "\"rolloutX\"",
+   "operator": "str",
+   "original": "\"rollout\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 15,
+   "kind": "equivalent",
+   "line": 198,
+   "module": "verify_claims.py",
+   "mutated": "\"launchX\"",
+   "operator": "str",
+   "original": "\"launch\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 16,
+   "kind": "equivalent",
+   "line": 199,
+   "module": "verify_claims.py",
+   "mutated": "\"versionX\"",
+   "operator": "str",
+   "original": "\"version\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 17,
+   "kind": "equivalent",
+   "line": 200,
+   "module": "verify_claims.py",
+   "mutated": "\"redesignX\"",
+   "operator": "str",
+   "original": "\"redesign\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 19,
+   "kind": "equivalent",
+   "line": 201,
+   "module": "verify_claims.py",
+   "mutated": "\"onboardingX\"",
+   "operator": "str",
+   "original": "\"onboarding\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 17,
+   "kind": "equivalent",
+   "line": 202,
+   "module": "verify_claims.py",
+   "mutated": "\"tutorialX\"",
+   "operator": "str",
+   "original": "\"tutorial\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 16,
+   "kind": "equivalent",
+   "line": 203,
+   "module": "verify_claims.py",
+   "mutated": "\"featureX\"",
+   "operator": "str",
+   "original": "\"feature\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 13,
+   "kind": "equivalent",
+   "line": 204,
+   "module": "verify_claims.py",
+   "mutated": "\"shipX\"",
+   "operator": "str",
+   "original": "\"ship\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 15,
+   "kind": "equivalent",
+   "line": 205,
+   "module": "verify_claims.py",
+   "mutated": "\"deployX\"",
+   "operator": "str",
+   "original": "\"deploy\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 13,
+   "kind": "equivalent",
+   "line": 206,
+   "module": "verify_claims.py",
+   "mutated": "\"pushX\"",
+   "operator": "str",
+   "original": "\"push\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 14,
+   "kind": "equivalent",
+   "line": 207,
+   "module": "verify_claims.py",
+   "mutated": "\"buildX\"",
+   "operator": "str",
+   "original": "\"build\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 16,
+   "kind": "equivalent",
+   "line": 208,
+   "module": "verify_claims.py",
+   "mutated": "\"go liveX\"",
+   "operator": "str",
+   "original": "\"go live\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 20,
+   "kind": "equivalent",
+   "line": 211,
+   "module": "verify_claims.py",
+   "mutated": "\"acquisitionX\"",
+   "operator": "str",
+   "original": "\"acquisition\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 20,
+   "kind": "equivalent",
+   "line": 212,
+   "module": "verify_claims.py",
+   "mutated": "\"advertisingX\"",
+   "operator": "str",
+   "original": "\"advertising\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 24,
+   "kind": "equivalent",
+   "line": 213,
+   "module": "verify_claims.py",
+   "mutated": "\"store featuringX\"",
+   "operator": "str",
+   "original": "\"store featuring\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 17,
+   "kind": "equivalent",
+   "line": 216,
+   "module": "verify_claims.py",
+   "mutated": "\"campaignX\"",
+   "operator": "str",
+   "original": "\"campaign\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 217,
+   "module": "verify_claims.py",
+   "mutated": "\"promotionX\"",
+   "operator": "str",
+   "original": "\"promotion\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 13,
+   "kind": "equivalent",
+   "line": 218,
+   "module": "verify_claims.py",
+   "mutated": "\"saleX\"",
+   "operator": "str",
+   "original": "\"sale\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 14,
+   "kind": "equivalent",
+   "line": 219,
+   "module": "verify_claims.py",
+   "mutated": "\"offerX\"",
+   "operator": "str",
+   "original": "\"offer\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 17,
+   "kind": "equivalent",
+   "line": 220,
+   "module": "verify_claims.py",
+   "mutated": "\"discountX\"",
+   "operator": "str",
+   "original": "\"discount\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 19,
+   "kind": "equivalent",
+   "line": 221,
+   "module": "verify_claims.py",
+   "mutated": "\"live eventX\"",
+   "operator": "str",
+   "original": "\"live event\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 16,
+   "kind": "equivalent",
+   "line": 224,
+   "module": "verify_claims.py",
+   "mutated": "\"holidayX\"",
+   "operator": "str",
+   "original": "\"holiday\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 15,
+   "kind": "equivalent",
+   "line": 225,
+   "module": "verify_claims.py",
+   "mutated": "\"seasonX\"",
+   "operator": "str",
+   "original": "\"season\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 15,
+   "kind": "equivalent",
+   "line": 226,
+   "module": "verify_claims.py",
+   "mutated": "\"paydayX\"",
+   "operator": "str",
+   "original": "\"payday\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 12,
+   "kind": "equivalent",
+   "line": 229,
+   "module": "verify_claims.py",
+   "mutated": "\"sdkX\"",
+   "operator": "str",
+   "original": "\"sdk\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 24,
+   "kind": "equivalent",
+   "line": 230,
+   "module": "verify_claims.py",
+   "mutated": "\"tracking changeX\"",
+   "operator": "str",
+   "original": "\"tracking change\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 16,
+   "kind": "equivalent",
+   "line": 231,
+   "module": "verify_claims.py",
+   "mutated": "\"loggingX\"",
+   "operator": "str",
+   "original": "\"logging\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 12,
+   "kind": "equivalent",
+   "line": 232,
+   "module": "verify_claims.py",
+   "mutated": "\"bugX\"",
+   "operator": "str",
+   "original": "\"bug\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 13,
+   "kind": "equivalent",
+   "line": 233,
+   "module": "verify_claims.py",
+   "mutated": "\"botsX\"",
+   "operator": "str",
+   "original": "\"bots\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 234,
+   "module": "verify_claims.py",
+   "mutated": "\"telemetryX\"",
+   "operator": "str",
+   "original": "\"telemetry\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 26,
+   "kind": "equivalent",
+   "line": 235,
+   "module": "verify_claims.py",
+   "mutated": "\"definition changeX\"",
+   "operator": "str",
+   "original": "\"definition change\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 15,
+   "kind": "equivalent",
+   "line": 238,
+   "module": "verify_claims.py",
+   "mutated": "\"outageX\"",
+   "operator": "str",
+   "original": "\"outage\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 13,
+   "kind": "equivalent",
+   "line": 239,
+   "module": "verify_claims.py",
+   "mutated": "\"newsX\"",
+   "operator": "str",
+   "original": "\"news\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 19,
+   "kind": "equivalent",
+   "line": 240,
+   "module": "verify_claims.py",
+   "mutated": "\"competitorX\"",
+   "operator": "str",
+   "original": "\"competitor\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 60,
+   "kind": "equivalent",
+   "line": 385,
+   "module": "verify_claims.py",
+   "mutated": "(\n            \"hazard\", \"survival\", \"churn faster\", \"lifetime\", \"left the game\", \"players left\",\n            \"quit\", \"lost for good\", \"gone for good\", \"abandoned\", \"individual players\",\n            \"individual users\", \"final\", \"settled\", \"locked\",\n        )",
+   "operator": "elem",
+   "original": "(\n            \"hazard\", \"survival\", \"churn faster\", \"lifetime\", \"left the game\", \"players left\",\n            \"quit\", \"lost for good\", \"gone for good\", \"abandoned\", \"individual players\",\n            \"individual users\", \"final\", \"settled\", \"locked\", *_HYPOTHESIS_ONLY,\n        )",
+   "variant": "delete-15"
+  },
+  {
+   "col": 66,
+   "kind": "equivalent",
+   "line": 485,
+   "module": "verify_claims.py",
+   "mutated": "(_alternatives(words),)",
+   "operator": "elem",
+   "original": "(_alternatives(words), *more)",
+   "variant": "delete-1"
+  },
+  {
+   "col": 63,
+   "kind": "equivalent",
+   "line": 553,
+   "module": "verify_claims.py",
+   "mutated": "127233",
+   "operator": "int",
+   "original": "0x1F100",
+   "variant": "127232->127233"
+  },
+  {
+   "col": 72,
+   "kind": "equivalent",
+   "line": 553,
+   "module": "verify_claims.py",
+   "mutated": "127489",
+   "operator": "int",
+   "original": "0x1F200",
+   "variant": "127488->127489"
+  },
+  {
+   "col": 44,
+   "kind": "equivalent",
+   "line": 834,
+   "module": "verify_claims.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "value",
+   "variant": "ifexp-True"
+  },
+  {
+   "col": 60,
+   "kind": "equivalent",
+   "line": 867,
+   "module": "verify_claims.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "entry is not None",
+   "variant": "comp-True"
+  },
+  {
+   "col": 49,
+   "kind": "equivalent",
+   "line": 1187,
+   "module": "verify_claims.py",
+   "mutated": "family_of(entry.location) == \"gate\" or _stat(entry) == \"unread\"",
+   "operator": "boolop",
+   "original": "family_of(entry.location) == \"gate\" and _stat(entry) == \"unread\"",
+   "variant": "And->Or"
+  },
+  {
+   "col": 38,
+   "kind": "equivalent",
+   "line": 1189,
+   "module": "verify_claims.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "name",
+   "variant": "comp-True"
+  },
+  {
+   "col": 45,
+   "kind": "equivalent",
+   "line": 1236,
+   "module": "verify_claims.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 51,
+   "kind": "equivalent",
+   "line": 1255,
+   "module": "verify_claims.py",
+   "mutated": "f.start > after.end",
+   "operator": "cmp",
+   "original": "f.start >= after.end",
+   "variant": "GtE->Gt"
+  },
+  {
+   "col": 55,
+   "kind": "equivalent",
+   "line": 1264,
+   "module": "verify_claims.py",
+   "mutated": "entry.value / sign",
+   "operator": "arith",
+   "original": "entry.value * sign",
+   "variant": "Mult->Div"
+  },
+  {
+   "col": 55,
+   "kind": "equivalent",
+   "line": 1280,
+   "module": "verify_claims.py",
+   "mutated": "entry.value / sign",
+   "operator": "arith",
+   "original": "entry.value * sign",
+   "variant": "Mult->Div"
+  },
+  {
+   "col": 7,
+   "kind": "equivalent",
+   "line": 1293,
+   "module": "verify_claims.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "not hits",
+   "variant": "if-False"
+  },
+  {
+   "col": 12,
+   "kind": "equivalent",
+   "line": 150,
+   "module": "verify_figures.py",
+   "mutated": "0",
+   "operator": "int",
+   "original": "1",
+   "variant": "1->0"
+  },
+  {
+   "col": 14,
+   "kind": "equivalent",
+   "line": 151,
+   "module": "verify_figures.py",
+   "mutated": "0",
+   "operator": "int",
+   "original": "1",
+   "variant": "1->0"
+  },
+  {
+   "col": 10,
+   "kind": "equivalent",
+   "line": 152,
+   "module": "verify_figures.py",
+   "mutated": "0",
+   "operator": "int",
+   "original": "1",
+   "variant": "1->0"
+  },
+  {
+   "col": 13,
+   "kind": "equivalent",
+   "line": 153,
+   "module": "verify_figures.py",
+   "mutated": "0",
+   "operator": "int",
+   "original": "1",
+   "variant": "1->0"
+  },
+  {
+   "col": 69,
+   "kind": "equivalent",
+   "line": 156,
+   "module": "verify_figures.py",
+   "mutated": "sign <= 0",
+   "operator": "cmp",
+   "original": "sign < 0",
+   "variant": "Lt->LtE"
+  },
+  {
+   "col": 71,
+   "kind": "equivalent",
+   "line": 156,
+   "module": "verify_figures.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 24,
+   "kind": "equivalent",
+   "line": 224,
+   "module": "verify_figures.py",
+   "mutated": "figure.value <= 0",
+   "operator": "cmp",
+   "original": "figure.value < 0",
+   "variant": "Lt->LtE"
+  },
+  {
+   "col": 27,
+   "kind": "equivalent",
+   "line": 264,
+   "module": "verify_figures.py",
+   "mutated": "other.value <= 0",
+   "operator": "cmp",
+   "original": "other.value < 0",
+   "variant": "Lt->LtE"
+  },
+  {
+   "col": 19,
+   "kind": "equivalent",
+   "line": 287,
+   "module": "verify_figures.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 62,
+   "kind": "equivalent",
+   "line": 287,
+   "module": "verify_figures.py",
+   "mutated": "len(fields) >= 1",
+   "operator": "cmp",
+   "original": "len(fields) > 1",
+   "variant": "Gt->GtE"
+  },
+  {
+   "col": 62,
+   "kind": "equivalent",
+   "line": 416,
+   "module": "verify_figures.py",
+   "mutated": "_DIRECTION[word] <= 0",
+   "operator": "cmp",
+   "original": "_DIRECTION[word] < 0",
+   "variant": "Lt->LtE"
+  },
+  {
+   "col": 64,
+   "kind": "equivalent",
+   "line": 416,
+   "module": "verify_figures.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 68,
+   "kind": "equivalent",
+   "line": 438,
+   "module": "verify_figures.py",
+   "mutated": "_DIRECTION[word] <= 0",
+   "operator": "cmp",
+   "original": "_DIRECTION[word] < 0",
+   "variant": "Lt->LtE"
+  },
+  {
+   "col": 70,
+   "kind": "equivalent",
+   "line": 438,
+   "module": "verify_figures.py",
+   "mutated": "1",
+   "operator": "int",
+   "original": "0",
+   "variant": "0->1"
+  },
+  {
+   "col": 59,
+   "kind": "equivalent",
+   "line": 505,
+   "module": "verify_figures.py",
+   "mutated": "(f\"{figure.text} to {after.text}\",)",
+   "operator": "elem",
+   "original": "(f\"{figure.text} to {after.text}\", None)",
+   "variant": "delete-1"
+  },
+  {
+   "col": 24,
+   "kind": "equivalent",
+   "line": 518,
+   "module": "verify_figures.py",
+   "mutated": "(words,)",
+   "operator": "elem",
+   "original": "(words, None)",
+   "variant": "delete-1"
+  },
+  {
+   "col": 7,
+   "kind": "equivalent",
+   "line": 73,
+   "module": "verify_gates.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "sentence.action in _MENDING_ACTIONS",
+   "variant": "if-True"
+  },
+  {
+   "col": 23,
+   "kind": "equivalent",
+   "line": 115,
+   "module": "verify_gates.py",
+   "mutated": "view.n <= N_MIN",
+   "operator": "cmp",
+   "original": "view.n < N_MIN",
+   "variant": "Lt->LtE"
+  },
+  {
+   "col": 88,
+   "kind": "equivalent",
+   "line": 88,
+   "module": "verify_reasons.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "equivalent",
+   "line": 97,
+   "module": "verify_reasons.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 39,
+   "kind": "equivalent",
+   "line": 133,
+   "module": "verify_reasons.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "sentence.event",
+   "variant": "ifexp-True"
+  },
+  {
+   "col": 15,
+   "kind": "equivalent",
+   "line": 340,
+   "module": "verify_reasons.py",
+   "mutated": "return None",
+   "operator": "return",
+   "original": "return \"statement\"",
+   "variant": "return-None"
+  },
+  {
+   "col": 66,
+   "kind": "evidence_other",
+   "line": 350,
+   "module": "decompose.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "key == \"all\"",
+   "variant": "comp-True"
+  },
+  {
+   "col": 8,
+   "kind": "evidence_other",
+   "line": 46,
+   "module": "premise.py",
+   "mutated": "[\n        \"The brief is given in one data block, one line for each paragraph: its id, the word \"\n        \"parsed, the text of the paragraph and, in brackets, its file and its place. A quotation \"\n        \"is copied from the text of one paragraph without a change: no paraphrase, no joining of \"\n        \"two paragraphs, no added word, and nothing of the id or the brackets. A quotation \"\n        f\"sh...",
+   "operator": "elem",
+   "original": "[\n        \"You read one brief that a person wrote about a metric that moved. You return quotations \"\n        \"from it and never judgements: you do not say whether the brief is right, how large the \"\n        \"change was or why it happened.\",\n        \"The brief is given in one data block, one line for each paragraph: its id, the word \"\n        \"parsed, the text of the paragraph and, in brackets, its...",
+   "variant": "delete-0"
+  },
+  {
+   "col": 8,
+   "kind": "evidence_other",
+   "line": 57,
+   "module": "premise.py",
+   "mutated": "[\n        \"You read one brief that a person wrote about a metric that moved. You return quotations \"\n        \"from it and never judgements: you do not say whether the brief is right, how large the \"\n        \"change was or why it happened.\",\n        \"The brief is given in one data block, one line for each paragraph: its id, the word \"\n        \"parsed, the text of the paragraph and, in brackets, its...",
+   "operator": "elem",
+   "original": "[\n        \"You read one brief that a person wrote about a metric that moved. You return quotations \"\n        \"from it and never judgements: you do not say whether the brief is right, how large the \"\n        \"change was or why it happened.\",\n        \"The brief is given in one data block, one line for each paragraph: its id, the word \"\n        \"parsed, the text of the paragraph and, in brackets, its...",
+   "variant": "delete-3"
+  },
+  {
+   "col": 11,
+   "kind": "evidence_other",
+   "line": 256,
+   "module": "quality.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "cell.dim is None and cell.age == age and (cell.cohort_start, cell.cohort_end) in due",
+   "variant": "comp-False"
+  },
+  {
+   "col": 70,
+   "kind": "evidence_other",
+   "line": 256,
+   "module": "quality.py",
+   "mutated": "(cell.cohort_start,)",
+   "operator": "elem",
+   "original": "(cell.cohort_start, cell.cohort_end)",
+   "variant": "delete-1"
+  },
+  {
+   "col": 32,
+   "kind": "evidence_other",
+   "line": 615,
+   "module": "tables.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "crossed",
+   "variant": "ifexp-False"
+  },
+  {
+   "col": 15,
+   "kind": "evidence_other",
+   "line": 725,
+   "module": "tables.py",
+   "mutated": "return None",
+   "operator": "return",
+   "original": "return []",
+   "variant": "return-None"
+  },
+  {
+   "col": 15,
+   "kind": "evidence_other",
+   "line": 810,
+   "module": "tables.py",
+   "mutated": "return None",
+   "operator": "return",
+   "original": "return []",
+   "variant": "return-None"
+  },
+  {
+   "col": 15,
+   "kind": "evidence_other",
+   "line": 897,
+   "module": "tables.py",
+   "mutated": "return None",
+   "operator": "return",
+   "original": "return []",
+   "variant": "return-None"
+  },
+  {
+   "col": 58,
+   "kind": "evidence_other",
+   "line": 1264,
+   "module": "verify_binding.py",
+   "mutated": "31",
+   "operator": "int",
+   "original": "30",
+   "variant": "30->31"
+  },
+  {
+   "col": 72,
+   "kind": "evidence_other",
+   "line": 1292,
+   "module": "verify_binding.py",
+   "mutated": "31",
+   "operator": "int",
+   "original": "30",
+   "variant": "30->31"
+  },
+  {
+   "col": 48,
+   "kind": "evidence_other",
+   "line": 1309,
+   "module": "verify_binding.py",
+   "mutated": "31",
+   "operator": "int",
+   "original": "30",
+   "variant": "30->31"
+  },
+  {
+   "col": 18,
+   "kind": "evidence_record",
+   "line": 104,
+   "module": "diagnose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "evidence_record",
+   "line": 104,
+   "module": "diagnose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "evidence_record",
+   "line": 115,
+   "module": "diagnose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "evidence_record",
+   "line": 115,
+   "module": "diagnose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "evidence_record",
+   "line": 124,
+   "module": "diagnose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "evidence_record",
+   "line": 124,
+   "module": "diagnose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "evidence_record",
+   "line": 123,
+   "module": "draft.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "evidence_record",
+   "line": 179,
+   "module": "draft.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "evidence_record",
+   "line": 191,
+   "module": "draft.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "evidence_record",
+   "line": 220,
+   "module": "draft.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "evidence_record",
+   "line": 235,
+   "module": "draft.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "evidence_record",
+   "line": 243,
+   "module": "draft.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "evidence_record",
+   "line": 63,
+   "module": "ledger.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "evidence_record",
+   "line": 80,
+   "module": "ledger.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "evidence_record",
+   "line": 38,
+   "module": "repair.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "evidence_record",
+   "line": 38,
+   "module": "repair.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "evidence_record",
+   "line": 48,
+   "module": "repair.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "evidence_record",
+   "line": 48,
+   "module": "repair.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "evidence_record",
+   "line": 56,
+   "module": "repair.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "evidence_record",
+   "line": 56,
+   "module": "repair.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 29,
+   "kind": "unpinned_text",
+   "line": 572,
+   "module": "figures.py",
+   "mutated": "41",
+   "operator": "int",
+   "original": "40",
+   "variant": "40->41"
+  },
+  {
+   "col": 25,
+   "kind": "unpinned_text",
+   "line": 577,
+   "module": "figures.py",
+   "mutated": "41",
+   "operator": "int",
+   "original": "40",
+   "variant": "40->41"
+  },
+  {
+   "col": 8,
+   "kind": "unpinned_text",
+   "line": 34,
+   "module": "repair.py",
+   "mutated": "pass",
+   "operator": "call",
+   "original": "super().__init__(\"; \".join(violations))",
+   "variant": "pass"
+  },
+  {
+   "col": 23,
+   "kind": "unpinned_text",
+   "line": 748,
+   "module": "tables.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "len(extra) == 1",
+   "variant": "ifexp-True"
+  },
+  {
+   "col": 7,
+   "kind": "unreachable",
+   "line": 362,
+   "module": "cohorts.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "now is None or week_earlier is None",
+   "variant": "if-False"
+  },
+  {
+   "col": 19,
+   "kind": "unreachable",
+   "line": 362,
+   "module": "cohorts.py",
+   "mutated": "now is None and week_earlier is None",
+   "operator": "boolop",
+   "original": "now is None or week_earlier is None",
+   "variant": "Or->And"
+  },
+  {
+   "col": 15,
+   "kind": "unreachable",
+   "line": 363,
+   "module": "cohorts.py",
+   "mutated": "True",
+   "operator": "bool",
+   "original": "False",
+   "variant": "False->True"
+  },
+  {
+   "col": 15,
+   "kind": "unreachable",
+   "line": 363,
+   "module": "cohorts.py",
+   "mutated": "return None",
+   "operator": "return",
+   "original": "return False",
+   "variant": "return-None"
+  },
+  {
+   "col": 88,
+   "kind": "unreachable",
+   "line": 460,
+   "module": "cohorts.py",
+   "mutated": "True",
+   "operator": "bool",
+   "original": "False",
+   "variant": "False->True"
+  },
+  {
+   "col": 88,
+   "kind": "unreachable",
+   "line": 479,
+   "module": "cohorts.py",
+   "mutated": "True",
+   "operator": "bool",
+   "original": "False",
+   "variant": "False->True"
+  },
+  {
+   "col": 40,
+   "kind": "unreachable",
+   "line": 232,
+   "module": "computed_table.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "computed.movements",
+   "variant": "ifexp-True"
+  },
+  {
+   "col": 78,
+   "kind": "unreachable",
+   "line": 234,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 84,
+   "kind": "unreachable",
+   "line": 474,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 81,
+   "kind": "unreachable",
+   "line": 616,
+   "module": "decompose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 71,
+   "kind": "unreachable",
+   "line": 600,
+   "module": "diagnose.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 72,
+   "kind": "unreachable",
+   "line": 743,
+   "module": "gates.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "unseen",
+   "variant": "ifexp-True"
+  },
+  {
+   "col": 42,
+   "kind": "unreachable",
+   "line": 270,
+   "module": "hypotheses.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "brief",
+   "variant": "ifexp-True"
+  },
+  {
+   "col": 69,
+   "kind": "unreachable",
+   "line": 276,
+   "module": "hypotheses.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "read.detail",
+   "variant": "ifexp-True"
+  },
+  {
+   "col": 8,
+   "kind": "unreachable",
+   "line": 636,
+   "module": "hypotheses.py",
+   "mutated": "{\n        \"rate_from\",\n        \"change_pp\",\n        \"low\",\n        \"high\",\n        \"interval_level\",\n        \"days_each_side\",\n    }",
+   "operator": "elem",
+   "original": "{\n        \"rate_before\",\n        \"rate_from\",\n        \"change_pp\",\n        \"low\",\n        \"high\",\n        \"interval_level\",\n        \"days_each_side\",\n    }",
+   "variant": "delete-0"
+  },
+  {
+   "col": 8,
+   "kind": "unreachable",
+   "line": 637,
+   "module": "hypotheses.py",
+   "mutated": "{\n        \"rate_before\",\n        \"change_pp\",\n        \"low\",\n        \"high\",\n        \"interval_level\",\n        \"days_each_side\",\n    }",
+   "operator": "elem",
+   "original": "{\n        \"rate_before\",\n        \"rate_from\",\n        \"change_pp\",\n        \"low\",\n        \"high\",\n        \"interval_level\",\n        \"days_each_side\",\n    }",
+   "variant": "delete-1"
+  },
+  {
+   "col": 8,
+   "kind": "unreachable",
+   "line": 638,
+   "module": "hypotheses.py",
+   "mutated": "{\n        \"rate_before\",\n        \"rate_from\",\n        \"low\",\n        \"high\",\n        \"interval_level\",\n        \"days_each_side\",\n    }",
+   "operator": "elem",
+   "original": "{\n        \"rate_before\",\n        \"rate_from\",\n        \"change_pp\",\n        \"low\",\n        \"high\",\n        \"interval_level\",\n        \"days_each_side\",\n    }",
+   "variant": "delete-2"
+  },
+  {
+   "col": 8,
+   "kind": "unreachable",
+   "line": 639,
+   "module": "hypotheses.py",
+   "mutated": "{\n        \"rate_before\",\n        \"rate_from\",\n        \"change_pp\",\n        \"high\",\n        \"interval_level\",\n        \"days_each_side\",\n    }",
+   "operator": "elem",
+   "original": "{\n        \"rate_before\",\n        \"rate_from\",\n        \"change_pp\",\n        \"low\",\n        \"high\",\n        \"interval_level\",\n        \"days_each_side\",\n    }",
+   "variant": "delete-3"
+  },
+  {
+   "col": 8,
+   "kind": "unreachable",
+   "line": 640,
+   "module": "hypotheses.py",
+   "mutated": "{\n        \"rate_before\",\n        \"rate_from\",\n        \"change_pp\",\n        \"low\",\n        \"interval_level\",\n        \"days_each_side\",\n    }",
+   "operator": "elem",
+   "original": "{\n        \"rate_before\",\n        \"rate_from\",\n        \"change_pp\",\n        \"low\",\n        \"high\",\n        \"interval_level\",\n        \"days_each_side\",\n    }",
+   "variant": "delete-4"
+  },
+  {
+   "col": 8,
+   "kind": "unreachable",
+   "line": 641,
+   "module": "hypotheses.py",
+   "mutated": "{\n        \"rate_before\",\n        \"rate_from\",\n        \"change_pp\",\n        \"low\",\n        \"high\",\n        \"days_each_side\",\n    }",
+   "operator": "elem",
+   "original": "{\n        \"rate_before\",\n        \"rate_from\",\n        \"change_pp\",\n        \"low\",\n        \"high\",\n        \"interval_level\",\n        \"days_each_side\",\n    }",
+   "variant": "delete-5"
+  },
+  {
+   "col": 24,
+   "kind": "unreachable",
+   "line": 641,
+   "module": "hypotheses.py",
+   "mutated": "{\n        \"rate_before\",\n        \"rate_from\",\n        \"change_pp\",\n        \"low\",\n        \"high\",\n        \"interval_level\",\n    }",
+   "operator": "elem",
+   "original": "{\n        \"rate_before\",\n        \"rate_from\",\n        \"change_pp\",\n        \"low\",\n        \"high\",\n        \"interval_level\",\n        \"days_each_side\",\n    }",
+   "variant": "delete-6"
+  },
+  {
+   "col": 18,
+   "kind": "unreachable",
+   "line": 86,
+   "module": "inputs.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "unreachable",
+   "line": 100,
+   "module": "inputs.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "unreachable",
+   "line": 57,
+   "module": "locations.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "unreachable",
+   "line": 57,
+   "module": "locations.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "unreachable",
+   "line": 65,
+   "module": "locations.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "unreachable",
+   "line": 65,
+   "module": "locations.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "unreachable",
+   "line": 35,
+   "module": "parameters.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "unreachable",
+   "line": 84,
+   "module": "premise.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "unreachable",
+   "line": 84,
+   "module": "premise.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "unreachable",
+   "line": 96,
+   "module": "premise.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "unreachable",
+   "line": 96,
+   "module": "premise.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "unreachable",
+   "line": 23,
+   "module": "problems.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "unreachable",
+   "line": 23,
+   "module": "problems.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "unreachable",
+   "line": 42,
+   "module": "problems.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "unreachable",
+   "line": 42,
+   "module": "problems.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 38,
+   "kind": "unreachable",
+   "line": 249,
+   "module": "quality.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "header.retention",
+   "variant": "ifexp-True"
+  },
+  {
+   "col": 60,
+   "kind": "unreachable",
+   "line": 249,
+   "module": "quality.py",
+   "mutated": "0",
+   "operator": "int",
+   "original": "1",
+   "variant": "1->0"
+  },
+  {
+   "col": 59,
+   "kind": "unreachable",
+   "line": 344,
+   "module": "quality.py",
+   "mutated": "(7, 30)",
+   "operator": "elem",
+   "original": "(1, 7, 30)",
+   "variant": "delete-0"
+  },
+  {
+   "col": 59,
+   "kind": "unreachable",
+   "line": 344,
+   "module": "quality.py",
+   "mutated": "0",
+   "operator": "int",
+   "original": "1",
+   "variant": "1->0"
+  },
+  {
+   "col": 63,
+   "kind": "unreachable",
+   "line": 344,
+   "module": "quality.py",
+   "mutated": "(1, 7)",
+   "operator": "elem",
+   "original": "(1, 7, 30)",
+   "variant": "delete-2"
+  },
+  {
+   "col": 36,
+   "kind": "unreachable",
+   "line": 387,
+   "module": "quality.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "table.cohort_grain == \"week\"",
+   "variant": "ifexp-False"
+  },
+  {
+   "col": 36,
+   "kind": "unreachable",
+   "line": 387,
+   "module": "quality.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "table.cohort_grain == \"week\"",
+   "variant": "ifexp-True"
+  },
+  {
+   "col": 55,
+   "kind": "unreachable",
+   "line": 387,
+   "module": "quality.py",
+   "mutated": "table.cohort_grain != \"week\"",
+   "operator": "cmp",
+   "original": "table.cohort_grain == \"week\"",
+   "variant": "Eq->NotEq"
+  },
+  {
+   "col": 63,
+   "kind": "unreachable",
+   "line": 387,
+   "module": "quality.py",
+   "mutated": "\"weekX\"",
+   "operator": "str",
+   "original": "\"week\"",
+   "variant": "append-X"
+  },
+  {
+   "col": 49,
+   "kind": "unreachable",
+   "line": 76,
+   "module": "readers/breakdown.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "unreachable",
+   "line": 24,
+   "module": "readers/changelog.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "unreachable",
+   "line": 24,
+   "module": "readers/changelog.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 18,
+   "kind": "unreachable",
+   "line": 40,
+   "module": "readers/changelog.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "unreachable",
+   "line": 40,
+   "module": "readers/changelog.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 49,
+   "kind": "unreachable",
+   "line": 81,
+   "module": "readers/changelog.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 50,
+   "kind": "unreachable",
+   "line": 77,
+   "module": "readers/retention.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "unreachable",
+   "line": 107,
+   "module": "report.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 22,
+   "kind": "unreachable",
+   "line": 146,
+   "module": "report.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "diagnosis.gates is None",
+   "variant": "ifexp-False"
+  },
+  {
+   "col": 11,
+   "kind": "unreachable",
+   "line": 237,
+   "module": "report.py",
+   "mutated": "True",
+   "operator": "bool",
+   "original": "False",
+   "variant": "False->True"
+  },
+  {
+   "col": 7,
+   "kind": "unreachable",
+   "line": 255,
+   "module": "report.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "sentence.section == \"recommendations\"",
+   "variant": "if-True"
+  },
+  {
+   "col": 51,
+   "kind": "unreachable",
+   "line": 557,
+   "module": "report.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 64,
+   "kind": "unreachable",
+   "line": 884,
+   "module": "tables.py",
+   "mutated": "5",
+   "operator": "int",
+   "original": "4",
+   "variant": "4->5"
+  },
+  {
+   "col": 55,
+   "kind": "unreachable",
+   "line": 971,
+   "module": "tables.py",
+   "mutated": "True",
+   "operator": "cond",
+   "original": "detail",
+   "variant": "ifexp-True"
+  },
+  {
+   "col": 18,
+   "kind": "unreachable",
+   "line": 49,
+   "module": "verify.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 32,
+   "kind": "unreachable",
+   "line": 49,
+   "module": "verify.py",
+   "mutated": "False",
+   "operator": "bool",
+   "original": "True",
+   "variant": "True->False"
+  },
+  {
+   "col": 58,
+   "kind": "unreachable",
+   "line": 246,
+   "module": "verify_binding.py",
+   "mutated": "len(fields) >= 2",
+   "operator": "cmp",
+   "original": "len(fields) > 2",
+   "variant": "Gt->GtE"
+  },
+  {
+   "col": 60,
+   "kind": "unreachable",
+   "line": 246,
+   "module": "verify_binding.py",
+   "mutated": "3",
+   "operator": "int",
+   "original": "2",
+   "variant": "2->3"
+  },
+  {
+   "col": 8,
+   "kind": "unreachable",
+   "line": 896,
+   "module": "verify_binding.py",
+   "mutated": "pass",
+   "operator": "call",
+   "original": "found.sort(key=lambda c: c.keys.get(\"metric\") != self.sentence.metric)",
+   "variant": "pass"
+  },
+  {
+   "col": 54,
+   "kind": "unreachable",
+   "line": 896,
+   "module": "verify_binding.py",
+   "mutated": "c.keys.get(\"metric\") == self.sentence.metric",
+   "operator": "cmp",
+   "original": "c.keys.get(\"metric\") != self.sentence.metric",
+   "variant": "NotEq->Eq"
+  },
+  {
+   "col": 20,
+   "kind": "unreachable",
+   "line": 1200,
+   "module": "verify_binding.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "event is None",
+   "variant": "ifexp-False"
+  },
+  {
+   "col": 35,
+   "kind": "unreachable",
+   "line": 756,
+   "module": "verify_claims.py",
+   "mutated": "(\"provisional\",)",
+   "operator": "elem",
+   "original": "(\"provisional\", \"not_yet_observable\")",
+   "variant": "delete-1"
+  },
+  {
+   "col": 61,
+   "kind": "unreachable",
+   "line": 914,
+   "module": "verify_claims.py",
+   "mutated": "(float(match[stat]),)",
+   "operator": "elem",
+   "original": "(None, float(match[stat]))",
+   "variant": "delete-0"
+  },
+  {
+   "col": 58,
+   "kind": "unreachable",
+   "line": 316,
+   "module": "verify_figures.py",
+   "mutated": "0",
+   "operator": "int",
+   "original": "1",
+   "variant": "1->0"
+  },
+  {
+   "col": 51,
+   "kind": "unreachable",
+   "line": 113,
+   "module": "verify_gates.py",
+   "mutated": "False",
+   "operator": "cond",
+   "original": "c.action == \"provide_data\"",
+   "variant": "comp-False"
+  },
+  {
+   "col": 76,
+   "kind": "unreachable",
+   "line": 113,
+   "module": "verify_gates.py",
+   "mutated": "\"provide_dataX\"",
+   "operator": "str",
+   "original": "\"provide_data\"",
+   "variant": "append-X"
+  }
+ ],
+ "modules": {
+  "cli.py": {
+   "killed_confirm": 1,
+   "killed_first": 84,
+   "mutants": 86,
+   "pinned": 1,
+   "sev_format": 1,
+   "survived": 1
+  },
+  "cohorts.py": {
+   "equivalent": 15,
+   "killed_first": 351,
+   "mutants": 388,
+   "pinned": 16,
+   "sev_format": 1,
+   "sev_minor": 2,
+   "sev_result": 13,
+   "survived": 37,
+   "unreachable": 6
+  },
+  "computed_table.py": {
+   "equivalent": 9,
+   "killed_confirm": 6,
+   "killed_first": 611,
+   "mutants": 633,
+   "pinned": 6,
+   "sev_format": 1,
+   "sev_result": 5,
+   "survived": 16,
+   "unreachable": 1
+  },
+  "decompose.py": {
+   "equivalent": 18,
+   "evidence_other": 1,
+   "killed_first": 335,
+   "mutants": 359,
+   "pinned": 2,
+   "sev_result": 2,
+   "survived": 24,
+   "unreachable": 3
+  },
+  "diagnose.py": {
+   "equivalent": 8,
+   "evidence_record": 6,
+   "killed_confirm": 4,
+   "killed_first": 321,
+   "mutants": 364,
+   "pinned": 24,
+   "sev_format": 3,
+   "sev_minor": 4,
+   "sev_result": 17,
+   "survived": 39,
+   "unreachable": 1
+  },
+  "draft.py": {
+   "equivalent": 6,
+   "error": 2,
+   "evidence_record": 6,
+   "killed_first": 377,
+   "mutants": 394,
+   "pinned": 3,
+   "sev_format": 2,
+   "sev_result": 1,
+   "survived": 15
+  },
+  "errors.py": {
+   "equivalent": 1,
+   "mutants": 1,
+   "survived": 1
+  },
+  "events.py": {
+   "equivalent": 7,
+   "killed_first": 108,
+   "mutants": 116,
+   "pinned": 1,
+   "sev_result": 1,
+   "survived": 8
+  },
+  "fence.py": {
+   "killed_first": 2,
+   "mutants": 2
+  },
+  "figures.py": {
+   "equivalent": 24,
+   "error": 25,
+   "killed_first": 310,
+   "mutants": 368,
+   "pinned": 7,
+   "sev_minor": 6,
+   "sev_result": 1,
+   "survived": 33,
+   "unpinned_text": 2
+  },
+  "gates.py": {
+   "equivalent": 14,
+   "killed_confirm": 30,
+   "killed_first": 695,
+   "mutants": 747,
+   "pinned": 7,
+   "sev_format": 6,
+   "sev_result": 1,
+   "survived": 22,
+   "unreachable": 1
+  },
+  "header.py": {
+   "equivalent": 10,
+   "killed_first": 160,
+   "mutants": 170,
+   "survived": 10
+  },
+  "hypotheses.py": {
+   "equivalent": 10,
+   "error": 4,
+   "killed_first": 422,
+   "mutants": 465,
+   "pinned": 20,
+   "sev_format": 7,
+   "sev_result": 13,
+   "survived": 39,
+   "unreachable": 9
+  },
+  "inputs.py": {
+   "equivalent": 2,
+   "killed_first": 85,
+   "mutants": 89,
+   "survived": 4,
+   "unreachable": 2
+  },
+  "ledger.py": {
+   "equivalent": 3,
+   "evidence_record": 2,
+   "killed_first": 54,
+   "mutants": 59,
+   "survived": 5
+  },
+  "lifecycle.py": {
+   "equivalent": 2,
+   "killed_first": 39,
+   "mutants": 41,
+   "survived": 2
+  },
+  "locations.py": {
+   "equivalent": 4,
+   "killed_first": 313,
+   "mutants": 321,
+   "survived": 8,
+   "unreachable": 4
+  },
+  "parameters.py": {
+   "equivalent": 1,
+   "killed_first": 106,
+   "mutants": 108,
+   "survived": 2,
+   "unreachable": 1
+  },
+  "periods.py": {
+   "equivalent": 4,
+   "killed_first": 64,
+   "mutants": 68,
+   "survived": 4
+  },
+  "premise.py": {
+   "equivalent": 2,
+   "error": 1,
+   "evidence_other": 2,
+   "killed_first": 127,
+   "mutants": 137,
+   "pinned": 1,
+   "sev_result": 1,
+   "survived": 9,
+   "unreachable": 4
+  },
+  "problems.py": {
+   "killed_first": 3,
+   "mutants": 7,
+   "survived": 4,
+   "unreachable": 4
+  },
+  "quality.py": {
+   "equivalent": 14,
+   "evidence_other": 2,
+   "killed_first": 490,
+   "mutants": 530,
+   "pinned": 15,
+   "sev_format": 3,
+   "sev_result": 12,
+   "survived": 40,
+   "unreachable": 9
+  },
+  "quotes.py": {
+   "error": 4,
+   "killed_confirm": 7,
+   "killed_first": 15,
+   "mutants": 26
+  },
+  "rank.py": {
+   "equivalent": 9,
+   "killed_first": 124,
+   "mutants": 134,
+   "pinned": 1,
+   "sev_result": 1,
+   "survived": 10
+  },
+  "readers/breakdown.py": {
+   "equivalent": 4,
+   "killed_first": 130,
+   "mutants": 135,
+   "survived": 5,
+   "unreachable": 1
+  },
+  "readers/changelog.py": {
+   "equivalent": 1,
+   "killed_first": 118,
+   "mutants": 124,
+   "survived": 6,
+   "unreachable": 5
+  },
+  "readers/docx.py": {
+   "equivalent": 3,
+   "killed_first": 67,
+   "mutants": 75,
+   "pinned": 5,
+   "sev_result": 5,
+   "survived": 8
+  },
+  "readers/players.py": {
+   "equivalent": 1,
+   "killed_first": 61,
+   "mutants": 62,
+   "survived": 1
+  },
+  "readers/retention.py": {
+   "equivalent": 5,
+   "killed_first": 128,
+   "mutants": 135,
+   "pinned": 1,
+   "sev_result": 1,
+   "survived": 7,
+   "unreachable": 1
+  },
+  "readers/table.py": {
+   "equivalent": 2,
+   "killed_first": 69,
+   "mutants": 75,
+   "pinned": 3,
+   "sev_format": 2,
+   "sev_result": 1,
+   "survived": 5,
+   "timeout": 1
+  },
+  "readers/text.py": {
+   "equivalent": 1,
+   "error": 2,
+   "killed_first": 16,
+   "mutants": 19,
+   "survived": 1
+  },
+  "repair.py": {
+   "evidence_record": 6,
+   "killed_first": 35,
+   "mutants": 43,
+   "pinned": 1,
+   "sev_format": 1,
+   "survived": 8,
+   "unpinned_text": 1
+  },
+  "report.py": {
+   "equivalent": 5,
+   "killed_first": 377,
+   "mutants": 396,
+   "pinned": 9,
+   "sev_format": 6,
+   "sev_minor": 1,
+   "sev_result": 2,
+   "survived": 19,
+   "unreachable": 5
+  },
+  "tables.py": {
+   "equivalent": 11,
+   "error": 1,
+   "evidence_other": 4,
+   "killed_first": 751,
+   "mutants": 781,
+   "pinned": 11,
+   "sev_format": 7,
+   "sev_minor": 2,
+   "sev_result": 2,
+   "survived": 29,
+   "unpinned_text": 1,
+   "unreachable": 2
+  },
+  "verify.py": {
+   "killed_first": 22,
+   "mutants": 26,
+   "survived": 2,
+   "timeout": 2,
+   "unreachable": 2
+  },
+  "verify_binding.py": {
+   "equivalent": 16,
+   "error": 14,
+   "evidence_other": 3,
+   "killed_first": 1037,
+   "mutants": 1128,
+   "pinned": 53,
+   "sev_format": 5,
+   "sev_minor": 21,
+   "sev_result": 27,
+   "survived": 77,
+   "unreachable": 5
+  },
+  "verify_claims.py": {
+   "equivalent": 52,
+   "error": 28,
+   "killed_confirm": 9,
+   "killed_first": 1182,
+   "mutants": 1317,
+   "pinned": 44,
+   "sev_format": 6,
+   "sev_minor": 5,
+   "sev_result": 33,
+   "survived": 98,
+   "unreachable": 2
+  },
+  "verify_evidence.py": {
+   "killed_first": 82,
+   "mutants": 82
+  },
+  "verify_figures.py": {
+   "equivalent": 16,
+   "killed_first": 367,
+   "mutants": 399,
+   "pinned": 15,
+   "sev_format": 4,
+   "sev_minor": 5,
+   "sev_result": 6,
+   "survived": 32,
+   "unreachable": 1
+  },
+  "verify_gates.py": {
+   "equivalent": 2,
+   "killed_first": 150,
+   "mutants": 161,
+   "pinned": 7,
+   "sev_format": 2,
+   "sev_minor": 3,
+   "sev_result": 2,
+   "survived": 11,
+   "unreachable": 2
+  },
+  "verify_reasons.py": {
+   "equivalent": 4,
+   "killed_first": 533,
+   "mutants": 557,
+   "pinned": 20,
+   "sev_format": 5,
+   "sev_minor": 1,
+   "sev_result": 14,
+   "survived": 24
+  },
+  "vocab.py": {
+   "killed_suite": 7,
+   "mutants": 7
+  }
+ },
+ "pinned": 273,
+ "pinned_by_severity": {
+  "format": 62,
+  "minor": 50,
+  "result": 161
+ },
+ "record_flags": {
+  "all": 152,
+  "equivalent": 110,
+  "gap": 20,
+  "unpinned_text": 0,
+  "unreachable": 22
+ },
+ "recorded": 11135,
+ "suite_killed": 7,
+ "survivors": 666,
+ "timeout": 3,
+ "unpinned_text": 4,
+ "unreachable": 71
+}
