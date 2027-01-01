@@ -109,6 +109,11 @@ that need no reference (status, quotes not found, repairs, tokens). The self-tes
 construction and only tests the scorer. The briefs and references are written by an agent, so
 agreement with them is not accuracy on real plans.
 
+It exits 0 when every case was run and got its expected status, 1 when a case got another status
+or the token budget stopped the run, 2 on bad arguments (an unknown `--only` case), and 4 when a
+model call failed. The scores do not change the exit status, and the reports are written for 0, 1
+and 4.
+
 ### Live results so far
 
 Model `claude-opus-5-5`, effort `high`, one run per case, evaluator defaults.
