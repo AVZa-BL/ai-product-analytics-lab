@@ -22,18 +22,20 @@ when the whole plan is validated, such as a bad --id, are reported by field path
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, get_args
 
 from tracewright.plan import PLAN_VERSION, VERSION_KEY, PropertyType, TrackingPlan
-from tracewright.reader import escape_text
+from tracewright.reader import escape_text, has_unsafe_text
 from tracewright.sheets import values
 from tracewright.sheets.layout import CANONICAL, Layout, resolve_layout
-from tracewright.sheets.table import Table, TableError, read_csv_text
+from tracewright.sheets.table import Table, TableError, column_letter, read_csv_text
 
 MAX_BYTES = 5_000_000
+_EVENT_NAME = re.compile(r"[A-Za-z0-9_.]{1,64}")
 
 
 class CsvImportError(TableError):
@@ -79,28 +81,62 @@ def import_plan_tables(
     fill_down: bool = False,
     type_map: Mapping[str, str] | None = None,
     status_map: Mapping[str, str] | None = None,
+    event_per_tab: bool = False,
 ) -> ImportResult:
-    """Read one or more tables into a validated plan. Raises TableError or PlanError."""
+    """Read one or more tables into a validated plan. Raises TableError or PlanError.
+
+    With `event_per_tab` each table is one event: its name, description and status come from the
+    text above the header, and every row below the header is a property.
+    """
+    if event_per_tab and fill_down:
+        raise CsvImportError(
+            "--event-per-tab cannot be combined with --fill-down: --fill-down fills the event "
+            "column, which this mode does not use"
+        )
     events: dict[str, dict[str, Any]] = {}
     first_row: dict[str, dict[str, int]] = {}
     mapping: list[str] = []
     notes: list[str] = []
     layouts: list[dict[str, int]] = []
+    readers: list[_Reader] = []
+    tab_of: dict[str, str] = {}  # event name -> the tab it came from, with event_per_tab
     for table in tables:
         layout = resolve_layout(
             table,
             overrides,
             ignore_other_columns=ignore_other_columns,
             ignore_columns=ignore_columns,
+            event_per_tab=event_per_tab,
         )
         layouts.append(layout.columns)
         mapping.append(f"{table.label} (header on row {table.header_row}):")
-        mapping.extend(f"  {line}" for line in layout.describe(table))
         reader = _Reader(
-            table, layout, len(tables) > 1, fill_down, dict(type_map or {}), dict(status_map or {})
+            table,
+            layout,
+            len(tables) > 1 or event_per_tab,
+            fill_down,
+            dict(type_map or {}),
+            dict(status_map or {}),
+            event_per_tab,
         )
-        reader.read(events, first_row)
-        notes.extend(reader.notes)
+        if event_per_tab:
+            mapping.extend(f"  {line}" for line in reader.read_banner())
+            if reader.name in tab_of:
+                raise CsvImportError(
+                    f"{tab_of[reader.name]!r} and {table.label!r} are both the event "
+                    f"{reader.name!r}; a plan has one tab per event, so leave one of them out of "
+                    "the run (Google Sheets: its own #gid address, or --tab NAME)"
+                )
+            tab_of[reader.name] = table.label
+        mapping.extend(f"  {line}" for line in layout.describe(table, event_per_tab))
+        readers.append(reader)
+        if not event_per_tab:
+            reader.read(events, first_row)
+            notes.extend(reader.notes)
+    if event_per_tab:  # every banner is known, and no name is repeated, before any row is read
+        for reader in readers:
+            reader.read_tab(events, first_row)
+        notes.extend(_tab_notes(readers))
 
     if not events:
         labels = ", ".join(t.label for t in tables)
@@ -116,28 +152,39 @@ def import_plan_tables(
         data["owner"] = owner
     if naming:
         data["naming"] = naming
-    notes.extend(_notes(events, any("status" in lay for lay in layouts)))
+    notes.extend(_notes(events, any("status" in lay for lay in layouts), event_per_tab))
     plan = TrackingPlan.from_dict(data)
     return ImportResult(
         plan=plan, mapping=tuple(mapping), notes=tuple(notes), preview=tuple(_preview(plan))
     )
 
 
+def _listed(shown: list[str]) -> str:
+    text = ", ".join(shown[:5])
+    return text + (f" and {len(shown) - 5} more" if len(shown) > 5 else "")
+
+
 def _names(names: list[str]) -> str:
-    shown = ", ".join(repr(n) for n in names[:5])
-    return shown + (f" and {len(names) - 5} more" if len(names) > 5 else "")
+    return _listed([repr(n) for n in names])
 
 
-def _notes(events: dict[str, dict[str, Any]], has_status_column: bool) -> list[str]:
+def _notes(
+    events: dict[str, dict[str, Any]], has_status_column: bool, event_per_tab: bool
+) -> list[str]:
     """What the person should check, found without guessing: neither is an error."""
     notes = []
     if has_status_column:
         unset = [n for n, e in events.items() if "status" not in e]
         if unset:
+            merged = (
+                ""
+                if event_per_tab
+                else " (A status cell merged over several events reaches only the first; "
+                "--fill-down fills the event name only.)"
+            )
             notes.append(
                 f"status: no status cell for {len(unset)} event(s): {_names(unset)}. They are "
-                "read as active, the plan default. (A status cell merged over several events "
-                "reaches only the first; --fill-down fills the event name only.)"
+                f"read as active, the plan default.{merged}"
             )
     event_info = ("description", "trigger", "owner", "status")
     bare = [
@@ -147,6 +194,26 @@ def _notes(events: dict[str, dict[str, Any]], has_status_column: bool) -> list[s
         notes.append(
             f"{len(bare)} event(s) have no properties and nothing else: {_names(bare)}. If one "
             "is a section title, a legend or a note rather than an event, remove its row"
+        )
+    return notes
+
+
+def _tab_notes(readers: list[_Reader]) -> list[str]:
+    """One note per run for what a tab-per-event read left aside: neither is an error."""
+    notes = []
+    other = [(r.table.label, r.other_status) for r in readers if r.other_status]
+    if other:
+        notes.append(
+            f"{sum(n for _, n in other)} parameter row(s) in {len(other)} tab(s) carry a status "
+            "other than the event's (an unrecognised word counts); the plan keeps one status per "
+            "event, so they were imported as plain properties: "
+            + _listed([f"{label!r} ({n})" for label, n in other])
+        )
+    below = [(r.table.label, r.below) for r in readers if r.below]
+    if below:
+        notes.append(
+            f"{len(below)} tab(s) have text below the blank row that ends the parameter list; it "
+            "was not read: " + _listed([f"{label!r} (row {n})" for label, n in below])
         )
     return notes
 
@@ -190,6 +257,19 @@ def import_plan_csv(
     return result.plan
 
 
+def _banner_refusal(table: Table, cell: str | None, text: str) -> CsvImportError:
+    found = (
+        f"cell {cell} is {text[:80]!r}"
+        if cell
+        else f"there is no text above the header (row {table.header_row})"
+    )
+    return CsvImportError(
+        f"{table.label}: {found}. The first text above the header names the event and must read "
+        "'code - title', with a plain hyphen and a code of 1 to 64 letters, digits, _ or . "
+        "If the header is on another row, pass --header-row N"
+    )
+
+
 class _Reader:
     """Reads the rows of one table into the shared dict of events."""
 
@@ -201,6 +281,7 @@ class _Reader:
         fill_down: bool,
         type_map: dict[str, str],
         status_map: dict[str, str],
+        per_tab: bool = False,
     ) -> None:
         self.table = table
         self.layout = layout
@@ -208,7 +289,14 @@ class _Reader:
         self.fill_down = fill_down
         self.type_map = type_map
         self.status_map = status_map
+        self.per_tab = per_tab
         self.notes: list[str] = []
+        # With per_tab, set by read_banner and read_tab: the event this table is.
+        self.name = ""
+        self.description = ""
+        self.state = ""  # the plan status of the banner row's status cell; "" when it has none
+        self.other_status = 0  # parameter rows whose status cell says something else
+        self.below = 0  # the first row with text below the blank row that ends the list
 
     def where(self, number: int) -> str:
         return f"{self.table.label}, row {number}" if self.several else f"row {number}"
@@ -217,15 +305,105 @@ class _Reader:
         index = self.layout.columns.get(name)
         return cells[index] if index is not None and index < len(cells) else ""
 
-    def read(self, events: dict[str, dict[str, Any]], first_row: dict[str, dict[str, int]]) -> None:
+    def check_width(self, number: int, cells: tuple[str, ...]) -> None:
         width = len(self.table.header)
+        if len(cells) > width:
+            raise CsvImportError(
+                f"{self.where(number)}: has {len(cells)} cells but the header has {width}; "
+                "put a value that contains a comma in double quotes"
+            )
+
+    def check_text(self, number: int, index: int, text: str) -> str:
+        """The cell's text, refused with its tab, row and column if it holds a control character."""
+        if has_unsafe_text(text):
+            raise CsvImportError(
+                f"{self.table.label}, row {number}, column {column_letter(index)}: holds a "
+                f"control or direction-override character: {text[:80]!r}"
+            )
+        return text
+
+    def status_state(self, where: str, raw_status: str) -> str:
+        try:
+            return values.status(raw_status, self.status_map)
+        except ValueError as error:
+            words = sorted(values.STATUS_WORDS)
+            raise CsvImportError(
+                f"{where}: {error}; known words: {words}. Add one with "
+                "--status-map 'Word=active|planned|deprecated'"
+            ) from error
+
+    def read_banner(self) -> list[str]:
+        """Take the event from the first text above the header. Returns the lines for the dry run.
+
+        The banner reads `code - title` in the property column; its status column holds the
+        event's status; the text rows between the banner and the header describe the event.
+        """
+        table = self.table
+        column = self.layout.columns["property"]
+        banner = next(((n, cells) for n, cells in table.above if any(cells)), None)
+        if banner is None:
+            raise _banner_refusal(table, None, "")
+        number, cells = banner
+        text = self.check_text(number, column, self.cell(cells, "property"))
+        code, _, title = text.partition("-")
+        self.name, title = code.strip(), title.strip()
+        if not _EVENT_NAME.fullmatch(self.name):
+            raise _banner_refusal(table, f"{column_letter(column)}{number}", text)
+        raw_status = self.cell(cells, "status")
+        if raw_status:
+            self.state = self.status_state(self.where(number), raw_status)
+        parts = [f"{title}:"] if title and title != self.name else []
+        for row, row_cells in table.above:
+            if row > number:
+                texts = [self.check_text(row, i, c) for i, c in enumerate(row_cells) if c]
+                if texts:
+                    parts.append(": ".join(texts))
+        self.description = " ".join(parts)
+        return [
+            f"event <- first text above the header (row {number}, column "
+            f"{column_letter(column)}): {self.name!r} from {text[:80]!r}",
+            "description <- the title and the text rows between the banner and the header "
+            f"({len(self.description)} chars): {self.description[:80]!r}",
+        ]
+
+    def read_tab(
+        self, events: dict[str, dict[str, Any]], first_row: dict[str, dict[str, int]]
+    ) -> None:
+        """Read the table as one event: the rows from the first parameter to the first blank row."""
+        event = events.setdefault(self.name, {"name": self.name, "properties": []})
+        if self.description:
+            event["description"] = self.description
+        if self.state:
+            event["status"] = self.state
+        started = ended = False
+        for number, cells in self.table.rows:
+            if ended and any(cells):
+                self.below = number
+                break
+            self.check_width(number, cells)
+            if not any(cells):
+                ended = started
+                continue
+            started = True
+            if not self.cell(cells, "property"):
+                raise CsvImportError(
+                    f"{self.where(number)}: the property cell is empty but other cells are filled "
+                    "in; every row up to the first blank row is a property. Name the property, "
+                    "or clear the row"
+                )
+            raw_status = self.cell(cells, "status")
+            if raw_status:
+                try:
+                    differs = values.status(raw_status, self.status_map) != (self.state or "active")
+                except ValueError:
+                    differs = True
+                self.other_status += differs
+            self.read_row(number, self.name, cells, events, first_row)
+
+    def read(self, events: dict[str, dict[str, Any]], first_row: dict[str, dict[str, int]]) -> None:
         previous = ""
         for number, cells in self.table.rows:
-            if len(cells) > width:
-                raise CsvImportError(
-                    f"{self.where(number)}: has {len(cells)} cells but the header has {width}; "
-                    "put a value that contains a comma in double quotes"
-                )
+            self.check_width(number, cells)
             if not any(cells):
                 continue
             name = self.cell(cells, "event")
@@ -252,16 +430,8 @@ class _Reader:
         for column in ("trigger", "owner"):
             self.event_field(event, column, self.cell(cells, column), name, where)
         raw_status = self.cell(cells, "status")
-        if raw_status:
-            try:
-                state = values.status(raw_status, self.status_map)
-            except ValueError as error:
-                words = sorted(values.STATUS_WORDS)
-                raise CsvImportError(
-                    f"{where}: {error}; known words: {words}. Add one with "
-                    "--status-map 'Word=active|planned|deprecated'"
-                ) from error
-            self.event_field(event, "status", state, name, where)
+        if raw_status and not self.per_tab:  # a tab's status is the banner's, not a row's
+            self.event_field(event, "status", self.status_state(where, raw_status), name, where)
         self.event_field(
             event, "description", self.cell(cells, "event_description"), name, where
         )

@@ -141,6 +141,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="an empty event cell means the event of the row above (merged-cell layouts)",
     )
     imp.add_argument(
+        "--event-per-tab", action="store_true",
+        help="each table (a CSV file, or a tab) is ONE event with no event column: the text "
+        "above the header, read as 'code - title', names the event, and every row up to the "
+        "first blank row is a property. Use with --header-row; see docs/google-sheets.md",
+    )
+    imp.add_argument(
         "--tab", action="append", default=[], metavar="NAME",
         help="Google Sheets with a token only: read this tab; repeatable",
     )
@@ -259,6 +265,7 @@ def _import_plan(args: argparse.Namespace) -> int:
             fill_down=args.fill_down,
             type_map=type_map,
             status_map=status_map,
+            event_per_tab=args.event_per_tab,
         )
     except TableError as error:  # CSV, column mapping and Google Sheets problems alike
         print(f"tracewright: error: {error}", file=sys.stderr)
