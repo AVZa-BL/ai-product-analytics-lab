@@ -62,4 +62,4 @@ FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_figures:5:D2-counts-fail]
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_figures:6:D16-fail]
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_figures:7:D7-fail]
-62 failed, 8 passed, 130 deselected in 53.01s
+62 failed, 8 passed, 137 deselected in 53.01s

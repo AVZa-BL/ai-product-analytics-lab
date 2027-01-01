@@ -46,7 +46,7 @@ Over 38 tasks, 3,921 changes were tried: 3,831 refused and 90 not refused. Of th
 | [T37](#task-t37--readme-the-root-readme-row-and-three-shell-checks) | README, the root README row and three shell checks | 23 | 21 | 2 | its own build |
 |  | **All tasks** | **3,921** | **3,831** | **90** |  |
 
-The changes of [T00](#task-t00--scaffold-package-ci-job-independence-guard) to [T17](#task-t17--the-premise-task-quote-check-schema-and-entries) were tried on a larger base that the plan was first written against, before it was moved onto slice 1 as it stands on main. On the final tree only some of them were tried a second time (the tasks [T00](#task-t00--scaffold-package-ci-job-independence-guard), [T09](#task-t09--report-markdown-and-json-writer-with-the-fence-and-the-repair-loop-it-reads), [T10](#task-t10--the-pipeline-without-the-model-and-the-first-command), [T16](#task-t16--the-typed-sentence-closed-sets-and-the-draft-schema), [T17](#task-t17--the-premise-task-quote-check-schema-and-entries)); the counts of the others are those of the earlier base, and nothing in this document says that the same changes would be refused by the tests of the final tree. A mutation run over the final tree, made by a tool and not by hand, would replace them; it is listed under what is not verified.
+The changes of [T00](#task-t00--scaffold-package-ci-job-independence-guard) to [T17](#task-t17--the-premise-task-quote-check-schema-and-entries) were tried on a larger base that the plan was first written against, before it was moved onto slice 1 as it stands on main. On the final tree only some of them were tried a second time (the tasks [T00](#task-t00--scaffold-package-ci-job-independence-guard), [T09](#task-t09--report-markdown-and-json-writer-with-the-fence-and-the-repair-loop-it-reads), [T10](#task-t10--the-pipeline-without-the-model-and-the-first-command), [T16](#task-t16--the-typed-sentence-closed-sets-and-the-draft-schema), [T17](#task-t17--the-premise-task-quote-check-schema-and-entries)); the counts of the others are those of the earlier base, and nothing in this document says that the same changes would be refused by the tests of the final tree. A run over the final tree, made by a tool and not by hand, is reported after these lists ([_Mutation run over the finished tree_](#mutation-run-over-the-finished-tree)); it does not replace these counts, since it does not make the changes that these records name.
 
 The others, 20 tasks, were tried when their own task was built, on the tree as that task left it ("its own build" in the table), and later tasks changed that tree. 5 of them created a source file that a later task changes ([T19](#task-t19--check-2-figures-and-quotations-d2-to-d4), [T20](#task-t20--check-4-part-a-the-claims-engine-and-the-first-eleven-word-lists), [T22](#task-t22--check-3-binding-kinds-and-the-table-of-72), [T23](#task-t23--checks-5-and-6-gates-premise-agreement-reasons-and-actions), [T25](#task-t25--the-six-checks-composed-the-model-steps-and-the-offline-end-to-end-cut-line)): for those the plan does not show that the refused changes are still refused after the later change.
 
@@ -206,3 +206,505 @@ Each entry is the change, then the note of the task on why no test refuses it.
 
 - ``README.md: write `Holm and Benjamini-Hochberg` in lower case``: not caught on purpose: check 2 compares without regard to case, so a method written in lower case still counts as named
 - `` README.md: change the status from `The live run has not happened` to `The live run has happened` ``: not caught: no check reads the status prose; a test that matched it would only repeat the README
+
+
+### Mutation run over the finished tree
+
+The changes of the table above were made by hand, task by task. After the last task, a tool made changes by rule to the whole package instead, one small step at a time, in the 42 modules of `src/analyst_iv_diagnose`. Its operators are these: a comparison flipped, `and` put for `or` and the reverse, a number moved by one, `+` put for `-` and the reverse, a condition replaced by true and by false, a `not` removed, a returned value replaced by `None`, a call dropped, one element deleted from a list, and an `X` appended to a text that the code compares. It generated 12,380 changes and kept 11,135 of them: at most four on one source line (`--per-line 4`, different operators first, chosen by a fixed seed), so 1,245 were left out. For each change it ran the tests that execute the changed line, on a private copy of the tree, and the project itself was never touched. A change that makes one of them fail is *killed*. A change that none of them noticed *survived*, and each survivor was run against the whole suite next, because a test that only reads a value built elsewhere is not selected for the line that builds it.
+
+| End state of a change | Changes |
+| --- | --- |
+| Refused by a failing test (the first run of the selected tests, the run of the whole suite, or a whole-suite run of a line no test reaches alone) | 10,385 |
+| Refused by a time-out of the selected tests (a loop that never ends) | 3 |
+| Refused by an import error (no test file of the selected tests could be imported) | 81 |
+| Survived, judged a gap, and now pinned by a new test | 273 |
+| Survived, judged equivalent | 286 |
+| Survived, judged unreachable | 71 |
+| Survived, judged unpinned text | 4 |
+| Survived, judged a gap, and left without a test | 32 |
+| **All changes tried** | **11,135** |
+
+An *import error* is a change to a line that runs when its module is loaded, after which the test files that import the module could not even be collected: the change is detected, but no test asked a question about the changed behaviour, and the tool counts it apart from a kill. A *time-out* is a change under which the selected tests do not end, which is also a detection and not a test of a value. Both are shown apart in the table and left out of the first share below. 7 of the changes killed by a test are on lines that no test reaches in its own process, because only a test that runs the command as a subprocess does; the whole suite killed them.
+
+**What the 666 survivors were.** Each was read by an agent, whose verdict a second agent then tried to refute, and the second changed the verdict of a minority, in both directions. 286 are *equivalent*: no input and no caller can tell them from the original (for example a flag of a record class that nothing writes to, or a value that its readers compare only with true or false). 71 are *unreachable*: the changed line runs only under a guard that no entry point of the package can make true. 4 are *unpinned text*: a sentence of the prompt that the command sends to a model, which no test reads on purpose (a test of it would repeat the prose and fail with every rewording). The other 305 are *gaps*: behaviour that no test executed, although the code is right. Of these 161 would change a result that reaches the output (a verdict, a number, a set of entries), 63 a text or a layout, and 81 a detail of a message or of a limit.
+
+**The tests added.** 273 of the gaps are now pinned by 24 new test files, `tests/test_pins_<module>.py`, with 211 tests in all, quoted in [T36](#task-t36--retention-words-and-binding-the-retention-replay-and-the-last-cleanup), the last task that changes code. The rule for what became a test was: every gap of the kind *result* or *format*, and a *minor* gap when it pins a boundary or a limit, a reference value, a fence or security property, an error category, the written-out order of a list, or a name that other code reads. By kind, 161 are *result*, 62 *format* and 50 *minor*. Each test passes on the code as it stands, since the code was right, and each of the changes was run against its file, on a private copy of the finished tree, and failed it; every test of the files fails under at least one of the changes named for it, so none of them repeats another. This check is the one that the tests needed, since a test written for a change that survives cannot otherwise be told from one that does nothing.
+
+32 gaps have no test. 20 of them are on the line of a record class whose flag (`frozen`, `kw_only` or `slots`) was changed: what the change alters is the error that an assignment would raise, and nothing in the package makes that assignment. 12 are a detail that the contract does not fix (how many cells a reason names, the width of an excerpt, the wording of a prompt) where a test could only pin a quirk of the code. The flags of record classes are 152 survivors in all: 110 judged equivalent, 22 unreachable and 20 a gap, and the batches of the classification did not always label alike the same kind of flag.
+
+**What the run shows, and what it does not.**
+
+- It shows that 93.3% of the changes tried were refused by a failing test before the new tests were added, and 95.7% with them; counting the time-outs and the import errors as refused too, 96.5% with them. After the new tests, 393 changes are refused by nothing, and the lists below name each one. It is a share of the changes that these operators can make, and not a share of the behaviour that is tested.
+- The operators are those above. A change of another kind (two arguments swapped, a branch added, a list put in another order, a value moved by more than one, a missing case) is not made, so the suite can still miss a fault that none of the operators can imitate.
+- At most four changes were kept on one line, so a line with more than four has some variants untried; 1,245 are in that position.
+- The verdicts *equivalent*, *unreachable* and *unpinned text* are readings of the code by agents, two for each change. Their reasons are not delivered, since each is long and none is written for a reader of the plan; the changes are listed below, so that a reader can judge them again. A wrong verdict hides a gap.
+- The tool is not part of the plan and nothing in the repository runs it. The run was made once, on the tree as the last task leaves its source, before the new tests were added; the new tests were run against the changes named for them and not against a second full run. *What would check it:* run a mutation tool over the finished package (`mutmut` or `cosmic-ray`, for example) with the whole suite, and read each survivor.
+
+The end states of the changes in each module (tried, killed, time-outs, import errors, survivors, pinned by the new tests, and left with no test):
+
+```text
+module                    tried  killed time-out  error survived  pinned  left
+cli.py                       86      85        0      0        1       1     0
+cohorts.py                  388     351        0      0       37      16    21
+computed_table.py           633     617        0      0       16       6    10
+decompose.py                359     335        0      0       24       2    22
+diagnose.py                 364     325        0      0       39      24    15
+draft.py                    394     377        0      2       15       3    12
+errors.py                     1       0        0      0        1       0     1
+events.py                   116     108        0      0        8       1     7
+fence.py                      2       2        0      0        0       0     0
+figures.py                  368     310        0     25       33       7    26
+gates.py                    747     725        0      0       22       7    15
+header.py                   170     160        0      0       10       0    10
+hypotheses.py               465     422        0      4       39      20    19
+inputs.py                    89      85        0      0        4       0     4
+ledger.py                    59      54        0      0        5       0     5
+lifecycle.py                 41      39        0      0        2       0     2
+locations.py                321     313        0      0        8       0     8
+parameters.py               108     106        0      0        2       0     2
+periods.py                   68      64        0      0        4       0     4
+premise.py                  137     127        0      1        9       1     8
+problems.py                   7       3        0      0        4       0     4
+quality.py                  530     490        0      0       40      15    25
+quotes.py                    26      22        0      4        0       0     0
+rank.py                     134     124        0      0       10       1     9
+readers/breakdown.py        135     130        0      0        5       0     5
+readers/changelog.py        124     118        0      0        6       0     6
+readers/docx.py              75      67        0      0        8       5     3
+readers/players.py           62      61        0      0        1       0     1
+readers/retention.py        135     128        0      0        7       1     6
+readers/table.py             75      69        1      0        5       3     2
+readers/text.py              19      16        0      2        1       0     1
+repair.py                    43      35        0      0        8       1     7
+report.py                   396     377        0      0       19       9    10
+tables.py                   781     751        0      1       29      11    18
+verify.py                    26      22        2      0        2       0     2
+verify_binding.py          1128    1037        0     14       77      53    24
+verify_claims.py           1317    1191        0     28       98      44    54
+verify_evidence.py           82      82        0      0        0       0     0
+verify_figures.py           399     367        0      0       32      15    17
+verify_gates.py             161     150        0      0       11       7     4
+verify_reasons.py           557     533        0      0       24      20     4
+vocab.py                      7       7        0      0        0       0     0
+all                       11135   10385        3     81      666     273   393
+```
+
+The changes that no test kills after the new tests, one line each: the module, the line and the column, the operator and what it changed, in the tool's own names.
+
+**Equivalent: no input and no caller can tell the change from the original.** (286 changes.)
+
+```text
+cohorts.py:35:18 int 3->4   3  ->  4
+cohorts.py:42:18 bool True->False   True  ->  False
+cohorts.py:42:32 bool True->False   True  ->  False
+cohorts.py:51:18 bool True->False   True  ->  False
+cohorts.py:51:32 bool True->False   True  ->  False
+cohorts.py:77:18 bool True->False   True  ->  False
+cohorts.py:77:32 bool True->False   True  ->  False
+cohorts.py:93:18 bool True->False   True  ->  False
+cohorts.py:93:32 bool True->False   True  ->  False
+cohorts.py:276:42 int 7->8   7  ->  8
+cohorts.py:381:18 bool True->False   True  ->  False
+cohorts.py:415:21 boolop And->Or   weeks and not rest  ->  weeks or not rest
+cohorts.py:452:63 int 0->1   0  ->  1
+cohorts.py:456:17 int 0->1   0  ->  1
+cohorts.py:496:50 cond comp-True   part is not None  ->  True
+computed_table.py:50:18 bool True->False   True  ->  False
+computed_table.py:50:32 bool True->False   True  ->  False
+computed_table.py:121:37 int 1->0   1  ->  0
+computed_table.py:163:32 boolop And->Or   loc.kind == "parameters" and loc.keys["stat"] == "value"  ->  loc.kind == "parameters" or loc.keys["stat"] == "value"
+computed_table.py:283:17 bool False->True   False  ->  True
+computed_table.py:284:18 bool True->False   True  ->  False
+computed_table.py:470:13 int 0->1   0  ->  1
+computed_table.py:539:13 int 0->1   0  ->  1
+computed_table.py:809:28 boolop And->Or   cell.wilson_base and cell.wilson_current and cell.newcombe  ->  cell.wilson_base or cell.wilson_current or cell.newcombe
+decompose.py:35:18 bool True->False   True  ->  False
+decompose.py:35:32 bool True->False   True  ->  False
+decompose.py:51:18 bool True->False   True  ->  False
+decompose.py:51:32 bool True->False   True  ->  False
+decompose.py:62:18 bool True->False   True  ->  False
+decompose.py:62:32 bool True->False   True  ->  False
+decompose.py:80:18 bool True->False   True  ->  False
+decompose.py:80:32 bool True->False   True  ->  False
+decompose.py:93:18 bool True->False   True  ->  False
+decompose.py:93:32 bool True->False   True  ->  False
+decompose.py:101:18 bool True->False   True  ->  False
+decompose.py:101:32 bool True->False   True  ->  False
+decompose.py:111:18 bool True->False   True  ->  False
+decompose.py:111:32 bool True->False   True  ->  False
+decompose.py:125:18 bool True->False   True  ->  False
+decompose.py:125:32 bool True->False   True  ->  False
+decompose.py:215:44 cmp In->NotIn   i in moved  ->  i not in moved
+decompose.py:571:21 int 0->1   0  ->  1
+diagnose.py:238:7 cond if-True   table is not None  ->  True
+diagnose.py:364:50 cond ifexp-True   kind == "rate"  ->  True
+diagnose.py:381:68 elem delete-0   (*computed.ranges, *ranges)  ->  (*ranges,)
+diagnose.py:387:60 cond ifexp-True   head.onset is not None  ->  True
+diagnose.py:410:41 elem delete-0   (windows.before, windows.base, windows.current)  ->  (windows.base, windows.current)
+diagnose.py:428:27 cond ifexp-False   column is None  ->  False
+diagnose.py:429:67 cond ifexp-False   cell.cohort_size  ->  False
+diagnose.py:603:48 int 0->1   0  ->  1
+draft.py:123:32 bool True->False   True  ->  False
+draft.py:179:32 bool True->False   True  ->  False
+draft.py:191:32 bool True->False   True  ->  False
+draft.py:220:32 bool True->False   True  ->  False
+draft.py:235:32 bool True->False   True  ->  False
+draft.py:243:32 bool True->False   True  ->  False
+errors.py:20:8 call pass   super().__init__(message)  ->  pass
+events.py:29:75 int 0->1   0  ->  1
+events.py:33:18 bool True->False   True  ->  False
+events.py:33:32 bool True->False   True  ->  False
+events.py:52:18 bool True->False   True  ->  False
+events.py:52:32 bool True->False   True  ->  False
+events.py:64:18 bool True->False   True  ->  False
+events.py:64:32 bool True->False   True  ->  False
+figures.py:75:18 bool True->False   True  ->  False
+figures.py:75:32 bool True->False   True  ->  False
+figures.py:265:9 int 173->174   0x00AD  ->  174
+figures.py:267:9 int 1564->1565   0x061C  ->  1565
+figures.py:271:8 elem delete-6   ( (0x00AD, 0x00AD), # soft hyphen (0x034F, 0x034F), # combining gra...  ->  ( (0x00AD, 0x00AD), # soft hyphen (0x034F, 0x034F), # combining gra...
+figures.py:271:9 int 8203->8204   0x200B  ->  8204
+figures.py:272:8 elem delete-7   ( (0x00AD, 0x00AD), # soft hyphen (0x034F, 0x034F), # combining gra...  ->  ( (0x00AD, 0x00AD), # soft hyphen (0x034F, 0x034F), # combining gra...
+figures.py:272:9 int 8234->8235   0x202A  ->  8235
+figures.py:273:9 int 8288->8289   0x2060  ->  8289
+figures.py:276:8 elem delete-11   ( (0x00AD, 0x00AD), # soft hyphen (0x034F, 0x034F), # combining gra...  ->  ( (0x00AD, 0x00AD), # soft hyphen (0x034F, 0x034F), # combining gra...
+figures.py:276:9 int 65279->65280   0xFEFF  ->  65280
+figures.py:278:17 int 65528->65529   0xFFF8  ->  65529
+figures.py:279:8 elem delete-14   ( (0x00AD, 0x00AD), # soft hyphen (0x034F, 0x034F), # combining gra...  ->  ( (0x00AD, 0x00AD), # soft hyphen (0x034F, 0x034F), # combining gra...
+figures.py:279:9 int 113824->113825   0x1BCA0  ->  113825
+figures.py:280:8 elem delete-15   ( (0x00AD, 0x00AD), # soft hyphen (0x034F, 0x034F), # combining gra...  ->  ( (0x00AD, 0x00AD), # soft hyphen (0x034F, 0x034F), # combining gra...
+figures.py:280:9 int 119155->119156   0x1D173  ->  119156
+figures.py:304:37 int 7->8   7  ->  8
+figures.py:394:36 int 0->1   0  ->  1
+figures.py:419:58 int 1->0   1  ->  0
+figures.py:454:19 int 1->0   1  ->  0
+figures.py:465:18 bool True->False   True  ->  False
+figures.py:465:32 bool True->False   True  ->  False
+figures.py:603:7 cond if-False   not math.isfinite(points.value)  ->  False
+figures.py:718:86 cond comp-True   match["word"]  ->  True
+gates.py:268:18 bool True->False   True  ->  False
+gates.py:268:32 bool True->False   True  ->  False
+gates.py:278:18 bool True->False   True  ->  False
+gates.py:278:32 bool True->False   True  ->  False
+gates.py:289:18 bool True->False   True  ->  False
+gates.py:289:32 bool True->False   True  ->  False
+gates.py:298:18 bool True->False   True  ->  False
+gates.py:298:32 bool True->False   True  ->  False
+gates.py:318:18 bool True->False   True  ->  False
+gates.py:318:32 bool True->False   True  ->  False
+gates.py:382:70 cond comp-True   check.action  ->  True
+gates.py:621:34 cond comp-True   fit.predicts == "new_players_move_with_movement"  ->  True
+gates.py:633:15 return return-None   return "retention"  ->  return None
+gates.py:639:19 return return-None   return "ratio"  ->  return None
+header.py:52:18 bool True->False   True  ->  False
+header.py:52:32 bool True->False   True  ->  False
+header.py:66:18 bool True->False   True  ->  False
+header.py:66:32 bool True->False   True  ->  False
+header.py:74:18 bool True->False   True  ->  False
+header.py:74:32 bool True->False   True  ->  False
+header.py:94:18 bool True->False   True  ->  False
+header.py:94:32 bool True->False   True  ->  False
+header.py:103:18 bool True->False   True  ->  False
+header.py:331:15 return return-None   return False  ->  return None
+hypotheses.py:102:18 bool True->False   True  ->  False
+hypotheses.py:102:32 bool True->False   True  ->  False
+hypotheses.py:198:18 bool True->False   True  ->  False
+hypotheses.py:198:32 bool True->False   True  ->  False
+hypotheses.py:210:18 bool True->False   True  ->  False
+hypotheses.py:210:32 bool True->False   True  ->  False
+hypotheses.py:384:22 cond ifexp-False   rival  ->  False
+hypotheses.py:532:30 cmp Lt->LtE   percent < 0  ->  percent <= 0
+hypotheses.py:532:32 int 0->1   0  ->  1
+hypotheses.py:664:7 cond if-False   age is None  ->  False
+inputs.py:86:32 bool True->False   True  ->  False
+inputs.py:100:32 bool True->False   True  ->  False
+ledger.py:33:32 bool True->False   True  ->  False
+ledger.py:63:32 bool True->False   True  ->  False
+ledger.py:80:32 bool True->False   True  ->  False
+lifecycle.py:25:18 bool True->False   True  ->  False
+lifecycle.py:25:32 bool True->False   True  ->  False
+locations.py:368:12 int 1->0   1  ->  0
+locations.py:373:18 cmp Lt->LtE   equals < 0  ->  equals <= 0
+locations.py:373:20 int 0->1   0  ->  1
+locations.py:379:16 cmp Lt->LtE   rank < last  ->  rank <= last
+parameters.py:35:32 bool True->False   True  ->  False
+periods.py:25:18 bool True->False   True  ->  False
+periods.py:25:32 bool True->False   True  ->  False
+periods.py:63:18 bool True->False   True  ->  False
+periods.py:63:32 bool True->False   True  ->  False
+premise.py:172:15 return return-None   return 0  ->  return None
+premise.py:251:21 int 1->0   1  ->  0
+quality.py:60:18 bool True->False   True  ->  False
+quality.py:60:32 bool True->False   True  ->  False
+quality.py:72:18 bool True->False   True  ->  False
+quality.py:72:32 bool True->False   True  ->  False
+quality.py:390:20 int 0->1   0  ->  1
+quality.py:390:61 int 0->1   0  ->  1
+quality.py:428:63 int 0->1   0  ->  1
+quality.py:431:19 cmp Gt->GtE   day > last  ->  day >= last
+quality.py:508:93 bool True->False   True  ->  False
+quality.py:516:33 boolop And->Or   row.numerator is not None and row.denominator is not None  ->  row.numerator is not None or row.denominator is not None
+quality.py:517:26 str append-X   "numerator"  ->  "numeratorX"
+quality.py:517:56 str append-X   "denominator"  ->  "denominatorX"
+quality.py:646:17 arith Add->Sub   compared += 1  ->  compared -= 1
+quality.py:664:33 cond ifexp-False   isinstance(period, date)  ->  False
+rank.py:23:18 bool True->False   True  ->  False
+rank.py:23:32 bool True->False   True  ->  False
+rank.py:37:18 bool True->False   True  ->  False
+rank.py:37:32 bool True->False   True  ->  False
+rank.py:46:18 bool True->False   True  ->  False
+rank.py:46:32 bool True->False   True  ->  False
+rank.py:57:18 bool True->False   True  ->  False
+rank.py:57:32 bool True->False   True  ->  False
+rank.py:125:19 return return-None   return False  ->  return None
+readers/breakdown.py:32:18 bool True->False   True  ->  False
+readers/breakdown.py:32:32 bool True->False   True  ->  False
+readers/breakdown.py:45:18 bool True->False   True  ->  False
+readers/breakdown.py:45:32 bool True->False   True  ->  False
+readers/changelog.py:108:37 boolop And->Or   start is not None and kind is not None and pairs is not None  ->  start is not None or kind is not None or pairs is not None
+readers/docx.py:38:18 bool True->False   True  ->  False
+readers/docx.py:38:32 bool True->False   True  ->  False
+readers/docx.py:62:8 elem delete-3   ( zipfile.BadZipFile, zlib.error, # a damaged deflate stream: the a...  ->  ( zipfile.BadZipFile, zlib.error, # a damaged deflate stream: the a...
+readers/players.py:35:11 cond if-True   text not in days  ->  True
+readers/retention.py:33:18 bool True->False   True  ->  False
+readers/retention.py:33:32 bool True->False   True  ->  False
+readers/retention.py:48:18 bool True->False   True  ->  False
+readers/retention.py:48:32 bool True->False   True  ->  False
+readers/retention.py:82:11 cond if-True   cell is not None  ->  True
+readers/table.py:38:18 bool True->False   True  ->  False
+readers/table.py:38:32 bool True->False   True  ->  False
+readers/text.py:56:43 str append-X   "\n\t"  ->  "\n\tX"
+report.py:153:42 cond ifexp-True   _holds(ledger, "movement")  ->  True
+report.py:237:11 return return-None   return False  ->  return None
+report.py:274:15 return return-None   return []  ->  return None
+report.py:324:15 return return-None   return []  ->  return None
+report.py:559:58 bool True->False   True  ->  False
+tables.py:181:36 cmp LtE->Lt   code <= 0xFFFF  ->  code < 0xFFFF
+tables.py:181:39 int 65535->65536   0xFFFF  ->  65536
+tables.py:369:7 cond if-False   text == "passed"  ->  False
+tables.py:369:22 str append-X   "passed"  ->  "passedX"
+tables.py:523:39 cond ifexp-False   computed  ->  False
+tables.py:601:46 cond ifexp-True   stat == "share_of_change"  ->  True
+tables.py:710:19 boolop Or->And   low is None or high is None  ->  low is None and high is None
+tables.py:712:43 boolop Or->And   low.withheld or high.withheld  ->  low.withheld and high.withheld
+tables.py:884:68 elem delete-1   [*entry.text.split(" | ", 4), "", "", "", "", ""]  ->  [*entry.text.split(" | ", 4), "", "", "", ""]
+tables.py:884:80 elem delete-4   [*entry.text.split(" | ", 4), "", "", "", "", ""]  ->  [*entry.text.split(" | ", 4), "", "", "", ""]
+tables.py:905:26 boolop Or->And   in_window.withheld or moved.withheld  ->  in_window.withheld and moved.withheld
+verify_binding.py:209:18 bool True->False   True  ->  False
+verify_binding.py:222:18 bool True->False   True  ->  False
+verify_binding.py:394:18 cond ifexp-False   sentence.age is None  ->  False
+verify_binding.py:878:18 bool True->False   True  ->  False
+verify_binding.py:900:11 cond if-False   self.seg is None  ->  False
+verify_binding.py:905:23 cond ifexp-False   self.seg is None  ->  False
+verify_binding.py:967:47 int 1->0   1  ->  0
+verify_binding.py:971:45 boolop Or->And   given["n"] or "0"  ->  given["n"] and "0"
+verify_binding.py:1134:28 elem delete-0   (reading.sentence.segment, "all")  ->  ("all",)
+verify_binding.py:1134:52 elem delete-1   (reading.sentence.segment, "all")  ->  (reading.sentence.segment,)
+verify_binding.py:1139:15 cond ifexp-False   seg is None  ->  False
+verify_binding.py:1182:44 elem delete-1   (sentence.segment, "all")  ->  (sentence.segment,)
+verify_binding.py:1188:51 cond ifexp-True   event.kind  ->  True
+verify_binding.py:1272:35 cmp Lt->LtE   close < 0  ->  close <= 0
+verify_binding.py:1272:37 int 0->1   0  ->  1
+verify_binding.py:1273:41 int 1->0   1  ->  0
+verify_claims.py:177:18 bool True->False   True  ->  False
+verify_claims.py:177:32 bool True->False   True  ->  False
+verify_claims.py:194:16 str append-X   "release"  ->  "releaseX"
+verify_claims.py:195:15 str append-X   "update"  ->  "updateX"
+verify_claims.py:196:14 str append-X   "patch"  ->  "patchX"
+verify_claims.py:197:16 str append-X   "rollout"  ->  "rolloutX"
+verify_claims.py:198:15 str append-X   "launch"  ->  "launchX"
+verify_claims.py:199:16 str append-X   "version"  ->  "versionX"
+verify_claims.py:200:17 str append-X   "redesign"  ->  "redesignX"
+verify_claims.py:201:19 str append-X   "onboarding"  ->  "onboardingX"
+verify_claims.py:202:17 str append-X   "tutorial"  ->  "tutorialX"
+verify_claims.py:203:16 str append-X   "feature"  ->  "featureX"
+verify_claims.py:204:13 str append-X   "ship"  ->  "shipX"
+verify_claims.py:205:15 str append-X   "deploy"  ->  "deployX"
+verify_claims.py:206:13 str append-X   "push"  ->  "pushX"
+verify_claims.py:207:14 str append-X   "build"  ->  "buildX"
+verify_claims.py:208:16 str append-X   "go live"  ->  "go liveX"
+verify_claims.py:211:20 str append-X   "acquisition"  ->  "acquisitionX"
+verify_claims.py:212:20 str append-X   "advertising"  ->  "advertisingX"
+verify_claims.py:213:24 str append-X   "store featuring"  ->  "store featuringX"
+verify_claims.py:216:17 str append-X   "campaign"  ->  "campaignX"
+verify_claims.py:217:18 str append-X   "promotion"  ->  "promotionX"
+verify_claims.py:218:13 str append-X   "sale"  ->  "saleX"
+verify_claims.py:219:14 str append-X   "offer"  ->  "offerX"
+verify_claims.py:220:17 str append-X   "discount"  ->  "discountX"
+verify_claims.py:221:19 str append-X   "live event"  ->  "live eventX"
+verify_claims.py:224:16 str append-X   "holiday"  ->  "holidayX"
+verify_claims.py:225:15 str append-X   "season"  ->  "seasonX"
+verify_claims.py:226:15 str append-X   "payday"  ->  "paydayX"
+verify_claims.py:229:12 str append-X   "sdk"  ->  "sdkX"
+verify_claims.py:230:24 str append-X   "tracking change"  ->  "tracking changeX"
+verify_claims.py:231:16 str append-X   "logging"  ->  "loggingX"
+verify_claims.py:232:12 str append-X   "bug"  ->  "bugX"
+verify_claims.py:233:13 str append-X   "bots"  ->  "botsX"
+verify_claims.py:234:18 str append-X   "telemetry"  ->  "telemetryX"
+verify_claims.py:235:26 str append-X   "definition change"  ->  "definition changeX"
+verify_claims.py:238:15 str append-X   "outage"  ->  "outageX"
+verify_claims.py:239:13 str append-X   "news"  ->  "newsX"
+verify_claims.py:240:19 str append-X   "competitor"  ->  "competitorX"
+verify_claims.py:385:60 elem delete-15   ( "hazard", "survival", "churn faster", "lifetime", "left the game"...  ->  ( "hazard", "survival", "churn faster", "lifetime", "left the game"...
+verify_claims.py:485:66 elem delete-1   (_alternatives(words), *more)  ->  (_alternatives(words),)
+verify_claims.py:553:63 int 127232->127233   0x1F100  ->  127233
+verify_claims.py:553:72 int 127488->127489   0x1F200  ->  127489
+verify_claims.py:834:44 cond ifexp-True   value  ->  True
+verify_claims.py:867:60 cond comp-True   entry is not None  ->  True
+verify_claims.py:1187:49 boolop And->Or   family_of(entry.location) == "gate" and _stat(entry) == "unread"  ->  family_of(entry.location) == "gate" or _stat(entry) == "unread"
+verify_claims.py:1189:38 cond comp-True   name  ->  True
+verify_claims.py:1236:45 int 0->1   0  ->  1
+verify_claims.py:1255:51 cmp GtE->Gt   f.start >= after.end  ->  f.start > after.end
+verify_claims.py:1264:55 arith Mult->Div   entry.value * sign  ->  entry.value / sign
+verify_claims.py:1280:55 arith Mult->Div   entry.value * sign  ->  entry.value / sign
+verify_claims.py:1293:7 cond if-False   not hits  ->  False
+verify_figures.py:150:12 int 1->0   1  ->  0
+verify_figures.py:151:14 int 1->0   1  ->  0
+verify_figures.py:152:10 int 1->0   1  ->  0
+verify_figures.py:153:13 int 1->0   1  ->  0
+verify_figures.py:156:69 cmp Lt->LtE   sign < 0  ->  sign <= 0
+verify_figures.py:156:71 int 0->1   0  ->  1
+verify_figures.py:224:24 cmp Lt->LtE   figure.value < 0  ->  figure.value <= 0
+verify_figures.py:264:27 cmp Lt->LtE   other.value < 0  ->  other.value <= 0
+verify_figures.py:287:19 int 0->1   0  ->  1
+verify_figures.py:287:62 cmp Gt->GtE   len(fields) > 1  ->  len(fields) >= 1
+verify_figures.py:416:62 cmp Lt->LtE   _DIRECTION[word] < 0  ->  _DIRECTION[word] <= 0
+verify_figures.py:416:64 int 0->1   0  ->  1
+verify_figures.py:438:68 cmp Lt->LtE   _DIRECTION[word] < 0  ->  _DIRECTION[word] <= 0
+verify_figures.py:438:70 int 0->1   0  ->  1
+verify_figures.py:505:59 elem delete-1   (f"{figure.text} to {after.text}", None)  ->  (f"{figure.text} to {after.text}",)
+verify_figures.py:518:24 elem delete-1   (words, None)  ->  (words,)
+verify_gates.py:73:7 cond if-True   sentence.action in _MENDING_ACTIONS  ->  True
+verify_gates.py:115:23 cmp Lt->LtE   view.n < N_MIN  ->  view.n <= N_MIN
+verify_reasons.py:88:88 bool True->False   True  ->  False
+verify_reasons.py:97:18 bool True->False   True  ->  False
+verify_reasons.py:133:39 cond ifexp-True   sentence.event  ->  True
+verify_reasons.py:340:15 return return-None   return "statement"  ->  return None
+```
+
+**Unreachable: the changed line runs only under a guard that no entry point of the package can make true.** (71 changes.)
+
+```text
+cohorts.py:362:7 cond if-False   now is None or week_earlier is None  ->  False
+cohorts.py:362:19 boolop Or->And   now is None or week_earlier is None  ->  now is None and week_earlier is None
+cohorts.py:363:15 bool False->True   False  ->  True
+cohorts.py:363:15 return return-None   return False  ->  return None
+cohorts.py:460:88 bool False->True   False  ->  True
+cohorts.py:479:88 bool False->True   False  ->  True
+computed_table.py:232:40 cond ifexp-True   computed.movements  ->  True
+decompose.py:234:78 bool True->False   True  ->  False
+decompose.py:474:84 bool True->False   True  ->  False
+decompose.py:616:81 bool True->False   True  ->  False
+diagnose.py:600:71 bool True->False   True  ->  False
+gates.py:743:72 cond ifexp-True   unseen  ->  True
+hypotheses.py:270:42 cond ifexp-True   brief  ->  True
+hypotheses.py:276:69 cond ifexp-True   read.detail  ->  True
+hypotheses.py:636:8 elem delete-0   { "rate_before", "rate_from", "change_pp", "low", "high", "interval...  ->  { "rate_from", "change_pp", "low", "high", "interval_level", "days_...
+hypotheses.py:637:8 elem delete-1   { "rate_before", "rate_from", "change_pp", "low", "high", "interval...  ->  { "rate_before", "change_pp", "low", "high", "interval_level", "day...
+hypotheses.py:638:8 elem delete-2   { "rate_before", "rate_from", "change_pp", "low", "high", "interval...  ->  { "rate_before", "rate_from", "low", "high", "interval_level", "day...
+hypotheses.py:639:8 elem delete-3   { "rate_before", "rate_from", "change_pp", "low", "high", "interval...  ->  { "rate_before", "rate_from", "change_pp", "high", "interval_level"...
+hypotheses.py:640:8 elem delete-4   { "rate_before", "rate_from", "change_pp", "low", "high", "interval...  ->  { "rate_before", "rate_from", "change_pp", "low", "interval_level",...
+hypotheses.py:641:8 elem delete-5   { "rate_before", "rate_from", "change_pp", "low", "high", "interval...  ->  { "rate_before", "rate_from", "change_pp", "low", "high", "days_eac...
+hypotheses.py:641:24 elem delete-6   { "rate_before", "rate_from", "change_pp", "low", "high", "interval...  ->  { "rate_before", "rate_from", "change_pp", "low", "high", "interval...
+inputs.py:86:18 bool True->False   True  ->  False
+inputs.py:100:18 bool True->False   True  ->  False
+locations.py:57:18 bool True->False   True  ->  False
+locations.py:57:32 bool True->False   True  ->  False
+locations.py:65:18 bool True->False   True  ->  False
+locations.py:65:32 bool True->False   True  ->  False
+parameters.py:35:18 bool True->False   True  ->  False
+premise.py:84:18 bool True->False   True  ->  False
+premise.py:84:32 bool True->False   True  ->  False
+premise.py:96:18 bool True->False   True  ->  False
+premise.py:96:32 bool True->False   True  ->  False
+problems.py:23:18 bool True->False   True  ->  False
+problems.py:23:32 bool True->False   True  ->  False
+problems.py:42:18 bool True->False   True  ->  False
+problems.py:42:32 bool True->False   True  ->  False
+quality.py:249:38 cond ifexp-True   header.retention  ->  True
+quality.py:249:60 int 1->0   1  ->  0
+quality.py:344:59 elem delete-0   (1, 7, 30)  ->  (7, 30)
+quality.py:344:59 int 1->0   1  ->  0
+quality.py:344:63 elem delete-2   (1, 7, 30)  ->  (1, 7)
+quality.py:387:36 cond ifexp-False   table.cohort_grain == "week"  ->  False
+quality.py:387:36 cond ifexp-True   table.cohort_grain == "week"  ->  True
+quality.py:387:55 cmp Eq->NotEq   table.cohort_grain == "week"  ->  table.cohort_grain != "week"
+quality.py:387:63 str append-X   "week"  ->  "weekX"
+readers/breakdown.py:76:49 bool True->False   True  ->  False
+readers/changelog.py:24:18 bool True->False   True  ->  False
+readers/changelog.py:24:32 bool True->False   True  ->  False
+readers/changelog.py:40:18 bool True->False   True  ->  False
+readers/changelog.py:40:32 bool True->False   True  ->  False
+readers/changelog.py:81:49 bool True->False   True  ->  False
+readers/retention.py:77:50 bool True->False   True  ->  False
+report.py:107:32 bool True->False   True  ->  False
+report.py:146:22 cond ifexp-False   diagnosis.gates is None  ->  False
+report.py:237:11 bool False->True   False  ->  True
+report.py:255:7 cond if-True   sentence.section == "recommendations"  ->  True
+report.py:557:51 bool True->False   True  ->  False
+tables.py:884:64 int 4->5   4  ->  5
+tables.py:971:55 cond ifexp-True   detail  ->  True
+verify.py:49:18 bool True->False   True  ->  False
+verify.py:49:32 bool True->False   True  ->  False
+verify_binding.py:246:58 cmp Gt->GtE   len(fields) > 2  ->  len(fields) >= 2
+verify_binding.py:246:60 int 2->3   2  ->  3
+verify_binding.py:896:8 call pass   found.sort(key=lambda c: c.keys.get("metric") != self.sentence.metric)  ->  pass
+verify_binding.py:896:54 cmp NotEq->Eq   c.keys.get("metric") != self.sentence.metric  ->  c.keys.get("metric") == self.sentence.metric
+verify_binding.py:1200:20 cond ifexp-False   event is None  ->  False
+verify_claims.py:756:35 elem delete-1   ("provisional", "not_yet_observable")  ->  ("provisional",)
+verify_claims.py:914:61 elem delete-0   (None, float(match[stat]))  ->  (float(match[stat]),)
+verify_figures.py:316:58 int 1->0   1  ->  0
+verify_gates.py:113:51 cond comp-False   c.action == "provide_data"  ->  False
+verify_gates.py:113:76 str append-X   "provide_data"  ->  "provide_dataX"
+```
+
+**Unpinned text: a sentence of the prompt that the command sends to a model, which no test reads on purpose.** (4 changes.)
+
+```text
+figures.py:572:29 int 40->41   40  ->  41
+figures.py:577:25 int 40->41   40  ->  41
+repair.py:34:8 call pass   super().__init__("; ".join(violations))  ->  pass
+tables.py:748:23 cond ifexp-True   len(extra) == 1  ->  True
+```
+
+**Gap with no test: behaviour that no test executes, left untested because a test could only pin a detail that the contract does not fix.** (12 changes.)
+
+```text
+decompose.py:350:66 cond comp-True   key == "all"  ->  True
+premise.py:46:8 elem delete-0   [ "You read one brief that a person wrote about a metric that moved...  ->  [ "The brief is given in one data block, one line for each paragrap...
+premise.py:57:8 elem delete-3   [ "You read one brief that a person wrote about a metric that moved...  ->  [ "You read one brief that a person wrote about a metric that moved...
+quality.py:256:11 cond comp-False   cell.dim is None and cell.age == age and (cell.cohort_start, cell.c...  ->  False
+quality.py:256:70 elem delete-1   (cell.cohort_start, cell.cohort_end)  ->  (cell.cohort_start,)
+tables.py:615:32 cond ifexp-False   crossed  ->  False
+tables.py:725:15 return return-None   return []  ->  return None
+tables.py:810:15 return return-None   return []  ->  return None
+tables.py:897:15 return return-None   return []  ->  return None
+verify_binding.py:1264:58 int 30->31   30  ->  31
+verify_binding.py:1292:72 int 30->31   30  ->  31
+verify_binding.py:1309:48 int 30->31   30  ->  31
+```
+
+**Gap with no test: a flag of a record class (`frozen`, `kw_only`, `slots`) changed; what it changes is the error of an assignment that nothing in the package makes.** (20 changes.)
+
+```text
+diagnose.py:104:18 bool True->False   True  ->  False
+diagnose.py:104:32 bool True->False   True  ->  False
+diagnose.py:115:18 bool True->False   True  ->  False
+diagnose.py:115:32 bool True->False   True  ->  False
+diagnose.py:124:18 bool True->False   True  ->  False
+diagnose.py:124:32 bool True->False   True  ->  False
+draft.py:123:18 bool True->False   True  ->  False
+draft.py:179:18 bool True->False   True  ->  False
+draft.py:191:18 bool True->False   True  ->  False
+draft.py:220:18 bool True->False   True  ->  False
+draft.py:235:18 bool True->False   True  ->  False
+draft.py:243:18 bool True->False   True  ->  False
+ledger.py:63:18 bool True->False   True  ->  False
+ledger.py:80:18 bool True->False   True  ->  False
+repair.py:38:18 bool True->False   True  ->  False
+repair.py:38:32 bool True->False   True  ->  False
+repair.py:48:18 bool True->False   True  ->  False
+repair.py:48:32 bool True->False   True  ->  False
+repair.py:56:18 bool True->False   True  ->  False
+repair.py:56:32 bool True->False   True  ->  False
+```

@@ -765,14 +765,14 @@
       "12-for-the-owner",
       "60-evidence"
     ],
-    "value": 4487
+    "value": 4698
   },
   "gate_seconds": {
     "how": "pytest line of the newest gate output",
     "parts": [
       "60-evidence"
     ],
-    "value": 168.98
+    "value": 235.82
   },
   "gate_seeds": {
     "how": "tests/test_gate_seeds.py SEEDS, read with ast from the built tree",
@@ -932,6 +932,270 @@
       "12-for-the-owner"
     ],
     "value": 6
+  },
+  "mrun_dropped": {
+    "how": "changes left out by the limit on one line (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 1245
+  },
+  "mrun_equivalent": {
+    "how": "survivors judged equivalent (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table",
+      "80-not-verified"
+    ],
+    "value": 286
+  },
+  "mrun_equivalent_text": {
+    "how": "survivors judged equivalent (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 286
+  },
+  "mrun_error": {
+    "how": "changes after which the selected test files could not be imported (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table",
+      "80-not-verified"
+    ],
+    "value": 81
+  },
+  "mrun_evidence_other": {
+    "how": "other gaps left without a test (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 12
+  },
+  "mrun_gap_format": {
+    "how": "gaps of severity format (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 63
+  },
+  "mrun_gap_minor": {
+    "how": "gaps of severity minor (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 81
+  },
+  "mrun_gap_result": {
+    "how": "gaps of severity result (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 161
+  },
+  "mrun_gaps": {
+    "how": "survivors judged a gap (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 305
+  },
+  "mrun_gaps_left": {
+    "how": "gaps with no test (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 32
+  },
+  "mrun_gaps_left_text": {
+    "how": "gaps with no test (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 32
+  },
+  "mrun_generated": {
+    "how": "changes the tool generated (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 12380
+  },
+  "mrun_killed": {
+    "how": "changes killed by a test (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 10385
+  },
+  "mrun_left": {
+    "how": "survivors with no test after the pins (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table",
+      "80-not-verified"
+    ],
+    "value": 393
+  },
+  "mrun_modules": {
+    "how": "modules of the package with at least one change (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 42
+  },
+  "mrun_pin_files": {
+    "how": "test files tests/test_pins_*.py of the built tree (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 24
+  },
+  "mrun_pin_tests": {
+    "how": "tests collected in those files (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 211
+  },
+  "mrun_pinned": {
+    "how": "gaps that a test of the pin files kills (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 273
+  },
+  "mrun_pinned_format": {
+    "how": "pinned gaps of severity format (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 62
+  },
+  "mrun_pinned_minor": {
+    "how": "pinned gaps of severity minor (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 50
+  },
+  "mrun_pinned_result": {
+    "how": "pinned gaps of severity result (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 161
+  },
+  "mrun_pinned_text": {
+    "how": "gaps pinned by a test (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 273
+  },
+  "mrun_record_all": {
+    "how": "survivors on the line of a record class with frozen, kw_only or slots (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 152
+  },
+  "mrun_record_equivalent": {
+    "how": "of those, judged equivalent (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 110
+  },
+  "mrun_record_gap": {
+    "how": "gaps left without a test on the line of a record flag (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 20
+  },
+  "mrun_record_unreachable": {
+    "how": "of those, judged unreachable (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 22
+  },
+  "mrun_recorded": {
+    "how": "changes recorded (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table",
+      "80-not-verified"
+    ],
+    "value": 11135
+  },
+  "mrun_share_loose_after": {
+    "how": "(killed + pinned + time-out + error) / recorded, in percent (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 96.5
+  },
+  "mrun_share_strict_after": {
+    "how": "(killed + pinned) / recorded, in percent (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 95.7
+  },
+  "mrun_share_strict_before": {
+    "how": "killed / recorded, in percent (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 93.3
+  },
+  "mrun_suite_killed": {
+    "how": "changes killed by a whole-suite run on a line that no selected test reaches (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 7
+  },
+  "mrun_survivors": {
+    "how": "changes that no selected test refused, each then run against the whole suite (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 666
+  },
+  "mrun_timeout": {
+    "how": "changes that made the selected tests run into the time limit (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table",
+      "80-not-verified"
+    ],
+    "value": 3
+  },
+  "mrun_unpinned_text": {
+    "how": "survivors judged unpinned text (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 4
+  },
+  "mrun_unpinned_text_text": {
+    "how": "survivors judged unpinned text (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 4
+  },
+  "mrun_unreachable": {
+    "how": "survivors judged unreachable (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 71
+  },
+  "mrun_unreachable_text": {
+    "how": "survivors judged unreachable (data/mutation_run.json)",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 71
   },
   "mut_t00_not": {
     "how": "entries of work/T00/mutations.json with caught false",
@@ -1884,7 +2148,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": "4487 passed in 168.98s (0:02:48)"
+    "value": "4698 passed in 235.82s (0:03:55)"
   },
   "pytest_version": {
     "how": "pytest of the measurement",
@@ -1984,7 +2248,7 @@
       "22-executor",
       "40-how-to-review"
     ],
-    "value": 116619
+    "value": 119651
   },
   "quotes_superseded": {
     "how": "file blocks that a later file block of the same path replaces or a later Delete line removes",
@@ -2282,7 +2546,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": 123610
+    "value": 126756
   },
   "sections_count": {
     "how": "rows of the table of contract 7.2",
@@ -2356,7 +2620,7 @@
       "12-for-the-owner",
       "20-environment"
     ],
-    "value": 169
+    "value": 236
   },
   "superseded_lines": {
     "how": "body lines of the file blocks that a later block of the same path replaces or a later Delete line removes",
@@ -2370,7 +2634,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": 51
+    "value": 50
   },
   "swap_failed": {
     "how": "the re-base rules, decision on the ledger (trial of option B in a copy of the tree)",
@@ -2485,7 +2749,7 @@
       "12-for-the-owner",
       "60-evidence"
     ],
-    "value": 77
+    "value": 101
   },
   "test_py_lines": {
     "how": "newlines in those files (wc -l)",
@@ -2493,7 +2757,7 @@
       "12-for-the-owner",
       "60-evidence"
     ],
-    "value": 29769
+    "value": 32801
   },
   "tests_changed_tasks": {
     "how": "tasks whose section quotes again, from an earlier section, a file under analyst-iv-diagnose/tests/",
@@ -2510,21 +2774,21 @@
       "30-index",
       "60-evidence"
     ],
-    "value": 4487
+    "value": 4698
   },
   "tests_final_fewer": {
     "how": "tasks whose own test files collect fewer cases in the finished tree than their record says",
     "parts": [
       "30-index"
     ],
-    "value": 9
+    "value": 8
   },
   "tests_final_more": {
     "how": "tasks whose own test files collect more cases in the finished tree than their record says",
     "parts": [
       "30-index"
     ],
-    "value": 8
+    "value": 9
   },
   "tests_index_sum": {
     "how": "sum of collected_tests of the result records",

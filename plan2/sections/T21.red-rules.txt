@@ -76,4 +76,4 @@ FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:4:D12-closed-fail]
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:5:D12-closed-fail]
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:7:D18-agreement-fail]
-5 failed, 2 passed, 41 deselected in 21.03s
+5 failed, 2 passed, 48 deselected in 21.03s

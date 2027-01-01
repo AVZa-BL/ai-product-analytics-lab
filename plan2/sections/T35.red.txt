@@ -116,4 +116,4 @@ FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:15:D16-order-pass]
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:17:D16-order-fail]
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:14:D16-campaigns-pass]
-57 failed, 38 passed, 129 deselected in 66.26s
+57 failed, 38 passed, 136 deselected in 66.26s

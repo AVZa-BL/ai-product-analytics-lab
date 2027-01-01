@@ -1,0 +1,1405 @@
+## Task T05 — Breakdown reader and the four live data checks
+
+**Why.** The data checks decide whether a number may be printed at all, so they are built before anything that makes a number, and they are built on the table as its sender wrote it. `readers/breakdown.py` types the rows of an additive table (one `value` column, any number of dimension columns, and a row with `(total)` in every dimension column for the whole) as exact fractions, and keeps everything as found: a day with no rows, a row written twice and a cell that one period has and another lacks stay in `Breakdown.rows`, in the order of the file, because the check that judges them can only see a hole that the reader did not repair. `quality.py` holds the seven data checks in their one order, the one table that says what a failed check withholds and which action it allows, and the four checks that can run now: `window_shape` (a question about the windows, never a state: inside `run_checks` it is `passed`, because the windows are built before the checks run), `partial_window` (the last day of the current window is complete only if the export says so), `rows_complete` (no period missing between the first and the last, no row twice, every cell in every period, history included) and `parts_sum_to_total` (the cells of each period add up to its `(total)` row, exactly). The other three exist from the first run as `not_checkable`, each with its reason and the input that would make it checkable, so that a run never has fewer than seven checks. The risk is a hole that lets a number through, or a table that is repaired or guessed silently: a missing day would lower a window's total without a word, a row counted twice would give a segment more than its share, and a float would turn 0.1 and 0.2 into a total that is not 0.3. So the holes of the tests are cut from the case's own table (a day, a row, a cell and a total row taken out), every sentence that a check says is typed by hand, and the table of what a failure withholds is typed again in the test, row by row: later tasks add rows to that one table and never a second table, and `late_arriving_data` stays `not_checkable` in every run (design 4, 9, 10, 11 and 12, contract 2.3, 3.5, 4.1 and 6).
+
+**Files.**
+- Create: `analyst-iv-diagnose/tests/test_breakdown.py`, `analyst-iv-diagnose/tests/test_quality.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/readers/breakdown.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py`
+- Derived from slice 1's plan tree: nothing (both modules are new)
+- Modify: nothing
+
+**Depends on.** T00 (the package and its environment, and the guard of `tests/conftest.py`, which keeps every test of this task off the network), T01 (`tests/case_data.py`: `file_set("A")` writes the files of the case into a temporary folder once per test process, which takes some twenty seconds, and gives their paths; the tests read the case's header and its breakdown from there and keep no copy of either), T02 (`errors.py`: `InputError`; `readers/table.py`: `read_table` and `Table`, through which every table of these tests is read) and T04 (`problems.py`: `Question`; `periods.py` and `header.py`: `parse_day`, `parse_period`, `parse_instant`, `DateRange`, `Windows`, `build_windows`, `Header` and `read_header`).
+
+### Step 1 — write the failing tests
+
+The two files hold 15 tests and 78 rows (a row is one case of a parametrized test, and a test with no parameters is one row). The case's own files are the fixture of the first run: its breakdown (490 rows, 98 days of four crossed cells and the total row of the day) is read whole, and the holes are cut from it, one at a time (a day taken out, a row written twice, a cell taken out, a total row taken out), so that each hole is a hole in a table that is otherwise whole and passes. Every other table is small and written in the test, and every sentence that a check is expected to say is typed by hand, apart from the code. The three unit cases of the task are rows: a tracking gap is the missing period of the hole fixtures, a partial last day is the `data_through` that is a minute short of midnight at the end of the last day, and windows that do not compare are the rows of the test of `window_shape`. A character that is not ASCII is written as an escape, so that it can be seen. Nothing here needs the network, a key or a model.
+
+| Test | Guards | Missed without it |
+| --- | --- | --- |
+| `test_the_case_breakdown_is_read_whole` | The case's table read as the task states it: additive, grain `day`, dimensions `platform` and `country`, 490 rows, 98 distinct days from 2026-08-24 to 2026-11-29, the first row written out in full (iOS in the US, 2,292, at row 2) and the last (the total row of 2026-11-29, 5,201, at row 491), and a total row found. | The reference figures of the real file, which no small table states: a read that loses or adds a row of a long file, or numbers its rows from another start. (Every change that it refuses is refused by another test too: it stays for the figures, see Step 5.) |
+| `test_rows_are_typed_exactly_and_kept_as_found` (2 rows) | A table of days that is out of order, has a day with no rows, holds one row twice with two values (`0.1` and `12.50`, read as the exact fractions 1/10 and 25/2), lacks a cell, has a marginal row, a negative value, a leading zero (`007` is 7) and a zero; and a table of two ISO weeks, which gives the grain `week` and the periods as their text. Rows keep the order of the file and their row numbers (the header is row 1), and the periods are distinct and earliest first. | A table that is sorted, joined, filled or de-duplicated while it is read, a value that is a float, a sign or a leading zero that is lost, a week turned into a date, a row number that starts at another place: each of them hides a hole from `rows_complete`. A hole refused at the door, so that the run stops with a refusal where the report should say `fix_tracking`. |
+| `test_a_total_row_has_total_in_every_dimension_column` (3 rows) | A table has a total row only when one row has `(total)` in every dimension column: a row of two totals is one; `(total)` in one of two columns is a marginal row and is not; a table with no dimension column has none. | A marginal row (all of iOS) taken for the total of the day, so that the parts are compared with a part; a table with no dimension column that reports a total. |
+| `test_a_value_outside_the_number_grammar_is_refused` (14 rows) | The grammar of a number, `[0-9]+(\.[0-9]+)?` with one leading `-`, and the exact sentence of each refusal, `<file>: row 2, column value: <cell> <reason>`: `1e3`, `+5`, `5.`, `.5`, `1/2`, `1_000`, a digit of another script, two minus signs, a trailing minus, a number in parentheses, a word and an empty cell (shown as `(empty)`) are `is not a number`; `1,5` and `1,234` are `uses a decimal comma; write it with a point`. | Python's own reader of numbers, which takes seven of these forms (`1e3`, `+5`, `5.`, `.5`, `1/2`, `1_000` and the digits of other scripts) and gives a number that the sender did not write; a bad cell that is repaired instead of refused (a thousands comma dropped, parentheses read as a loss, a word read as zero); an empty cell read as zero. |
+| `test_a_period_that_is_not_one_iso_grain_is_refused` (6 rows) | A period is an ISO date or an ISO week, and the first row sets the grain for the file: a date that does not exist, a date written with slashes, a range that is a whole week as a range, and an empty cell are `is not an ISO date (2026-11-23) or an ISO week (2026-W48)`; a week among days and a day among weeks are refused at the row of the second kind with `one grain only`. | A table of two grains read and compared as one (a week set against a day), a date in another form read, a range of seven days from a Monday read as a week, an empty period read. |
+| `test_columns_that_make_no_breakdown_are_refused` (11 rows) | The columns that make no breakdown are refused whole, each in its own words: no `period` column; no `value` column and no numerator and denominator; a numerator alone and a denominator alone; a value beside a numerator, and beside both; and a dimension that is a reserved name in another case (`Period`, `Value`, `Numerator`, `Denominator`, `Step`), at `row 1, column <name>`. | A table with nothing to read (no period, no value) let through; a half pair, a numerator without a denominator, taken for a ratio table; a value read beside a pair, as if one of them were not there; a dimension called `Value` that is let through to collide with the value column. |
+| `test_several_bad_cells_are_counted_and_the_first_is_named` | Three bad cells in two rows: the refusal is `<file>: 3 cell(s) cannot be read; first: <the first problem>`, and the three problems are kept on the error in the order of the file (a period and a value of one row, then a value). | A refusal that stops at the first cell, counts rows for cells, or keeps the problems nowhere, so that the sender fixes one cell per run. |
+| `test_the_case_gives_three_passed_four_not_checkable_and_none_failed` | The seven checks of the case, in the order of `CHECK_NAMES`, each with its state, its reason and the input it needs: `window_shape`, `rows_complete` and `parts_sum_to_total` passed (no reason, nothing needed); `partial_window` not checkable because the header gives no `data_through`; and the three constant checks not checkable, each with its reason (`no input of version 1 carries ingestion times`, `no change log was given`, `no players file was given`) and the input that would make it checkable. No check withholds a family or allows an action. | The reference state of the case (3 passed, 0 failed, 4 not checkable), which every later report reads: a check missing or out of order, a reason or a need in other words, a false alarm on the case's own table that would withhold every number of the case. |
+| `test_one_row_of_the_names_and_the_withholds_table` (7 rows) | One row per check of the one table, typed again by hand: its short name, the windows that a failure withholds (`none`, `W1`, `every`), the families (the nine entry families, the nine and `lifecycle` for the partial window, none, or `lifecycle` for the players tie-out) and the action it allows (`rerun_when_complete` for a partial window, `fix_tracking` for the rows, the sums, the change and the players, `provide_data` for late data, none for the window shape). | A failed check that withholds the wrong windows or families (a partial window that withholds the earlier pair too, a change in definition that withholds entries, late data that fails closed) or allows another action; a short name that is written another way, which a later action quotes. |
+| `test_a_hole_in_the_table_fails_its_check_and_withholds_every_family` (4 rows) | The four holes cut from the case's table: a missing period (2026-10-10), a row written twice (iOS in the US on 2026-11-25, at row 468 against first at row 467), a cell absent from one period (Android in the rest of the world on 2026-11-20) and a total row absent from one (2026-10-12). `rows_complete` fails in each, with the sentence that names the first hole; `parts_sum_to_total` fails with it where the cells no longer add up to the total row (the repeat, the absent cell) and does not fail where a day has no total row to compare with; no other check fails; each failure withholds the nine families, needs the input that it names and allows `fix_tracking`. | A hole that lets a number through: a missing day, a row counted twice, a cell present in one period only, each read as a table that is whole; a failure that withholds nothing or the wrong families; a sum that fails for a day that has no total row, so that one hole is reported twice. |
+| `test_rows_complete_judges_periods_repeats_and_cells` (5 rows) | `rows_complete` on small tables: a table that is whole, in any order of its rows, passes; a week missing across the turn of a year (2024-W52, then 2025-W02, so no rows for 2025-W01); a cell that starts late and one that stops early (two holes); a row three times before an absent cell (three holes, the repeat named first, with the row of the repeat and of the first); and three missing days, a repeat and a cell absent in two periods (6 holes, the first gap named). | Holes counted or named wrongly: a week of the ISO year counted with the calendar year, a repeat that is named after an absent cell, a count that forgets a repeat or counts a cell that is absent twice once; a table whose rows are not in the order of the days that fails. |
+| `test_parts_sum_to_total_compares_each_period_exactly` (4 rows) | `parts_sum_to_total` on small tables: parts that add up in decimals (0.1 and 0.2 against 0.3) pass; a total a thousandth apart fails; three periods that differ are counted and the earliest is named (`the parts of 3 periods do not sum to the (total) row; first: 2026-11-23`), each compared with its own total; a table with no total row is not checkable (`the breakdown has no (total) row`). | A sum of floats, which would fail a good table; a tolerance that lets a small difference through; a total compared with the parts of the whole table; a table with no total row that passes or fails instead of saying that it cannot be checked. |
+| `test_partial_window_needs_the_day_after_the_last_day` (7 rows) | The boundary of `partial_window`: it fails when `as_of` is not after the last day of the current window (before it, or on it, whatever `data_through` says); it is not checkable when no `data_through` is given; it fails when `data_through` is a minute short of midnight at the end of the last day; it passes at exactly that midnight and after it. | A last day that is half empty counted as complete, an export made on the last day let through, an off-by-one at midnight, a `data_through` that is never compared, a check that passes when it cannot know. |
+| `test_window_shape_gives_a_question_for_each_mismatch` (9 rows) | The questions about the shape of the windows (kind `data`, at `header.current`, `header.base` or `header.basis`): none for a week with the week before it and for a day with the day a week before it; one for each window that is neither 7 days nor 1 day (two windows of five days; a base of six days), and then no other; one for a base that is not the current window shifted back 7 days (a day late, a day against a week); one for a basis that does not agree with the length of the current window; both when both are wrong; and a window at the start of the calendar, which cannot be shifted back, gives a question and no exception. Each row also ties the questions to `build_windows`: it gives nothing exactly when there is a question. | Windows that set a day against a day of another weekday, or a week against a day, compared without a word; a window of five or six days let through; a calendar overflow that escapes as an exception; the two functions of the run that disagree on whether the windows can be built, so that a run with no windows stops with no question to ask. |
+| `test_a_check_whose_input_is_not_there_cannot_be_run` (3 rows) | With no breakdown, `rows_complete` and `parts_sum_to_total` are not checkable (`no breakdown was given`); a change log that is given and holds nothing is not checkable (`the change log holds no such row that meets the windows; the log may be incomplete`); none withholds a family or allows an action. | A table that was never given and reads as whole (a run with no breakdown whose numbers print as checked) or as failed (everything withheld for a file nobody sent); a log that was given and no log in the same words. |
+
+<!-- file: analyst-iv-diagnose/tests/test_breakdown.py -->
+```python
+"""The breakdown reader: what a row becomes, what it keeps as found and what it refuses.
+
+The case's own breakdown is the fixture of the reading. The tables that hold holes (a missing day, a
+repeated row, an absent cell) and every refusal are small tables written here, so that each
+expected value is typed by hand, apart from the code.
+"""
+
+from datetime import date
+from fractions import Fraction
+
+import pytest
+
+from analyst_iv_diagnose.errors import InputError
+from analyst_iv_diagnose.header import read_header
+from analyst_iv_diagnose.readers.breakdown import Breakdown, Row, read_breakdown
+from analyst_iv_diagnose.readers.table import read_table
+from tests.case_data import file_set
+
+NAME = "breakdown.csv"
+HEADER = read_header(
+    "metric: Daily active players\n"
+    "definition: distinct players with a session on a UTC day, per day\n"
+    "current: 2026-11-23..2026-11-29\n"
+    "base: 2026-11-16..2026-11-22\n"
+    "basis: week_over_week\n"
+    "aggregation: sum\n"
+    "as_of: 2026-12-01\n"
+    "time_zone: UTC\n",
+    source="header.md",
+    flags={},
+).header
+PERIOD_WORDS = "an ISO date (2026-11-23) or an ISO week (2026-W48)"
+NOT_A_NUMBER = "is not a number"
+DECIMAL_COMMA = "uses a decimal comma; write it with a point"
+
+
+def read(text: str) -> Breakdown:
+    return read_breakdown(read_table(NAME, text.encode()), HEADER)
+
+
+def refusal(text: str) -> InputError:
+    with pytest.raises(InputError) as caught:
+        read(text)
+    return caught.value
+
+
+def row(period, dims, value, line) -> Row:
+    return Row(
+        period=period,
+        dims=dims,
+        value=value,
+        numerator=None,
+        denominator=None,
+        step=None,
+        line=line,
+    )
+
+
+def test_the_case_breakdown_is_read_whole():
+    path = file_set("A")["breakdown"]
+    got = read_breakdown(read_table(path.name, path.read_bytes()), HEADER)
+
+    assert (got.kind, got.grain, got.dimensions) == ("additive", "day", ("platform", "country"))
+    # 98 days of four crossed cells and the total row of the day.
+    assert len(got.rows) == 490
+    assert got.rows[0] == row(date(2026, 8, 24), ("iOS", "US"), Fraction(2292), 2)
+    assert got.rows[-1] == row(date(2026, 11, 29), ("(total)", "(total)"), Fraction(5201), 491)
+    periods = got.periods()
+    assert (len(periods), periods[0], periods[-1]) == (98, date(2026, 8, 24), date(2026, 11, 29))
+    assert got.has_total_row()
+
+
+# Nothing is repaired, guessed or put in order: the 24th has no rows, the 25th holds iOS/US twice
+# (with two values) and no iOS/ROW, and the rows are not in the order of the days.
+DAYS = (
+    "period,platform,country,value\n"
+    "2026-11-25,iOS,US,0.1\n"
+    "2026-11-23,iOS,US,-7\n"
+    "2026-11-25,iOS,US,12.50\n"
+    "2026-11-23,iOS,ROW,007\n"
+    "2026-11-23,iOS,(total),0\n"
+)
+WEEKS = "period,platform,value\n2026-W49,iOS,6\n2026-W48,iOS,5\n"
+
+
+@pytest.mark.parametrize(
+    ("text", "expected", "periods"),
+    [
+        pytest.param(
+            DAYS,
+            Breakdown(
+                kind="additive",
+                grain="day",
+                dimensions=("platform", "country"),
+                rows=(
+                    row(date(2026, 11, 25), ("iOS", "US"), Fraction(1, 10), 2),
+                    row(date(2026, 11, 23), ("iOS", "US"), Fraction(-7), 3),
+                    row(date(2026, 11, 25), ("iOS", "US"), Fraction(25, 2), 4),
+                    row(date(2026, 11, 23), ("iOS", "ROW"), Fraction(7), 5),
+                    row(date(2026, 11, 23), ("iOS", "(total)"), Fraction(0), 6),
+                ),
+            ),
+            (date(2026, 11, 23), date(2026, 11, 25)),
+            id="days-with-a-gap-a-repeated-row-and-an-absent-cell",
+        ),
+        pytest.param(
+            WEEKS,
+            Breakdown(
+                kind="additive",
+                grain="week",
+                dimensions=("platform",),
+                rows=(
+                    row("2026-W49", ("iOS",), Fraction(6), 2),
+                    row("2026-W48", ("iOS",), Fraction(5), 3),
+                ),
+            ),
+            ("2026-W48", "2026-W49"),
+            id="weeks",
+        ),
+    ],
+)
+def test_rows_are_typed_exactly_and_kept_as_found(text, expected, periods):
+    got = read(text)
+    assert got == expected
+    assert got.periods() == periods
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        pytest.param(
+            "period,platform,country,value\n2026-11-23,iOS,US,1\n2026-11-23,(total),(total),1\n",
+            True,
+            id="a-total-row",
+        ),
+        pytest.param(
+            "period,platform,country,value\n2026-11-23,iOS,(total),1\n",
+            False,
+            id="total-in-one-column-only",
+        ),
+        pytest.param("period,value\n2026-11-23,1\n", False, id="no-dimension-column"),
+    ],
+)
+def test_a_total_row_has_total_in_every_dimension_column(text, expected):
+    assert read(text).has_total_row() is expected
+
+
+@pytest.mark.parametrize(
+    ("cell", "reason"),
+    [
+        pytest.param("1e3", NOT_A_NUMBER, id="exponent"),
+        pytest.param("+5", NOT_A_NUMBER, id="plus-sign"),
+        pytest.param("5.", NOT_A_NUMBER, id="point-and-no-decimals"),
+        pytest.param(".5", NOT_A_NUMBER, id="point-and-no-whole-part"),
+        pytest.param("1/2", NOT_A_NUMBER, id="fraction"),
+        pytest.param("1_000", NOT_A_NUMBER, id="underscore"),
+        pytest.param("\u0663", NOT_A_NUMBER, id="digit-of-another-script"),
+        pytest.param("--5", NOT_A_NUMBER, id="two-minus-signs"),
+        pytest.param("5-", NOT_A_NUMBER, id="trailing-minus"),
+        pytest.param("(5)", NOT_A_NUMBER, id="parentheses"),
+        pytest.param("abc", NOT_A_NUMBER, id="text"),
+        pytest.param("", NOT_A_NUMBER, id="empty"),
+        pytest.param("1,5", DECIMAL_COMMA, id="decimal-comma"),
+        pytest.param("1,234", DECIMAL_COMMA, id="thousands-comma"),
+    ],
+)
+def test_a_value_outside_the_number_grammar_is_refused(cell, reason):
+    text = f'period,platform,value\n2026-11-23,iOS,"{cell}"\n'
+    shown = cell or "(empty)"
+    assert str(refusal(text)) == f"{NAME}: row 2, column value: {shown} {reason}"
+
+
+@pytest.mark.parametrize(
+    ("rows", "problem"),
+    [
+        pytest.param(
+            "2026-13-45,1\n", f"row 2, column period: 2026-13-45 is not {PERIOD_WORDS}", id="no-day"
+        ),
+        pytest.param(
+            "23/11/2026,1\n",
+            f"row 2, column period: 23/11/2026 is not {PERIOD_WORDS}",
+            id="slashes",
+        ),
+        pytest.param(
+            "2026-11-23..2026-11-29,1\n",
+            f"row 2, column period: 2026-11-23..2026-11-29 is not {PERIOD_WORDS}",
+            id="a-range-that-is-a-whole-week",
+        ),
+        pytest.param(
+            ",1\n", f"row 2, column period: (empty) is not {PERIOD_WORDS}", id="empty-period"
+        ),
+        pytest.param(
+            "2026-11-23,1\n2026-W48,1\n",
+            "row 3, column period: 2026-W48 is a week but the first period is a day;"
+            " one grain only",
+            id="a-week-among-days",
+        ),
+        pytest.param(
+            "2026-W48,1\n2026-11-23,1\n",
+            "row 3, column period: 2026-11-23 is a day but the first period is a week;"
+            " one grain only",
+            id="a-day-among-weeks",
+        ),
+    ],
+)
+def test_a_period_that_is_not_one_iso_grain_is_refused(rows, problem):
+    assert str(refusal("period,value\n" + rows)) == f"{NAME}: {problem}"
+
+
+RESERVED_NAME = (
+    "row 1, column {name}: {name} is a reserved name; a dimension cannot be called period, value,"
+    " numerator, denominator or step"
+)
+
+
+@pytest.mark.parametrize(
+    ("text", "reason"),
+    [
+        pytest.param("platform,value\niOS,1\n", "has no column named period", id="no-period"),
+        pytest.param(
+            "period,platform\n2026-11-23,iOS\n",
+            "needs a value column, or numerator and denominator columns",
+            id="no-value",
+        ),
+        pytest.param(
+            "period,numerator\n2026-11-23,1\n", "needs a denominator column", id="numerator-alone"
+        ),
+        pytest.param(
+            "period,denominator\n2026-11-23,1\n", "needs a numerator column", id="denominator-alone"
+        ),
+        pytest.param(
+            "period,value,numerator\n2026-11-23,1,1\n",
+            "needs a denominator column",
+            id="value-and-numerator",
+        ),
+        pytest.param(
+            "period,value,numerator,denominator\n2026-11-23,1,1,1\n",
+            "cannot use a value column with numerator and denominator columns",
+            id="value-and-both",
+        ),
+        *(
+            pytest.param(
+                f"period,{name},value\n2026-11-23,x,1\n",
+                RESERVED_NAME.format(name=name),
+                id=f"dimension-called-{name}",
+            )
+            for name in ("Period", "Value", "Numerator", "Denominator", "Step")
+        ),
+    ],
+)
+def test_columns_that_make_no_breakdown_are_refused(text, reason):
+    assert str(refusal(text)) == f"{NAME}: {reason}"
+
+
+def test_several_bad_cells_are_counted_and_the_first_is_named():
+    text = "period,platform,value\n2026-11-23x,iOS,1x\n2026-11-24,iOS,2\n2026-11-25,iOS,y\n"
+    problems = [
+        f"{NAME}: row 2, column period: 2026-11-23x is not {PERIOD_WORDS}",
+        f"{NAME}: row 2, column value: 1x {NOT_A_NUMBER}",
+        f"{NAME}: row 4, column value: y {NOT_A_NUMBER}",
+    ]
+    error = refusal(text)
+    assert str(error) == f"{NAME}: 3 cell(s) cannot be read; first: {problems[0]}"
+    assert error.problems == tuple(problems)
+```
+
+<!-- file: analyst-iv-diagnose/tests/test_quality.py -->
+```python
+"""The data checks: what the four live ones say, what the three constant ones say, and the one
+table that decides what a failed check withholds.
+
+The case's own files are the fixture of the first run; the holes of the hole fixtures are cut from
+its breakdown, and the small tables that follow are written here, with every expected sentence typed
+by hand, apart from the code.
+"""
+
+from dataclasses import replace
+from datetime import date
+
+import pytest
+
+from analyst_iv_diagnose.header import read_header
+from analyst_iv_diagnose.periods import DateRange, build_windows
+from analyst_iv_diagnose.quality import (
+    CHECK_NAMES,
+    SHORT_NAMES,
+    WITHHOLDS,
+    Withhold,
+    run_checks,
+    window_shape_questions,
+)
+from analyst_iv_diagnose.readers.breakdown import read_breakdown
+from analyst_iv_diagnose.readers.table import read_table
+from tests.case_data import file_set
+
+EVERY_FAMILY = (
+    "movement",
+    "split",
+    "funnel",
+    "range",
+    "relation",
+    "candidates",
+    "installs",
+    "retention",
+    "contrast",
+)
+PARTIAL_FAMILY = (*EVERY_FAMILY, "lifecycle")  # what a failed partial window withholds
+THE_TABLES = "the tables"
+A_TOTAL_ROW = "a (total) row in the breakdown"
+A_DATA_THROUGH = "data_through in the header"
+NO_DATA_THROUGH = (
+    "data_through is not given: date arithmetic alone cannot show that the last day is complete"
+)
+
+
+@pytest.fixture(scope="module")
+def header():
+    path = file_set("A")["header"]
+    return read_header(path.read_text(), source=path.name, flags={}).header
+
+
+@pytest.fixture(scope="module")
+def windows(header):
+    return build_windows(header.current, header.base, header.basis)
+
+
+@pytest.fixture(scope="module")
+def case_lines():
+    return file_set("A")["breakdown"].read_text().splitlines()
+
+
+@pytest.fixture(scope="module")
+def case_table(header, case_lines):
+    return table("\n".join(case_lines) + "\n", header)
+
+
+def table(text, header):
+    return read_breakdown(read_table("breakdown.csv", text.encode()), header)
+
+
+def named(checks):
+    return {check.name: check for check in checks}
+
+
+def consequence(state, needs, action, families=EVERY_FAMILY):
+    """What a check holds beside its words: the families a failure withholds, the action it
+    allows, and the input that would make it checkable (none once it has passed)."""
+    return {
+        "passed": ((), None, ""),
+        "not_checkable": ((), None, needs),
+        "failed": (families, action, needs),
+    }[state]
+
+
+CASE_CHECKS = [
+    ("window_shape", "passed", "", ""),
+    (
+        "partial_window",
+        "not_checkable",
+        NO_DATA_THROUGH,
+        A_DATA_THROUGH,
+    ),
+    ("rows_complete", "passed", "", ""),
+    ("parts_sum_to_total", "passed", "", ""),
+    (
+        "late_arriving_data",
+        "not_checkable",
+        "no input of version 1 carries ingestion times",
+        "ingestion times or an earlier export",
+    ),
+    (
+        "definition_or_tracking_change",
+        "not_checkable",
+        "no change log was given",
+        "a definition_change or tracking_change row in the change log",
+    ),
+    (
+        "players_tie_out",
+        "not_checkable",
+        "no players file was given",
+        "a players file and a matching breakdown",
+    ),
+]
+
+
+def test_the_case_gives_three_passed_four_not_checkable_and_none_failed(
+    header, windows, case_table
+):
+    checks = run_checks(header, windows, case_table)
+
+    assert tuple(name for name, *_ in CASE_CHECKS) == CHECK_NAMES
+    assert [(c.name, c.state, c.reason, c.needs) for c in checks] == CASE_CHECKS
+    assert all(c.withholds == () and c.action is None for c in checks)
+
+
+# Per check: its short name, then what its failure withholds (the windows, the families) and the
+# action it allows. The table is typed again here, by hand, not read from the code.
+TABLE = [
+    ("window_shape", "window shape", "none", (), None),
+    ("partial_window", "partial window", "W1", PARTIAL_FAMILY, "rerun_when_complete"),
+    ("rows_complete", "missing or duplicate rows", "every", EVERY_FAMILY, "fix_tracking"),
+    ("parts_sum_to_total", "parts sum to total", "every", EVERY_FAMILY, "fix_tracking"),
+    ("late_arriving_data", "late-arriving data", "none", (), "provide_data"),
+    ("definition_or_tracking_change", "definition or tracking change", "none", (), "fix_tracking"),
+    ("players_tie_out", "players tie-out", "every", ("lifecycle",), "fix_tracking"),
+]
+
+
+@pytest.mark.parametrize(
+    ("name", "short", "scope", "families", "action"), TABLE, ids=[row[0] for row in TABLE]
+)
+def test_one_row_of_the_names_and_the_withholds_table(name, short, scope, families, action):
+    assert SHORT_NAMES[name] == short
+    assert WITHHOLDS[name] == Withhold(windows=scope, families=families, action=action)
+
+
+def without(*prefixes):
+    return lambda lines: [line for line in lines if not line.startswith(prefixes)]
+
+
+def repeated(prefix):
+    def edit(lines):
+        out = []
+        for line in lines:
+            out += [line, line] if line.startswith(prefix) else [line]
+        return out
+
+    return edit
+
+
+# Each edit cuts one hole in the case's breakdown. The 25th of November is the 94th day, so its
+# first row is row 467 of the sheet (five rows a day, the header is row 1) and a copy is row 468.
+HOLES = [
+    pytest.param(
+        without("2026-10-10,"),
+        {
+            "rows_complete": "no rows for 2026-10-10,"
+            " between the first period 2026-08-24 and the last 2026-11-29"
+        },
+        id="a-missing-period",
+    ),
+    pytest.param(
+        repeated("2026-11-25,iOS,US,"),
+        {
+            "rows_complete": "2026-11-25 platform=iOS;country=US is repeated at row 468"
+            " (first at row 467)",
+            "parts_sum_to_total": "the parts of 2026-11-25 do not sum to the (total) row",
+        },
+        id="a-repeated-row",
+    ),
+    pytest.param(
+        without("2026-11-20,Android,ROW,"),
+        {
+            "rows_complete": "2026-11-20 has no row for platform=Android;country=ROW",
+            "parts_sum_to_total": "the parts of 2026-11-20 do not sum to the (total) row",
+        },
+        id="an-absent-cell",
+    ),
+    pytest.param(
+        without("2026-10-12,(total),(total),"),
+        {"rows_complete": "2026-10-12 has no row for (total)"},
+        id="an-absent-total-row",
+    ),
+]
+
+
+@pytest.mark.parametrize(("edit", "failed"), HOLES)
+def test_a_hole_in_the_table_fails_its_check_and_withholds_every_family(
+    header, windows, case_lines, edit, failed
+):
+    checks = named(run_checks(header, windows, table("\n".join(edit(case_lines)) + "\n", header)))
+
+    assert {name: c.reason for name, c in checks.items() if c.state == "failed"} == failed
+    needs = {"rows_complete": THE_TABLES, "parts_sum_to_total": A_TOTAL_ROW}
+    for name in failed:
+        got = (checks[name].withholds, checks[name].action, checks[name].needs)
+        assert got == consequence("failed", needs[name], "fix_tracking")
+
+
+def rows(*lines):
+    return "period,platform,value\n" + "".join(f"{line}\n" for line in lines)
+
+
+@pytest.mark.parametrize(
+    ("text", "state", "reason"),
+    [
+        pytest.param(
+            rows(
+                "2026-11-24,Android,1",
+                "2026-11-24,iOS,2",
+                "2026-11-24,(total),3",
+                "2026-11-23,Android,4",
+                "2026-11-23,iOS,5",
+                "2026-11-23,(total),9",
+            ),
+            "passed",
+            "",
+            id="complete-in-any-order",
+        ),
+        pytest.param(
+            rows("2024-W52,iOS,1", "2025-W02,iOS,2"),
+            "failed",
+            "no rows for 2025-W01, between the first period 2024-W52 and the last 2025-W02",
+            id="a-week-between-two-years",
+        ),
+        pytest.param(
+            rows(
+                "2026-11-23,iOS,1",
+                "2026-11-24,iOS,2",
+                "2026-11-24,Android,3",
+                "2026-11-25,Android,4",
+            ),
+            "failed",
+            "2 missing or duplicate rows; first: 2026-11-23 has no row for platform=Android",
+            id="a-cell-that-starts-late-and-one-that-stops-early",
+        ),
+        pytest.param(
+            rows(
+                "2026-11-23,iOS,1",
+                "2026-11-23,Android,2",
+                "2026-11-24,iOS,3",
+                "2026-11-24,iOS,3",
+                "2026-11-24,iOS,3",
+            ),
+            "failed",
+            "3 missing or duplicate rows; first: 2026-11-24 platform=iOS is repeated at row 5"
+            " (first at row 4)",
+            id="a-row-three-times-before-an-absent-cell",
+        ),
+        pytest.param(
+            rows(
+                "2026-11-23,iOS,1",
+                "2026-11-23,Android,2",
+                "2026-11-26,iOS,3",
+                "2026-11-26,iOS,3",
+                "2026-11-28,iOS,4",
+            ),
+            "failed",
+            "6 missing or duplicate rows; first: no rows for 2026-11-24,"
+            " between the first period 2026-11-23 and the last 2026-11-28",
+            id="three-gaps-a-repeat-and-a-cell-absent-twice",
+        ),
+    ],
+)
+def test_rows_complete_judges_periods_repeats_and_cells(header, windows, text, state, reason):
+    check = named(run_checks(header, windows, table(text, header)))["rows_complete"]
+
+    assert (check.state, check.reason) == (state, reason)
+    assert (check.withholds, check.action, check.needs) == consequence(
+        state, THE_TABLES, "fix_tracking"
+    )
+
+
+@pytest.mark.parametrize(
+    ("text", "state", "reason"),
+    [
+        pytest.param(
+            rows("2026-11-23,iOS,0.1", "2026-11-23,Android,0.2", "2026-11-23,(total),0.3"),
+            "passed",
+            "",
+            id="exact-decimals",
+        ),
+        pytest.param(
+            rows("2026-11-23,iOS,0.1", "2026-11-23,Android,0.2", "2026-11-23,(total),0.301"),
+            "failed",
+            "the parts of 2026-11-23 do not sum to the (total) row",
+            id="a-thousandth-apart",
+        ),
+        pytest.param(
+            rows(
+                "2026-11-23,iOS,1",
+                "2026-11-23,(total),2",
+                "2026-11-24,iOS,1",
+                "2026-11-24,(total),1",
+                "2026-11-25,iOS,1",
+                "2026-11-25,(total),3",
+                "2026-11-26,iOS,5",
+                "2026-11-26,(total),6",
+            ),
+            "failed",
+            "the parts of 3 periods do not sum to the (total) row; first: 2026-11-23",
+            id="three-periods",
+        ),
+        pytest.param(
+            rows("2026-11-23,iOS,1", "2026-11-23,Android,2"),
+            "not_checkable",
+            "the breakdown has no (total) row",
+            id="no-total-row",
+        ),
+    ],
+)
+def test_parts_sum_to_total_compares_each_period_exactly(header, windows, text, state, reason):
+    check = named(run_checks(header, windows, table(text, header)))["parts_sum_to_total"]
+
+    assert (check.state, check.reason) == (state, reason)
+    assert (check.withholds, check.action, check.needs) == consequence(
+        state, A_TOTAL_ROW, "fix_tracking"
+    )
+
+
+THE_LAST_DAY = "2026-11-29"
+
+
+@pytest.mark.parametrize(
+    ("as_of", "data_through", "state", "reason"),
+    [
+        pytest.param(
+            "2026-11-28",
+            None,
+            "failed",
+            "as_of 2026-11-28 is not after the last day 2026-11-29",
+            id="exported-before-the-last-day",
+        ),
+        pytest.param(
+            THE_LAST_DAY,
+            None,
+            "failed",
+            "as_of 2026-11-29 is not after the last day 2026-11-29",
+            id="exported-on-the-last-day",
+        ),
+        pytest.param(
+            THE_LAST_DAY,
+            "2026-11-30 00:00",
+            "failed",
+            "as_of 2026-11-29 is not after the last day 2026-11-29",
+            id="as-of-fails-whatever-data-through-says",
+        ),
+        pytest.param("2026-11-30", None, "not_checkable", NO_DATA_THROUGH, id="no-data-through"),
+        pytest.param(
+            "2026-11-30",
+            "2026-11-29 23:59",
+            "failed",
+            "data_through 2026-11-29 23:59 is before the end of the last day 2026-11-29",
+            id="a-minute-short-of-midnight",
+        ),
+        pytest.param("2026-11-30", "2026-11-30 00:00", "passed", "", id="exactly-midnight"),
+        pytest.param("2026-12-01", "2026-12-01 09:30", "passed", "", id="well-after-midnight"),
+    ],
+)
+def test_partial_window_needs_the_day_after_the_last_day(
+    header, windows, case_table, as_of, data_through, state, reason
+):
+    changed = replace(header, as_of=date.fromisoformat(as_of), data_through=data_through)
+    check = named(run_checks(changed, windows, case_table))["partial_window"]
+
+    assert (check.state, check.reason) == (state, reason)
+    assert (check.withholds, check.action, check.needs) == consequence(
+        state, A_DATA_THROUGH, "rerun_when_complete", PARTIAL_FAMILY
+    )
+
+
+def span(first, last=None):
+    return DateRange(first=date.fromisoformat(first), last=date.fromisoformat(last or first))
+
+
+WEEK, WEEK_BEFORE = span("2026-11-23", "2026-11-29"), span("2026-11-16", "2026-11-22")
+DAY, DAY_BEFORE = span("2026-11-29"), span("2026-11-22")
+WEEKLY, DAILY = "week_over_week", "day_vs_week_earlier"
+
+
+def too_long(key, window, days):
+    return (
+        f"header.{key}",
+        f"{key} {window} is a {days}-day window; a window is 7 days or 1 day",
+    )
+
+
+def not_a_week_before(base, current):
+    return ("header.base", f"base {base} is not the current window {current} shifted back 7 days")
+
+
+@pytest.mark.parametrize(
+    ("current", "base", "basis", "questions"),
+    [
+        pytest.param(WEEK, WEEK_BEFORE, WEEKLY, [], id="a-week"),
+        pytest.param(DAY, DAY_BEFORE, DAILY, [], id="a-day"),
+        pytest.param(
+            span("2026-11-23", "2026-11-27"),
+            span("2026-11-16", "2026-11-20"),
+            WEEKLY,
+            [
+                too_long("current", "2026-11-23..2026-11-27", 5),
+                too_long("base", "2026-11-16..2026-11-20", 5),
+            ],
+            id="windows-of-five-days",
+        ),
+        pytest.param(
+            WEEK,
+            span("2026-11-17", "2026-11-22"),
+            WEEKLY,
+            [too_long("base", "2026-11-17..2026-11-22", 6)],
+            id="a-base-of-six-days",
+        ),
+        pytest.param(
+            WEEK,
+            span("2026-11-17", "2026-11-23"),
+            WEEKLY,
+            [not_a_week_before("2026-11-17..2026-11-23", "2026-11-23..2026-11-29")],
+            id="a-base-a-day-late",
+        ),
+        pytest.param(
+            WEEK,
+            DAY_BEFORE,
+            WEEKLY,
+            [not_a_week_before("2026-11-22", "2026-11-23..2026-11-29")],
+            id="a-base-of-one-day-for-a-week",
+        ),
+        pytest.param(
+            WEEK,
+            WEEK_BEFORE,
+            DAILY,
+            [
+                (
+                    "header.basis",
+                    "basis day_vs_week_earlier is for 1-day windows"
+                    " but current is a 7-day window (2026-11-23..2026-11-29)",
+                )
+            ],
+            id="a-week-against-a-day-basis",
+        ),
+        pytest.param(
+            DAY,
+            span("2026-11-21"),
+            WEEKLY,
+            [
+                not_a_week_before("2026-11-21", "2026-11-29"),
+                (
+                    "header.basis",
+                    "basis week_over_week is for 7-day windows"
+                    " but current is a 1-day window (2026-11-29)",
+                ),
+            ],
+            id="a-base-and-a-basis-that-are-wrong",
+        ),
+        pytest.param(
+            span("0001-01-01", "0001-01-07"),
+            span("0001-01-01", "0001-01-07"),
+            WEEKLY,
+            [not_a_week_before("0001-01-01..0001-01-07", "0001-01-01..0001-01-07")],
+            id="a-week-before-the-calendar",
+        ),
+    ],
+)
+def test_window_shape_gives_a_question_for_each_mismatch(header, current, base, basis, questions):
+    got = window_shape_questions(replace(header, current=current, base=base, basis=basis))
+
+    assert [(q.kind, q.path, q.text) for q in got] == [
+        ("data", *question) for question in questions
+    ]
+    # The pipeline builds the windows first: whenever that gives nothing, a question must say why.
+    assert (build_windows(current, base, basis) is None) == bool(got)
+
+
+@pytest.mark.parametrize(
+    ("given", "name", "reason"),
+    [
+        pytest.param(
+            {"breakdown": None},
+            "rows_complete",
+            "no breakdown was given",
+            id="no-table-to-complete",
+        ),
+        pytest.param(
+            {"breakdown": None},
+            "parts_sum_to_total",
+            "no breakdown was given",
+            id="no-table-to-sum",
+        ),
+        pytest.param(
+            {"changelog": ()},
+            "definition_or_tracking_change",
+            "the change log holds no such row that meets the windows; the log may be incomplete",
+            id="a-log-with-no-such-row",
+        ),
+    ],
+)
+def test_a_check_whose_input_is_not_there_cannot_be_run(
+    header, windows, case_table, given, name, reason
+):
+    check = named(run_checks(header, windows, **{"breakdown": case_table, **given}))[name]
+
+    assert (check.state, check.reason) == ("not_checkable", reason)
+    assert (check.withholds, check.action) == ((), None)
+```
+
+### Step 2 — run them and watch them fail
+
+```bash
+# expect: fail
+python -m pytest tests/test_breakdown.py tests/test_quality.py -q
+```
+
+```text
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_breakdown.py ___________________
+ImportError while importing test module 'tests/test_breakdown.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_breakdown.py:15: in <module>
+    from analyst_iv_diagnose.readers.breakdown import Breakdown, Row, read_breakdown
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.readers.breakdown'
+____________________ ERROR collecting tests/test_quality.py ____________________
+ImportError while importing test module 'tests/test_quality.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_quality.py:16: in <module>
+    from analyst_iv_diagnose.quality import (
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.quality'
+=========================== short test summary info ============================
+ERROR tests/test_breakdown.py
+ERROR tests/test_quality.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.XXs
+```
+
+Both files stop at collection because `analyst_iv_diagnose.readers.breakdown` and `analyst_iv_diagnose.quality` do not exist yet, which is the right failure, since each file imports its module at its top (the path of the interpreter's own import machinery, in the first line of each traceback, differs from machine to machine and is replaced in the quote by the usual system path).
+
+### Step 3 — write the implementation
+
+`breakdown.py` imports `InputError` and `Table` from T02, and `parse_day`, `parse_period`, `PeriodError` and `Header` from T04. `read_breakdown` reads the additive kind completely. The columns decide the kind first (a `step` column makes a funnel, a numerator with a denominator a ratio, a `value` column an additive table) and refuse what makes no table, in the one order that the test pins; a ratio or funnel table is then refused with one line, `<file>: a ratio breakdown is not read in this version`, which the task that reads those kinds replaces, so no test of this task pins it. A cell is matched whole against the grammar `-?[0-9]+(\.[0-9]+)?` before `Fraction` reads it, because `Fraction` takes `1e3`, `+5`, `5.`, `.5`, `1/2`, `1_000` and the digits of other scripts; a comma is the one cell that is told apart (`uses a decimal comma; write it with a point`), and nothing is repaired. A period is a day by `parse_day`, or a week only when `parse_period(text).week_label()` is the text itself, so that a range of seven days from a Monday is not a week; the first row sets the grain and a row of the other grain is a problem. Every cell of every row is read before anything is raised, so that the refusal can count the cells it cannot read and keep the first twenty on `InputError.problems`: one problem is told as it is, several as a count with the first. The rows are kept as found, in file order: nothing is sorted, joined, filled or dropped, and the `line` of a row is its place among the rows of the table plus one, for the messages. `header` is accepted, as the later tasks call `read_breakdown(table, header)`, and is not read yet. One `assert` only narrows a type for the type checker (a table that read without a problem has a row, and so a grain).
+
+`quality.py` imports `Question` and the date helpers from T04. The seven names, the three states, the four actions and the dataclasses `Check` and `Withhold` have the names, types and field order that the later tasks import, and `WITHHOLDS` is the one table of what a failed check withholds and allows. `_check` is the one place where a `Check` is made: it fills `needs` for every state but `passed`, and `withholds` and `action` from the table, and only for a failed check, so that what a failure withholds is decided in that table and nowhere else; a task that gives a check a new failure adds a row there, and never a second table. `run_checks` returns the seven checks in the order of `CHECK_NAMES`: `window_shape` as `passed`, since `window_shape_questions` has stopped a run whose windows do not fit before the checks run; the three live checks below; and the three constant ones, `late_arriving_data` (`no input of version 1 carries ingestion times`, in every run), `definition_or_tracking_change` (`no change log was given`, or `the change log holds no such row that meets the windows; the log may be incomplete` once a log is given) and `players_tie_out` (`no players file was given`). The three arguments that no check reads yet (`retention`, `changelog` and `players`) are typed `object | None` until the tasks that read them put their own types there. `partial_window` fails when `as_of` is not after the last day of the current window, is not checkable without `data_through`, and otherwise passes only when `data_through` is at or after midnight at the end of the last day. `rows_complete` finds the periods missing between the first and the last by arithmetic, one day or one week at a time, the rows that repeat an earlier one and the cells that one period has and another lacks, and names the first hole in this order: a missing period, a repeat, an absent cell; with more than one it says how many. `parts_sum_to_total` adds the cells of each period as exact fractions and compares them with the first total row of that period: a repeated total row is the business of `rows_complete`, a period with no total row is skipped, and a table with no total row at all is not checkable (an `assert` that an additive row has its value narrows a type here in the same way). `window_shape_questions` gives one `Question` of kind `data` for each way in which the windows do not fit: a window that is neither 7 days nor 1 day long (and then no other question, since the rest would only repeat it), a base that is not the current window shifted back 7 days, and a basis that does not agree with the length of the current window. `build_windows` of T04 gives `None` under exactly the same conditions, which a test ties together; the lengths that each basis asks for are typed again here, since they are private there.
+
+<!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/readers/breakdown.py -->
+```python
+"""Breakdown rows to a typed table. Gaps and duplicates are KEPT: `rows_complete` judges them."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from datetime import date
+from fractions import Fraction
+from typing import Final, Literal
+
+from analyst_iv_diagnose.errors import InputError
+from analyst_iv_diagnose.header import Header
+from analyst_iv_diagnose.periods import PeriodError, parse_day, parse_period
+from analyst_iv_diagnose.readers.table import Table
+
+RESERVED: Final[tuple[str, ...]] = ("period", "value", "numerator", "denominator", "step")
+TOTAL: Final[str] = "(total)"
+
+_MAX_PROBLEMS = 20  # a refusal keeps this many individual problems (InputError.problems)
+# Python's own reader of numbers takes 1e3, +5, 5., .5, 1/2, 1_000 and the digits of other scripts,
+# so a cell is matched whole against this grammar first; Fraction then keeps it exact.
+_NUMBER = re.compile(r"-?[0-9]+(\.[0-9]+)?")
+_PERIODS = "an ISO date (2026-11-23) or an ISO week (2026-W48)"
+
+
+@dataclass(frozen=True, kw_only=True)
+class Row:
+    """One row of the file."""
+
+    period: date | str  # an ISO date (day grain) or an ISO week "2026-W48" (week grain)
+    dims: tuple[str, ...]  # one value per dimension column; every one "(total)" for the total row
+    value: Fraction | None  # additive: the cell; ratio: numerator / denominator, None if zero
+    numerator: Fraction | None  # ratio kind only
+    denominator: Fraction | None  # ratio kind only
+    step: str | None  # funnel kind only
+    line: int  # file line, for messages
+
+
+@dataclass(frozen=True, kw_only=True)
+class Breakdown:
+    """The breakdown as read: duplicates and holes are not removed."""
+
+    kind: Literal["additive", "ratio", "funnel"]
+    grain: Literal["day", "week"]
+    dimensions: tuple[str, ...]  # column order = the order of crossed cells and of entries
+    rows: tuple[Row, ...]
+
+    def periods(self) -> tuple[date | str, ...]:
+        """The distinct periods of the rows, earliest first (an ISO week sorts as its text)."""
+        return tuple(sorted({row.period for row in self.rows}))
+
+    def has_total_row(self) -> bool:
+        """True when a row carries `(total)` in every dimension column (there must be one)."""
+        return bool(self.dimensions) and any(
+            all(value == TOTAL for value in row.dims) for row in self.rows
+        )
+
+
+def read_breakdown(table: Table, header: Header) -> Breakdown:
+    """Type the rows; raises InputError for a non-ISO or mixed grain, a bad count or column."""
+    file, columns = table.file, table.header
+    kind = _kind(file, columns)
+    if kind != "additive":
+        raise InputError(f"{file}: a {kind} breakdown is not read in this version")
+    dimensions = tuple(column for column in columns if column not in RESERVED)
+    rows: list[Row] = []
+    problems: list[str] = []
+    found = 0
+    grain: Literal["day", "week"] | None = None
+    for line, cells in enumerate(table.rows, start=2):
+        record = dict(zip(columns, cells, strict=True))
+        failures: list[tuple[str, str]] = []  # the column and what is wrong with its cell
+        period: date | str | None = None
+        value: Fraction | None = None
+        try:
+            kind_of_period, parsed = _period(record["period"])
+            grain = grain or kind_of_period
+            if kind_of_period == grain:
+                period = parsed
+            else:
+                reason = f"is a {kind_of_period} but the first period is a {grain}; one grain only"
+                failures.append(("period", reason))
+        except ValueError as error:
+            failures.append(("period", str(error)))
+        try:
+            value = _number(record["value"])
+        except ValueError as error:
+            failures.append(("value", str(error)))
+        for column, reason in failures:
+            found += 1
+            if found <= _MAX_PROBLEMS:
+                shown = record[column] or "(empty)"
+                problems.append(f"{file}: row {line}, column {column}: {shown} {reason}")
+        if period is not None and value is not None:
+            rows.append(
+                Row(
+                    period=period,
+                    dims=tuple(record[name] for name in dimensions),
+                    value=value,
+                    numerator=None,
+                    denominator=None,
+                    step=None,
+                    line=line,
+                )
+            )
+    if found:
+        first = problems[0]
+        message = first if found == 1 else f"{file}: {found} cell(s) cannot be read; first: {first}"
+        raise InputError(message, problems=problems)
+    assert grain is not None  # the table has a row, and none of its rows had a problem
+    return Breakdown(kind="additive", grain=grain, dimensions=dimensions, rows=tuple(rows))
+
+
+def _kind(file: str, columns: tuple[str, ...]) -> Literal["additive", "ratio", "funnel"]:
+    """What the columns make of the table; raises InputError for columns that make none."""
+    if "period" not in columns:
+        raise InputError(f"{file}: has no column named period")
+    value, numerator, denominator = (
+        name in columns for name in ("value", "numerator", "denominator")
+    )
+    if numerator != denominator:
+        raise InputError(f"{file}: needs a {'denominator' if numerator else 'numerator'} column")
+    if value and numerator:
+        raise InputError(
+            f"{file}: cannot use a value column with numerator and denominator columns"
+        )
+    if not (value or numerator):
+        raise InputError(f"{file}: needs a value column, or numerator and denominator columns")
+    for column in columns:
+        if column not in RESERVED and column.casefold() in RESERVED:
+            names = f"{', '.join(RESERVED[:-1])} or {RESERVED[-1]}"
+            raise InputError(
+                f"{file}: row 1, column {column}: {column} is a reserved name;"
+                f" a dimension cannot be called {names}"
+            )
+    return "funnel" if "step" in columns else "ratio" if numerator else "additive"
+
+
+def _period(text: str) -> tuple[Literal["day", "week"], date | str]:
+    """An ISO date or an ISO week, as its grain and as a row keeps it; ValueError says what is
+    wrong. A range of seven days that is a whole week is not a week."""
+    try:
+        return "day", parse_day(text)
+    except PeriodError:
+        pass
+    try:
+        if parse_period(text).week_label() == text:
+            return "week", text
+    except PeriodError:
+        pass
+    raise ValueError(f"is not {_PERIODS}")
+
+
+def _number(text: str) -> Fraction:
+    """A count or value as an exact fraction; ValueError says what is wrong."""
+    if _NUMBER.fullmatch(text):
+        return Fraction(text)
+    raise ValueError(
+        "uses a decimal comma; write it with a point" if "," in text else "is not a number"
+    )
+```
+
+<!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py -->
+```python
+"""The seven data checks and their three states; all seven entries exist from the first run."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+from datetime import date, timedelta
+from fractions import Fraction
+from typing import Final, Literal
+
+from analyst_iv_diagnose.header import Header
+from analyst_iv_diagnose.periods import (
+    DateRange,
+    PeriodError,
+    Windows,
+    parse_instant,
+    parse_period,
+)
+from analyst_iv_diagnose.problems import Question
+from analyst_iv_diagnose.readers.breakdown import TOTAL, Breakdown
+
+CheckName = Literal[
+    "window_shape",
+    "partial_window",
+    "rows_complete",
+    "parts_sum_to_total",
+    "late_arriving_data",
+    "definition_or_tracking_change",
+    "players_tie_out",
+]
+CHECK_NAMES: Final[tuple[CheckName, ...]] = (
+    "window_shape",
+    "partial_window",
+    "rows_complete",
+    "parts_sum_to_total",
+    "late_arriving_data",
+    "definition_or_tracking_change",
+    "players_tie_out",
+)
+# The words a product action must name when a check is not_checkable.
+SHORT_NAMES: Final[Mapping[CheckName, str]] = {
+    "window_shape": "window shape",
+    "partial_window": "partial window",
+    "rows_complete": "missing or duplicate rows",
+    "parts_sum_to_total": "parts sum to total",
+    "late_arriving_data": "late-arriving data",
+    "definition_or_tracking_change": "definition or tracking change",
+    "players_tie_out": "players tie-out",
+}
+CheckState = Literal["passed", "failed", "not_checkable"]
+CheckAction = Literal["rerun_when_complete", "fix_tracking", "provide_data", "investigate"]
+
+
+@dataclass(frozen=True, kw_only=True)
+class Check:
+    """One check and what it found."""
+
+    name: CheckName
+    state: CheckState
+    reason: str  # "" when passed
+    needs: str  # the input that would make it checkable ("" when passed)
+    withholds: tuple[str, ...]  # families whose entries a failure withholds; () for none
+    action: CheckAction | None
+
+
+@dataclass(frozen=True, kw_only=True)
+class Withhold:
+    """What a failed check withholds from the ledger and the action it allows."""
+
+    windows: Literal["none", "W1", "every"]  # the W1 entries only, or every window pair
+    families: tuple[str, ...]
+    action: CheckAction | None
+
+
+_ENTRY_FAMILIES: Final[tuple[str, ...]] = (
+    "movement",
+    "split",
+    "funnel",
+    "range",
+    "relation",
+    "candidates",
+    "installs",
+    "retention",
+    "contrast",
+)
+
+# The one table: a failed check to the families it withholds and the action it allows.
+WITHHOLDS: Final[Mapping[CheckName, Withhold]] = {
+    "window_shape": Withhold(windows="none", families=(), action=None),
+    # a partial last day also holds back the transition of the players, which ends on that day
+    "partial_window": Withhold(
+        windows="W1", families=(*_ENTRY_FAMILIES, "lifecycle"), action="rerun_when_complete"
+    ),
+    "rows_complete": Withhold(windows="every", families=_ENTRY_FAMILIES, action="fix_tracking"),
+    "parts_sum_to_total": Withhold(
+        windows="every", families=_ENTRY_FAMILIES, action="fix_tracking"
+    ),
+    "late_arriving_data": Withhold(windows="none", families=(), action="provide_data"),
+    "definition_or_tracking_change": Withhold(windows="none", families=(), action="fix_tracking"),
+    "players_tie_out": Withhold(windows="every", families=("lifecycle",), action="fix_tracking"),
+}
+
+# The input that would make a check checkable, printed beside a check that failed or could not run.
+# window_shape is not here: it never fails, a mismatch of the windows is a question.
+_NEEDS: Final[Mapping[str, str]] = {
+    "partial_window": "data_through in the header",
+    "rows_complete": "the tables",
+    "parts_sum_to_total": "a (total) row in the breakdown",
+    "late_arriving_data": "ingestion times or an earlier export",
+    "definition_or_tracking_change": "a definition_change or tracking_change row in the change log",
+    "players_tie_out": "a players file and a matching breakdown",
+}
+_WINDOW_LENGTHS: Final = (1, 7)  # days
+_BASIS_DAYS: Final = {"week_over_week": 7, "day_vs_week_earlier": 1}
+_WEEK = 7
+
+
+def run_checks(
+    header: Header,
+    windows: Windows,
+    breakdown: Breakdown | None,
+    *,
+    retention: object | None = None,
+    changelog: object | None = None,
+    players: object | None = None,
+) -> tuple[Check, ...]:
+    """Run the seven checks in CHECK_NAMES order; an absent input gives not_checkable.
+
+    The windows are built before the checks run, so `window_shape` has passed by then; the
+    retention table and the players file are not read by any check yet.
+    """
+    return (
+        _check("window_shape", "passed"),
+        _partial_window(header, windows),
+        _rows_complete(breakdown),
+        _parts_sum_to_total(breakdown),
+        _check(
+            "late_arriving_data",
+            "not_checkable",
+            "no input of version 1 carries ingestion times",
+        ),
+        _definition_or_tracking_change(changelog),
+        _check("players_tie_out", "not_checkable", "no players file was given"),
+    )
+
+
+def window_shape_questions(header: Header) -> tuple[Question, ...]:
+    """The window mismatches, one Question each (exit 5); a mismatch is never a check state."""
+    current, base = header.current, header.base
+    long = [
+        _question(
+            key, f"{key} {window.iso()} is a {window.days}-day window; a window is 7 days or 1 day"
+        )
+        for key, window in (("current", current), ("base", base))
+        if window.days not in _WINDOW_LENGTHS
+    ]
+    if long:
+        return tuple(long)
+    questions = []
+    if base != _a_week_before(current):
+        questions.append(
+            _question(
+                "base",
+                f"base {base.iso()} is not the current window {current.iso()} shifted back 7 days",
+            )
+        )
+    days = _BASIS_DAYS[header.basis]
+    if current.days != days:
+        questions.append(
+            _question(
+                "basis",
+                f"basis {header.basis} is for {days}-day windows"
+                f" but current is a {current.days}-day window ({current.iso()})",
+            )
+        )
+    return tuple(questions)
+
+
+def _question(key: str, text: str) -> Question:
+    return Question(kind="data", path=f"header.{key}", text=text)
+
+
+def _a_week_before(window: DateRange) -> DateRange | None:
+    try:
+        return window.shifted(-_WEEK)
+    except PeriodError:
+        return None
+
+
+def _check(name: CheckName, state: CheckState, reason: str = "") -> Check:
+    """One check; what a failure withholds and allows is read from WITHHOLDS and nowhere else."""
+    failed = state == "failed"
+    return Check(
+        name=name,
+        state=state,
+        reason=reason,
+        needs="" if state == "passed" else _NEEDS[name],
+        withholds=WITHHOLDS[name].families if failed else (),
+        action=WITHHOLDS[name].action if failed else None,
+    )
+
+
+def _partial_window(header: Header, windows: Windows) -> Check:
+    """Complete only when the export says that it holds the whole last day of the window."""
+    last = windows.current.last
+    if header.as_of <= last:
+        reason = f"as_of {header.as_of} is not after the last day {last}"
+        return _check("partial_window", "failed", reason)
+    if header.data_through is None:
+        reason = (
+            "data_through is not given:"
+            " date arithmetic alone cannot show that the last day is complete"
+        )
+        return _check("partial_window", "not_checkable", reason)
+    if parse_instant(header.data_through) < (last + timedelta(days=1), 0):
+        reason = f"data_through {header.data_through} is before the end of the last day {last}"
+        return _check("partial_window", "failed", reason)
+    return _check("partial_window", "passed")
+
+
+def _rows_complete(data: Breakdown | None) -> Check:
+    if data is None:
+        return _check("rows_complete", "not_checkable", "no breakdown was given")
+    holes, first = _holes(data)
+    if not holes:
+        return _check("rows_complete", "passed")
+    reason = first if holes == 1 else f"{holes} missing or duplicate rows; first: {first}"
+    return _check("rows_complete", "failed", reason)
+
+
+def _holes(data: Breakdown) -> tuple[int, str]:
+    """How many rows are missing or repeated, and the first of them in words: a period with no
+    row between the first and the last, a row that repeats an earlier one, a cell that a period
+    lacks although another has it. The reader kept every row as found; nothing is repaired."""
+    periods = data.periods()
+    step = timedelta(days=1 if data.grain == "day" else _WEEK)
+    days = {_first_day(period) for period in periods}
+    first, last = min(days), max(days)
+    gaps = (last - first) // step + 1 - len(days)
+    gap = ""
+    if gaps:
+        day = first
+        while day in days:
+            day += step
+        between = f"between the first period {periods[0]} and the last {periods[-1]}"
+        gap = f"no rows for {_label(day, data.grain)}, {between}"
+
+    seen: dict[tuple[date | str, tuple[str, ...]], int] = {}
+    repeats, repeat = 0, ""
+    for row in data.rows:
+        key = (row.period, row.dims)
+        if key not in seen:
+            seen[key] = row.line
+            continue
+        repeats += 1
+        named = f"{row.period} {_cell(data, row.dims)}"
+        repeat = repeat or f"{named} is repeated at row {row.line} (first at row {seen[key]})"
+
+    present: dict[tuple[str, ...], set[date | str]] = {}
+    for period, dims in seen:
+        present.setdefault(dims, set()).add(period)
+    absent = sum(len(periods) - len(where) for where in present.values())
+    lacking = next(
+        (
+            f"{period} has no row for {_cell(data, dims)}"
+            for period in periods
+            for dims, where in present.items()
+            if period not in where
+        ),
+        "",
+    )
+    return gaps + repeats + absent, gap or repeat or lacking
+
+
+def _first_day(period: date | str) -> date:
+    return period if isinstance(period, date) else parse_period(period).first
+
+
+def _label(day: date, grain: str) -> str:
+    """A period as the file writes it, from its first day."""
+    if grain == "day":
+        return day.isoformat()
+    year, week, _ = day.isocalendar()
+    return f"{year:04d}-W{week:02d}"
+
+
+def _cell(data: Breakdown, dims: tuple[str, ...]) -> str:
+    """A cell as the change log writes a scope: `platform=iOS;country=US`, or `(total)`."""
+    if all(value == TOTAL for value in dims):
+        return TOTAL
+    return ";".join(f"{name}={value}" for name, value in zip(data.dimensions, dims, strict=True))
+
+
+def _parts_sum_to_total(data: Breakdown | None) -> Check:
+    """Each period that has a (total) row: the cells of the period add up to it, exactly."""
+    if data is None:
+        return _check("parts_sum_to_total", "not_checkable", "no breakdown was given")
+    if not data.has_total_row():
+        return _check("parts_sum_to_total", "not_checkable", "the breakdown has no (total) row")
+    total_dims = (TOTAL,) * len(data.dimensions)
+    parts: dict[date | str, Fraction] = {}
+    totals: dict[date | str, Fraction] = {}
+    for row in data.rows:
+        assert row.value is not None  # an additive row has its cell
+        if row.dims == total_dims:
+            totals.setdefault(row.period, row.value)  # a repeated total row is rows_complete's
+        else:
+            parts[row.period] = parts.get(row.period, Fraction(0)) + row.value
+    differing = [period for period in sorted(totals) if totals[period] != parts.get(period, 0)]
+    if not differing:
+        return _check("parts_sum_to_total", "passed")
+    first = differing[0]
+    if len(differing) == 1:
+        reason = f"the parts of {first} do not sum to the (total) row"
+    else:
+        reason = (
+            f"the parts of {len(differing)} periods do not sum to the (total) row; first: {first}"
+        )
+    return _check("parts_sum_to_total", "failed", reason)
+
+
+def _definition_or_tracking_change(changelog: object | None) -> Check:
+    reason = (
+        "no change log was given"
+        if changelog is None
+        else "the change log holds no such row that meets the windows; the log may be incomplete"
+    )
+    return _check("definition_or_tracking_change", "not_checkable", reason)
+```
+
+### Step 4 — run the tests and lint and watch them pass
+
+```text
+$ python -m pytest tests/test_breakdown.py tests/test_quality.py -q
+........................................................................ [ 91%]
+.......                                                                  [100%]
+79 passed in 0.XXs
+```
+
+```text
+$ ruff check src/analyst_iv_diagnose/readers/breakdown.py src/analyst_iv_diagnose/quality.py tests/test_breakdown.py tests/test_quality.py
+All checks passed!
+```
+
+The whole suite and the linter over everything built so far, which also run the tests of the scaffold, so that a file of this task that crosses one of its boundaries (it imports Referee, numpy, scipy or yaml, assigns to an attribute of a slice 1 module, or names the lab) fails here. The output is not quoted: it changes with every task.
+
+```bash
+python -m pytest -q && ruff check src tests
+```
+
+### Step 5, evidence (a record, not a step)
+
+The writers made **174 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 170 were refused by at least one test and 4 were refused by no test; the 4 are listed below with the reason given for it. They were tried on the earlier base and were not repeated on this code.
+The changes are to the grammar of a number (each form that Python's own reader takes and the grammar does not: the digits of other scripts, an exponent, a plus sign, a point with no decimals or with no whole part, a fraction, underscores; a minus sign that is not allowed or several that are; a cell matched by its start or by a part of it; a comma that is never, or only sometimes, a decimal comma; the two refusals with their words exchanged; a float for an exact fraction; and the repairs that a careless reader makes of a bad cell: a number in parentheses read as a loss, a trailing minus read as a minus, a decimal comma read, a thousands comma dropped, a word read as zero), to the refusal of a table (an empty cell shown as nothing, the cap of the kept problems one too many or one too few, cells not counted, counted as rows or told as a count for one problem, the words of the count, the problems not kept on the error), to the period (Python's own reader of a day, any range or any seven days from a Monday taken for a week, a week kept as its first day, the grain of the latest row, a second grain let through, the two grains named the wrong way round, a date written with slashes read, the words of the refusal), to the columns (no period column; a numerator with no denominator let through, or asking for a numerator; a value beside a pair let through; neither a value nor a pair let through; a value beside a lone numerator told as a value beside a pair; a dimension with a reserved name in another case let through; the reserved names in another order, without `step`, or left out of the refusal; and a table of ratios or funnel steps told apart the other way round, refused in other words or read as an additive one), to the rows (the first row numbered 1, a row number one too low, the reserved columns taken for dimensions, the dimensions or the rows put in order, a repeated row dropped, an absent cell filled with zero, only the first 300 rows read, the periods in the order of the file or listed once for each row) and to the total row (one column with `(total)` enough, every row required to be a total row, a table with no dimension column that has one, the word spelled with a capital), to the one table (each of its rows changed in its windows, its families or its action, the funnel left out of the families, a short name written another way), to what each check needs and says (each of the six needs; a passed check that keeps its need or a failed one that has none; a check that cannot be run that withholds or allows; every check that withholds; an action typed in the check instead of read from the table; `window_shape` that has not passed; two checks that change places; the constant checks passed, failed or worded another way; a log that was given and is not looked at, an empty log taken for no log, an absent table not looked for), to `partial_window` (the boundary of the last day in each direction: an `as_of` on the last day, before it and after it; the midnight, which is too early or is the only time that passes; the end of the last day taken for its last minute; a `data_through` that is not compared; the last day taken from the base window; no `data_through` that passes or fails; `as_of` judged only when there is no `data_through`; the three reasons), to `rows_complete` (a table with holes that passes; several holes told by the first alone; a repeat named before a gap or an absent cell before a repeat; the last repeat named for the first; the count; a week counted as a day or a day as a week; a range of one period too many or too few; a gap that names the first period twice; a repeat or an absent cell not counted; a cell absent in two periods counted once; the first absent cell taken from the first cell instead of the first period; a repeat that names its own row as the first or the two rows the wrong way round; a week labelled with the calendar year, without its padding or as a day; a cell written with a comma or without its dimension; the words), to `parts_sum_to_total` (a table with no total row that passes, or is worded another way; no row taken for a total row; the cells added as floats; a difference under one half or one hundredth let through; a period with no total row judged against nothing; only the last cell of a period counted; the latest period named first; the words for one period and for several) and to `window_shape` (each length that is allowed or not; the length of either window not looked at; a window of the wrong length that does not stop the other questions; the order of the questions; a base that is a week before taken for a mismatch, or a week after; a week off the calendar that is no question; the two lengths of the bases exchanged; the basis compared with the base; a basis that disagrees that is no question, or the only one that is; the kind, the path and the words of a question).
+
+Three of the four that no test refused are lines of the one-line refusal of a ratio or funnel table (how the two kinds are told apart, its words, and a read of that table as an additive one), which only the task that reads those tables reaches and replaces, and no test of this task sends such a table. The last takes the first of two total rows of a period where the last would count: a repeated total row fails `rows_complete`, which withholds the same families and allows the same action, so which of the two rows the sum is compared with cannot be seen. A line of `_check` that gives a failed check the nine families instead of the families of its row is refused, though, by the rows of the test of `partial_window`: a failed partial window also withholds `lifecycle`, so the nine are not the row of every check that can fail. Five rows are cut from the task: `no-total-row` of the test of the total row (a table with a dimension and no `(total)` at all; it refused no change), `no-dashes` (`20261123`), `no-week` (`2026-W54`) and `week-no-zero` (`2026-W9`) of the test of periods (4 changes each) and `one-period` of the test of the sums (12), each of which refused only changes that other rows refuse as well. The tests hold an ISO week across two years, the earliest of two absent cells, a row written three times, a cell absent in two periods and a total a thousandth apart. Each of the 79 rows refuses at least one change, and each of the 16 tests but one is the only test to refuse at least one change: 112 changes are refused by one test only. The exception is the reading of the case's table, which refuses 8 changes that other tests refuse as well (rows numbered from 1 or one too low, the reserved columns taken for dimensions, the dimensions put in alphabetical order, only the first 300 rows read, a period listed once for each row, every row required to be a total row and the total spelled with a capital); it stays because the task is to read the case, and its figures (490 rows, 98 days, row 2 and row 491) are a reference value that no small table states.
+
+### Step 6 — commit
+
+```bash
+(
+  cd "$(git rev-parse --show-toplevel)" &&
+  git add analyst-iv-diagnose/src/analyst_iv_diagnose/readers/breakdown.py analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py analyst-iv-diagnose/tests/test_breakdown.py analyst-iv-diagnose/tests/test_quality.py &&
+  git commit -m "feat(analyst-iv-diagnose): breakdown reader and the four live data checks"
+)
+```
+
+**Limits.**
+- Not built here: the ratio and funnel kinds of table (a table with a numerator and a denominator, or a `step` column, passes the refusals of its columns and is then refused with one line that the task which reads those tables replaces; `parts_sum_to_total` adds up `value` only, and funnel steps are not yet nested in `rows_complete`); the retention table, the change log and the players file, which `run_checks` accepts and does not read, so that `definition_or_tracking_change` and `players_tie_out` are `not_checkable` in every run of this task (and `late_arriving_data` in every run of the product, since no input of version 1 carries ingestion times); the `check` entries that print the tuple and its `(all)` row (the counts of the case, 3 passed, 0 failed and 4 not checkable, are asserted here on the tuple itself, with each state, reason and need); the pipeline that turns the questions of `window_shape_questions` into an exit 5 and the withholding of ledger entries by the table `WITHHOLDS`; and the report.
+- Windows that do not compare because their weekdays are unequal have no rule of their own, because the rules of `window_shape` already hold them: a window is 7 days (each weekday once) or 1 day, and a base is the current window shifted back 7 days (the same weekdays), so a pair whose weekdays are unequal is a window of another length, a base that is not a week before or a basis that does not agree with the length, and each of the three has a question and a row.
+- Where the contract is silent this task took a default: the first of two total rows of a period is the one that the sum is compared with; an empty cell is shown as `(empty)` in a refusal; a blank dimension cell is read as an empty name and is a cell like any other (no test sends one); a row number is the place of the row among the rows of the table plus one, which is the spreadsheet row unless a blank row comes before it (the table reader drops blank rows and does not keep their numbers); the counting of missing periods is arithmetic, one day or one week at a time; `run_checks` takes `retention`, `changelog` and `players` as `object | None` until the task that reads each of them gives it its own type; the lengths that each basis asks for are typed again in `quality.py` and tied to `build_windows` by a test.
+- The words of a check are pinned in full by the rows of the tests (the three reasons of `partial_window`, the sentences of `rows_complete` and `parts_sum_to_total`, the questions of `window_shape`, and the reasons and needs of the three constant checks). `read_breakdown` takes the header and does not read it, so whether the header's `aggregation` fits the table is not asked here. A compact date (`20261123`), a week that does not exist (`2026-W54`) and a week number of one digit (`2026-W9`) have no row of their own since the cut: the grammar of a date is T04's, whose tests refuse them. A reader that took `parse_day` out for Python's own reader of dates would be refused by the rows that hold a week, but one that added a second reader of the compact form alone would not.
+- The cap of twenty problems that `read_breakdown` keeps (a table of 25 bad cells gives one refusal that counts 25, quotes the first and lists twenty) is tried by no test of this task: one test of T33, `tests/test_reader_cap.py`, tries it for this reader and for each reader of the later tasks, once the last of them exists.
+- None of the contract's 165 example sentences and none of its 9 battery rows can pass yet: nothing yet prints a check or reads a table for a report.
+- Nothing here needs the network, a key or a model. `breakdown.py` imports `InputError`, `parse_day`, `parse_period`, `Header` and `Table`, and `quality.py` imports `Question` and the date helpers of T04; neither imports anything from slice 1. The changes of Step 5 are hand-made and not exhaustive.

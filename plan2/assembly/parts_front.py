@@ -344,8 +344,8 @@ def _unverified_items(ctx) -> list[str]:
     ]
     if ctx.replay is None:
         items.append("**No replay of the whole plan, as it stands, is recorded.** It was replayed in parts "
-                     f"([*Replays*](#replays) says what each covered), and nothing shows that all of it, typed in order into a "
-                     "fresh copy of the repository, gives the same result.")
+                     f"([*Replays*](#replays) says what each covered); nothing shows that all of it, in order, "
+                     "gives the same result.")
     return items
 
 
@@ -381,9 +381,6 @@ def _earlier_base_text(ctx) -> str:
 
 
 def _checked_text(ctx) -> str:
-    import parts_close
-
-    _run_marks = parts_close._run_marks
     gate = ctx.last_gate()
     if not gate or not (gate["gate_pass"] and gate["ruff_clean"]):
         raise ValueError("the newest gate output is not a pass: the box would say more than it shows")
@@ -394,9 +391,7 @@ def _checked_text(ctx) -> str:
             "quotes of a file that a later task quotes again or deletes are not. "
             f"{ctx.n('mutations_total')} deliberate changes to the code were tried against the tests of each task and "
             f"{ctx.n('mutations_caught')} were refused by at least one test; "
-            f"{_earlier_base_text(ctx)} ([*{EVIDENCE}*](#{common.slug(EVIDENCE)})). A tool then made "
-            f"{_run_marks(ctx)['run_recorded_n']} further changes by rule to the finished package, and "
-            f"{_run_marks(ctx)['run_left_n']} of them are refused by no test, each listed by change.")
+            f"{_earlier_base_text(ctx)} ([*{EVIDENCE}*](#{common.slug(EVIDENCE)}), which also reports a tool's run).")
     if ctx.replay:
         r = ctx.replay
         text += (f" A whole-plan replay on {r['date']} typed the files and commands of "

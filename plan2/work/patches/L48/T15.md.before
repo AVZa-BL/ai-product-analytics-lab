@@ -1,0 +1,1650 @@
+## Task T15 — Typed hypotheses, allowed actions and range views
+
+**Why.** Step 4 of the build order (design 12) ends with what the entries written so far can already support: typed hypotheses with the fits that those entries can read, and the allowed actions. `hypotheses.py` holds the cause table of contract 9.1 (for each of the six cause kinds, the event kinds it belongs to, the predictions it may declare, and the investigations, sources and product tests it may name), the closed lists that type a hypothesis (the four predictions, the five product tests, the seven phrases that name what a fit did not read, the pause words of a campaign and the instrumentation words of an event's text), `cause_kind_of` and `admits_instrumentation`, which give an event its one cause kind and say whether its text also admits hypotheses of the cause kind `instrumentation`, and `fit`, which reads the `split` entries of the headline (contract 3.4) for the prediction that a segment holds the movement and says `same sign, size not read`, `does_not_fit` or `cannot_say` with the phrase of what was not read, as contract 9.2 words it. `gates.py` gains `allowed_actions`, the seven rules of contract 9.3 read from the checks, the range of the headline (`RangeView`) and the open events, `ACTION_RULES`, the words of each rule, `offered_events`, and `statement`, the gate statement that the prompt and the report are to print from the one `Gates` object; `compute_gates` stores the actions that it allows. The risk is medium: a smallest p of exactly 5% taken for one above the reference, a failed check that withholds the range taken for one that leaves it, a share in percent compared with a floor written as a fraction, a share equal to its share of the base taken for one above it and a word of the instrumentation class found inside a longer word each give an answer that looks right on the case and is wrong on the next, so the tables and the lists are typed again by hand, each rule is tried on both sides of its boundary with figures worked out by hand (19 earlier changes against 18, 107.5% of the change against 71.2% of the base, a share of exactly minus 10%), and the case itself is run through the steps of the command for the actions and the statement that it gets.
+
+**Files.**
+- Create: `analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py`, `analyst-iv-diagnose/tests/test_hypotheses.py`, `analyst-iv-diagnose/tests/test_gate_actions.py`
+- Derived from slice 1's plan tree: no file
+- Modify: `analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py`, quoted whole in Step 3, replacing the quote of the earlier task. The checks, the range, the blockers and the premise state in it are not changed.
+
+**Depends on.** T07, T14. From T07, `computed_table.py` (`number_fact` and `words_fact`, with which the tests write the entries of a split and of a check) and the first `gates.py` (`Gates`, `EventGate`, `Condition`, `Blocker` and `compute_gates`). From T14, `gates.py` as it reads the headline's range from its entries (`RangeView`: the position, `n`, the smallest p and the base window's position) and `rank.py` (`Position`). Through them T10 (`diagnose.py`: `DiagnoseRequest` and `run_diagnosis`, which run the case in the tests of the actions), T05 (`quality.py`: `Check`, `CHECK_NAMES`, `SHORT_NAMES` and `WITHHOLDS`, which say what a failed check withholds and which action it allows), T04 (`header.py`: `HeadlineKind`), T03 (`parameters.py`: `N_MIN`, `P_REFERENCE`, `SHARE_FLOOR`, `TOP_SEGMENTS` and `EventKind`; `locations.py`: `make`, `parse` and `family_of`) and T01 (`tests/case_data.py`: `file_set("A")` writes the files of the case into a temporary folder once per test process). Of this project's own modules it also uses `ledger.py` (T02: `Ledger`, `Entry` and `Fact`) and `repair.py` (T09: `DEFAULT_MAX_REPAIRS`), and it imports nothing from slice 1.
+
+### Step 1 — write the failing tests
+
+The two files hold 16 tests and 56 rows (a row is one case of a parametrized test, and a test with no parameters is one row). The cause table and the closed lists are typed again in the test, by hand, so that a word changed in the code is seen. A fit is read from entries that the test writes with `number_fact`: the case's own shares of the net change and of the base for platform (iOS 107.5% of the change against 71.2% of the base), Android's share withheld because it is under the share floor, as the pipeline leaves it, and a crossed cell of iOS and the US that has a share of the change and none of the base, so that every figure is one the case prints or a boundary worked out from it. The actions and the statement are read from the case through the steps of the command (file set A, no change log); a state that the case does not reach is the case's ledger with the text of some entries of its checks or of the range of its total changed, and the events are written in the test. Nothing here needs the network, a key or a model.
+
+| Test | Guards | Missed without it |
+| --- | --- | --- |
+| `test_the_closed_lists_hold_their_words_in_their_order` (7 rows) | The six cause kinds, the six rows of the cause table in their order, the four predictions, the five product tests (`rollback`, `pause`, `holdout`, `ramp`, `experiment`), the seven phrases that name what a fit did not read, the eight pause words of a campaign and the twelve instrumentation words, each typed again in the words and the order of contract 9.1 and 9.2 (the cause table with its product tests, the predictions and the phrases that name what a fit did not read), 8.4 (the twelve instrumentation words) and 8.6 (the eight pause words). | A word or a phrase lost (the pause word `halted`, the instrumentation word `bots`, the phrase about installs, the cause kind `other_external`, the prediction `none`, the product test `experiment`), a seventh row of the table. |
+| `test_each_cause_kind_declares_and_tests_what_the_table_says` (6 rows, one for each cause kind) | The cells of each row of contract 9.1: the event kinds, the predictions, whether `split_by` is an investigation, the sources that `read_source` may read and that `instrumentation_audit` may audit, whether a location may be broken by age, and the product tests with the event kinds that each may test (`release_content`: rollback, holdout, ramp and experiment for a release or an experiment ramp, pause for a release; `campaign`: pause; the other four none). | A cell changed in a row: a product test dropped from a release or from a campaign, `split_by` given to a holiday, a source missing from acquisition or an audit source from instrumentation, a location broken by age for instrumentation, a prediction missing from `release_content`, an event kind listed in two rows. |
+| `test_an_event_has_the_one_cause_kind_of_its_kind` (2 rows) | An `experiment_ramp` is a `release_content` (the second event kind of its row), and an incident whose text holds `SDK` stays `other_external`: the text never moves the kind. | A kind looked up in the first event kind of a row only or in the others only, every kind mapped to one cause kind, the text read to decide the kind (an instrumentation word making it `instrumentation`). |
+| `test_an_event_admits_instrumentation_when_its_text_holds_a_word_of_the_class` (6 rows) | `sdk update` and `Bot traffic filter` admit it (any letter case), and so does `tracking` and `change` with spaces and a line break between them (any white space in a phrase); `a new robot enemy` and `a bottleneck at login` do not (a listed word at the end of a longer one, and at the beginning of one), nor does `tracking` alone. | A match in one letter case only (the pattern or the text lower-cased), a word matched inside a longer one at either end, the words of a phrase joined by one space only, a phrase matched by any one of its words. |
+| `test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base` (7 rows) | The shares are in percent, as the ledger holds them. iOS with 107.5% of the change against 71.2% of the base: `same sign, size not read`, the two entries read, the detail `predicted by any cause confined to platform=iOS`. 71.3 against 71.2 is above, 71.2 against 71.2 is not (`cannot_say`, "the scope's share was not read", with both entries read). Android's share is withheld, so nothing is read. The crossed cell of iOS and the US has a share and no share of the base: `cannot_say`, with its share read. -10.0 is exactly minus the share floor and `does_not_fit` (`platform=iOS moved against the net change: -10.0% of it`), -9.9 is not read. | A share that equals its base share taken for above it, or a share above zero taken for holding the movement whatever the base, a floor of 0.1 compared with a figure in percent (`SHARE_FLOOR` is a fraction and the entries are percents) or a boundary at minus the floor that leaves it out, a share rounded to whole percents before it is compared, a cell with no share of the base read as if it had one, a withheld share read, the base window, a retention age or the segment's name ignored, the detail without the scope, a `cannot_say` with an empty detail, a fit that reads no entry. |
+| `test_only_the_split_of_the_headline_in_the_current_window_is_read` (3 rows) | The same fit with one more entry in the ledger: a share of iOS in the base window (-50.0%), a share of the base for iOS in the split of a retention rate at age 1 (120.0%), and an entry of another family (a check): none changes what is read. | A fit that reads the split of the base window, the split of a retention age or an entry whose family is not `split`. |
+| `test_a_crossed_cell_that_moved_against_the_net_change_does_not_fit_without_a_base_share` | A crossed cell (`platform=Android;country=ROW`, -20.0% of the change) has no share of the base and still does not fit: the floor is asked before the base share. | The base share required before the floor, which would read a cell that moved against the net change as `cannot_say`. |
+| `test_what_the_entries_cannot_read_is_cannot_say_with_the_phrase_of_what_was_not_read` (6 rows) | An event's share (`segment_holds_movement` of `ev5` on an additive headline) is "the scope's share was not read", an event's rate "retention was not read" and a segment's new players "new players were not read"; a ratio, a funnel and a retention headline have no relation, so the rate of an event on a ratio, the new players of one on a funnel and the rate of one on a retention headline are all "the scope's share was not read". Each fit is `cannot_say` with nothing read and the phrase as its `unread` and as its detail. | An event's share read from the split of its segment, an event of a ratio headline given the phrase of its prediction or read as an additive one, a funnel or a retention headline that has a relation, a segment's other predictions read from its share, one phrase given for another. |
+| `test_none_is_cannot_say_with_no_phrase_even_for_a_headline_with_no_relation` | `none` of an event on a ratio headline is `cannot_say` with no phrase, nothing read and an empty detail: the rule for a headline with no relation does not give it one (contract 9.2: `none` is always `cannot_say` and has no unread phrase). | A `none` that carries a phrase, or the phrase of a headline with no relation given before the rule for `none`. |
+| `test_the_actions_follow_the_checks_and_the_range_of_the_headline` (10 rows) | The case through the command with some entries of its checks or of its range changed. As run (12 earlier changes, `beyond_all`, smallest p 0.0769, four checks that cannot be run): `provide_data` and `investigate`. All checks passed and 19 earlier changes (smallest p 0.0500): `investigate` alone, since 5% is not above the reference of 5%; 18 earlier changes (0.0526): `provide_data` and `investigate`; `within` with 19: `monitor`; `edge`: nothing; 2 earlier changes, `cannot_be_judged` (0.3333): `provide_data` and `investigate`. `partial_window` failed: `rerun_when_complete` alone, since it withholds entries; `players_tie_out` failed: `fix_tracking` alone, since it withholds the lifecycle entries; `definition_or_tracking_change` failed: `fix_tracking` and `investigate` on a `beyond_all` headline (it withholds nothing) and `fix_tracking` alone on a `within` one (a failed check blocks `monitor`). | A smallest p equal to the reference, just above it or far above it that asks for data or does not when it should; `investigate` allowed at the edge or after a failed check that withholds (any one, or one that withholds only the lifecycle), and refused on a history below `n_min` or after a failed check that withholds nothing; `monitor` allowed at the edge or after a failed check, or never allowed; the actions of the failed checks left out; the actions listed in another order; `compute_gates` not storing what it allows. |
+| `test_a_range_that_no_entry_says_allows_no_action_of_its_own` | The case's ledger with every entry of the range withheld, as a failed check that withholds leaves it: the checks that cannot be run still ask for `provide_data`, and nothing else is allowed. | A range that no entry says read as a history of nothing (asking for data, investigating or monitoring on it), and a check that cannot be run no longer asking for data. |
+| `test_every_action_has_its_rule_in_the_order_in_which_the_actions_are_offered` | `ACTION_RULES` holds one rule that is not blank for each of the seven actions, in the order of `ACTIONS`. | An action with no rule, a blank rule, the rules in another order. |
+| `test_the_open_events_are_offered_and_open_the_two_actions_that_need_one` (2 rows) | Events written in the test: one that is closed offers nothing and leaves the actions of the case as they are; three events of which the first and the third are open are offered in the order of the log and add `run_check` and `product_action`. | An open event that allows neither action or only one of them, an event that is not open allowing them or offered, the open events in another order. |
+| `test_the_statement_holds_the_checks_the_range_the_blockers_the_actions_and_the_events` | The eleven lines of the case in full: a line for each of the seven checks by its short name and its state, the usual range with its position, `n`, the smallest p to four places and the position of the base window, the blocker codes (each once), the actions allowed and the events offered. | A check printed by its name and not its short name, a smallest p with two places, the base window left out, a blocker code printed once for each blocker, an empty list printed as nothing. |
+| `test_the_statement_names_the_events_offered_and_ends_with_the_gate_line_of_each` | With the three events: the actions line holds `run_check` and `product_action`, the offered line names `ev1, ev3`, and the gate line of each event follows, the closed one too. | The gate line of an event left out, every event printed as offered. |
+| `test_the_statement_of_a_range_that_no_entry_says_reads_it_as_not_read_and_allows_none` | With every entry of the range withheld and every check passed: `usual range: not read` and `actions allowed: none`. | A range that no entry says printed as `none` and not as `not read`. |
+
+`tests/test_hypotheses.py`:
+
+<!-- file: analyst-iv-diagnose/tests/test_hypotheses.py -->
+```python
+"""The cause table, the words that type a hypothesis and the fit of a prediction, so far as the
+entries of the ledger can read it.
+
+The table and the lists are typed again here, by hand, so that a word changed in the code is seen.
+A fit is read from entries written in the test, with the case's own shares of the change and of the
+base for platform, so that every figure is one that the case prints. Nothing needs a network, a
+key or a model.
+"""
+
+from fractions import Fraction
+from types import SimpleNamespace
+
+import pytest
+
+from analyst_iv_diagnose.computed_table import number_fact, words_fact
+from analyst_iv_diagnose.hypotheses import (
+    CAUSE_KINDS,
+    CAUSE_TABLE,
+    INSTRUMENTATION_WORDS,
+    PAUSE_WORDS,
+    PREDICTS,
+    PRODUCT_CHECKS,
+    UNREAD_PHRASES,
+    Fit,
+    admits_instrumentation,
+    cause_kind_of,
+    fit,
+)
+from analyst_iv_diagnose.ledger import Ledger
+from analyst_iv_diagnose.locations import make
+
+METRIC = "Daily active players"
+KINDS = (
+    "release_content",
+    "acquisition",
+    "campaign",
+    "holiday",
+    "instrumentation",
+    "other_external",
+)
+SHARE = "the scope's share was not read"
+RETENTION = "retention was not read"
+NEW_PLAYERS = "new players were not read"
+PHRASES = (
+    SHARE,
+    RETENTION,
+    "the retention contrast has too few comparable cohort days",
+    "the retention contrast does not exclude zero",
+    "the scope is not a segment column of the retention table",
+    NEW_PLAYERS,
+    "installs changed by less than the move floor",
+)
+FORMS = (
+    "SDK",
+    "SDKs",
+    "tracking change",
+    "tracking changes",
+    "logging",
+    "bug",
+    "bugs",
+    "bot",
+    "bots",
+    "telemetry",
+    "definition change",
+    "definition changes",
+)
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        pytest.param(CAUSE_KINDS, KINDS, id="cause-kinds"),
+        pytest.param(tuple(CAUSE_TABLE), KINDS, id="the-rows-of-the-cause-table"),
+        pytest.param(
+            PREDICTS,
+            (
+                "segment_holds_movement",
+                "rate_moves_with_movement",
+                "new_players_move_with_movement",
+                "none",
+            ),
+            id="predictions",
+        ),
+        pytest.param(
+            PRODUCT_CHECKS,
+            ("rollback", "pause", "holdout", "ramp", "experiment"),
+            id="product-checks",
+        ),
+        pytest.param(UNREAD_PHRASES, PHRASES, id="unread-phrases"),
+        pytest.param(
+            PAUSE_WORDS,
+            ("pause", "paused", "stop", "stopped", "halt", "halted", "suspend", "suspended"),
+            id="pause-words",
+        ),
+        pytest.param(INSTRUMENTATION_WORDS, FORMS, id="instrumentation-words"),
+    ],
+)
+def test_the_closed_lists_hold_their_words_in_their_order(value, expected):
+    assert value == expected
+
+
+def checks(*kinds):
+    return {kind: kinds for kind in ("rollback", "holdout", "ramp", "experiment")}
+
+
+@pytest.mark.parametrize(
+    (
+        "kind",
+        "event_kinds",
+        "predicts",
+        "split_by",
+        "read_sources",
+        "audit_sources",
+        "by_age",
+        "tests",
+    ),
+    [
+        pytest.param(
+            "release_content",
+            ("release", "experiment_ramp"),
+            ("segment_holds_movement", "rate_moves_with_movement", "none"),
+            True,
+            ("release_notes", "sdk_changelog"),
+            (),
+            True,
+            {**checks("release", "experiment_ramp"), "pause": ("release",)},
+            id="release_content",
+        ),
+        pytest.param(
+            "acquisition",
+            (),
+            ("new_players_move_with_movement", "segment_holds_movement", "none"),
+            True,
+            ("acquisition_calendar", "marketing_calendar", "store_listing_history"),
+            (),
+            True,
+            {},
+            id="acquisition",
+        ),
+        pytest.param(
+            "campaign",
+            ("campaign",),
+            ("segment_holds_movement", "new_players_move_with_movement", "none"),
+            True,
+            ("marketing_calendar",),
+            (),
+            True,
+            {"pause": ("campaign",)},
+            id="campaign",
+        ),
+        pytest.param(
+            "holiday",
+            ("holiday",),
+            ("segment_holds_movement", "none"),
+            False,
+            ("holiday_calendar",),
+            (),
+            True,
+            {},
+            id="holiday",
+        ),
+        pytest.param(
+            "instrumentation",
+            ("tracking_change", "definition_change"),
+            ("none",),
+            False,
+            ("tracking_plan", "sdk_changelog"),
+            ("sdk_changelog", "server_logs", "tracking_plan"),
+            False,
+            {},
+            id="instrumentation",
+        ),
+        pytest.param(
+            "other_external",
+            ("incident",),
+            ("segment_holds_movement", "none"),
+            True,
+            ("incident_log", "experiment_readout"),
+            (),
+            True,
+            {},
+            id="other_external",
+        ),
+    ],
+)
+def test_each_cause_kind_declares_and_tests_what_the_table_says(
+    kind, event_kinds, predicts, split_by, read_sources, audit_sources, by_age, tests
+):
+    row = CAUSE_TABLE[kind]
+
+    assert row.kind == kind
+    assert row.event_kinds == event_kinds
+    assert row.predicts == predicts
+    assert row.split_by is split_by
+    assert row.read_sources == read_sources
+    assert row.audit_sources == audit_sources
+    assert row.break_location_by_age is by_age
+    assert dict(row.product_checks) == tests
+
+
+def event(kind, text=""):
+    """What `cause_kind_of` and `admits_instrumentation` read of a row of the change log."""
+    return SimpleNamespace(kind=kind, text=text)
+
+
+@pytest.mark.parametrize(
+    ("kind", "text", "cause_kind"),
+    [
+        pytest.param(
+            "experiment_ramp", "ramp to 50%", "release_content", id="a-ramp-is-a-release-content"
+        ),
+        pytest.param(
+            "incident", "SDK crash on launch", "other_external", id="the-text-never-moves-the-kind"
+        ),
+    ],
+)
+def test_an_event_has_the_one_cause_kind_of_its_kind(kind, text, cause_kind):
+    assert cause_kind_of(event(kind, text)) == cause_kind
+
+
+@pytest.mark.parametrize(
+    ("text", "admitted"),
+    [
+        pytest.param("sdk update", True, id="a-word-in-lower-case"),
+        pytest.param("Bot traffic filter", True, id="a-word-with-a-capital-letter"),
+        pytest.param("tracking  \n change", True, id="any-white-space-between-the-words"),
+        pytest.param("a new robot enemy", False, id="a-listed-word-ends-a-longer-one"),
+        pytest.param("a bottleneck at login", False, id="a-listed-word-begins-a-longer-one"),
+        pytest.param("tracking", False, id="half-of-a-phrase"),
+    ],
+)
+def test_an_event_admits_instrumentation_when_its_text_holds_a_word_of_the_class(text, admitted):
+    assert admits_instrumentation(event("release", text)) is admitted
+
+
+def pct(dim, seg, stat, percent, *, win="W1", age=None):
+    """A fact of the split of the headline, written as the ledger writes a share: in percent."""
+    keys = {"metric": METRIC, "win": win, "dim": dim, "seg": seg, "stat": stat}
+    if age is not None:  # the split of a retention rate at an age has the metric of its own
+        keys |= {"metric": "D1 retention of installs", "age": age}
+    return number_fact(make("split", **keys), "pct1", Fraction(percent) / 100)
+
+
+def where(scope, stat):
+    dim = "(crossed)" if ";" in scope else scope.split("=")[0]
+    return make("split", metric=METRIC, win="W1", dim=dim, seg=scope, stat=stat)
+
+
+def ledger_of(ios=("107.5", "71.2"), extra=()):
+    """The case's shares of the net change and of the base for platform, in percent, as the
+    pipeline leaves them: Android's share is under the share floor and withheld, and the crossed
+    cell of iOS and the US has a share and no share of the base. The iOS pair is the one given."""
+    facts = []
+    for seg, share, base in (("platform=iOS", *ios), ("platform=Android", "-7.5", "28.8")):
+        facts += [
+            pct("platform", seg, "share_of_change", share),
+            pct("platform", seg, "share_base", base),
+        ]
+    facts.append(pct("(crossed)", "platform=iOS;country=US", "share_of_change", "63.6"))
+    ledger = Ledger().extended([*facts, *extra])
+    under_the_floor = where("platform=Android", "share_of_change")
+    return ledger.withhold(e.id for e in ledger if e.location == under_the_floor)
+
+
+BOTH = ("share_of_change", "share_base")
+SAME_SIGN = "same sign, size not read"
+
+
+def confined(scope):
+    return f"predicted by any cause confined to {scope}"
+
+
+@pytest.mark.parametrize(
+    ("scope", "ios", "state", "unread", "read", "detail"),
+    [
+        pytest.param(
+            "platform=iOS",
+            ("107.5", "71.2"),
+            SAME_SIGN,
+            None,
+            BOTH,
+            confined("platform=iOS"),
+            id="ios-holds-107-percent-of-the-change-against-71-of-the-base",
+        ),
+        pytest.param(
+            "platform=Android",
+            ("107.5", "71.2"),
+            "cannot_say",
+            SHARE,
+            (),
+            SHARE,
+            id="android-share-is-withheld-so-nothing-is-read",
+        ),
+        pytest.param(
+            "platform=iOS;country=US",
+            ("107.5", "71.2"),
+            "cannot_say",
+            SHARE,
+            ("share_of_change",),
+            SHARE,
+            id="a-crossed-cell-has-no-share-of-the-base",
+        ),
+        pytest.param(
+            "platform=iOS",
+            ("71.3", "71.2"),
+            SAME_SIGN,
+            None,
+            BOTH,
+            confined("platform=iOS"),
+            id="just-above-the-base-share",
+        ),
+        pytest.param(
+            "platform=iOS",
+            ("71.2", "71.2"),
+            "cannot_say",
+            SHARE,
+            BOTH,
+            SHARE,
+            id="equal-to-the-base-share-is-not-above-it",
+        ),
+        pytest.param(
+            "platform=iOS",
+            ("-10.0", "71.2"),
+            "does_not_fit",
+            None,
+            BOTH,
+            "platform=iOS moved against the net change: -10.0% of it",
+            id="exactly-minus-the-share-floor-does-not-fit",
+        ),
+        pytest.param(
+            "platform=iOS",
+            ("-9.9", "71.2"),
+            "cannot_say",
+            SHARE,
+            BOTH,
+            SHARE,
+            id="above-minus-the-share-floor-is-not-read",
+        ),
+    ],
+)
+def test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base(
+    scope, ios, state, unread, read, detail
+):
+    ledger = ledger_of(ios)
+    ids = {entry.location: entry.id for entry in ledger}
+
+    result = fit(
+        ledger, "segment_holds_movement", scope=scope, event=None, headline_kind="additive"
+    )
+
+    assert result == Fit(
+        predicts="segment_holds_movement",
+        state=state,
+        unread=unread,
+        reads=tuple(ids[where(scope, stat)] for stat in read),
+        scope=scope,
+        detail=detail,
+    )
+
+
+@pytest.mark.parametrize(
+    "other",
+    [
+        pytest.param(
+            pct("platform", "platform=iOS", "share_of_change", "-50.0", win="W0"), id="base-window"
+        ),
+        pytest.param(
+            pct("platform", "platform=iOS", "share_base", "120.0", age="1"), id="retention-age"
+        ),
+        pytest.param(
+            words_fact(make("check", name="partial_window", stat="state"), "passed"),
+            id="an-entry-of-another-family",
+        ),
+    ],
+)
+def test_only_the_split_of_the_headline_in_the_current_window_is_read(other):
+    ask = {"scope": "platform=iOS", "event": None, "headline_kind": "additive"}
+
+    read = fit(ledger_of(extra=(other,)), "segment_holds_movement", **ask)
+
+    assert read == fit(ledger_of(), "segment_holds_movement", **ask)
+    assert read.state == SAME_SIGN
+
+
+def test_a_crossed_cell_that_moved_against_the_net_change_does_not_fit_without_a_base_share():
+    scope = "platform=Android;country=ROW"
+    ledger = ledger_of(extra=(pct("(crossed)", scope, "share_of_change", "-20.0"),))
+    share = next(entry.id for entry in ledger if entry.location == where(scope, "share_of_change"))
+
+    result = fit(
+        ledger, "segment_holds_movement", scope=scope, event=None, headline_kind="additive"
+    )
+
+    assert result == Fit(
+        predicts="segment_holds_movement",
+        state="does_not_fit",
+        unread=None,
+        reads=(share,),
+        scope=scope,
+        detail=f"{scope} moved against the net change: -20.0% of it",
+    )
+
+
+@pytest.mark.parametrize(
+    ("predicts", "event_id", "headline_kind", "unread"),
+    [
+        pytest.param("segment_holds_movement", "ev5", "additive", SHARE, id="event-share"),
+        pytest.param("rate_moves_with_movement", "ev5", "additive", RETENTION, id="event-rate"),
+        pytest.param(
+            "new_players_move_with_movement",
+            None,
+            "additive",
+            NEW_PLAYERS,
+            id="segment-new-players",
+        ),
+        pytest.param("rate_moves_with_movement", "ev5", "ratio", SHARE, id="ratio-no-relation"),
+        pytest.param(
+            "new_players_move_with_movement", "ev5", "funnel", SHARE, id="funnel-no-relation"
+        ),
+        pytest.param(
+            "rate_moves_with_movement", "ev5", "retention", SHARE, id="retention-no-relation"
+        ),
+    ],
+)
+def test_what_the_entries_cannot_read_is_cannot_say_with_the_phrase_of_what_was_not_read(
+    predicts, event_id, headline_kind, unread
+):
+    result = fit(
+        ledger_of(), predicts, scope="platform=iOS", event=event_id, headline_kind=headline_kind
+    )
+
+    assert result == Fit(
+        predicts=predicts,
+        state="cannot_say",
+        unread=unread,
+        reads=(),
+        scope="platform=iOS",
+        detail=unread,
+    )
+
+
+def test_none_is_cannot_say_with_no_phrase_even_for_a_headline_with_no_relation():
+    result = fit(ledger_of(), "none", scope="platform=iOS", event="ev5", headline_kind="ratio")
+
+    assert result == Fit(
+        predicts="none",
+        state="cannot_say",
+        unread=None,
+        reads=(),
+        scope="platform=iOS",
+        detail="",
+    )
+```
+
+`tests/test_gate_actions.py`:
+
+<!-- file: analyst-iv-diagnose/tests/test_gate_actions.py -->
+```python
+"""The actions that the checks, the range of the headline and the open events allow, and the
+statement of the gates that the prompt holds.
+
+The case is run as the command runs it. A state that the case does not reach is the case's ledger
+with the text of some entries of its checks or of the range of its total changed, as the verifier's
+fixtures edit it; the events are written in the test. Nothing needs a network, a key or a model.
+"""
+
+from dataclasses import replace
+
+import pytest
+
+from analyst_iv_diagnose.diagnose import DiagnoseRequest, run_diagnosis
+from analyst_iv_diagnose.gates import (
+    ACTION_RULES,
+    ACTIONS,
+    EventGate,
+    allowed_actions,
+    compute_gates,
+    offered_events,
+    statement,
+)
+from analyst_iv_diagnose.ledger import Ledger
+from analyst_iv_diagnose.locations import family_of, make
+from analyst_iv_diagnose.quality import CHECK_NAMES
+from analyst_iv_diagnose.repair import DEFAULT_MAX_REPAIRS
+from tests.case_data import file_set
+
+METRIC = "Daily active players"
+PASSED = {name: "passed" for name in CHECK_NAMES}
+FAILED = "failed: the reason of the failure; checkable with: the corrected input"
+
+
+def ask(files):
+    """The request for the files of a set that the command reads so far."""
+    return DiagnoseRequest(
+        paths={
+            role: path for role, path in files.items() if role in ("header", "brief", "breakdown")
+        },
+        current=None,
+        base=None,
+        no_model=True,
+        max_repairs=DEFAULT_MAX_REPAIRS,
+    )
+
+
+@pytest.fixture(scope="module")
+def case():
+    """The case through the steps of the command: the diagnosis that the report prints."""
+    return run_diagnosis(ask(file_set("A"))).diagnosis
+
+
+def with_states(ledger, states):
+    """The ledger as a recipe edits it: the check entries of these names hold these texts."""
+    texts = {make("check", name=name, stat="state"): text for name, text in states.items()}
+    return Ledger(replace(entry, text=texts.get(entry.location, entry.text)) for entry in ledger)
+
+
+def with_range(ledger, texts):
+    """The ledger with the text of some entries of the total's range replaced, by window and
+    statistic."""
+    changed = {
+        make("range", metric=METRIC, win=win, seg="all", stat=stat): text
+        for (win, stat), text in texts.items()
+    }
+    return Ledger(replace(entry, text=changed.get(entry.location, entry.text)) for entry in ledger)
+
+
+def without_range(ledger):
+    """The ledger as a failed check leaves it: the entries of the range hold nothing."""
+    return ledger.withhold(e.id for e in ledger if family_of(e.location) == "range")
+
+
+def gates_of(case, ledger):
+    return compute_gates(ledger, header=case.header, events=(), has_brief=False)
+
+
+def history(position, n, p_min):
+    """The range of the total in the current window: where it stands, the earlier changes it is
+    ranked against and the smallest p that the rank can give with them."""
+    return {("W1", "position"): position, ("W1", "n"): str(n), ("W1", "p_min"): p_min}
+
+
+# n = 19 is the first history with a smallest p of 5%, the level that a recommendation to provide
+# more history stops at.
+BEYOND_ALL = history("beyond_all", 19, "0.0500")
+WITHIN = history("within", 19, "0.0500")
+
+
+@pytest.mark.parametrize(
+    ("states", "texts", "actions"),
+    [
+        pytest.param({}, {}, ("provide_data", "investigate"), id="the-case-as-run"),
+        pytest.param(PASSED, BEYOND_ALL, ("investigate",), id="beyond-all-with-a-5-percent-level"),
+        pytest.param(
+            PASSED,
+            history("beyond_all", 18, "0.0526"),
+            ("provide_data", "investigate"),
+            id="beyond-all-with-a-smallest-p-just-above-5-percent",
+        ),
+        pytest.param(PASSED, WITHIN, ("monitor",), id="within-is-monitored"),
+        pytest.param(PASSED, history("edge", 19, "0.0500"), (), id="edge-allows-nothing"),
+        pytest.param(
+            PASSED,
+            history("cannot_be_judged", 2, "0.3333"),
+            ("provide_data", "investigate"),
+            id="a-history-below-n-min-asks-for-data-and-a-split",
+        ),
+        pytest.param(
+            {**PASSED, "partial_window": FAILED},
+            BEYOND_ALL,
+            ("rerun_when_complete",),
+            id="a-partial-window-is-run-again-and-nothing-is-investigated",
+        ),
+        pytest.param(
+            {**PASSED, "players_tie_out": FAILED},
+            BEYOND_ALL,
+            ("fix_tracking",),
+            id="a-failed-check-of-the-players-withholds-too",
+        ),
+        pytest.param(
+            {**PASSED, "definition_or_tracking_change": FAILED},
+            BEYOND_ALL,
+            ("fix_tracking", "investigate"),
+            id="a-changed-definition-withholds-nothing-so-it-is-still-investigated",
+        ),
+        pytest.param(
+            {**PASSED, "definition_or_tracking_change": FAILED},
+            WITHIN,
+            ("fix_tracking",),
+            id="a-changed-definition-is-not-monitored",
+        ),
+    ],
+)
+def test_the_actions_follow_the_checks_and_the_range_of_the_headline(case, states, texts, actions):
+    ledger = with_range(with_states(case.ledger, states), texts)
+
+    assert gates_of(case, ledger).actions == actions
+
+
+def test_a_range_that_no_entry_says_allows_no_action_of_its_own(case):
+    ledger = without_range(case.ledger)
+
+    assert gates_of(case, ledger).actions == ("provide_data",)
+
+
+def test_every_action_has_its_rule_in_the_order_in_which_the_actions_are_offered():
+    assert tuple(ACTION_RULES) == ACTIONS
+    assert all(rule.strip() for rule in ACTION_RULES.values())
+
+
+def event_gate(ev, state):
+    return EventGate(
+        ev=ev,
+        conditions=(),
+        state=state,
+        open=state == "open",
+        rivals=(),
+        fits=(),
+        unread=(),
+        line=f"{ev} gate line: {state}",
+    )
+
+
+CLOSED = "closed at condition 3: the split does not concentrate in the scope"
+EV1, EV2, EV3 = event_gate("ev1", "open"), event_gate("ev2", CLOSED), event_gate("ev3", "open")
+
+
+def with_events(gates, *events):
+    """The gates of a run with a log: the events and the actions that they and the rest allow."""
+    edited_gates = replace(gates, events=events)
+    return replace(edited_gates, actions=allowed_actions(edited_gates))
+
+
+@pytest.mark.parametrize(
+    ("events", "offered", "actions"),
+    [
+        pytest.param((EV2,), (), ("provide_data", "investigate"), id="no-event-is-open"),
+        pytest.param(
+            (EV1, EV2, EV3),
+            ("ev1", "ev3"),
+            ("provide_data", "investigate", "run_check", "product_action"),
+            id="the-open-events-are-offered-in-the-order-of-the-log",
+        ),
+    ],
+)
+def test_the_open_events_are_offered_and_open_the_two_actions_that_need_one(
+    case, events, offered, actions
+):
+    gates = with_events(case.gates, *events)
+
+    assert offered_events(gates) == offered
+    assert allowed_actions(gates) == actions
+
+
+def test_the_statement_holds_the_checks_the_range_the_blockers_the_actions_and_the_events(case):
+    assert statement(case.gates) == [
+        "window shape: passed",
+        "partial window: not_checkable",
+        "missing or duplicate rows: passed",
+        "parts sum to total: passed",
+        "late-arriving data: not_checkable",
+        "definition or tracking change: not_checkable",
+        "players tie-out: not_checkable",
+        "usual range: beyond_all, n 12, p_min 0.0769; base window within",
+        "blockers: check_not_checkable, five_percent_unreachable, no_change_log, time_of_year",
+        "actions allowed: provide_data, investigate",
+        "events offered: none",
+    ]
+
+
+def test_the_statement_names_the_events_offered_and_ends_with_the_gate_line_of_each(case):
+    gates = with_events(case.gates, EV1, EV2, EV3)
+
+    lines = statement(gates)
+
+    assert lines[-5:] == [
+        "actions allowed: provide_data, investigate, run_check, product_action",
+        "events offered: ev1, ev3",
+        EV1.line,
+        EV2.line,
+        EV3.line,
+    ]
+
+
+def test_the_statement_of_a_range_that_no_entry_says_reads_it_as_not_read_and_allows_none(case):
+    ledger = without_range(with_states(case.ledger, PASSED))
+
+    lines = statement(gates_of(case, ledger))
+
+    assert "usual range: not read" in lines
+    assert "actions allowed: none" in lines
+```
+
+### Step 2 — run them and watch them fail
+
+```bash
+# expect: fail
+python -m pytest tests/test_hypotheses.py tests/test_gate_actions.py -q
+```
+
+The first of the two collection errors:
+
+```text
+tests/test_hypotheses.py:16: in <module>
+    from analyst_iv_diagnose.hypotheses import (
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.hypotheses'
+```
+
+and the second, with the summary:
+
+```text
+tests/test_gate_actions.py:14: in <module>
+    from analyst_iv_diagnose.gates import (
+E   ImportError: cannot import name 'ACTION_RULES' from 'analyst_iv_diagnose.gates' (src/analyst_iv_diagnose/gates.py)
+=========================== short test summary info ============================
+ERROR tests/test_hypotheses.py
+ERROR tests/test_gate_actions.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.XXs
+```
+
+Both files stop at collection: there is no `hypotheses.py`, and `gates.py` has no `ACTION_RULES` (the first of the names that the second file imports from it, which the error names; `allowed_actions`, `offered_events` and `statement` are missing too). That is the right failure, since every test of the two files imports those names at its top and the project holds no cause table, no fit, no rule of an action and no statement yet (the first lines of each traceback, which name the interpreter's own import machinery and differ from machine to machine, are left out of the quote).
+
+### Step 3 — write the implementation
+
+`hypotheses.py` keeps the cause table as data: `CAUSE_TABLE` maps each cause kind to a `CauseRow` with the cells of contract 9.1, and the cause kind of an event is looked up in a map built from the rows themselves, so that the table alone says which event kind belongs to which cause kind. The text of an event never moves its kind; it only decides, through `admits_instrumentation`, whether the cause kind `instrumentation` is admitted as well (a whole word of the closed-world list of contract 8.4, in any letter case and with any white space between the words of a phrase). `fit` reads entries and nothing else. The shares of a segment are those of the headline's own `split` entries for the current window that are not withheld and carry no retention age; they are in percent, as the ledger prints them, so the share floor, which is a fraction, is multiplied by 100 before a share is compared with it; the floor is asked before the share of the base, so that a crossed cell, which has none, can still be seen to move against the net change; a prediction whose entries no task writes yet is `cannot_say` with the phrase of what was not read, and `none` is `cannot_say` with no phrase.
+
+`gates.py` is the file of T14 with the rules of contract 9.3 added. `allowed_actions` takes the action of every failed check; `provide_data` for a check that cannot be run or a smallest p above the reference (a history below `N_MIN` is always above it, since the smallest p of `n` earlier changes is `1 / (n + 1)`, so the contract's clause for `n` below `n_min` needs no line of its own); `investigate` for a headline that is `beyond_all` or cannot be judged when no failed check withholds entries (a failed `players_tie_out` withholds the lifecycle entries and so closes it too, as the contract's words say); `monitor` for a headline that is `within` when no check failed; and `run_check` and `product_action` when an event is open. A range that no entry says (one that a failed check withheld, or a run with no daily series) allows nothing of its own. `compute_gates` stores the result, `statement` prints it with the checks, the range and the blocker codes, `ACTION_RULES` gives each rule in the contract's words, and `EventGate` types its `rivals` and its `fits` with the `Rival` and the `Fit` of the new module.
+
+<!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py -->
+```python
+"""The cause table, the fits and the rivals. Reads the entries of the ledger built so far.
+
+Everything here reads every family but `gate`; the gate entries are made from what this returns.
+A fit reads only the entries that are written: a prediction whose entries are not is `cannot_say`
+with the phrase that names what was not read.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Mapping
+from dataclasses import dataclass
+from fractions import Fraction
+from typing import Final, Literal, Protocol
+
+from analyst_iv_diagnose.header import HeadlineKind
+from analyst_iv_diagnose.ledger import Entry, Ledger
+from analyst_iv_diagnose.locations import family_of, parse
+from analyst_iv_diagnose.parameters import SHARE_FLOOR, EventKind
+
+CauseKind = Literal[
+    "release_content",
+    "acquisition",
+    "campaign",
+    "holiday",
+    "instrumentation",
+    "other_external",
+]
+Predicts = Literal[
+    "segment_holds_movement",
+    "rate_moves_with_movement",
+    "new_players_move_with_movement",
+    "none",
+]
+FitState = Literal["fits", "same sign, size not read", "does_not_fit", "cannot_say"]
+
+CAUSE_KINDS: Final[tuple[CauseKind, ...]] = (
+    "release_content",
+    "acquisition",
+    "campaign",
+    "holiday",
+    "instrumentation",
+    "other_external",
+)
+PREDICTS: Final[tuple[Predicts, ...]] = (
+    "segment_holds_movement",
+    "rate_moves_with_movement",
+    "new_players_move_with_movement",
+    "none",
+)
+# The product tests a run_check may name; the other checks are investigations.
+PRODUCT_CHECKS: Final[tuple[str, ...]] = ("rollback", "pause", "holdout", "ramp", "experiment")
+SHARE_NOT_READ: Final = "the scope's share was not read"
+RETENTION_NOT_READ: Final = "retention was not read"
+NEW_PLAYERS_NOT_READ: Final = "new players were not read"
+# The seven phrases a cannot_say fit may carry; `none` has no phrase.
+UNREAD_PHRASES: Final[tuple[str, ...]] = (
+    SHARE_NOT_READ,
+    RETENTION_NOT_READ,
+    "the retention contrast has too few comparable cohort days",
+    "the retention contrast does not exclude zero",
+    "the scope is not a segment column of the retention table",
+    NEW_PLAYERS_NOT_READ,
+    "installs changed by less than the move floor",
+)
+# A campaign whose text holds one of these is offered no product test.
+PAUSE_WORDS: Final[tuple[str, ...]] = (
+    "pause",
+    "paused",
+    "stop",
+    "stopped",
+    "halt",
+    "halted",
+    "suspend",
+    "suspended",
+)
+# The instrumentation class of the closed-world lemma table: an event whose text holds one also
+# admits hypotheses of cause kind instrumentation.
+INSTRUMENTATION_WORDS: Final[tuple[str, ...]] = (
+    "SDK",
+    "SDKs",
+    "tracking change",
+    "tracking changes",
+    "logging",
+    "bug",
+    "bugs",
+    "bot",
+    "bots",
+    "telemetry",
+    "definition change",
+    "definition changes",
+)
+
+
+@dataclass(frozen=True, kw_only=True)
+class CauseRow:
+    """One row of the cause table: what a cause kind may declare and test.
+
+    A free-text action is allowed only where `product_checks` is not empty.
+    """
+
+    kind: CauseKind
+    event_kinds: tuple[EventKind, ...]  # () for acquisition: outside the log
+    predicts: tuple[Predicts, ...]
+    split_by: bool  # `split_by <dimension>` is an allowed investigation
+    read_sources: tuple[str, ...]
+    audit_sources: tuple[str, ...]
+    break_location_by_age: bool
+    product_checks: Mapping[str, tuple[EventKind, ...]]  # check -> the event kinds it may test
+
+
+CAUSE_TABLE: Final[Mapping[CauseKind, CauseRow]] = {
+    "release_content": CauseRow(
+        kind="release_content",
+        event_kinds=("release", "experiment_ramp"),
+        predicts=("segment_holds_movement", "rate_moves_with_movement", "none"),
+        split_by=True,
+        read_sources=("release_notes", "sdk_changelog"),
+        audit_sources=(),
+        break_location_by_age=True,
+        product_checks={
+            "rollback": ("release", "experiment_ramp"),
+            "holdout": ("release", "experiment_ramp"),
+            "ramp": ("release", "experiment_ramp"),
+            "experiment": ("release", "experiment_ramp"),
+            "pause": ("release",),
+        },
+    ),
+    "acquisition": CauseRow(
+        kind="acquisition",
+        event_kinds=(),
+        predicts=("new_players_move_with_movement", "segment_holds_movement", "none"),
+        split_by=True,
+        read_sources=("acquisition_calendar", "marketing_calendar", "store_listing_history"),
+        audit_sources=(),
+        break_location_by_age=True,
+        product_checks={},
+    ),
+    "campaign": CauseRow(
+        kind="campaign",
+        event_kinds=("campaign",),
+        predicts=("segment_holds_movement", "new_players_move_with_movement", "none"),
+        split_by=True,
+        read_sources=("marketing_calendar",),
+        audit_sources=(),
+        break_location_by_age=True,
+        product_checks={"pause": ("campaign",)},  # only without a pause word and a fitting rival
+    ),
+    "holiday": CauseRow(
+        kind="holiday",
+        event_kinds=("holiday",),
+        predicts=("segment_holds_movement", "none"),
+        split_by=False,
+        read_sources=("holiday_calendar",),
+        audit_sources=(),
+        break_location_by_age=True,
+        product_checks={},
+    ),
+    "instrumentation": CauseRow(
+        kind="instrumentation",
+        event_kinds=("tracking_change", "definition_change"),
+        predicts=("none",),
+        split_by=False,
+        read_sources=("tracking_plan", "sdk_changelog"),
+        audit_sources=("sdk_changelog", "server_logs", "tracking_plan"),
+        break_location_by_age=False,
+        product_checks={},
+    ),
+    "other_external": CauseRow(
+        kind="other_external",
+        event_kinds=("incident",),
+        predicts=("segment_holds_movement", "none"),
+        split_by=True,
+        read_sources=("incident_log", "experiment_readout"),
+        audit_sources=(),
+        break_location_by_age=True,
+        product_checks={},
+    ),
+}
+_CAUSE_OF_KIND: Final[Mapping[EventKind, CauseKind]] = {
+    event_kind: row.kind for row in CAUSE_TABLE.values() for event_kind in row.event_kinds
+}
+# Each form as a whole word, in any letter case, with any white space between the words of one.
+_INSTRUMENTATION: Final = re.compile(
+    r"\b(?:" + "|".join(r"\s+".join(form.split()) for form in INSTRUMENTATION_WORDS) + r")\b",
+    re.IGNORECASE,
+)
+# What a prediction reads as while the entries it needs are not written.
+_NOT_READ: Final[Mapping[Predicts, str]] = {
+    "segment_holds_movement": SHARE_NOT_READ,
+    "rate_moves_with_movement": RETENTION_NOT_READ,
+    "new_players_move_with_movement": NEW_PLAYERS_NOT_READ,
+}
+
+
+@dataclass(frozen=True, kw_only=True)
+class Fit:
+    """What code finds when it reads the entries a prediction names."""
+
+    predicts: Predicts
+    state: FitState
+    unread: str | None  # one of UNREAD_PHRASES when the state is cannot_say, else None
+    reads: tuple[str, ...]  # ledger ids the fit read
+    scope: str  # the event's relation segment, else the declared segment
+    detail: str  # the words printed in the fit line; every figure comes from the entries
+
+
+@dataclass(frozen=True, kw_only=True)
+class Rival:
+    """Another cause that could account for the movement in the candidate window."""
+
+    ev: str  # "acquisition" or the id of an event of another cause kind
+    cause_kind: CauseKind
+    predicts: Predicts  # the distinguishing prediction
+    fit: Fit
+    sources: tuple[str, ...]  # the read_sources that discharge it
+
+
+class _Event(Protocol):
+    """What is read of a row of the change log, which no module reads yet."""
+
+    @property
+    def kind(self) -> EventKind: ...
+
+    @property
+    def text(self) -> str: ...
+
+
+def cause_kind_of(event: _Event) -> CauseKind:
+    """The one cause kind of a log event, from the event's kind."""
+    return _CAUSE_OF_KIND[event.kind]
+
+
+def admits_instrumentation(event: _Event) -> bool:
+    """True when the event's text holds an instrumentation word."""
+    return _INSTRUMENTATION.search(event.text) is not None
+
+
+def fit(
+    ledger: Ledger,
+    predicts: Predicts,
+    *,
+    scope: str,
+    event: str | None,
+    headline_kind: HeadlineKind,
+) -> Fit:
+    """Read the entries a prediction names; one it cannot read is cannot_say with its phrase.
+
+    `scope` is the segment as the split entries write it, `platform=iOS`. Only the shares of a
+    segment are read so far: the relation of an event, the retention contrast, the installs and
+    the new players are not written, and what needs them is not read.
+    """
+    if predicts == "none":
+        return _cannot_say(predicts, scope, None)
+    if event is None and predicts == "segment_holds_movement":
+        return _share_of_segment(ledger, scope)
+    # An event is read through its relation, which an additive headline alone has.
+    if event is not None and headline_kind != "additive":
+        return _cannot_say(predicts, scope, SHARE_NOT_READ)
+    return _cannot_say(predicts, scope, _NOT_READ[predicts])
+
+
+def _cannot_say(
+    predicts: Predicts, scope: str, unread: str | None, reads: tuple[str, ...] = ()
+) -> Fit:
+    return Fit(
+        predicts=predicts,
+        state="cannot_say",
+        unread=unread,
+        reads=reads,
+        scope=scope,
+        detail=unread or "",
+    )
+
+
+def _share_of_segment(ledger: Ledger, scope: str) -> Fit:
+    """A segment holds the movement when its share of the net change is above its share of the
+    base; it does not when it moved against the net change by at least the share floor."""
+    stats = _split_of(ledger, scope)
+    share, base = stats.get("share_of_change"), stats.get("share_base")
+    if share is None:  # under the share floor, so withheld, or no such segment
+        return _cannot_say("segment_holds_movement", scope, SHARE_NOT_READ)
+    reads = tuple(entry.id for entry in (share, base) if entry is not None)
+    percent = Fraction(share.text)
+    if percent <= -SHARE_FLOOR * 100:  # the entries are in percent, the floor is a fraction
+        state: FitState = "does_not_fit"
+        detail = f"{scope} moved against the net change: {share.text}% of it"
+    elif base is not None and percent > Fraction(base.text):
+        state = "same sign, size not read"
+        detail = f"predicted by any cause confined to {scope}"
+    else:  # a crossed cell has no share of the base
+        return _cannot_say("segment_holds_movement", scope, SHARE_NOT_READ, reads)
+    return Fit(
+        predicts="segment_holds_movement",
+        state=state,
+        unread=None,
+        reads=reads,
+        scope=scope,
+        detail=detail,
+    )
+
+
+def _split_of(ledger: Ledger, scope: str) -> dict[str, Entry]:
+    """The published entries of the headline's own split of one segment in the current window,
+    by statistic: the split of the base window and the split of a retention age are other series."""
+    found: dict[str, Entry] = {}
+    for entry in ledger:
+        if family_of(entry.location) != "split" or entry.withheld:
+            continue
+        keys = parse(entry.location).keys
+        if keys["win"] == "W1" and keys["seg"] == scope and "age" not in keys:
+            found[keys["stat"]] = entry
+    return found
+```
+
+<!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py -->
+```python
+"""What code decides may be said: checks, ranges, blockers, the premise state, the allowed
+actions, the seven conditions and the `gate` entries.
+
+Check states are read from the `check` entries of the ledger, never passed in.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, replace
+from fractions import Fraction
+from typing import Final, Literal, cast
+
+from analyst_iv_diagnose.header import Header
+from analyst_iv_diagnose.hypotheses import Fit, Rival
+from analyst_iv_diagnose.ledger import Entry, Fact, Ledger
+from analyst_iv_diagnose.locations import family_of, make, parse
+from analyst_iv_diagnose.parameters import N_MIN, P_REFERENCE, TOP_SEGMENTS
+from analyst_iv_diagnose.quality import (
+    CHECK_NAMES,
+    SHORT_NAMES,
+    WITHHOLDS,
+    Check,
+    CheckName,
+    CheckState,
+)
+from analyst_iv_diagnose.rank import Position
+
+Action = Literal[
+    "provide_data",
+    "rerun_when_complete",
+    "fix_tracking",
+    "monitor",
+    "investigate",
+    "run_check",
+    "product_action",
+]
+ACTIONS: Final[tuple[Action, ...]] = (
+    "provide_data",
+    "rerun_when_complete",
+    "fix_tracking",
+    "monitor",
+    "investigate",
+    "run_check",
+    "product_action",
+)
+# When each action is allowed.
+ACTION_RULES: Final[Mapping[Action, str]] = {
+    "provide_data": (
+        "`n` below `n_min`, `p_min` above `p_reference`, or a not_checkable check that an input "
+        "would clear"
+    ),
+    "rerun_when_complete": "`partial_window` failed",
+    "fix_tracking": (
+        "`rows_complete`, `parts_sum_to_total` or `players_tie_out` failed, or "
+        "`definition_or_tracking_change` failed"
+    ),
+    "monitor": "the headline is `within` and no check failed",
+    "investigate": (
+        "no check that withholds failed; the headline is `beyond_all`; after "
+        "`definition_or_tracking_change` failed, only `instrumentation_audit` and `read_source`; "
+        "below `n_min`, only `split_by`"
+    ),
+    "run_check": "the seven conditions for the declared event",
+    "product_action": (
+        "the seven conditions for the declared event; the cause kind of the event has a product "
+        "test"
+    ),
+}
+BlockerCode = Literal[
+    "check_failed",
+    "check_not_checkable",
+    "history_short",
+    "five_percent_unreachable",
+    "base_window_unusual",
+    "reversal",
+    "no_change_log",
+    "relations_not_computed",
+    "onset_not_located",
+    "log_coverage",
+    "overlaps",
+    "experiment_ramp_overlaps",
+    "new_players_not_read",
+    "contrast_not_comparable",
+    "cells_not_observable",
+    "segment_sum_failed",
+    "identities_failed",
+    "shares_withheld",
+    "no_segment_above_floor",
+    "segments_outside_top",
+    "lifecycle_basis",
+    "time_of_year",
+    "retention_no_history",
+]
+BLOCKER_CODES: Final[tuple[BlockerCode, ...]] = (
+    "check_failed",
+    "check_not_checkable",
+    "history_short",
+    "five_percent_unreachable",
+    "base_window_unusual",
+    "reversal",
+    "no_change_log",
+    "relations_not_computed",
+    "onset_not_located",
+    "log_coverage",
+    "overlaps",
+    "experiment_ramp_overlaps",
+    "new_players_not_read",
+    "contrast_not_comparable",
+    "cells_not_observable",
+    "segment_sum_failed",
+    "identities_failed",
+    "shares_withheld",
+    "no_segment_above_floor",
+    "segments_outside_top",
+    "lifecycle_basis",
+    "time_of_year",
+    "retention_no_history",
+)
+
+# The reading rule of a reversal, as the blocker states it and as the tables print it.
+REVERSAL_READING: Final[str] = (
+    "the overall rate moves against the rate of every segment: read the splits as marginal"
+)
+
+# Each blocker code to (the text, with <placeholders> that code fills; the input that clears it).
+TABLE_NOT_SHOWN: Final[Mapping[BlockerCode, tuple[str, str]]] = {
+    "check_failed": (
+        "the check <short name> failed: <reason>",
+        "the corrected input",
+    ),
+    "check_not_checkable": (
+        "the check <short name> could not be run: <reason>",
+        "the input in the check's entry",
+    ),
+    "history_short": (
+        "the headline has <n> earlier changes; fewer than <n_min> cannot be judged: history too "
+        "short",
+        "more earlier periods",
+    ),
+    "five_percent_unreachable": (
+        "a 5% level needs 19 earlier changes and there are <n>",
+        "19 earlier changes",
+    ),
+    "base_window_unusual": (
+        "the base window is beyond all <n> earlier changes of its own",
+        "a current window after the break: `--current` and `--base` moved by whole weeks "
+        "(another base is out of version 1)",
+    ),
+    "reversal": (
+        f"<dimension>: {REVERSAL_READING}",
+        "none: a reading rule, the splits are marginal",
+    ),
+    "no_change_log": (
+        "no change log was given and the headline is beyond all earlier changes",
+        "`--changelog`",
+    ),
+    "relations_not_computed": (
+        "a change log is given, but relations, the gate and product actions need an additive "
+        "headline on 7-day windows",
+        "none: relations, the gate and product actions need an additive headline on 7-day windows",
+    ),
+    "onset_not_located": (
+        "the onset of <series> is not located: the move began on or just before the base "
+        "window's first day",
+        "`--current` and `--base` moved so that the base window starts before the fall",
+    ),
+    "log_coverage": (
+        "The change log lists <N> events from <D1> to <D2>; it may be incomplete: a cause that "
+        "is not logged cannot be found, and an event that precedes the movement is a filter "
+        "result, not a finding.",
+        "none: a standing caveat",
+    ),
+    "overlaps": (
+        "<ev> has <overlaps> other events within <L> days of the onset, <overlaps_in_scope> in "
+        "its scope",
+        "none: the log's own completeness",
+    ),
+    "experiment_ramp_overlaps": (
+        "<ev> (experiment_ramp) overlaps the onset",
+        "its readout (`read_source experiment_readout`)",
+    ),
+    "new_players_not_read": (
+        "new players were not read: the prediction new_players_move_with_movement is cannot_say",
+        "a retention table (any cohort grain), or a players file on single-day windows",
+    ),
+    "contrast_not_comparable": (
+        "<ev> has no retention contrast: fewer than <contrast_min_days> comparable cohort days "
+        "a side",
+        "retention cohorts for 7 days before and 7 days from the event's start, whole weeks",
+    ),
+    "cells_not_observable": (
+        "<n> retention cells are not yet observable or provisional",
+        "wait, or `retention.lag_days`",
+    ),
+    "segment_sum_failed": (
+        "the rows of <dimension> do not add to the all row",
+        "a corrected export",
+    ),
+    "identities_failed": (
+        "a lifecycle identity fails",
+        "a corrected players file",
+    ),
+    "shares_withheld": (
+        "the shares of <dimension> are withheld: the net change is small against the gross "
+        "movements",
+        "none: a reading rule",
+    ),
+    "no_segment_above_floor": (
+        "no segment of <dimension> reaches the share floor",
+        'none: "no single segment accounts for the change"',
+    ),
+    "segments_outside_top": (
+        "<dimension> has <v> values; <v - top_segments> are outside the top <top_segments>",
+        "none: the printed table holds every row",
+    ),
+    "lifecycle_basis": (
+        "lifecycle is not offered on this basis",
+        "single-day windows or a weekly distinct headline",
+    ),
+    "time_of_year": (
+        "time of year was not assessed",
+        "not assessed: no annual seasonality or holiday model",
+    ),
+    "retention_no_history": (
+        "the retention range cannot be judged: fewer than <n_min + 2> observable windows",
+        "earlier cohorts at the declared age",
+    ),
+}
+
+
+@dataclass(frozen=True, kw_only=True)
+class Blocker:
+    """Something code cannot read, with the input that would clear it."""
+
+    code: BlockerCode
+    text: str  # the template of TABLE_NOT_SHOWN with its placeholders filled
+    clears: str  # "none: a reading rule" is a valid value
+    where: str = ""  # the check, event, series or dimension it is about; "" for a standing one
+
+
+@dataclass(frozen=True, kw_only=True)
+class RangeView:
+    """What the gates read of the headline's `range` entries."""
+
+    position: Position
+    n: int
+    p_min: Fraction | None
+    base_position: Position  # the base window's own rank
+    base_window_unusual: bool
+
+
+@dataclass(frozen=True, kw_only=True)
+class Condition:
+    """One of the seven conditions for one event."""
+
+    number: int  # 1..7
+    state: Literal["pass", "FAIL", "sentence", "order"]  # 5 is a sentence, 7 an order property
+    text: str  # the reading printed after the state
+
+
+@dataclass(frozen=True, kw_only=True)
+class EventGate:
+    """The gate of one logged event."""
+
+    ev: str
+    conditions: tuple[Condition, ...]  # 1..7
+    state: str  # the words of `gate.state`
+    open: bool  # conditions 1 to 4 and 6 hold and the cause kind has a product test
+    rivals: tuple[Rival, ...]
+    fits: tuple[Fit, ...]
+    unread: tuple[str, ...]  # the not_checkable checks by short name, then the unread phrases
+    line: str  # the gate line as printed before the draft
+
+
+@dataclass(frozen=True, kw_only=True)
+class Gates:
+    """Everything the model may and may not say, decided by code."""
+
+    checks: tuple[Check, ...]  # rebuilt from the `check` entries, never passed in
+    range: RangeView
+    blockers: tuple[Blocker, ...]
+    premise_state: Literal["none", "no brief", "read"]
+    actions: tuple[Action, ...]  # the actions the gates allow this run
+    events: tuple[EventGate, ...]  # one per logged event; () without a log
+
+
+# What a `check.state` entry reads: `passed`, or the state, the reason and the input that would
+# make it checkable. A reason may hold a line break (it quotes a cell of the table).
+_CHECK_TEXT: Final = re.compile(
+    r"passed|(failed|not_checkable): (.*); checkable with: (.*)", re.DOTALL
+)
+
+
+def compute_gates(
+    ledger: Ledger, *, header: Header, events: tuple[object, ...], has_brief: bool
+) -> Gates:
+    """Read every family but `gate` from the ledger; recomputed after any ledger edit."""
+    checks = _checks(ledger)
+    view, range_blockers = _range(ledger, header, has_log=bool(events))
+    found = [
+        *_check_blockers(checks),
+        *range_blockers,
+        *_dimension_blockers(ledger),
+        _blocker("time_of_year"),
+    ]
+    gates = Gates(
+        checks=checks,
+        range=view,
+        # the codes in their order, the instances of one code in the order they were found
+        blockers=tuple(sorted(found, key=lambda blocker: BLOCKER_CODES.index(blocker.code))),
+        premise_state=_premise_state(ledger, has_brief),
+        actions=(),  # read from the rest of the gates, below
+        events=(),
+    )
+    return replace(gates, actions=allowed_actions(gates))
+
+
+def gate_facts(gates: Gates) -> tuple[Fact, ...]:
+    """Three `gate` entries per event (state, rival, unread), appended with Ledger.extended."""
+    return ()  # no event has a gate yet
+
+
+def allowed_actions(gates: Gates) -> tuple[Action, ...]:
+    """The actions the ranges, the checks and the event gates allow, in ACTIONS order."""
+    allowed: set[Action] = {check.action for check in gates.checks if check.action}
+    if any(check.state == "not_checkable" for check in gates.checks):
+        allowed.add("provide_data")
+    view = gates.range
+    if view.p_min is not None:  # a range that no entry says (a withheld one) allows nothing more
+        if view.p_min > P_REFERENCE:  # n below n_min gives a p_min of 1/4 or more: also here
+            allowed.add("provide_data")
+        held_back = any(check.withholds for check in gates.checks)
+        if view.position in ("beyond_all", "cannot_be_judged") and not held_back:
+            allowed.add("investigate")  # below n_min only a split of the series is typed
+        failed = any(check.state == "failed" for check in gates.checks)
+        if view.position == "within" and not failed:
+            allowed.add("monitor")
+    if offered_events(gates):
+        allowed |= {"run_check", "product_action"}
+    return tuple(action for action in ACTIONS if action in allowed)
+
+
+def offered_events(gates: Gates) -> tuple[str, ...]:
+    """The ids of the events whose `gate.state` is open."""
+    return tuple(event.ev for event in gates.events if event.open)
+
+
+def statement(gates: Gates) -> list[str]:
+    """The gate statement of the prompt and of the report, from the one object."""
+    view = gates.range
+    if view.p_min is None:
+        usual = "not read"
+    else:
+        usual = (
+            f"{view.position}, n {view.n}, p_min {view.p_min:.4f}; base window {view.base_position}"
+        )
+    return [
+        *(f"{SHORT_NAMES[check.name]}: {check.state}" for check in gates.checks),
+        f"usual range: {usual}",
+        f"blockers: {_listed(dict.fromkeys(b.code for b in blockers_printed(gates)))}",
+        f"actions allowed: {_listed(gates.actions)}",
+        f"events offered: {_listed(offered_events(gates))}",
+        *(event.line for event in gates.events),
+    ]
+
+
+def _listed(words: Iterable[str]) -> str:
+    return ", ".join(words) or "none"
+
+
+def blockers_printed(gates: Gates) -> tuple[Blocker, ...]:
+    """The blockers whose lines the final text must hold, in the order of BLOCKER_CODES."""
+    return gates.blockers
+
+
+def _checks(ledger: Ledger) -> tuple[Check, ...]:
+    """The checks as the entries say them, in CHECK_NAMES order."""
+    entries = {entry.location: entry for entry in ledger}
+    checks = []
+    for name in CHECK_NAMES:
+        entry = entries.get(make("check", name=name, stat="state"))
+        if entry is None:  # a gate that cannot see a check must not read as clear
+            raise ValueError(f"the ledger has no entry for the check {name}")
+        checks.append(_check_of(name, entry.text))
+    return tuple(checks)
+
+
+def _check_of(name: CheckName, text: str) -> Check:
+    found = _CHECK_TEXT.fullmatch(text)
+    if found is None:
+        raise ValueError(
+            f"the entry of the check {name} reads {text!r}: expected passed, or failed or"
+            " not_checkable with a reason and the input that would make it checkable"
+        )
+    word, reason, needs = found.groups()
+    if word is None:
+        return Check(name=name, state="passed", reason="", needs="", withholds=(), action=None)
+    state: CheckState = "failed" if word == "failed" else "not_checkable"
+    failed = state == "failed"
+    return Check(
+        name=name,
+        state=state,
+        reason=reason,
+        needs=needs,
+        withholds=WITHHOLDS[name].families if failed else (),
+        action=WITHHOLDS[name].action if failed else None,
+    )
+
+
+def _blocker(
+    code: BlockerCode,
+    where: str = "",
+    fill: Mapping[str, str] | None = None,
+    clears: str | None = None,
+) -> Blocker:
+    """The blocker of a code: its text with the placeholders filled, and the input that clears it
+    (the table's, or the one given)."""
+    text, clearing = TABLE_NOT_SHOWN[code]
+    for placeholder, value in (fill or {}).items():
+        text = text.replace(f"<{placeholder}>", value)
+    return Blocker(code=code, text=text, clears=clears or clearing, where=where)
+
+
+def _check_blockers(checks: tuple[Check, ...]) -> list[Blocker]:
+    found = []
+    for check in checks:
+        fill = {"short name": SHORT_NAMES[check.name], "reason": check.reason}
+        if check.state == "failed":
+            found.append(_blocker("check_failed", check.name, fill))
+        elif check.state == "not_checkable":
+            found.append(_blocker("check_not_checkable", check.name, fill, clears=check.needs))
+    return found
+
+
+def _dimension_blockers(ledger: Ledger) -> list[Blocker]:
+    """What the current window's split by each dimension says of its shares, its rows and its
+    reversal. A dimension whose entries hold no text (a failed check withheld them) says nothing,
+    and nor do the crossed cells of an additive table, which have no entry for the whole."""
+    splits: dict[str, dict[tuple[str, str], Entry]] = {}
+    for entry in ledger:
+        if family_of(entry.location) != "split":
+            continue
+        keys = parse(entry.location).keys
+        if keys["win"] == "W1":
+            splits.setdefault(keys["dim"], {})[(keys["seg"], keys["stat"])] = entry
+    found = []
+    for dim, entries in splits.items():
+        fill = {"dimension": dim}
+        reversal = entries.get(("all", "reversal"))
+        if reversal is not None and reversal.text == "yes":
+            found.append(_blocker("reversal", dim, fill))
+        whole = entries.get(("all", "shares_withheld"))
+        flag = whole.text if whole is not None else ""  # a ratio split has no shares
+        if flag == "yes":
+            found.append(_blocker("shares_withheld", dim, fill))
+        elif flag:
+            # the rest of the rows is no segment: it holds the rows that no segment of the top is
+            shares = [
+                entry
+                for (seg, stat), entry in entries.items()
+                if stat == "share_of_change" and seg != f"{dim}=(other)"
+            ]
+            if not any(entry.text for entry in shares):
+                found.append(_blocker("no_segment_above_floor", dim, fill))
+        beyond = entries.get(("all", "cuts"))  # none for the crossed cells; no text if withheld
+        cuts = int(beyond.text) if beyond is not None and beyond.text else 0
+        if cuts:
+            values = TOP_SEGMENTS + cuts
+            fill = {
+                "dimension": dim,
+                "v - top_segments": str(cuts),
+                "v": str(values),
+                "top_segments": str(TOP_SEGMENTS),
+            }
+            found.append(_blocker("segments_outside_top", dim, fill))
+    return found
+
+
+def _range(ledger: Ledger, header: Header, *, has_log: bool) -> tuple[RangeView, list[Blocker]]:
+    """The headline's range as its entries say it, and the blockers that it gives. An entry that
+    a failed check withheld says nothing: a ledger with no readable range of the total, which is
+    also a run with no daily series, cannot judge it and has no blocker of its own."""
+    texts: dict[tuple[str, str], str] = {}
+    for entry in ledger:
+        if family_of(entry.location) == "range" and not entry.withheld:
+            keys = parse(entry.location).keys
+            if keys["metric"] == header.metric and keys["seg"] == "all":
+                texts[(keys["win"], keys["stat"])] = entry.text
+    if ("W1", "position") not in texts:
+        unread: Position = "cannot_be_judged"
+        return RangeView(
+            position=unread, n=0, p_min=None, base_position=unread, base_window_unusual=False
+        ), []
+    base = cast(Position, texts.get(("W0", "position"), "cannot_be_judged"))
+    view = RangeView(
+        position=cast(Position, texts[("W1", "position")]),
+        n=int(texts[("W1", "n")]),
+        p_min=Fraction(texts[("W1", "p_min")]),
+        base_position=base,
+        base_window_unusual=base == "beyond_all",
+    )
+    found = []
+    if view.n < N_MIN:
+        fill = {"n": str(view.n), "n_min": str(N_MIN)}
+        found.append(_blocker("history_short", fill=fill))
+    if view.n < int(texts[("W1", "five_percent_n")]):
+        found.append(_blocker("five_percent_unreachable", fill={"n": str(view.n)}))
+    if view.base_window_unusual:
+        found.append(_blocker("base_window_unusual", fill={"n": texts[("W0", "n")]}))
+    if view.position == "beyond_all" and not has_log:
+        found.append(_blocker("no_change_log"))
+    return view, found
+
+
+def _premise_state(ledger: Ledger, has_brief: bool) -> Literal["none", "no brief", "read"]:
+    if not has_brief:
+        return "no brief"
+    read = any(family_of(entry.location) == "premise" for entry in ledger)
+    return "read" if read else "none"
+```
+
+### Step 4 — run the tests and lint and watch them pass
+
+```text
+$ python -m pytest tests/test_hypotheses.py tests/test_gate_actions.py -q
+.........................................................                [100%]
+57 passed in 0.XXs
+```
+
+```text
+$ ruff check src/analyst_iv_diagnose/hypotheses.py src/analyst_iv_diagnose/gates.py tests/test_hypotheses.py tests/test_gate_actions.py
+All checks passed!
+```
+
+The whole suite and the linter over everything built so far, which also run the earlier tests of the file that this task changes (the gates, the report, the command and the ratio pipeline read `Gates.actions`, and none of their assertions pins what a range allows) and the scans of the source tree for names that may not appear in it. The output is not quoted: it changes with every task.
+
+```bash
+python -m pytest -q && ruff check src tests
+```
+
+### Step 5, evidence (a record, not a step)
+
+The writers made **92 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 91 were refused by at least one test and 1 was refused by no test; the 1 is listed below with the reason given for it. They were tried on the earlier base and were not repeated on this code.
+The changes are to the cause table (a cell of a row, an event kind in two rows, the text moving an event's kind), to the closed lists (a word lost), to the match of the instrumentation words (letter case, a boundary at either end, white space in a phrase, half a phrase), to what a fit reads (withheld entries, the base window, a retention age, another family, the segment, a crossed cell), to the comparisons of a share (the floor as a fraction of a percent figure, either boundary, a share rounded to whole percents, a cell with no share of the base), to the phrase of what is not read (by prediction, by kind of headline, for `none`), to the allowed actions (the smallest p below, at and above the reference, a failed check against one that withholds, each position, a range that no entry says, an open event, the order) and to the statement (each line, the places of the smallest p, an empty list).
+
+Twenty-nine rows and tests are left out because the changes are refused without them: a row for each of the twelve instrumentation words and one for a text with none (the match is built from the one list that the first test types, and the six rows of the match try its edges), six rows that map an event kind to its cause kind (the map is built from the rows of the table, which the second test types), four rows of the segment test with other scopes and another negative share, two rows of the test of what is not read (a segment's rate and an event's new players), three rows of the actions (a hole that is fixed and not monitored, checks that passed, no change log) and a test of a table with a hole run through the command. With them the two files hold 86 rows, and none of the 92 changes is refused only by a row that is left out. A line monitor run over the 57 rows found every executable line of `hypotheses.py` run (194 of 194) and every line that this task adds or changes in `gates.py` (51 of 51); it does not see which way a branch went. The one change that no test refuses is `statement` computing the actions again from the gates instead of printing the stored ones: `compute_gates` stores `allowed_actions(gates)`, so for every `Gates` that the code makes the two are the same text, and only a `Gates` built by hand with other actions could tell them apart.
+
+### Step 6 — commit
+
+```bash
+(
+  cd "$(git rev-parse --show-toplevel)" &&
+  git add analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py analyst-iv-diagnose/tests/test_hypotheses.py analyst-iv-diagnose/tests/test_gate_actions.py &&
+  git commit -m "feat(analyst-iv-diagnose): typed hypotheses, the allowed actions and the gate statement"
+)
+```
+
+**Limits.**
+- Not built here: every fit that needs an entry that no task writes yet. The relation of an event (its share of the change, the base share and whether its scope moved), the retention contrast with a segment's rate and interval, the installs change and the players' new change are not in the ledger, so the predictions that read them (`rate_moves_with_movement`, `new_players_move_with_movement` and `segment_holds_movement` of an event) are `cannot_say` with the phrase of what was not read, and `fits` is never the state of a fit (contract 9.2 reserves it for a prediction that reads a size). The fits of an event, its rivals and its gate belong to the tasks of the change log (T27, T28), the players (T32) and the retention table (T34, T35); until then `Gates.events` is empty on every run, `fit` takes the kind of the headline from its caller, and nothing but the tests calls `fit` or `statement` or reads `ACTION_RULES`. `cause_kind_of` and `admits_instrumentation` read an event through a protocol of two properties (`kind` and `text`) because the log's own type does not exist yet; the task that adds it replaces the protocol.
+- Where the contract is silent this task took a default: the words of `Fit.detail` (`predicted by any cause confined to <scope>` for a share above the base, `<scope> moved against the net change: <share>% of it` for `does_not_fit`, the phrase of what was not read for `cannot_say`, and nothing for `none`); `Fit.scope`, which is the segment as the split entries write it (`platform=iOS`); `investigate` allowed too when the headline cannot be judged, because the contract allows `split_by` below `n_min`; a failed `players_tie_out` closing `investigate`, because it withholds the lifecycle entries and the contract's words are "no check that withholds failed"; `none` of an event on a headline with no relation carrying no phrase, where the contract says both that `none` has no unread phrase and that every fit of such an event is "the scope's share was not read"; a match of the instrumentation words that is a whole word in any letter case (the contract lists the words and says no more); and the lines of `statement`, whose contents the contract fixes and whose words it does not. Their words were not compared with a published text.
+- Not tried: a failed check as a table with a hole run through the command (the tests type the state in the check's entry, which is what `compute_gates` reads); an event on a day pair, whose fits the contract also reads as "the scope's share was not read" and which `fit` cannot tell from an additive headline until the event reads the relation entries; a word of the instrumentation class written with letters that only look like its own.
+- None of the contract's 165 example sentences and none of its 9 battery rows can pass yet: the run writes no sentence.
+- Nothing here needs the network, a key or a model. `hypotheses.py` imports the header, the ledger (`Entry` and `Ledger`), the locations and the parameters of this project, and `gates.py` imports `Fit` and `Rival` from it; no file of this task imports anything from slice 1 (the tests take `Ledger` and `DEFAULT_MAX_REPAIRS` from this project's `ledger.py` and `repair.py`). The changes of Step 5 are hand-made and not exhaustive.
