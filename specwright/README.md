@@ -162,6 +162,34 @@ Pass purchase rate.", and the reference quotes it. Three live runs of case 05 ga
 values agreeing, 1 repair each. This is a small sample on an edited brief. The earlier error was a
 confusion of two fields, so a brief that does not state the direction may still be mis-drafted.
 
+**Third pass, before and after a prompt change** (edited briefs as above; saved in `out/full` and
+`out/full-prompt-fix`, one run per case each). The prompt did not state two rules the checker
+enforces, and 6 of 7 first drafts were sent back: hyphens in `id`, which allows only lowercase
+letters, digits and underscores, and in case 04 a document and quote filled in on `ambiguous`
+claims. The prompt now states both.
+
+| | before | after |
+| --- | --- | --- |
+| status as expected | 7 of 7 | 7 of 7 |
+| repairs | 6 | 0 |
+| values agreeing | 160 of 162 | 161 of 162 |
+| gaps left as gaps / values invented for a gap | 4 of 4 / 0 | 4 of 4 / 0 |
+| tokens, input / output | 76,133 / 56,138 | 29,472 / 33,739 |
+
+The disagreeing values, both traced:
+
+- **Case 02 `population.kind`** (both runs: the reference said `existing_users`, the model left it out).
+  Reference error: the brief says only "Guild leaders who open the event page", not whether they are
+  new or existing players, and the field is optional. The claim is now removed from the reference. The
+  two runs were scored before that, and no live run has been made since.
+- **Case 08 `hypothesis.direction`** (before only: `increase` / `two_sided`). Model error, the same
+  confusion of two fields as case 05: the brief says the change "makes more players clear the first
+  dungeon", and "two-sided" is the test. It did not recur after the prompt change, which does not
+  address it, so that may be chance.
+
+The saved reports keep scores, not drafts, so the causes of the repairs come from the notes of the
+change (pull request 124).
+
 ## What is verified, and what is not
 
 - **Verified by tests:** the claim table against Referee's spec (every option of every field is one Referee accepts, and the powered example assembles back to its fingerprint), the number and approximate-wording rules on reference cases, every check, the repair loop (what goes back, the limit of repairs, when it stops), the command, its exit statuses and the golden outputs, the escaping, and the **real Anthropic SDK against a mocked HTTP transport** (request body, streaming parse, a refusal, truncation, HTTP errors, a dropped connection, missing credentials). 21 deliberate faults in the code were each caught by a test.

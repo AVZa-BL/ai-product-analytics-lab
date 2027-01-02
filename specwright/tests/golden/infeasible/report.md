@@ -32,7 +32,6 @@ Documents: `02-infeasible-niche-event.md`. Attempts: 1 (0 repair round(s)).
 - `population.exposure_trigger` = `first opening of the event page` - quoted from `02-infeasible-niche-event.md`: `when they first open the page`
 - `population.exposure_timing` = `pre_treatment` - quoted from `02-infeasible-niche-event.md`: `before they see the reward`
 - `population.interference` = `none_expected` - quoted from `02-infeasible-niche-event.md`: `Guild leaders in different guilds do not interact.`
-- `population.kind` = `existing_users` - quoted from `02-infeasible-niche-event.md`: `Guild leaders who open the event page.`
 - `population.daily_eligible_units` = `300` - quoted from `02-infeasible-niche-event.md`: `300 guild leaders open it each day`
 - `arms[0].name` = `control` - quoted from `02-infeasible-niche-event.md`: `Control: today's reward.`
 - `arms[0].allocation` = `0.5` - quoted from `02-infeasible-niche-event.md`: `Assignment is per player, 50/50`
@@ -94,4 +93,4 @@ Nothing sent back.
 
 - `02-infeasible-niche-event.md`: sha256 0520c79e3ed0a48e2d62be546197956fb5b83ea720d22d17d3ddb76581fbd32c, 1,069 bytes
 - Specwright 0.1.0, Referee 0.1.0
-- spec fingerprint: sha256:2e04447e06593ca7b31582a2c2450553fb813e9082509409a79e8569e417297d
+- spec fingerprint: sha256:00e8c129faad558ad156db5c9dab38aef380a157ae771ed52062db7a57d47853

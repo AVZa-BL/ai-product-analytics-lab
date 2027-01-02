@@ -121,16 +121,6 @@
    }
   },
   {
-   "path": "population.kind",
-   "value": "existing_users",
-   "evidence": {
-    "kind": "document",
-    "document": "02-infeasible-niche-event.md",
-    "quote": "Guild leaders who open the event page.",
-    "note": ""
-   }
-  },
-  {
    "path": "population.daily_eligible_units",
    "value": 300,
    "evidence": {
