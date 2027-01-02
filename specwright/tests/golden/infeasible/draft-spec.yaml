@@ -15,7 +15,6 @@ population:
   exposure_trigger: first opening of the event page
   exposure_timing: pre_treatment
   interference: none_expected
-  kind: existing_users
   daily_eligible_units: 300
 primary_metric:
   name: event_completion_7d
